@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-11-29T02:46:19Z",
+  "generated_utc": "2026-11-29T15:33:14Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
@@ -14,7 +14,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-11-29T02:46:19Z",
+      "fetched_utc": "2026-11-29T15:33:14Z",
       "as_of": "2026-11-17",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -68,37 +68,17 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-11-29T02:46:19Z",
-      "as_of": "2026-11-28T22:00:00Z",
+      "fetched_utc": "2026-11-29T15:33:14Z",
+      "as_of": "2026-11-29T14:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.1827,
-        "share_7d_average_pct": 0.186,
-        "share_last_24h_vs_7d_average": 0.98,
-        "timeline_points": 82,
+        "share_last_24h_pct": 0.1647,
+        "share_7d_average_pct": 0.1886,
+        "share_last_24h_vs_7d_average": 0.87,
+        "timeline_points": 90,
         "timeline": [
-          {
-            "t": "2026-11-22T05:00:00Z",
-            "share_pct": 0.0
-          },
-          {
-            "t": "2026-11-22T07:00:00Z",
-            "share_pct": 0.2191
-          },
-          {
-            "t": "2026-11-22T10:00:00Z",
-            "share_pct": 0.0429
-          },
-          {
-            "t": "2026-11-22T11:00:00Z",
-            "share_pct": 0.4032
-          },
-          {
-            "t": "2026-11-22T12:00:00Z",
-            "share_pct": 0.2669
-          },
           {
             "t": "2026-11-22T16:00:00Z",
             "share_pct": 0.0
@@ -406,6 +386,58 @@
           {
             "t": "2026-11-28T22:00:00Z",
             "share_pct": 0.0584
+          },
+          {
+            "t": "2026-11-29T01:00:00Z",
+            "share_pct": 0.0
+          },
+          {
+            "t": "2026-11-29T02:00:00Z",
+            "share_pct": 0.072
+          },
+          {
+            "t": "2026-11-29T03:00:00Z",
+            "share_pct": 0.1702
+          },
+          {
+            "t": "2026-11-29T04:00:00Z",
+            "share_pct": 0.209
+          },
+          {
+            "t": "2026-11-29T05:00:00Z",
+            "share_pct": 0.1104
+          },
+          {
+            "t": "2026-11-29T06:00:00Z",
+            "share_pct": 0.2193
+          },
+          {
+            "t": "2026-11-29T07:00:00Z",
+            "share_pct": 0.2062
+          },
+          {
+            "t": "2026-11-29T08:00:00Z",
+            "share_pct": 0.0
+          },
+          {
+            "t": "2026-11-29T09:00:00Z",
+            "share_pct": 0.0688
+          },
+          {
+            "t": "2026-11-29T10:00:00Z",
+            "share_pct": 0.0983
+          },
+          {
+            "t": "2026-11-29T12:00:00Z",
+            "share_pct": 0.5143
+          },
+          {
+            "t": "2026-11-29T13:00:00Z",
+            "share_pct": 0.5035
+          },
+          {
+            "t": "2026-11-29T14:00:00Z",
+            "share_pct": 0.4807
           }
         ],
         "search_terms": [
@@ -478,14 +510,15 @@
             "seen_utc": "2026-11-28T09:45:00Z"
           }
         ],
+        "headlines_note": "Headlines are from the previous fetch. A newer article list was not available.",
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-11-28T02:00:00Z",
-            "share_last_24h_pct": 0.2695,
-            "share_7d_average_pct": 0.2137,
-            "share_last_24h_vs_7d_average": 1.26,
-            "fetched_utc": "2026-11-28T03:44:20Z"
+            "as_of": "2026-11-29T14:00:00Z",
+            "share_last_24h_pct": 0.1472,
+            "share_7d_average_pct": 0.1796,
+            "share_last_24h_vs_7d_average": 0.82,
+            "fetched_utc": "2026-11-29T15:38:18Z"
           },
           {
             "term": "Bab el-Mandeb",
@@ -497,25 +530,25 @@
           },
           {
             "term": "OPEC quota",
-            "as_of": "2026-11-28T22:00:00Z",
+            "as_of": "2026-11-29T14:00:00Z",
             "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0007,
+            "share_7d_average_pct": 0.0006,
             "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-11-29T02:51:24Z"
+            "fetched_utc": "2026-11-29T15:38:18Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2026-11-28T15:00:00Z",
-            "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0013,
-            "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-11-28T15:39:00Z"
+            "as_of": "2026-11-29T14:00:00Z",
+            "share_last_24h_pct": 0.0142,
+            "share_7d_average_pct": 0.0035,
+            "share_last_24h_vs_7d_average": 4.08,
+            "fetched_utc": "2026-11-29T15:38:18Z"
           }
         ],
         "terms_without_figures": [
           {
             "term": "Red Sea tanker",
-            "reason": "GDELT returned too few timeline points"
+            "reason": "api.gdeltproject.org answered HTTP 429"
           },
           {
             "term": "Libya oilfield",
