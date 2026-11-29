@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-11-28T15:31:29Z",
+  "generated_utc": "2026-11-29T02:46:19Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
@@ -14,7 +14,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-11-28T15:31:29Z",
+      "fetched_utc": "2026-11-29T02:46:19Z",
       "as_of": "2026-11-17",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -68,29 +68,17 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-11-28T15:31:29Z",
-      "as_of": "2026-11-28T13:00:00Z",
+      "fetched_utc": "2026-11-29T02:46:19Z",
+      "as_of": "2026-11-28T22:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.2558,
-        "share_7d_average_pct": 0.2026,
-        "share_last_24h_vs_7d_average": 1.26,
-        "timeline_points": 76,
+        "share_last_24h_pct": 0.1827,
+        "share_7d_average_pct": 0.186,
+        "share_last_24h_vs_7d_average": 0.98,
+        "timeline_points": 82,
         "timeline": [
-          {
-            "t": "2026-11-21T16:00:00Z",
-            "share_pct": 0.8734
-          },
-          {
-            "t": "2026-11-21T20:00:00Z",
-            "share_pct": 0.1052
-          },
-          {
-            "t": "2026-11-22T00:00:00Z",
-            "share_pct": 0.14
-          },
           {
             "t": "2026-11-22T05:00:00Z",
             "share_pct": 0.0
@@ -382,6 +370,42 @@
           {
             "t": "2026-11-28T13:00:00Z",
             "share_pct": 0.1334
+          },
+          {
+            "t": "2026-11-28T14:00:00Z",
+            "share_pct": 0.1681
+          },
+          {
+            "t": "2026-11-28T15:00:00Z",
+            "share_pct": 0.2635
+          },
+          {
+            "t": "2026-11-28T16:00:00Z",
+            "share_pct": 0.0398
+          },
+          {
+            "t": "2026-11-28T17:00:00Z",
+            "share_pct": 0.1094
+          },
+          {
+            "t": "2026-11-28T18:00:00Z",
+            "share_pct": 0.1814
+          },
+          {
+            "t": "2026-11-28T19:00:00Z",
+            "share_pct": 0.0439
+          },
+          {
+            "t": "2026-11-28T20:00:00Z",
+            "share_pct": 0.1093
+          },
+          {
+            "t": "2026-11-28T21:00:00Z",
+            "share_pct": 0.0
+          },
+          {
+            "t": "2026-11-28T22:00:00Z",
+            "share_pct": 0.0584
           }
         ],
         "search_terms": [
@@ -394,67 +418,66 @@
         ],
         "headlines": [
           {
-            "title": "Breaking through enemy blockade is underway : Iran Navy chief dismisses US blockade in Strait of Hormuz",
-            "domain": "aninews.in",
-            "url": "https://aninews.in/news/world/middle-east/breaking-through-enemy-blockade-is-underway-iran-navy-chief-dismisses-us-blockade-in-strait-of-hormuz20261128042046/",
-            "seen_utc": "2026-11-28T02:30:00Z"
+            "title": "Iran War Day 274 : U . S ., Iran Trade Tanker Strikes",
+            "domain": "theamericanconservative.com",
+            "url": "https://www.theamericanconservative.com/iran-war-day-274-u-s-iran-trade-tanker-strikes/",
+            "seen_utc": "2026-11-28T20:30:00Z"
           },
           {
-            "title": "Oil notches first weekly gain in November on supply fears",
-            "domain": "businesstimes.com.sg",
-            "url": "https://www.businesstimes.com.sg/companies-markets/oil-notches-first-weekly-gain-november-supply-fears",
-            "seen_utc": "2026-11-28T01:45:00Z"
+            "title": "Iran says it shot down reconnaissance drone over Strait of Hormuz",
+            "domain": "middleeasteye.net",
+            "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-it-shot-down-reconnaissance-drone-over-strait-hormuz",
+            "seen_utc": "2026-11-28T19:45:00Z"
           },
           {
-            "title": "Crude Oil Slides As Trump Offers More Time For Diplomacy To Resolve Iran Crisis",
-            "domain": "rttnews.com",
-            "url": "https://www.rttnews.com/story.aspx?Id=3718749",
-            "seen_utc": "2026-11-28T00:15:00Z"
+            "title": "Iran Vows to Break U . S . Blockade and Close Strait of Hormuz | News Radio 1200 WOAI",
+            "domain": "woai.iheart.com",
+            "url": "https://woai.iheart.com/featured/san-antonios-first-news/content/2026-11-28-iran-vows-to-break-us-blockade-and-close-strait-of-hormuz/",
+            "seen_utc": "2026-11-28T18:15:00Z"
           },
           {
-            "title": "Senior IRGC officials vow to break US blockade on Strait of Hormuz",
-            "domain": "jpost.com",
-            "url": "https://www.jpost.com/middle-east/iran-news/article-916347",
-            "seen_utc": "2026-11-28T00:15:00Z"
+            "title": "Iran warns Iraq against cooperating with Trump as US naval blockade hurts oil exports",
+            "domain": "nypost.com",
+            "url": "https://nypost.com/2026/11/28/world-news/iran-warns-iraq-against-cooperating-with-trump-as-us-naval-blockade-hurts-oil-exports/",
+            "seen_utc": "2026-11-28T15:30:00Z"
           },
           {
-            "title": "US Lobbied Iraq & Venezuela To Exit OPEC , Sparking Saudi Intervention",
-            "domain": "zerohedge.com",
-            "url": "https://www.zerohedge.com/energy/us-lobbied-iraq-venezuela-exit-opec-sparking-saudi-intervention",
-            "seen_utc": "2026-11-28T00:15:00Z"
+            "title": "The Middle East war - Oil notches first weekly gain in November on supply fears",
+            "domain": "thestar.com.my",
+            "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/28/the-middle-east-war---oil-notches-first-weekly-gain-in-november-on-supply-fears",
+            "seen_utc": "2026-11-28T15:15:00Z"
           },
           {
-            "title": "Breaking through enemy blockade is underway : Iran Navy chief dismisses US blockade in Strait of Hormuz",
-            "domain": "news.webindia123.com",
-            "url": "https://news.webindia123.com/news/Articles/World/20261128/4525488.html",
-            "seen_utc": "2026-11-27T23:45:00Z"
+            "title": "The Iran war could shatter rising expectations of surplus oil supply in coming months",
+            "domain": "cnbc.com",
+            "url": "https://www.cnbc.com/2026/11/28/oil-price-iran-war-strait-hormuz-surplus.html",
+            "seen_utc": "2026-11-28T15:15:00Z"
           },
           {
-            "title": "U . S . pushed for Venezuela and Iraq to exit OPEC : Reuters exclusive",
-            "domain": "bnnbloomberg.ca",
-            "url": "https://www.bnnbloomberg.ca/business/international/2026/11/27/us-pushed-venezuela-iraq-to-consider-leaving-opec-sources-say-reuters-exclusive/",
-            "seen_utc": "2026-11-27T22:45:00Z"
+            "title": "Strait of Hormuz risks may impact oil import bills , maritime freight rates : Finance Ministry",
+            "domain": "ianslive.in",
+            "url": "https://ianslive.in/strait-of-hormuz-risks-may-impact-oil-import-bills-maritime-freight-rates-finance-ministry--20261128150848",
+            "seen_utc": "2026-11-28T10:45:00Z"
           },
           {
-            "title": "Crude Oil Slides As Trump Offers More Time For Diplomacy To Resolve Iran Crisis",
-            "domain": "finanzen.ch",
-            "url": "https://www.finanzen.ch/nachrichten/aktien/crude-oil-slides-as-trump-offers-more-time-for-diplomacy-to-resolve-iran-crisis-1036806310",
-            "seen_utc": "2026-11-27T20:30:00Z"
+            "title": "Strait of Hormuz risks may impact oil import bills , maritime freight rates : Finance Ministry",
+            "domain": "prokerala.com",
+            "url": "https://www.prokerala.com/news/articles/a1842191.html",
+            "seen_utc": "2026-11-28T10:30:00Z"
           },
           {
-            "title": "Iran insists demands must be met before Strait of Hormuz reopens",
-            "domain": "israelnationalnews.com",
-            "url": "https://www.israelnationalnews.com/news/437249",
-            "seen_utc": "2026-11-27T06:30:00Z"
+            "title": "UAE Residents : Key Updates on Regional Tensions , Mecca Pact , and Hormuz Standoff",
+            "domain": "gulfnews.com",
+            "url": "https://gulfnews.com/uae/uae-residents-update-regional-tensions-mecca-pact-and-hormuz-standoff-1.500763959",
+            "seen_utc": "2026-11-28T09:45:00Z"
           },
           {
-            "title": "Rupee Drops 24 Paise to 92 . 62 Against US Dollar Amid Crude Oil Recovery",
-            "domain": "dailypioneer.com",
-            "url": "https://dailypioneer.com/business/rupee-falls-24-paise-9262-against-us-dollar",
-            "seen_utc": "2026-11-27T05:30:00Z"
+            "title": "Strait of Hormuz risks may add to inflationary pressures : Finance Ministry",
+            "domain": "moneycontrol.com",
+            "url": "https://www.moneycontrol.com/news/commodities/crude-oil/strait-of-hormuz-risks-may-add-to-inflationary-pressures-finance-ministry-14090762.html",
+            "seen_utc": "2026-11-28T09:45:00Z"
           }
         ],
-        "headlines_note": "Headlines are from the previous fetch. A newer article list was not available.",
         "terms": [
           {
             "term": "Strait of Hormuz",
@@ -466,19 +489,19 @@
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2026-11-28T15:00:00Z",
-            "share_last_24h_pct": 0.0129,
+            "as_of": "2026-11-28T22:00:00Z",
+            "share_last_24h_pct": 0.0115,
             "share_7d_average_pct": 0.009,
-            "share_last_24h_vs_7d_average": 1.42,
-            "fetched_utc": "2026-11-28T15:39:00Z"
+            "share_last_24h_vs_7d_average": 1.27,
+            "fetched_utc": "2026-11-29T02:51:24Z"
           },
           {
             "term": "OPEC quota",
-            "as_of": "2026-11-28T15:00:00Z",
-            "share_last_24h_pct": 0.0014,
+            "as_of": "2026-11-28T22:00:00Z",
+            "share_last_24h_pct": 0.0,
             "share_7d_average_pct": 0.0007,
-            "share_last_24h_vs_7d_average": 1.97,
-            "fetched_utc": "2026-11-28T15:39:00Z"
+            "share_last_24h_vs_7d_average": 0.0,
+            "fetched_utc": "2026-11-29T02:51:24Z"
           },
           {
             "term": "Suez Canal",
@@ -492,11 +515,11 @@
         "terms_without_figures": [
           {
             "term": "Red Sea tanker",
-            "reason": "api.gdeltproject.org answered HTTP 429"
+            "reason": "GDELT returned too few timeline points"
           },
           {
             "term": "Libya oilfield",
-            "reason": "GDELT returned too few timeline points"
+            "reason": "api.gdeltproject.org answered HTTP 429"
           }
         ]
       }
