@@ -20,9 +20,19 @@ const MEMORY_TTL_MS = EIA_DATA_REVALIDATE_SECONDS * 1000;
 
 const WEEKLY_SERIES: { def: EiaSeriesDef; name: string }[] = [
   { def: EIA_SERIES.US_COMMERCIAL_CRUDE_STOCKS, name: "US crude (ex-SPR)" },
-  { def: EIA_SERIES.US_GASOLINE_STOCKS, name: "Gasoline" },
-  { def: EIA_SERIES.US_DISTILLATE_STOCKS, name: "Distillate" },
-  { def: EIA_SERIES.CUSHING_CRUDE_STOCKS, name: "Cushing" },
+  { def: EIA_SERIES.US_SPR_CRUDE_STOCKS, name: "Strategic Petroleum Reserve (SPR)" },
+  { def: EIA_SERIES.CUSHING_CRUDE_STOCKS, name: "Cushing crude" },
+  { def: EIA_SERIES.US_GASOLINE_STOCKS, name: "Total motor gasoline" },
+  { def: EIA_SERIES.US_DISTILLATE_STOCKS, name: "Distillate fuel oil" },
+];
+
+const WEEKLY_FLOW_SERIES: { def: EiaSeriesDef; name: string; expectedUnitKind: "mbbld" | "pct" }[] = [
+  { def: EIA_SERIES.US_CRUDE_PRODUCTION, name: "US field crude production", expectedUnitKind: "mbbld" },
+  { def: EIA_SERIES.US_REFINERY_CRUDE_INPUTS, name: "Refinery gross crude inputs", expectedUnitKind: "mbbld" },
+  { def: EIA_SERIES.US_REFINERY_UTILIZATION, name: "Refinery operable utilization", expectedUnitKind: "pct" },
+  { def: EIA_SERIES.US_CRUDE_IMPORTS, name: "US crude oil imports", expectedUnitKind: "mbbld" },
+  { def: EIA_SERIES.US_CRUDE_EXPORTS, name: "US crude oil exports", expectedUnitKind: "mbbld" },
+  { def: EIA_SERIES.US_CRUDE_ADJUSTMENT, name: "EIA unaccounted-for crude (adjustment)", expectedUnitKind: "mbbld" },
 ];
 
 export interface WeeklyStockLine {
@@ -41,6 +51,36 @@ export interface WeeklyStockLine {
   changeMillionBarrels: number | null;
 }
 
+export interface WeeklyFlowLine {
+  name: string;
+  seriesId: string;
+  sourceUrl: string;
+  weekEnding: string;
+  value: number;
+  unit: string;
+  previousWeekEnding: string | null;
+  previousValue: number | null;
+  change: number | null;
+}
+
+export interface SprReconciliation {
+  weekEnding: string;
+  commercialMb: number;
+  commercialChangeMb: number | null;
+  sprMb: number;
+  sprChangeMb: number | null;
+  totalCrudeMb: number;
+  netTotalChangeMb: number | null;
+}
+
+export interface AdjustmentForensics {
+  weekEnding: string;
+  latestKbd: number;
+  previousKbd: number | null;
+  rolling4WeekKbd: number | null;
+  recentWeeks: { weekEnding: string; kbd: number; rolling4WeekKbd: number | null }[];
+}
+
 export interface WeeklyHistoryRow {
   weekEnding: string;
   millionBarrels: number;
@@ -57,6 +97,9 @@ export interface WeeklySeriesHistory {
 
 export interface WeeklySnapshot {
   lines: WeeklyStockLine[];
+  flows: WeeklyFlowLine[];
+  sprReconciliation: SprReconciliation | null;
+  adjustmentForensics: AdjustmentForensics | null;
   /** Recent US commercial crude weeks, newest first, from the same read as `lines`. */
   crudeHistory: WeeklyHistoryRow[];
   /** Full loaded history for each series that returned, newest first. */
@@ -85,11 +128,21 @@ function round3(value: number): number {
   return Math.round(value * 1000) / 1000;
 }
 
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
 function fresh(date: string, now = Date.now()): boolean {
   const parsed = Date.parse(`${date.slice(0, 10)}T00:00:00Z`);
   if (Number.isNaN(parsed)) return false;
   const ageDays = (now - parsed) / 86_400_000;
   return ageDays >= -1 && ageDays <= MAX_AGE_DAYS;
+}
+
+function matchesFlowUnits(units: string, kind: "mbbld" | "pct"): boolean {
+  const u = units.toUpperCase().replace(/\s+/g, "");
+  if (kind === "pct") return u.includes("PCT") || u.includes("%") || u.includes("PERCENT");
+  return u.includes("MBBL/D") || u.includes("MBBLD") || u.includes("THOUSANDBARRELSPERDAY");
 }
 
 function lineFrom(name: string, def: EiaSeriesDef, result: WeeklySeriesResult): WeeklyStockLine {
@@ -119,24 +172,70 @@ function historyFrom(name: string, def: EiaSeriesDef, result: WeeklySeriesResult
   };
 }
 
+export function reconcileSpr(lines: readonly WeeklyStockLine[]): SprReconciliation | null {
+  const comm = lines.find((l) => l.seriesId === EIA_SERIES.US_COMMERCIAL_CRUDE_STOCKS.seriesId);
+  const spr = lines.find((l) => l.seriesId === EIA_SERIES.US_SPR_CRUDE_STOCKS.seriesId);
+  if (!comm || !spr || comm.weekEnding !== spr.weekEnding) return null;
+  const netChange =
+    comm.changeMillionBarrels != null && spr.changeMillionBarrels != null && comm.previousWeekEnding === spr.previousWeekEnding
+      ? round3(comm.changeMillionBarrels + spr.changeMillionBarrels)
+      : null;
+  return {
+    weekEnding: comm.weekEnding,
+    commercialMb: comm.millionBarrels,
+    commercialChangeMb: comm.changeMillionBarrels,
+    sprMb: spr.millionBarrels,
+    sprChangeMb: spr.changeMillionBarrels,
+    totalCrudeMb: round3(comm.millionBarrels + spr.millionBarrels),
+    netTotalChangeMb: netChange,
+  };
+}
+
+export function buildAdjustmentForensics(obsNewestFirst: readonly { date: string; value: number }[]): AdjustmentForensics | null {
+  if (!obsNewestFirst.length) return null;
+  const slice = obsNewestFirst.slice(0, 16);
+  const recentWeeks = slice.map((item, idx) => {
+    const window4 = obsNewestFirst.slice(idx, idx + 4);
+    const rolling =
+      window4.length === 4
+        ? round2(window4.reduce((sum, w) => sum + w.value, 0) / 4)
+        : null;
+    return {
+      weekEnding: item.date.slice(0, 10),
+      kbd: round2(item.value),
+      rolling4WeekKbd: rolling,
+    };
+  });
+  return {
+    weekEnding: recentWeeks[0].weekEnding,
+    latestKbd: recentWeeks[0].kbd,
+    previousKbd: recentWeeks[1]?.kbd ?? null,
+    rolling4WeekKbd: recentWeeks[0].rolling4WeekKbd,
+    recentWeeks,
+  };
+}
+
 async function loadReport(): Promise<WeeklySnapshot> {
   if (!readEiaApiKey()) throw new Error("EIA API key is not set");
-  const window = recentEiaWindow("weekly");
-  const settled = await Promise.allSettled(
-    WEEKLY_SERIES.map((series) =>
-      getWeeklyStockSeries(series.def, {
-        ...window,
-        timeoutMs: DEFAULT_TIMEOUT_MS,
-        maxRetries: DEFAULT_MAX_RETRIES,
-        cache: "no-store",
-      }),
+  const stockWindow = recentEiaWindow("weekly");
+  const flowWindow = { start: new Date(Date.now() - 400 * 86_400_000).toISOString().slice(0, 10), length: 65 };
+  const opts = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
+
+  const [stockSettled, flowSettled] = await Promise.all([
+    Promise.allSettled(
+      WEEKLY_SERIES.map((series) => getWeeklyStockSeries(series.def, { ...stockWindow, ...opts })),
     ),
-  );
+    Promise.allSettled(
+      WEEKLY_FLOW_SERIES.map((series) => getWeeklyStockSeries(series.def, { ...flowWindow, ...opts })),
+    ),
+  ]);
+
   const lines: WeeklyStockLine[] = [];
   const seriesHistory: WeeklySeriesHistory[] = [];
   let crudeHistory: WeeklyHistoryRow[] = [];
   const failures: string[] = [];
-  settled.forEach((item, index) => {
+
+  stockSettled.forEach((item, index) => {
     const series = WEEKLY_SERIES[index];
     if (item.status === "rejected") {
       const detail = redactApiKey(item.reason instanceof Error ? item.reason.message : String(item.reason));
@@ -162,21 +261,56 @@ async function loadReport(): Promise<WeeklySnapshot> {
       failures.push(detail);
     }
   });
+
   if (!lines.length) {
     logEiaFallback("fetch error", failures.join("; ") || "EIA weekly stocks were not available");
     throw new Error("EIA weekly stocks were not available");
   }
   if (failures.length) logEiaFallback("fetch error", failures.join("; "));
+
+  const flows: WeeklyFlowLine[] = [];
+  let adjustmentForensics: AdjustmentForensics | null = null;
+
+  flowSettled.forEach((item, index) => {
+    const spec = WEEKLY_FLOW_SERIES[index];
+    if (item.status !== "fulfilled") return;
+    const res = item.value;
+    if (!matchesFlowUnits(res.latest.units, spec.expectedUnitKind)) return;
+    const prev = res.previous;
+    flows.push({
+      name: spec.name,
+      seriesId: spec.def.seriesId,
+      sourceUrl: spec.def.sourcePageUrl,
+      weekEnding: res.latest.date.slice(0, 10),
+      value: round3(res.latest.value),
+      unit: spec.def.outputUnit,
+      previousWeekEnding: prev ? prev.date.slice(0, 10) : null,
+      previousValue: prev ? round3(prev.value) : null,
+      change: prev ? round3(res.latest.value - prev.value) : null,
+    });
+    if (spec.def === EIA_SERIES.US_CRUDE_ADJUSTMENT) {
+      adjustmentForensics = buildAdjustmentForensics(res.observations);
+    }
+  });
+
   const crude = lines.find((line) => line.seriesId === EIA_SERIES.US_COMMERCIAL_CRUDE_STOCKS.seriesId) ?? lines[0];
-  // An older print stays on the page with its date. Hiding it made a missed
-  // Wednesday look like the feed had never loaded.
   if (!fresh(crude.weekEnding)) {
     logEiaFallback("stale data", `US crude stocks week ${crude.weekEnding} is outside the ${MAX_AGE_DAYS}-day window`);
   }
-  return { lines, crudeHistory, series: seriesHistory, weekEnding: crude.weekEnding, fetchedAt: new Date().toISOString() };
+
+  return {
+    lines,
+    flows,
+    sprReconciliation: reconcileSpr(lines),
+    adjustmentForensics,
+    crudeHistory,
+    series: seriesHistory,
+    weekEnding: crude.weekEnding,
+    fetchedAt: new Date().toISOString(),
+  };
 }
 
-const loadCachedReport = unstable_cache(loadReport, ["eia-weekly-wpsr-v3"], {
+const loadCachedReport = unstable_cache(loadReport, ["eia-weekly-wpsr-v4"], {
   revalidate: EIA_DATA_REVALIDATE_SECONDS,
   tags: ["eia-weekly", "eia-spot"],
 });
@@ -217,7 +351,7 @@ function refreshInBackground(): void {
 }
 
 /**
- * Wednesday petroleum stocks from the EIA API.
+ * Wednesday petroleum stocks & refinery/trade balance from the EIA API.
  * A warm snapshot is returned without waiting, including after it is due for
  * a refresh. A failed refresh keeps the last good snapshot and the page shows
  * that week-ending date. No desk marks.

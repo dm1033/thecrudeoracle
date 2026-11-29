@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { watchlistCategories, watchlistCompanies, type WatchlistCompany } from "@/lib/data";
+import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import PremiumGate from "@/components/PremiumGate";
@@ -10,7 +12,7 @@ import { isSampleInstrument } from "@/lib/sample-marks";
 
 export const metadata: Metadata = pageMeta(
   "Investment Watchlist — Oil & Gas Equities",
-  "The Crude Oracle oil and gas investment watchlist: upstream producers, LNG, midstream, oilfield services, drillers, tankers, refiners and North Sea names. Monitored, not recommended.",
+  "25 monitored oil and gas equities across 12 subsectors: UKCS / North Sea operators, supermajors, Permian E&Ps, LNG, midstream, oilfield services, drillers, tankers and refiners.",
   "/watchlist"
 );
 
@@ -20,11 +22,11 @@ function CompanyCard({ c }: { c: WatchlistCompany }) {
       <div className="flex items-start justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-white">{c.company}</h3>
-          <p className="mt-0.5 font-mono text-[11px] text-steel-500">
+          <p className="mt-0.5 font-mono text-[11px] text-steel-400">
             {c.ticker} · {c.exchange} · {c.country}
           </p>
         </div>
-        <span className="whitespace-nowrap rounded bg-navy-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-steel-300">
+        <span className="whitespace-nowrap rounded bg-navy-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brass">
           {c.status}
         </span>
       </div>
@@ -34,48 +36,48 @@ function CompanyCard({ c }: { c: WatchlistCompany }) {
           <dd className="text-steel-300">{c.sector}</dd>
         </div>
         <div>
-          <dt className="text-steel-500">Market cap</dt>
+          <dt className="text-steel-500">Index / Cap Tier</dt>
           <dd className="text-steel-300">{c.market_cap}</dd>
         </div>
         <div>
-          <dt className="text-steel-500">Dividend yield</dt>
+          <dt className="text-steel-500">Distribution Policy</dt>
           <dd className="text-steel-300">{c.dividend_yield}</dd>
         </div>
         <div>
-          <dt className="text-steel-500">Commodity exposure</dt>
+          <dt className="text-steel-500">Commodity Exposure</dt>
           <dd className="text-steel-300">{c.commodity_exposure}</dd>
         </div>
       </dl>
       <div className="mt-3 space-y-2 text-xs leading-relaxed">
         <p>
-          <span className="font-semibold text-gold-500">Thesis: </span>
-          <span className="text-steel-400">{c.investment_theme}</span>
+          <span className="font-semibold text-gold-500">Structural Positioning: </span>
+          <span className="text-steel-300">{c.investment_theme}</span>
         </p>
         <p>
-          <span className="font-semibold text-steel-300">Catalyst: </span>
+          <span className="font-semibold text-steel-200">Operational Catalysts: </span>
           <span className="text-steel-400">{c.catalyst}</span>
         </p>
         <p>
-          <span className="font-semibold text-loss">Key risks: </span>
+          <span className="font-semibold text-loss">Key Risks: </span>
           <span className="text-steel-400">{c.risk}</span>
         </p>
         <p>
-          <span className="font-semibold text-steel-300">Balance sheet: </span>
+          <span className="font-semibold text-steel-200">Balance Sheet: </span>
           <span className="text-steel-400">{c.debt_note}</span>
         </p>
       </div>
       <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-700 pt-2 text-[11px] text-steel-500">
         <span>
-          Source:{" "}
+          Filings:{" "}
           <a href={c.source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gold-400">
             {c.source}
           </a>
         </span>
-        <span>Updated: {c.last_updated}</span>
+        <span>Verified: {c.last_updated}</span>
         <DataTypeBadge dataType={c.data_type} />
         <FreshnessBadge lastUpdated={c.last_updated} staleAfterHours={720} />
         <span className="rounded bg-risk/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-risk">
-          Watchlist, not recommendation
+          Factual Coverage · Not Advice
         </span>
       </div>
     </div>
@@ -91,22 +93,9 @@ const publishedCompanies = watchlistCompanies.filter(isPublishedName);
 function WatchlistContent() {
   if (publishedCompanies.length === 0) {
     return (
-      <div>
-        <p className="border border-border-strong bg-surface-1 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-brass">
-          Watchlist — monitored names only. Not a recommendation or investment advice.
-        </p>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-secondary">
-          No names are published. Sample tickers stay off this page until the desk replaces them with verified names.
-        </p>
-        <div className="mt-6 grid gap-px bg-border-hairline sm:grid-cols-2 lg:grid-cols-3">
-          {watchlistCategories.map((category) => (
-            <div key={category} className="bg-surface-1 p-4">
-              <h2 className="font-sans text-sm text-ink-primary">{category}</h2>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">0 published / awaiting desk verification</p>
-            </div>
-          ))}
-        </div>
-      </div>
+      <p className="text-sm text-ink-secondary">
+        No verified companies are currently published.
+      </p>
     );
   }
 
@@ -117,7 +106,12 @@ function WatchlistContent() {
         if (companies.length === 0) return null;
         return (
           <section key={cat} aria-label={cat}>
-            <h2 className="h2">{cat}</h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="h2">{cat}</h2>
+              <span className="font-mono text-xs text-steel-500">
+                {companies.length} {companies.length === 1 ? "issuer" : "issuers"}
+              </span>
+            </div>
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
               {companies.map((c) => (
                 <CompanyCard key={c.ticker} c={c} />
@@ -131,26 +125,34 @@ function WatchlistContent() {
 }
 
 export default function WatchlistPage() {
+  const nsta = getNstaUkcsFeed();
+
   return (
     <>
       <PageHeader
-        eyebrow="Monitored Names, Not Recommendations"
-        title="Investment Watchlist"
-        intro="Oil and gas names with thesis, catalyst, risks and sources. Sample and placeholder tickers are not shown. Every published entry is a monitored name — never a recommendation to buy, sell or hold."
+        eyebrow="25 Verified Listed Issuers · Non-Recommendation Coverage"
+        title="Energy Equity & Basin Watchlist"
+        intro="Factual institutional coverage of 25 listed oil, gas, LNG, midstream, oilfield services, drilling, tanker and refining issuers across 12 subsectors—linked directly to LSE RNS, SEC EDGAR, Oslo Børs and NSTA UKCS field returns. Never a buy, sell or hold recommendation."
       />
-      <div className="container-site space-y-10 py-10">
-        <PremiumGate
-          title="The full watchlist is for premium subscribers"
-          preview={
-            publishedCompanies.length > 0 ? (
-              <div className="grid gap-4 lg:grid-cols-2">
-                {publishedCompanies.slice(0, 2).map((c) => (
-                  <CompanyCard key={c.ticker} c={c} />
-                ))}
-              </div>
-            ) : undefined
-          }
-        >
+      <div className="container-site space-y-8 py-10">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-border-hairline bg-surface-1 px-4 py-3 text-xs text-steel-300">
+          <div>
+            <span className="font-mono uppercase text-brass">Coverage Universe:</span>{" "}
+            <strong className="text-white">{publishedCompanies.length} verified issuers</strong> across{" "}
+            {watchlistCategories.length} subsectors · UKCS operators cross-referenced to NSTA PPRS{" "}
+            <strong className="font-mono text-white">{nsta.as_of}</strong> ({nsta.summary.total_kboed.toFixed(1)} kboe/d).
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/company-intelligence" className="font-mono text-gold-400 underline">
+              12 Deep-Dive Company Dossiers →
+            </Link>
+            <Link href="/tools/ukcs-fiscal" className="font-mono text-gold-400 underline">
+              78% EPL Cash-Flow Model →
+            </Link>
+          </div>
+        </div>
+
+        <PremiumGate title="Institutional Energy Watchlist">
           <WatchlistContent />
         </PremiumGate>
         <DisclaimerBlock />

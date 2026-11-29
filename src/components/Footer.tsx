@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
+import GooglePreferredSource from "@/components/GooglePreferredSource";
 import {
   SITE,
   NAV_MAIN,
@@ -17,6 +18,9 @@ export default function Footer() {
           <div className="md:col-span-2">
             <BrandMark className="h-32 w-auto" sizes="160px" />
             <p className="mt-3 max-w-md text-sm text-steel-500">{SITE.tagline}.</p>
+            <div className="mt-4">
+              <GooglePreferredSource location="footer" compact />
+            </div>
             <p className="mt-4 max-w-md text-xs leading-relaxed text-steel-500">
               {FINANCIAL_DISCLAIMER_SHORT}
             </p>
@@ -59,6 +63,16 @@ export default function Footer() {
                   rel="me noopener noreferrer"
                 >
                   X (@thecrudeoracle)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE.googlePreferredSourceUrl}
+                  className="text-sm text-gold-400 hover:text-gold-300"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google Preferred Source
                 </a>
               </li>
             </ul>

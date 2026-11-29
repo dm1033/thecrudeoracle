@@ -1,91 +1,88 @@
 import { SPONSOR_SLOTS, type SponsorSlot } from "@/lib/sponsor-slots";
 import { SITE } from "@/lib/site";
 
-/** Published slot prices. Every figure is the monthly rate, in USD. */
+/** Published institutional placements. Every placement is live on the site today. */
 export const RATE_SLOTS: { slot: string; where: string; price: string }[] = SPONSOR_SLOTS.map((slot) => ({
   slot: slot.name,
   where: slot.placement,
   price: slot.price,
 }));
 
-/**
- * Packages name existing slots. "A category takeover" is priced as the North Sea
- * takeover; the LNG takeover is the same monthly price. Repeated ids are bought
- * more than once (two calculator slots, two listings).
- */
-const PACKAGE_DEFS: { name: string; includes: string; slotIds: string[] }[] = [
+export interface SponsorPackage {
+  name: string;
+  includes: string;
+  price: string;
+  slotIds: string[];
+}
+
+export const RATE_PACKAGES: SponsorPackage[] = [
   {
-    name: "A. Three founding sponsors",
-    includes: "Price board; a category takeover plus Friday positioning; the daily note primary plus EIA inventory day.",
-    slotIds: ["price-board", "north-sea", "friday-positioning", "daily-note-primary", "eia-inventory-day"],
-  },
-  {
-    name: "B. One anchor plus fill",
+    name: "Tier 1 · Founding Market-Data & Terminal Barter Partner",
     includes:
-      "A site-wide presenting partner across the price board, the daily note and EIA inventory day; two calculator slots; the calendar; two listings.",
-    slotIds: [
-      "price-board",
-      "daily-note-primary",
-      "eia-inventory-day",
-      "calculator",
-      "calculator",
-      "release-calendar",
-      "jobs-events",
-      "jobs-events",
-    ],
+      "Multi-touch attribution across the Homepage Price Board, Curve & Cracks Monitor, and Daily Morning Briefing in exchange for commercial redistribution API licensing (futures curves, PRA physical differentials, or AIS vessel flows).",
+    price: "Strategic API Barter / Custom Mandate",
+    slotIds: ["price-board", "morning-brief-presenting"],
   },
   {
-    name: "C. North Sea-heavy",
-    includes: "North Sea / UK energy security takeover; the price board; the daily note primary; Friday positioning.",
-    slotIds: ["north-sea", "price-board", "daily-note-primary", "friday-positioning"],
+    name: "Tier 2 · Global Macro, Inventory & Positioning Partner",
+    includes:
+      "Category-exclusive quarterly partnership spanning Morning Desk Note Presenting Partner, EIA Wednesday WPSR & SPR Takeover, and Dual CFTC & ICE Positioning Partner.",
+    price: "Custom Quarterly B2B Mandate",
+    slotIds: ["morning-brief-presenting", "eia-wednesday-takeover", "positioning-friday-partner"],
+  },
+  {
+    name: "Tier 3 · UKCS Basin, Fiscal & Chartbook Partner",
+    includes:
+      "Dedicated basin & corporate-advisory sponsorship across the North Sea / UKCS NSTA Hub, Interactive 78% EPL Fiscal Calculator, and co-branded Monthly Global & UKCS Oil Chartbook.",
+    price: "Custom Quarterly B2B Mandate",
+    slotIds: ["ukcs-basin-partner", "monthly-chartbook-cobrand"],
   },
 ];
 
-function usdPerMonth(price: string): number {
-  const match = price.match(/^\$([0-9]+(?:,[0-9]{3})*)\/month$/);
-  if (!match) throw new Error(`Sponsor price must be monthly USD, got ${price}`);
-  return Number(match[1].replace(/,/g, ""));
+export interface PrioritySponsorCategory {
+  category: string;
+  fit: string;
+  recommendedPlacements: string;
 }
 
-function sumMonthly(slotIds: string[]): string {
-  const total = slotIds.reduce((sum, id) => {
-    const slot = SPONSOR_SLOTS.find((item) => item.id === id);
-    if (!slot) throw new Error(`Unknown sponsor slot ${id}`);
-    if (slot.period !== "month") throw new Error(`Slot ${id} is not priced per month`);
-    return sum + usdPerMonth(slot.price);
-  }, 0);
-  return `$${total.toLocaleString("en-US")}/month`;
-}
+export const PRIORITY_SPONSOR_CATEGORIES: PrioritySponsorCategory[] = [
+  {
+    category: "1 · Commodity Data, Quantitative Analytics & ETRM SaaS",
+    fit: "Direct workflow adjacency for crude/product traders, risk managers, and quant researchers downloading CSV/JSON series.",
+    recommendedPlacements: "Homepage Price Board, EIA Wednesday Takeover, Positioning Partner",
+  },
+  {
+    category: "2 · Maritime AIS, Satellite Storage & Tanker Intelligence",
+    fit: "Physical cargo analysts cross-checking JODI 11-economy stocks, Hormuz/Red Sea chokepoint velocity, and VLCC ton-miles.",
+    recommendedPlacements: "Morning Desk Note, EIA Wednesday Takeover, Monthly Chartbook Co-Brand",
+  },
+  {
+    category: "3 · Institutional Energy Brokers, Clearing Houses & Exchanges",
+    fit: "Institutional hedge funds, CTAs, and corporate hedging desks tracking 52-week CFTC & ICE Futures Europe positioning.",
+    recommendedPlacements: "Dual CFTC & ICE Positioning Partner, Homepage Price Board",
+  },
+  {
+    category: "4 · UKCS Corporate Finance, Restructuring, Tax & Legal Advisory",
+    fit: "North Sea E&P executives, RBL lenders, and M&A teams stress-testing 78% EPL cash flows, JVs, and decommissioning.",
+    recommendedPlacements: "UKCS Basin & 78% EPL Fiscal Partner, Monthly Chartbook Co-Brand",
+  },
+];
 
-export const RATE_PACKAGES: { name: string; includes: string; price: string }[] = PACKAGE_DEFS.map((pack) => ({
-  name: pack.name,
-  includes: pack.includes,
-  price: sumMonthly(pack.slotIds),
-}));
-
-/** schema.org Offer for one slot. Price and period come from the slot record. */
+/** schema.org Offer for one institutional B2B sponsorship placement. */
 export function sponsorSlotOffer(slot: SponsorSlot) {
-  const amount = String(usdPerMonth(slot.price));
   return {
     "@type": "Offer",
     name: slot.name,
-    description: `${slot.placement}. ${slot.price}.`,
+    description: `${slot.placement}. ${slot.description}`,
     url: `${SITE.url}/advertise#${slot.id}`,
-    price: amount,
     priceCurrency: "USD",
     availability: slot.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: amount,
-      priceCurrency: "USD",
-      unitText: "month",
-      unitCode: "MON",
-    },
+    eligibleCustomerType: "https://schema.org/Business",
     seller: { "@type": "Organization", name: SITE.name, url: SITE.url },
   };
 }
 
-/** One Offer per sponsorship slot, for the advertise page and the media kit. */
+/** One Offer per live institutional sponsorship placement, for /advertise and /media-kit. */
 export function sponsorOffersJsonLd() {
   return {
     "@context": "https://schema.org",

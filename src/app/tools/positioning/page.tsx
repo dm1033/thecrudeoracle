@@ -1,248 +1,285 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
-import posData from "../../../../data/positioning-engine.json";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
-import PremiumGate from "@/components/PremiumGate";
+import ChartExportBar from "@/components/charts/ChartExportBar";
+import DualCotChart from "@/components/charts/DualCotChart";
 import { CftcManagedMoneySnapshot } from "@/components/MarketSnapshot";
 import { formatLongDate } from "@/lib/daily-note";
+import {
+  getGlobalPositioningFeed,
+  regimeLabel,
+  type CrowdingRegime,
+  type GlobalCotContract,
+} from "@/lib/cot-positioning";
+
+export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "CFTC positioning and crowd risk",
-  "Module 5 of The Crude Oracle trader toolkit: managed-money positioning from CFTC and ICE COT reports with a three-part crowding checklist — stretched positioning, structure confirmation and physical support — graded into liquidation risk.",
+  "CFTC & ICE positioning & crowd risk",
+  "Dual CFTC and ICE Futures Europe Commitments of Traders positioning across ICE Brent, NYMEX WTI, ICE Gasoil, ULSD, RBOB and Henry Hub with 52-week percentiles and crowding Z-scores.",
   "/tools/positioning"
 );
 
-interface PositionRow {
-  instrument: string;
-  net_position: string;
-  change: string;
-  percentile: string;
-  stance: string;
-  note: string;
-  source: string;
-  source_url: string;
-  last_updated: string;
-  data_type: string;
-}
-
-interface ChecklistItem {
-  condition: string;
-  status: string;
-  detail: string;
-}
-
-interface CrowdRisk {
-  id: string;
-  instrument: string;
-  direction_of_risk: string;
-  checklist: ChecklistItem[];
-  liquidation_risk: string;
-  explanation: string;
-  watch: string;
-  source: string;
-  last_updated: string;
-  data_type: string;
-}
-
-const positioning = posData.positioning as PositionRow[];
-const crowdRisk = posData.crowd_risk as CrowdRisk[];
-
-const STANCE_STYLE: Record<string, string> = {
-  "heavily long": "bg-gain/15 text-gain",
-  long: "bg-gain/10 text-gain",
-  neutral: "bg-steel-500/15 text-steel-400",
-  short: "bg-loss/10 text-loss",
-  "heavily short": "bg-loss/15 text-loss",
+const REGIME_BADGE: Record<CrowdingRegime, string> = {
+  crowded_long: "bg-loss/20 text-loss",
+  stretched_long: "bg-risk/20 text-risk",
+  neutral: "bg-steel-500/15 text-steel-300",
+  stretched_short: "bg-gold-500/20 text-gold-400",
+  crowded_short: "bg-gain/20 text-gain",
 };
 
-const RISK_STYLE: Record<string, string> = {
-  elevated: "bg-loss/15 text-loss",
-  moderate: "bg-risk/15 text-risk",
-  low: "bg-gain/15 text-gain",
-};
-
-const CHECK_STYLE: Record<string, { glyph: string; cls: string }> = {
-  yes: { glyph: "✓", cls: "text-loss" },
-  partial: { glyph: "◐", cls: "text-risk" },
-  no: { glyph: "✗", cls: "text-gain" },
-};
-
-function latestDate(dates: string[]): string {
-  return formatLongDate([...dates].sort().at(-1) ?? "");
+function signedInt(val: number | null): string {
+  if (val == null) return "n/a";
+  const prefix = val > 0 ? "+" : "";
+  return `${prefix}${val.toLocaleString("en-GB")}`;
 }
 
-function StaleNotice({ what, dates }: { what: string; dates: string[] }) {
-  return (
-    <p className="mt-3 max-w-3xl rounded border border-risk/40 bg-risk/10 px-3 py-2 text-sm text-risk">
-      <strong className="font-semibold">Not current.</strong> {what} were last reviewed on {latestDate(dates)} and
-      have not been updated since. Treat them as an illustration of the method, not as today&apos;s positioning.
-    </p>
-  );
+function signedDec(val: number | null, digits = 2): string {
+  if (val == null) return "n/a";
+  const prefix = val > 0 ? "+" : "";
+  return `${prefix}${val.toFixed(digits)}`;
 }
 
-function PositioningTable() {
-  return (
-    <div className="overflow-x-auto rounded-lg border border-ink-700">
-      <table className="table-dark min-w-[860px]">
-        <caption className="sr-only">Managed-money futures positioning by instrument, from CFTC/ICE COT reports</caption>
-        <thead className="bg-ink-900">
-          <tr>
-            <th scope="col">Instrument</th>
-            <th scope="col" className="text-right">Net position</th>
-            <th scope="col" className="text-right">Δ w/w</th>
-            <th scope="col" className="text-center">3-yr percentile</th>
-            <th scope="col" className="text-center">Stance</th>
-            <th scope="col">Desk note</th>
-            <th scope="col" className="whitespace-nowrap">Last reviewed</th>
-          </tr>
-        </thead>
-        <tbody>
-          {positioning.map((row) => (
-            <tr key={row.instrument} className="transition-colors hover:bg-ink-800/60">
-              <td className="font-medium text-steel-300">{row.instrument}</td>
-              <td className="num whitespace-nowrap text-right font-semibold text-white">{row.net_position}</td>
-              <td className="num whitespace-nowrap text-right">{row.change}</td>
-              <td className="num whitespace-nowrap text-center">{row.percentile}</td>
-              <td className="text-center">
-                <span className={`inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${STANCE_STYLE[row.stance] ?? STANCE_STYLE.neutral}`}>
-                  {row.stance}
-                </span>
-              </td>
-              <td className="max-w-[280px] text-xs">
-                {row.note}{" "}
-                <a href={row.source_url} target="_blank" rel="noopener noreferrer" className="text-steel-500 underline decoration-ink-600 underline-offset-2 hover:text-gold-400">
-                  {row.source}
-                </a>
-                <span className="ml-1 rounded bg-risk/15 px-1 py-0.5 text-[9px] font-semibold uppercase text-risk">
-                  {row.data_type}
-                </span>
-              </td>
-              <td className="whitespace-nowrap text-xs">{row.last_updated}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+function CrowdingDiagnosticCard({ contract }: { contract: GlobalCotContract }) {
+  const z = contract.zscore_52w ?? 0;
+  const setupNote =
+    z >= 1.5
+      ? "Managed-money net length is ≥ 1.5 standard deviations above its 52-week mean — vulnerable to sharp long liquidation if prompt timespreads or physical differentials soften."
+      : z <= -1.5
+        ? "Managed-money net positioning is ≤ −1.5 standard deviations below its 52-week mean — asymmetric short-covering / CTA squeeze risk on any supply outage or stock draw."
+        : z >= 0.75
+          ? "Speculative length sits in the upper quartile of its trailing 52-week band without reaching a 1.5σ extreme."
+          : z <= -0.75
+            ? "Speculative positioning leans toward the lower end of its trailing 52-week distribution, leaving room for length rebuilding."
+            : "Managed-money net positioning sits inside ±0.75σ of its 52-week mean — neither side of the boat is statistically crowded.";
 
-function CrowdRiskCard({ c }: { c: CrowdRisk }) {
-  const risk = RISK_STYLE[c.liquidation_risk] ?? RISK_STYLE.moderate;
   return (
-    <article className="card">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-base font-semibold text-white">{c.instrument}</h3>
-        <span className={`rounded px-2 py-1 text-xs font-bold uppercase tracking-wide ${risk}`}>
-          Liquidation risk: {c.liquidation_risk}
+    <article className="card flex flex-col">
+      <header className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h3 className="text-base font-semibold text-white">{contract.instrument}</h3>
+          <p className="font-mono text-[11px] text-steel-500">
+            {contract.exchange} · As of {formatLongDate(contract.report_date)}
+          </p>
+        </div>
+        <span className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${REGIME_BADGE[contract.crowding_regime]}`}>
+          {regimeLabel(contract.crowding_regime)}
         </span>
       </header>
-      <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-steel-500">
-        {c.direction_of_risk}
+
+      <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
+        <div>
+          <dt className="text-steel-500">MM Net</dt>
+          <dd className="num mt-0.5 font-semibold text-white">{signedInt(contract.managed_money_net)}</dd>
+        </div>
+        <div>
+          <dt className="text-steel-500">Δ w/w</dt>
+          <dd className="num mt-0.5 text-steel-200">{signedInt(contract.net_change)}</dd>
+        </div>
+        <div>
+          <dt className="text-steel-500">52w Z-Score</dt>
+          <dd className="num mt-0.5 font-semibold text-gold-400">{signedDec(contract.zscore_52w)}</dd>
+        </div>
+        <div>
+          <dt className="text-steel-500">Long : Short</dt>
+          <dd className="num mt-0.5 text-steel-200">
+            {contract.long_short_ratio != null ? `${contract.long_short_ratio.toFixed(2)}×` : "n/a"}
+          </dd>
+        </div>
+      </dl>
+
+      <p className="mt-3 flex-1 border-l-2 border-gold-600/60 pl-3 text-xs leading-relaxed text-steel-300">
+        {setupNote}
       </p>
-      <ul className="mt-3 space-y-2">
-        {c.checklist.map((item) => {
-          const check = CHECK_STYLE[item.status] ?? CHECK_STYLE.partial;
-          return (
-            <li key={item.condition} className="flex gap-2 text-sm leading-relaxed">
-              <span aria-hidden className={`mt-0.5 font-bold ${check.cls}`}>{check.glyph}</span>
-              <span>
-                <span className="font-semibold text-steel-300">{item.condition}</span>{" "}
-                <span className="text-steel-500">— {item.detail}</span>
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="mt-3 border-l-2 border-gold-600/60 pl-3 text-sm leading-relaxed text-steel-300">
-        {c.explanation}
-      </p>
-      <p className="mt-3 rounded border border-ink-700 bg-ink-900 p-3 text-xs leading-relaxed text-steel-400">
-        <span className="font-semibold text-gold-500">Watch: </span>
-        {c.watch}
-      </p>
-      <footer className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-700 pt-2 text-[11px] text-steel-500">
-        <span>Source: {c.source}</span>
-        <span>Last reviewed: {c.last_updated}</span>
-        <span className="rounded bg-steel-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-steel-400">
-          {c.data_type}
+
+      <footer className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-ink-700 pt-2 text-[11px] text-steel-500">
+        <span>
+          52w Range: <span className="num">{contract.range_52w_low.toLocaleString("en-GB")}</span> to{" "}
+          <span className="num">{contract.range_52w_high.toLocaleString("en-GB")}</span> ({contract.percentile_52w.toFixed(1)}%ile)
         </span>
+        <a
+          href={contract.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-gold-400 underline hover:text-gold-300"
+        >
+          {contract.exchange.includes("ICE") ? "ICE COT" : "CFTC COT"}
+        </a>
       </footer>
     </article>
   );
 }
 
-function PositioningContent() {
-  return (
-    <div className="space-y-10">
-      <CftcManagedMoneySnapshot />
-
-      <section aria-labelledby="pos-h">
-        <h2 id="pos-h" className="h2">
-          Other markets: desk positioning notes
-        </h2>
-        <p className="mt-1 max-w-3xl text-sm text-steel-500">
-          Indicative desk values in the format of the public CFTC and ICE COT reports, entered by
-          hand. NYMEX WTI is not in this table: its figures come from the automated CFTC print above.
-        </p>
-        <StaleNotice what="These rows" dates={positioning.map((row) => row.last_updated)} />
-        <div className="mt-4">
-          <PositioningTable />
-        </div>
-      </section>
-
-      <section aria-labelledby="crowd-h">
-        <h2 id="crowd-h" className="h2">
-          Crowd-risk checks
-        </h2>
-        <p className="mt-1 max-w-3xl text-sm text-steel-500">
-          Three questions per market: is positioning stretched, is structure confirming, do
-          physical flows support it? A tick marks a crowding condition that was recorded when the card was last reviewed.
-        </p>
-        <StaleNotice what="These cards" dates={crowdRisk.map((c) => c.last_updated)} />
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          {crowdRisk.map((c) => (
-            <CrowdRiskCard key={c.id} c={c} />
-          ))}
-        </div>
-      </section>
-
-      <div className="card text-xs leading-relaxed text-steel-500">
-        <p>
-          <strong className="text-steel-300">Methodology:</strong> {posData.meta.methodology}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function PositioningPage() {
+  const feed = getGlobalPositioningFeed();
+  const contracts = feed.contracts;
+
+  const csvColumns = [
+    { key: "instrument", label: "Instrument" },
+    { key: "exchange", label: "Exchange" },
+    { key: "report_date", label: "Report Date" },
+    { key: "managed_money_long", label: "MM Long" },
+    { key: "managed_money_short", label: "MM Short" },
+    { key: "managed_money_net", label: "MM Net" },
+    { key: "net_change", label: "WoW Net Change" },
+    { key: "mm_net_pct_open_interest", label: "MM Net % OI" },
+    { key: "long_short_ratio", label: "Long/Short Ratio" },
+    { key: "percentile_52w", label: "52w Percentile (%)" },
+    { key: "zscore_52w", label: "52w Z-Score" },
+    { key: "crowding_regime", label: "Crowding Regime" },
+  ];
+  const csvRows = contracts.map((c) => ({
+    instrument: c.instrument,
+    exchange: c.exchange,
+    report_date: c.report_date,
+    managed_money_long: c.managed_money_long,
+    managed_money_short: c.managed_money_short,
+    managed_money_net: c.managed_money_net,
+    net_change: c.net_change ?? "",
+    mm_net_pct_open_interest: c.mm_net_pct_open_interest ?? "",
+    long_short_ratio: c.long_short_ratio ?? "",
+    percentile_52w: c.percentile_52w,
+    zscore_52w: c.zscore_52w ?? "",
+    crowding_regime: c.crowding_regime,
+  }));
+
   return (
     <>
       <PageHeader
         eyebrow="Trader Toolkit · Module 5"
-        title="Positioning & Crowd-Risk Engine"
-        intro="Where the speculative money sits, and when it's stretched. CFTC and ICE COT positioning graded through a three-part crowding checklist — because crowded trades don't need bad news to unwind, just an exit rush."
+        title="Dual CFTC & ICE Positioning & Crowd-Risk Engine"
+        intro="Automated weekly Managed-Money positioning across ICE Futures Europe (Brent, Gasoil, Dubai 1st Line) and CME NYMEX (WTI, ULSD, RBOB, Henry Hub) — with trailing 52-week percentiles and crowding Z-scores."
       />
       <div className="container-site space-y-10 py-10">
-        <PremiumGate
-          title="Positioning intelligence is for premium subscribers"
-          preview={<CrowdRiskCard c={crowdRisk[0]} />}
-        >
-          <PositioningContent />
-        </PremiumGate>
+        <section aria-labelledby="dual-cot-h">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="dual-cot-h" className="h2">
+              Global Energy Futures Managed-Money Positioning Matrix
+            </h2>
+            <span className="font-mono text-xs text-steel-400">
+              Latest CFTC/ICE cycle · Fetched {feed.fetched_utc.slice(0, 10)}
+            </span>
+          </div>
+          <p className="mt-1 max-w-3xl text-sm text-steel-500">
+            Every row is computed directly from official CFTC Disaggregated COT and ICE Futures Europe weekly CSV
+            releases. Zero manual overrides or sample assumptions.
+          </p>
+
+          <div className="mt-4 overflow-x-auto rounded-lg border border-ink-700">
+            <table className="table-dark min-w-[920px]">
+              <caption className="sr-only">
+                Managed-money futures positioning, 52-week percentiles and crowding Z-scores across ICE and NYMEX
+              </caption>
+              <thead className="bg-ink-900">
+                <tr>
+                  <th scope="col">Contract</th>
+                  <th scope="col">As-Of Date</th>
+                  <th scope="col" className="text-right">MM Net</th>
+                  <th scope="col" className="text-right">Δ w/w</th>
+                  <th scope="col" className="text-right">% of OI</th>
+                  <th scope="col" className="text-right">L/S Ratio</th>
+                  <th scope="col" className="text-right">52w %ile</th>
+                  <th scope="col" className="text-right">52w Z-Score</th>
+                  <th scope="col" className="text-center">Crowding Regime</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contracts.map((c) => (
+                  <tr key={c.id} className="transition-colors hover:bg-ink-800/60">
+                    <th scope="row" className="font-medium text-steel-200">
+                      <a
+                        href={c.source_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-gold-400"
+                      >
+                        {c.instrument}
+                      </a>
+                      <span className="mt-0.5 block font-mono text-[10px] font-normal text-steel-500">
+                        {c.exchange}
+                      </span>
+                    </th>
+                    <td className="whitespace-nowrap font-mono text-xs">{c.report_date}</td>
+                    <td className="num whitespace-nowrap text-right font-semibold text-white">
+                      {signedInt(c.managed_money_net)}
+                    </td>
+                    <td className="num whitespace-nowrap text-right text-steel-300">
+                      {signedInt(c.net_change)}
+                    </td>
+                    <td className="num whitespace-nowrap text-right">
+                      {c.mm_net_pct_open_interest != null ? `${c.mm_net_pct_open_interest.toFixed(2)}%` : "n/a"}
+                    </td>
+                    <td className="num whitespace-nowrap text-right">
+                      {c.long_short_ratio != null ? `${c.long_short_ratio.toFixed(2)}×` : "n/a"}
+                    </td>
+                    <td className="num whitespace-nowrap text-right">{c.percentile_52w.toFixed(1)}%</td>
+                    <td className="num whitespace-nowrap text-right font-semibold text-gold-400">
+                      {signedDec(c.zscore_52w)}
+                    </td>
+                    <td className="text-center">
+                      <span
+                        className={`inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${REGIME_BADGE[c.crowding_regime]}`}
+                      >
+                        {regimeLabel(c.crowding_regime)}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="card mt-3">
+            <ChartExportBar
+              title="Global Energy Futures Managed-Money Positioning (CFTC + ICE)"
+              sourceLine="CFTC Disaggregated COT & ICE Futures Europe COT"
+              asOf={feed.as_of}
+              slug="dual-cftc-ice-cot-positioning"
+              columns={csvColumns}
+              rows={csvRows}
+            />
+          </div>
+        </section>
+
+        <DualCotChart contracts={contracts} />
+
+        <section aria-labelledby="diag-h">
+          <h2 id="diag-h" className="h2">
+            Quantitative Crowding &amp; Squeeze / Liquidation Diagnostics
+          </h2>
+          <p className="mt-1 max-w-3xl text-sm text-steel-500">
+            Statistical crowding diagnostics computed from trailing 52-week Managed-Money distributions. Descriptive
+            market-structure telemetry only — never a trading signal or recommendation.
+          </p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {contracts.slice(0, 6).map((c) => (
+              <CrowdingDiagnosticCard key={c.id} contract={c} />
+            ))}
+          </div>
+        </section>
+
+        <CftcManagedMoneySnapshot />
+
+        <div className="card text-xs leading-relaxed text-steel-500">
+          <p>
+            <strong className="text-steel-300">Methodology &amp; Release Cadence:</strong> {feed.methodology} CFTC
+            reports publish Fridays at 15:30 ET (positions as of Tuesday close); ICE Futures Europe publishes weekly
+            COT CSVs in London (positions as of Tuesday close).
+          </p>
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4 text-sm">
           <span className="text-steel-400">
-            Crowding checks read structure from Module 3 and physical flows from Modules 1–2.
+            Cross-check paper positioning against curve/crack structure and 4-hub physical inventories.
           </span>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <Link href="/tools/curve-monitor" className="font-semibold text-gold-400 hover:text-gold-300">
-              Curve Dashboard →
+              Spreads &amp; Cracks →
             </Link>
-            <Link href="/tools/hypothesis-builder" className="font-semibold text-gold-400 hover:text-gold-300">
-              Hypothesis Builder →
+            <Link href="/tools/global-inventories" className="font-semibold text-gold-400 hover:text-gold-300">
+              4-Hub Global Inventories →
             </Link>
             <Link href="/tools" className="font-semibold text-gold-400 hover:text-gold-300">
               All tools →

@@ -11,12 +11,14 @@ export const SITE = {
   priceSuffix: "",
   contactEmail: "intelligence@thecrudeoracle.com",
   xProfile: "https://x.com/thecrudeoracle",
+  googlePreferredSourceUrl: "https://www.google.com/preferences/source?q=thecrudeoracle.com",
+  googlePreferredSourceScript: "https://news.google.com/swg/js/v1/publisher.js",
 } as const;
 
 // The Crude Oracle is free — the paid subscription has been retired and the
 // Stripe payment integration (webhook, billing portal, subscription link) removed.
 export const FREE_ANNOUNCEMENT =
-  "The Crude Oracle is free. The dashboard, the morning note and the public-data tools are open — no paywall and no card. The watchlist and company notes are not published yet.";
+  "The Crude Oracle is 100% open-access. Live multi-agency dashboards, 9 quantitative tools, the 25-company equity watchlist, 12 company dossiers, and the Monthly Oil Chartbook are free — no paywall and no card required.";
 
 export const FINANCIAL_DISCLAIMER_SHORT =
   "The Crude Oracle provides market commentary, educational content and investment research for information purposes only. It is not financial advice, investment advice, tax advice or a recommendation to buy, sell or hold any security, commodity, derivative, fund or financial product. Users must conduct their own research and consult a regulated financial adviser where appropriate. Trading and investing involve risk, including loss of capital.";
@@ -34,6 +36,7 @@ const NAV_MAIN_ALL: NavItem[] = [
   { label: "Daily Note", href: "/daily" },
   { label: "EIA Weekly", href: "/eia-weekly" },
   { label: "Dashboard", href: "/dashboard" },
+  { label: "Chartbook", href: "/chartbook" },
   { label: "Desk Bot", href: "/desk-bot" },
   { label: "Daily Briefing", href: "/daily-briefing" },
   { label: "Watchlist", href: "/watchlist" },

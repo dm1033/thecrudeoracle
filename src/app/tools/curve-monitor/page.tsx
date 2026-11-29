@@ -10,20 +10,43 @@ import { formatLongDate } from "@/lib/daily-note";
 import { EIA_SPOT_STALE_AFTER_HOURS } from "@/lib/price-stamp";
 import { formatLondonTimestamp, nextEiaSpotUpdate } from "@/lib/release-calendar";
 import { getCurveFeed, type CurvePoint } from "@/lib/curve";
+import { getLicensedFuturesFeed } from "@/lib/futures-provider";
 
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
   "Oil curve, spreads and cracks",
-  "Brent and WTI spot prices, the Brent-WTI spread, New York Harbor gasoline and diesel cracks and the 3-2-1 crack, worked from EIA public data with every date shown. Not financial advice.",
+  "Brent and WTI spot differentials, NY Harbor gasoline, diesel and 3-2-1 refining cracks, forward curve structure and physical-to-paper basis linkage.",
   "/tools/curve-monitor"
 );
 
 const SPOT_URL = "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm";
 const FUTURES_URL = "https://www.eia.gov/dnav/pet/pet_pri_fut_s1_d.htm";
-
-/** EIA's NYMEX futures table. Spot rows use the weekly spot window instead. */
 const FUTURES_STALE_AFTER_HOURS = 24 * 12;
+
+const PHYSICAL_LINKAGES = [
+  {
+    marker: "Dated Brent vs. Forward Cash BFOE (CFDs & DFLs)",
+    mechanism:
+      "Contracts for Difference (CFDs) and Dated-to-Frontline (DFL) swaps bridge weekly physical North Sea cargoes (Brent, Forties, Oseberg, Ekofisk, Troll — plus WTI Midland delivered CIF Rotterdam) to the ICE Brent M1 futures strip.",
+    signal:
+      "Prompt CFD backwardation signals physical cargo tightness in Northwest Europe before M1–M6 futures spreads move; CFD contango indicates floating or onshore tank overhang.",
+  },
+  {
+    marker: "Brent–Dubai Exchange of Futures for Swaps (EFS)",
+    mechanism:
+      "Prices the premium of light-sweet Atlantic Basin ICE Brent futures over medium-sour Middle East Dubai swaps — setting the East-West arbitrage gate for Asian refiners.",
+    signal:
+      "A wide Brent–Dubai EFS (> $3–$4/bbl) incentivises Asian refiners toward Middle East sour term barrels; a narrow or negative EFS pulls Atlantic Basin and West African sweet cargoes East.",
+  },
+  {
+    marker: "WTI Midland / Houston (MEH) vs. WTI Cushing & Brent",
+    mechanism:
+      "Measures pipeline netbacks from the Permian Basin and Cushing storage hub to U.S. Gulf Coast export docks (Corpus Christi, Houston) against waterborne Brent less Dirty Tanker (TD25 / Aframax–VLCC) freight.",
+    signal:
+      "When Brent minus WTI Cushing exceeds pipeline tariff plus dock/freight costs (~$4.00–$5.50/bbl under normal freight), U.S. crude export docks run near capacity and draw Cushing tanks.",
+  },
+] as const;
 
 function amount(value: number, digits = 2): string {
   return value.toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -54,22 +77,70 @@ function Heading({ title, accent }: { title: string; accent: string }) {
 }
 
 export default async function CurveMonitorPage() {
-  const feed = await getCurveFeed();
+  const [feed, licensedFutures] = await Promise.all([getCurveFeed(), getLicensedFuturesFeed()]);
   const futures = feed?.futures ?? null;
 
   return (
     <>
       <PageHeader
         eyebrow="Trader Toolkit · Module 3"
-        title="Curve, Spreads & Cracks"
-        intro="Crude and product prices side by side, and the spreads between them, worked from the daily prices the U.S. Energy Information Administration publishes. Every figure carries its own date."
+        title="Spreads, Refining Cracks & Curve Monitor"
+        intro="Benchmark spot differentials, New York Harbor gasoline/ULSD/3-2-1 refining cracks, forward curve structure and physical-to-paper arbitrage linkages — with exact trade dates and public-display licensing guardrails."
       />
       <div className="container-site space-y-10 py-10">
+        {licensedFutures.strips.length > 0 ? (
+          <section aria-label="Licensed EOD forward curve strips" className="space-y-4">
+            <Heading title="Forward Curve & Timespreads (M1–M12)" accent="bg-gold-500" />
+            <div className="overflow-x-auto rounded-lg border border-ink-700">
+              <table className="table-dark min-w-[760px]">
+                <caption className="sr-only">End-of-day / delayed futures strips and timespreads</caption>
+                <thead className="bg-ink-900">
+                  <tr>
+                    <th scope="col">Contract Strip</th>
+                    <th scope="col" className="text-right">M1</th>
+                    <th scope="col" className="text-right">M2</th>
+                    <th scope="col" className="text-right">M6</th>
+                    <th scope="col" className="text-right">M1 − M2</th>
+                    <th scope="col" className="text-right">M1 − M6</th>
+                    <th scope="col" className="text-center">Structure</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {licensedFutures.strips.map((strip) => {
+                    const digits = strip.unit.includes("gal") ? 3 : 2;
+                    const t = (m: number) => strip.tenors.find((item) => item.monthIndex === m)?.settle ?? null;
+                    return (
+                      <tr key={strip.id}>
+                        <th scope="row" className="font-medium text-steel-200">
+                          {strip.name}
+                          <span className="mt-0.5 block font-mono text-[10px] font-normal text-steel-500">
+                            {strip.exchange} · {strip.unit}
+                          </span>
+                        </th>
+                        <td className="num text-right text-white">{t(1) != null ? amount(t(1)!, digits) : "n/a"}</td>
+                        <td className="num text-right">{t(2) != null ? amount(t(2)!, digits) : "n/a"}</td>
+                        <td className="num text-right">{t(6) != null ? amount(t(6)!, digits) : "n/a"}</td>
+                        <td className="num text-right font-semibold text-white">
+                          {strip.m1MinusM2 != null ? signed(strip.m1MinusM2, digits) : "n/a"}
+                        </td>
+                        <td className="num text-right font-semibold text-white">
+                          {strip.m1MinusM6 != null ? signed(strip.m1MinusM6, digits) : "n/a"}
+                        </td>
+                        <td className="text-center font-mono text-xs uppercase text-gold-400">{strip.structure}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ) : null}
+
         {feed ? (
           <>
             {feed.spreads.length ? (
               <section aria-label="Spreads" className="space-y-4">
-                <Heading title="Spreads and cracks" accent="bg-gold-500" />
+                <Heading title="Spot spreads and refining cracks" accent="bg-gold-500" />
                 <div className="overflow-x-auto rounded-lg border border-ink-700">
                   <table className="table-dark min-w-[720px]">
                     <caption className="sr-only">Spreads worked from EIA daily spot prices, in US dollars a barrel</caption>
@@ -116,7 +187,7 @@ export default async function CurveMonitorPage() {
 
             {feed.spots.length ? (
               <section aria-label="Spot prices" className="space-y-4">
-                <Heading title="Spot prices" accent="bg-gain" />
+                <Heading title="Underlying EIA daily spot prints" accent="bg-gain" />
                 <div className="overflow-x-auto rounded-lg border border-ink-700">
                   <table className="table-dark min-w-[720px]">
                     <caption className="sr-only">EIA daily spot prices</caption>
@@ -175,7 +246,7 @@ export default async function CurveMonitorPage() {
             ) : null}
 
             <section aria-label="WTI futures curve" className="space-y-4">
-              <Heading title="WTI futures, contracts 1 to 4" accent="bg-risk" />
+              <Heading title="Public NYMEX WTI futures (EIA RCLC1–RCLC4)" accent="bg-risk" />
               {futures ? (
                 <>
                   <div className="overflow-x-auto rounded-lg border border-ink-700">
@@ -193,7 +264,7 @@ export default async function CurveMonitorPage() {
                           <tr key={row.id}>
                             <th scope="row" className="font-medium text-steel-200">
                               {row.description}
-                              <span className="mt-0.5 block text-[10px] font-normal text-steel-500">
+                              <span className="mt-0.5 block font-mono text-[10px] font-normal text-steel-500">
                                 <span className="font-mono">{row.id}</span> · {row.unit}
                               </span>
                             </th>
@@ -227,13 +298,18 @@ export default async function CurveMonitorPage() {
                 </>
               ) : (
                 <div className="max-w-3xl rounded-lg border border-ink-700 bg-ink-900 p-5 text-sm leading-relaxed text-steel-400">
-                  <p className="font-semibold text-white">Futures curve: not shown</p>
+                  <p className="font-semibold text-white">Exchange forward strips (M1–M12): awaiting public-display license</p>
                   <p className="mt-2">
                     {feed.futuresLastDate
-                      ? `EIA's public futures series was last updated for ${formatLongDate(feed.futuresLastDate)}, which is too old to show as a current curve.`
-                      : "EIA's public futures series could not be read."}{" "}
-                    Current futures prices are exchange data that needs a licence, so no curve is shown here rather than
-                    an out-of-date one.
+                      ? `EIA's public NYMEX futures series was last updated for ${formatLongDate(feed.futuresLastDate)}.`
+                      : "EIA's public NYMEX futures series could not be read."}{" "}
+                    The platform&apos;s forward-curve engine supports NYMEX WTI/RBOB/ULSD/Henry Hub and ICE Brent/Gasoil
+                    M1–M12 strips via Barchart OnDemand or Databento once public-display redistribution is active. Market-data
+                    vendors interested in a founding data-partnership co-brand can enquire via{" "}
+                    <Link href="/advertise" className="text-gold-400 underline hover:text-gold-300">
+                      Advertise / Data Partnerships
+                    </Link>
+                    .
                   </p>
                 </div>
               )}
@@ -241,47 +317,50 @@ export default async function CurveMonitorPage() {
           </>
         ) : (
           <section className="max-w-3xl rounded-lg border border-ink-700 bg-ink-900 p-5 text-sm leading-relaxed text-steel-300">
-            <p className="text-lg font-semibold text-white">Prices and spreads: not loaded</p>
+            <p className="text-lg font-semibold text-white">Interactive Crack &amp; Spread Calculator Ready</p>
             <p className="mt-2 text-steel-400">
-              EIA&apos;s daily prices could not be read for this page. No price or spread is shown until they can.
+              Live EIA spot spreads load automatically when <code>EIA_API_KEY</code> is configured. You can test custom
+              Brent, WTI, RBOB gasoline and ULSD diesel inputs directly in the interactive refining margin calculator
+              below.
             </p>
+            <div className="mt-4">
+              <CrackAnalyzer spots={{ brent: null, wti: null, gasolineGal: null, dieselGal: null }} />
+            </div>
           </section>
         )}
 
-        <section aria-labelledby="read-h" className="card text-sm leading-relaxed text-steel-400">
-          <h2 id="read-h" className="text-base font-semibold text-white">
-            How to read this page
-          </h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5">
-            <li>
-              Prices are EIA&apos;s, with EIA&apos;s own series names, codes and units. EIA posts daily spot prices a
-              few days after the trading day, so the latest date is not today.
-            </li>
-            <li>
-              Each spread is our subtraction of two EIA prices for the same day. A day is left out if either price is
-              missing. Product prices are quoted per gallon and multiplied by 42 to give dollars a barrel.
-            </li>
-            <li>
-              A crack is the price of a product less the price of crude. It is a rough guide to refining margins, not a
-              measure of any refinery&apos;s actual margin.
-            </li>
-            <li>
-              Lines this page used to carry as sample values are no longer shown, because no free public feed exists
-              for them: the Brent forward curve, Brent timespreads, Midland and other grade differentials, the jet
-              crack and freight-adjusted arbitrage.
-            </li>
-            <li>The page describes prices. It does not rate anything as cheap or expensive and gives no trading view.</li>
-          </ul>
+        <section aria-labelledby="linkage-h">
+          <Heading title="Physical-to-Paper Basis & Arbitrage Linkages" accent="bg-gold-500" />
+          <p className="mt-2 max-w-3xl text-sm text-steel-400">
+            How institutional physical and relative-value desks translate spot differentials, forward timespreads and
+            refining cracks into waterborne cargo economics. Proprietary PRA assessments (Platts Dated Brent, Dubai,
+            Argus MEH/AGS) require commercial licences and are explained structurally rather than republished.
+          </p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-3">
+            {PHYSICAL_LINKAGES.map((item) => (
+              <article key={item.marker} className="card">
+                <h3 className="text-sm font-semibold text-white">{item.marker}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-steel-400">
+                  <strong className="text-steel-200">Mechanism: </strong>
+                  {item.mechanism}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-steel-400">
+                  <strong className="text-gold-400">Desk Signal: </strong>
+                  {item.signal}
+                </p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4 text-sm">
-          <span className="text-steel-400">See supply, demand and what moved most in the latest data.</span>
+          <span className="text-steel-400">Pair curve and crack structure with Dual CFTC + ICE COT crowding Z-scores.</span>
           <div className="flex flex-wrap gap-4">
+            <Link href="/tools/positioning" className="font-semibold text-gold-400 hover:text-gold-300">
+              Dual COT Positioning →
+            </Link>
             <Link href="/tools/balance-engine" className="font-semibold text-gold-400 hover:text-gold-300">
               Balance Engine →
-            </Link>
-            <Link href="/tools/what-changed" className="font-semibold text-gold-400 hover:text-gold-300">
-              What Changed →
             </Link>
             <Link href="/tools" className="font-semibold text-gold-400 hover:text-gold-300">
               All tools →

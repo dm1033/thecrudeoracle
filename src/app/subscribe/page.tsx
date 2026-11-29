@@ -5,47 +5,46 @@ import { FREE_ANNOUNCEMENT } from "@/lib/site";
 import { PAPER_FUND_PUBLISHED } from "@/lib/sample-marks";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import GooglePreferredSource from "@/components/GooglePreferredSource";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import FAQ from "@/components/FAQ";
 
 export const metadata: Metadata = pageMeta(
   "Free Access — The Crude Oracle is now 100% free",
-  "The Crude Oracle has removed its paywall. The dashboard, daily briefings and public-data tools are free. The watchlist and company notes are not published yet.",
+  "The Crude Oracle is 100% open-access: live EIA, CFTC/ICE, JODI and NSTA dashboards, 9 quantitative tools, 25 verified watchlist companies, 12 company dossiers, and the Monthly Oil Chartbook.",
   "/subscribe"
 );
 
 const INCLUDED = [
-  ["Full market dashboard", "/dashboard", "Brent, WTI and Henry Hub from the EIA daily spot, with supply, demand and risk signal grids. Dubai, NBP and TTF are not shown."],
-  ["Daily crude oil briefing", "/daily-briefing", "What moved, why, and what matters next — every trading day, source-backed."],
-  ["Investment watchlist", "/watchlist", "Coming soon. No company names are published. Sample tickers are not shown."],
-  ["Company intelligence", "/company-intelligence", "Coming soon. No company notes are published."],
-  ["Analysis tools", "/tools", "Balance, curve, positioning and the public-data tools use delayed public sources. Flow map, news-to-barrels and the hypothesis builder are a July 2026 archive."],
+  ["Full market dashboard", "/dashboard", "Brent, WTI and Henry Hub from EIA daily spots alongside STEO global balances, Dual COT, and macro drivers."],
+  ["Daily 11-part briefing", "/daily-briefing", "Automated multi-agency morning note synthesized from EIA, CFTC/ICE, JODI-Oil, GIE AGSI+ and UK NSTA feeds."],
+  ["25-company watchlist", "/watchlist", "25 verified listed issuers across 12 energy subsectors linked to LSE RNS, SEC EDGAR, Oslo Børs and NSTA field returns."],
+  ["12 company dossiers", "/company-intelligence", "Structured institutional profiles on Harbour, Ithaca, Serica, EnQuest, BP, Shell, TotalEnergies, Equinor, ExxonMobil, Cheniere, Frontline and SLB."],
+  ["9 live analytical tools", "/tools", "Global Balance Engine, Curve & Cracks, Dual CFTC+ICE COT, Global 4-Hub Inventories, 78% EPL UKCS Fiscal Calculator, and Event Study."],
+  ["Monthly Oil Chartbook", "/chartbook", "Printable PDF & media-ready chartbook with one-click CSV and watermarked PNG exports."],
   ...(PAPER_FUND_PUBLISHED
-    ? [["$100,000,000 paper fund", "/portfolio", "The live paper fund: every open line, the closed trade, and the profit on each. Virtual capital. Wins and losses both."] as const]
+    ? [["$100,000,000 paper fund", "/portfolio", "The live paper fund: every open line, the closed trade, and the profit on each. Virtual capital."] as const]
     : []),
-  ["Research library", "/research-library", "Deep-dive notes on supply, demand, LNG, shipping and UK energy security."],
-  ["UK energy security", "/uk-energy-security", "Dedicated North Sea, UKCS fiscal and import-dependency coverage."],
+  ["Research library", "/research-library", "8 full-text open-access technical papers by David John Miller CEng, including 2026 OPEC Spare Capacity Forensics."],
+  ["North Sea & UK security", "/north-sea", "Live NSTA PPRS field, operator and basin production data paired with UK import-dependency analysis."],
 ] as const;
 
 const FAQ_ITEMS = [
   {
-    q: "Is it really all free?",
-    a: "Yes. The former £299.99/month premium subscription has been retired and the paywall removed. Every page, dashboard, tool and dataset on The Crude Oracle is now open to everyone, with no card and no account required.",
+    q: "Is every tool, chart export, and research paper genuinely free?",
+    a: "Yes. The former £299.99/month paywall has been permanently retired. All 9 live quantitative tools, CSV/PNG exports, the 25-company watchlist, 12 company dossiers, and the Monthly Global & UKCS Oil Chartbook are open to everyone without a card or login.",
   },
   {
-    q: "What happened to existing paid subscriptions?",
-    a: "No new subscriptions are being taken and the payment flow has been removed from the site. Anyone with a historic billing question can reach us via the contact page and we will resolve it directly.",
+    q: "Can journalists and analysts reproduce charts from The Crude Oracle?",
+    a: "Yes. Under our Accredited Media & Institutional Chart Reproduction License (/media-kit), journalists and research desks may export and publish our charts free of charge with attribution to The Crude Oracle (thecrudeoracle.com) and the underlying official agency.",
   },
   {
-    q: "Do I still need to log in?",
-    a: "No. Content is not gated and no account is required.",
+    q: "Is this financial or investment advice?",
+    a: "No. The Crude Oracle publishes factual market, statistical, and engineering analysis for information purposes only. Nothing on this site is a recommendation to buy, sell, or hold any security, commodity, or derivative.",
   },
   {
-    q: "Is this financial advice?",
-    a: "No. The Crude Oracle provides market commentary, research and education for information purposes only. It is not financial advice or a recommendation to transact. Capital at risk.",
-  },
-  {
-    q: "How is the site funded if it's free?",
-    a: "The Crude Oracle is currently run as an open intelligence project. Every sponsorship slot is $100 per month (USD). Enquiries go to the advertise page. Sponsors do not see or influence content before publication — that rule is the editorial policy.",
+    q: "How is the platform funded without reader paywalls?",
+    a: "The Crude Oracle is funded through category-exclusive institutional B2B sponsorships and Founding Market-Data Barter partnerships (/advertise). Sponsors never preview or influence data or editorial research prior to publication.",
   },
 ];
 
@@ -53,42 +52,49 @@ export default function FreeAccessPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Free Access"
-        title="The paywall is gone. Everything is free."
+        eyebrow="Open Institutional Access"
+        title="Zero Paywall. Full Multi-Agency Access."
         intro={FREE_ANNOUNCEMENT}
       />
       <div className="container-site space-y-12 pb-16">
         <section className="mx-auto max-w-xl">
           <div className="rounded-xl border border-gold-600/50 bg-gradient-to-b from-ink-800 to-ink-900 p-8 text-center shadow-2xl shadow-gold-600/5">
-            <p className="eyebrow">No Plans · No Tiers · No Card</p>
-            <h2 className="mt-3 text-2xl font-bold text-white">Full access for everyone</h2>
+            <p className="eyebrow">No Tiers · No Paywall · Open CSV & PNG Export</p>
+            <h2 className="mt-3 text-2xl font-bold text-white">Institutional Energy Intelligence</h2>
             <div className="mt-4">
               <span className="text-5xl font-bold tracking-tight text-white">£0</span>
-              <span className="text-base text-steel-500">/forever</span>
+              <span className="text-base text-steel-500">/open access</span>
             </div>
             <p className="mt-4 text-sm text-steel-400">
-              The former £299.99/month subscription has been retired. There is nothing to buy,
-              nothing to unlock and nothing to cancel.
+              Every official EIA, CFTC, ICE Futures Europe, JODI-Oil and UK NSTA dataset, interactive fiscal calculator, and company dossier is unlocked by default.
             </p>
-            <Link href="/dashboard" className="btn-primary mt-6 w-full">
-              Open the Full Dashboard — Free
-            </Link>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Link href="/dashboard" className="btn-primary flex-1">
+                Open Dashboard →
+              </Link>
+              <Link href="/chartbook" className="btn-secondary flex-1">
+                Monthly Chartbook →
+              </Link>
+            </div>
           </div>
         </section>
 
         <section aria-labelledby="included-h">
           <h2 id="included-h" className="h2">
-            What&apos;s included (everything)
+            Included Across the Platform
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {INCLUDED.map(([title, href, body]) => (
               <Link key={href} href={href} className="card card-hover block">
                 <h3 className="h3 text-gold-400">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-steel-500">{body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-steel-400">{body}</p>
               </Link>
             ))}
           </div>
         </section>
+
+        <NewsletterSignup />
+        <GooglePreferredSource location="subscribe" />
 
         <section aria-labelledby="faq-h">
           <h2 id="faq-h" className="sr-only">

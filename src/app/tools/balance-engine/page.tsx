@@ -4,14 +4,20 @@ import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DataMeta from "@/components/DataMeta";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import ChartExportBar from "@/components/charts/ChartExportBar";
 import { formatLondonTimestamp } from "@/lib/release-calendar";
-import { formatSteoMonth, getSteoFeed, type SteoRow } from "@/lib/steo";
+import {
+  STEO_SPARE_CAPACITY_METHODOLOGY_NOTE,
+  formatSteoMonth,
+  getSteoFeed,
+  type SteoRow,
+} from "@/lib/steo";
 
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
   "Global oil balance engine",
-  "World oil supply, demand and stocks from the EIA Short-Term Energy Outlook: the latest estimated month, the same month a year earlier and EIA's forecast. Public data, dated and sourced. Not financial advice.",
+  "World oil supply, demand, OPEC surplus capacity, unplanned outages and OECD stocks from the EIA Short-Term Energy Outlook, plus the IEA vs OPEC vs EIA balance reconciliation framework.",
   "/tools/balance-engine"
 );
 
@@ -19,6 +25,39 @@ const STEO_URL = "https://www.eia.gov/outlooks/steo/";
 
 /** A month's data is still current until the STEO after next has had time to publish. */
 const STALE_AFTER_HOURS = 24 * 75;
+
+const THREE_AGENCY_MATRIX = [
+  {
+    dimension: "Publication & Cadence",
+    eia: "Short-Term Energy Outlook (STEO) · Monthly public API v2 (100% open)",
+    iea: "Oil Market Report (OMR) · Monthly subscription; headline summary public after lag",
+    opec: "Monthly Oil Market Report (MOMR) · Monthly public PDF & secondary-source tables",
+  },
+  {
+    dimension: "Global Liquids Demand Baseline",
+    eia: "Total world petroleum & other liquids consumption (PATC_WORLD), including biofuels & NGLs",
+    iea: "Total oil product demand across OECD (observed monthly) & non-OECD (modeled + customs/JODI)",
+    opec: "World oil demand benchmarked heavily to direct national submissions & refinery runs",
+  },
+  {
+    dimension: "OPEC Supply & UAE Accounting (Post-May 2026)",
+    eia: "COPR_OPEC (crude) + PAPR_OPEC (total liquids); UAE (~3.4 mb/d crude, ~4.2 mb/d capacity) reclassified to non-OPEC following May 2026 exit",
+    iea: "Tracks OPEC+ crude vs target quotas separately from NGLs/condensates; reports sustainable capacity",
+    opec: "Publishes both Direct Communication and Secondary Sources (6-agency average) for participating members",
+  },
+  {
+    dimension: "Spare Capacity & Shut-In Definition",
+    eia: "COPS_OPEC requires 30-day startup & 90-day sustainability; Hormuz transit-blocked capacity moves into PADI_OPEC unplanned outages",
+    iea: "Effective spare capacity excludes volumes shut in by sanctions, conflict or export-route blockades",
+    opec: "Does not publish an official member-by-member spare capacity series in MOMR",
+  },
+  {
+    dimension: "Implied Balance vs. Observed Stocks",
+    eia: "PAPR_WORLD minus PATC_WORLD = implied global stock build/draw; OECD commercial stocks tracked via PASC_OECD_T3",
+    iea: "Balances 'Call on DoC/OPEC+' against observed OECD industry stocks, oil-on-water and JODI non-OECD stocks",
+    opec: "Publishes 'Difference' (Balance of Supply and Demand) alongside OECD commercial stock vs 5-year average",
+  },
+] as const;
 
 function amount(value: number): string {
   const digits = Math.abs(value) >= 1000 ? 0 : Math.abs(value) >= 100 ? 1 : 2;
@@ -44,10 +83,10 @@ function Group({ title, accent, rows }: { title: string; accent: string; rows: S
           <thead className="bg-ink-900">
             <tr>
               <th scope="col">Series</th>
-              <th scope="col" className="text-right">Latest estimate</th>
-              <th scope="col" className="text-right">Year earlier</th>
-              <th scope="col" className="text-right">Change on year</th>
-              <th scope="col" className="text-right">EIA forecast</th>
+              <th scope="col" className="text-right">Observed / Latest Estimate</th>
+              <th scope="col" className="text-right">Year Earlier</th>
+              <th scope="col" className="text-right">Change on Year</th>
+              <th scope="col" className="border-l border-ink-700 text-right">EIA Projection (+3m)</th>
             </tr>
           </thead>
           <tbody>
@@ -80,11 +119,13 @@ function Group({ title, accent, rows }: { title: string; accent: string; rows: S
                     <span className="num">{signed(row.changeOnYear)}</span>
                   )}
                 </td>
-                <td className="whitespace-nowrap text-right">
+                <td className="whitespace-nowrap border-l border-ink-700 bg-ink-900/40 text-right">
                   {row.forecast ? (
                     <>
-                      <span className="num">{amount(row.forecast.value)}</span>
-                      <span className="mt-0.5 block text-[10px] text-steel-500">{formatSteoMonth(row.forecast.period)}</span>
+                      <span className="num text-steel-300">{amount(row.forecast.value)}</span>
+                      <span className="mt-0.5 block text-[10px] text-steel-500">
+                        {formatSteoMonth(row.forecast.period)} (proj.)
+                      </span>
                     </>
                   ) : (
                     <span className="text-steel-500">n/a</span>
@@ -106,12 +147,35 @@ export default async function BalanceEnginePage() {
   const stocks = feed?.rows.filter((row) => row.role === "stocks") ?? [];
   const balance = feed?.balance ?? null;
 
+  const csvColumns = [
+    { key: "id", label: "EIA Series ID" },
+    { key: "description", label: "Series Description" },
+    { key: "unit", label: "Unit" },
+    { key: "latestPeriod", label: "Latest Estimated Month" },
+    { key: "latestValue", label: "Latest Estimate" },
+    { key: "yearAgoValue", label: "Year Earlier" },
+    { key: "yoyChange", label: "YoY Change" },
+    { key: "forecastPeriod", label: "STEO Forecast Month (+3m)" },
+    { key: "forecastValue", label: "STEO Forecast" },
+  ];
+  const csvRows = (feed?.rows ?? []).map((r) => ({
+    id: r.id,
+    description: r.description,
+    unit: r.unit,
+    latestPeriod: r.latest.period,
+    latestValue: r.latest.value,
+    yearAgoValue: r.yearAgo?.value ?? "",
+    yoyChange: r.changeOnYear != null ? Math.round(r.changeOnYear * 1000) / 1000 : "",
+    forecastPeriod: r.forecast?.period ?? "",
+    forecastValue: r.forecast?.value ?? "",
+  }));
+
   return (
     <>
       <PageHeader
         eyebrow="Trader Toolkit · Module 1"
         title="Global Balance Engine"
-        intro="World oil supply, demand and stocks on one screen, taken from the U.S. Energy Information Administration's Short-Term Energy Outlook. Each line shows the latest estimated month, the same month a year earlier and EIA's own forecast."
+        intro="World oil supply, demand, OPEC surplus capacity, unplanned disruptions and OECD stocks from the EIA Short-Term Energy Outlook — strictly separating historical estimates from forward projections."
       />
       <div className="container-site space-y-10 py-10">
         {feed ? (
@@ -122,7 +186,7 @@ export default async function BalanceEnginePage() {
                 className="rounded-lg border border-gold-600/40 bg-gradient-to-r from-navy-900 to-ink-900 p-5"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-steel-500">
-                  EIA estimate for {formatSteoMonth(balance.period)}
+                  Observed / Estimated Historical Balance · {formatSteoMonth(balance.period)} (Forecast Months Excluded)
                 </p>
                 <dl className="mt-3 grid gap-4 sm:grid-cols-3">
                   <div>
@@ -148,17 +212,17 @@ export default async function BalanceEnginePage() {
                   </div>
                 </dl>
                 <p className="mt-3 text-[11px] text-steel-500">
-                  In {balance.unit}. The difference is our subtraction of EIA&apos;s two figures; EIA&apos;s own stock
-                  change can differ because of rounding and statistical adjustments.
+                  In {balance.unit}. Computed strictly on completed calendar months before the publication month so
+                  EIA projections never distort historical supply-demand gauges.
                 </p>
               </section>
             ) : null}
 
-            <Group title="Supply" accent="bg-gold-500" rows={supply} />
+            <Group title="Supply, Spare Capacity & Unplanned Disruptions" accent="bg-gold-500" rows={supply} />
             <Group title="Demand" accent="bg-gain" rows={demand} />
-            <Group title="Stocks" accent="bg-risk" rows={stocks} />
+            <Group title="OECD Commercial Stocks" accent="bg-risk" rows={stocks} />
 
-            <div>
+            <div className="card">
               <p className="text-xs text-steel-500">Fetched {formatLondonTimestamp(feed.fetchedAt)}.</p>
               <DataMeta
                 source="EIA Short-Term Energy Outlook"
@@ -167,55 +231,88 @@ export default async function BalanceEnginePage() {
                 dataType="delayed"
                 staleAfterHours={STALE_AFTER_HOURS}
               />
+              <ChartExportBar
+                title={`Global Oil Balance Engine — EIA STEO (${feed.asOf})`}
+                sourceLine="U.S. Energy Information Administration (STEO API v2)"
+                asOf={feed.asOf}
+                slug="eia-steo-global-oil-balance"
+                columns={csvColumns}
+                rows={csvRows}
+              />
             </div>
           </>
         ) : (
           <section className="max-w-3xl rounded-lg border border-ink-700 bg-ink-900 p-5 text-sm leading-relaxed text-steel-300">
-            <p className="text-lg font-semibold text-white">World balance: not loaded</p>
+            <p className="text-lg font-semibold text-white">Automated EIA STEO API feed: awaiting key</p>
             <p className="mt-2 text-steel-400">
-              The EIA Short-Term Energy Outlook could not be read for this page. No supply, demand or stock figure is
-              shown until it can.
+              Live EIA Short-Term Energy Outlook series load automatically when <code>EIA_API_KEY</code> is configured.
+              No synthetic or sample balance numbers are substituted. For live keyless national production, refinery
+              intake and closing stocks across 11 major economies today, open the{" "}
+              <Link href="/tools/global-inventories" className="text-gold-400 underline hover:text-gold-300">
+                JODI 4-Hub Global Inventory Tracker
+              </Link>
+              .
             </p>
           </section>
         )}
 
-        <section aria-labelledby="read-h" className="card text-sm leading-relaxed text-steel-400">
-          <h2 id="read-h" className="text-base font-semibold text-white">
-            How to read this page
+        <section
+          aria-labelledby="spare-note-h"
+          className="rounded-lg border border-gold-600/40 bg-ink-900 p-5 text-sm leading-relaxed text-steel-300"
+        >
+          <p className="eyebrow">2026 STEO Accounting Forensics</p>
+          <h2 id="spare-note-h" className="mt-1 text-base font-semibold text-white">
+            OPEC Surplus Capacity (COPS_OPEC) vs. Unplanned Disruptions (PADI_OPEC)
           </h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5">
-            <li>
-              Every figure is EIA&apos;s. Months before the current one are EIA estimates, which EIA revises; the
-              forecast column is EIA&apos;s forecast for three months after the latest estimate. Neither is a forecast
-              by The Crude Oracle.
-            </li>
-            <li>Series names and units are shown as EIA publishes them, with the EIA series code beneath.</li>
-            <li>
-              The outlook is published once a month, so this page moves monthly. Weekly US stocks are on the{" "}
-              <Link href="/eia-weekly" className="underline decoration-ink-600 underline-offset-2 hover:text-gold-400">
-                EIA weekly page
-              </Link>
-              .
-            </li>
-            <li>
-              Lines this page used to carry as sample values are no longer shown, because no free public feed exists
-              for them: sanctioned-barrel exports, unplanned outages, floating storage, China and India crude imports,
-              and global refinery runs.
-            </li>
-          </ul>
+          <p className="mt-2">{STEO_SPARE_CAPACITY_METHODOLOGY_NOTE}</p>
+        </section>
+
+        <section aria-labelledby="matrix-h">
+          <h2 id="matrix-h" className="h2">
+            Three-Agency Balance Reconciliation Matrix (EIA vs. IEA vs. OPEC)
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-steel-400">
+            Why bank and hedge fund commodity desks see 1.0–2.0 mb/d divergences across the three monthly benchmark
+            reports — and how each agency treats NGLs, post-May 2026 OPEC membership and shut-in capacity.
+          </p>
+          <div className="mt-4 overflow-x-auto rounded-lg border border-ink-700">
+            <table className="table-dark min-w-[820px]">
+              <caption className="sr-only">Comparison of EIA STEO, IEA OMR and OPEC MOMR oil balance methodologies</caption>
+              <thead className="bg-ink-900">
+                <tr>
+                  <th scope="col">Balance Dimension</th>
+                  <th scope="col">U.S. EIA (STEO)</th>
+                  <th scope="col">IEA (Oil Market Report)</th>
+                  <th scope="col">OPEC Secretariat (MOMR)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {THREE_AGENCY_MATRIX.map((item) => (
+                  <tr key={item.dimension}>
+                    <th scope="row" className="w-48 font-semibold text-steel-200">
+                      {item.dimension}
+                    </th>
+                    <td>{item.eia}</td>
+                    <td>{item.iea}</td>
+                    <td>{item.opec}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4 text-sm">
-          <span className="text-steel-400">See what moved most in the latest data.</span>
+          <span className="text-steel-400">Cross-check global balances against observed national JODI stocks and weekly WPSR.</span>
           <div className="flex flex-wrap gap-4">
+            <Link href="/tools/global-inventories" className="font-semibold text-gold-400 hover:text-gold-300">
+              4-Hub Global Inventories →
+            </Link>
+            <Link href="/eia-weekly" className="font-semibold text-gold-400 hover:text-gold-300">
+              EIA Weekly WPSR →
+            </Link>
             <Link href="/tools/what-changed" className="font-semibold text-gold-400 hover:text-gold-300">
               What Changed →
-            </Link>
-            <Link href="/tools/public-data-monitor" className="font-semibold text-gold-400 hover:text-gold-300">
-              Public Data Monitor →
-            </Link>
-            <Link href="/tools" className="font-semibold text-gold-400 hover:text-gold-300">
-              All tools →
             </Link>
           </div>
         </div>

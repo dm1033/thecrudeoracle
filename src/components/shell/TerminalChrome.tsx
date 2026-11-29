@@ -7,6 +7,7 @@ import { Command } from "cmdk";
 import BrandMark from "@/components/BrandMark";
 import DeskTerminal from "@/components/desk-bot/DeskTerminal";
 import { CHOKEPOINTS } from "@/lib/chokepoints";
+import { SITE } from "@/lib/site";
 
 export interface TapeCell {
   label: string;
@@ -23,6 +24,7 @@ const NAV = [
   { label: "Daily Note", href: "/daily" },
   { label: "EIA Weekly", href: "/eia-weekly" },
   { label: "Dashboard", href: "/dashboard" },
+  { label: "Chartbook", href: "/chartbook" },
   { label: "Tools", href: "/tools" },
   { label: "Watchlist", href: "/watchlist" },
   { label: "Research", href: "/research-library" },
@@ -34,9 +36,11 @@ const ROUTES = [
   { label: "Crude prices", href: "/crude-oil-prices" },
   { label: "Gas / LNG", href: "/gas-lng" },
   { label: "OPEC supply", href: "/opec-supply-risk" },
+  { label: "North Sea / UKCS", href: "/north-sea" },
+  { label: "Global inventories", href: "/tools/global-inventories" },
+  { label: "UKCS fiscal model", href: "/tools/ukcs-fiscal" },
   { label: "Curve monitor", href: "/tools/curve-monitor" },
   { label: "Positioning", href: "/tools/positioning" },
-  { label: "Flow map", href: "/tools/flow-map" },
   { label: "Supply news", href: "/tools/supply-news" },
   { label: "Balance engine", href: "/tools/balance-engine" },
   { label: "Data sources", href: "/data-sources" },
@@ -109,13 +113,14 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
         <div className="flex h-8 items-stretch overflow-x-auto border-b border-border-hairline">
           {tape.map((cell) => (
             <div key={cell.label} className="flex min-w-[8.5rem] items-center gap-2 border-r border-border-hairline px-3">
-              <span className="font-mono text-[10px] tracking-[0.08em] text-ink-muted">{cell.label}</span>
+              <span className="font-mono text-[10px] tracking-[0.08em] text-ink-muted">{cell.label}</span>{" "}
               <span className="num text-xs text-ink-primary" title={cell.title ?? undefined}>{cell.value}</span>
-              {cell.delta && <span className="num text-[10px] text-ink-secondary">{cell.delta}</span>}
-              {cell.asOf && <span className="num text-[10px] text-ink-muted">{cell.asOf}</span>}
+              {cell.delta && <>{" "}<span className="num text-[10px] text-ink-secondary">{cell.delta}</span></>}
+              {cell.asOf && <>{" "}<span className="num text-[10px] text-ink-muted">{cell.asOf}</span></>}
             </div>
           ))}
           <div className="ml-auto flex items-center gap-3 px-3">
+            {" "}
             <span className={`font-mono text-[10px] tracking-[0.08em] ${notice ? "text-ink-muted" : "text-brass"}`}>
               {notice ?? "DELAYED EIA SPOT"}
             </span>
@@ -148,7 +153,16 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               ))}
             </ul>
           </nav>
-          <div className="ml-auto flex gap-2">
+          <div className="ml-auto flex items-center gap-2">
+            <a
+              href={SITE.googlePreferredSourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Add The Crude Oracle as a preferred source on Google Search & AI Overviews"
+              className="hidden border border-brass/50 px-2 py-1 font-mono text-[10px] tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary sm:inline-flex"
+            >
+              ★ PREFER ON GOOGLE
+            </a>
             <button type="button" className="border border-border-strong px-2 py-1 font-mono text-[10px] tracking-[0.08em] text-ink-secondary" onClick={() => setPalette(true)}>
               CMD K
             </button>
@@ -180,6 +194,16 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
                       {item.label}
                     </Command.Item>
                   ))}
+                  <Command.Item
+                    value="Add as preferred source on Google Search AI Overviews"
+                    onSelect={() => {
+                      setPalette(false);
+                      window.open(SITE.googlePreferredSourceUrl, "_blank", "noopener,noreferrer");
+                    }}
+                    className="cursor-pointer px-2 py-1.5 text-sm text-brass aria-selected:bg-surface-3 aria-selected:text-ink-primary"
+                  >
+                    ★ Add The Crude Oracle as a preferred source on Google
+                  </Command.Item>
                 </Command.Group>
                 <Command.Group heading="Chokepoints">
                   {CHOKEPOINTS.map((item) => (

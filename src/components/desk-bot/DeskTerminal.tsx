@@ -13,7 +13,15 @@ interface Turn {
   command: string | null;
 }
 
-const CHIPS = ["/eia-summary", "/spread brent-wti", "/cot-extremes", "/chokepoint hormuz", "/balance-global"];
+const CHIPS = [
+  "/cot-global",
+  "/ukcs-fields",
+  "/global-stocks",
+  "/spread brent-wti",
+  "/eia-summary",
+  "/chokepoint hormuz",
+  "/balance-global",
+];
 
 export default function DeskTerminal({ initialCommand = "", compact = false }: { initialCommand?: string; compact?: boolean }) {
   const [input, setInput] = useState("");

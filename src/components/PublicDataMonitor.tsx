@@ -225,11 +225,10 @@ export default function PublicDataMonitor({ feed }: { feed: MonitorFeed }) {
 
       <Card
         id="pdm-macro"
-        title="Dollar and real yields"
-        about="The Federal Reserve's broad dollar index and the 10-year inflation-indexed Treasury yield. Correlations are between day-to-day changes in WTI and each series, on the days both have a print. A correlation is not a cause."
+        title="Dollar and real yields (30d & 60d correlations)"
+        about="The Federal Reserve's broad dollar index (DTWEXBGS) and 10-year TIPS real yield (DFII10). Rolling 30-day and 60-day correlations measure day-to-day co-movement with WTI and Brent on shared trading days. Correlation is descriptive, not causal."
         module={feed.macro}
         staleAfterHours={192}
-        
       >
         {(v) => {
           const dollar = num(v, "broad_dollar_index");
@@ -238,15 +237,33 @@ export default function PublicDataMonitor({ feed }: { feed: MonitorFeed }) {
           const dollarDays = num(v, "wti_vs_broad_dollar_days");
           const yieldCorr = num(v, "wti_vs_real_yield_10y_correlation");
           const yieldDays = num(v, "wti_vs_real_yield_10y_days");
+          const dollarCorr60 = num(v, "wti_vs_broad_dollar_60d_correlation");
+          const dollarDays60 = num(v, "wti_vs_broad_dollar_60d_days");
+          const yieldCorr60 = num(v, "wti_vs_real_yield_10y_60d_correlation");
+          const yieldDays60 = num(v, "wti_vs_real_yield_10y_60d_days");
+          const brentDollar60 = num(v, "brent_vs_broad_dollar_60d_correlation");
+          const brentYield60 = num(v, "brent_vs_real_yield_10y_60d_correlation");
           return (
             <dl className="grid grid-cols-2 gap-2">
               {dollar != null ? <Stat label="Broad dollar index" value={dollar.toFixed(2)} /> : null}
               {realYield != null ? <Stat label="10-year real yield" value={`${realYield.toFixed(2)}%`} /> : null}
               {dollarCorr != null && dollarDays != null ? (
-                <Stat label="WTI vs dollar" value={signed(dollarCorr)} note={`correlation, ${dollarDays} days`} />
+                <Stat label="WTI vs USD (30d)" value={signed(dollarCorr)} note={`${dollarDays} shared days`} />
               ) : null}
               {yieldCorr != null && yieldDays != null ? (
-                <Stat label="WTI vs real yield" value={signed(yieldCorr)} note={`correlation, ${yieldDays} days`} />
+                <Stat label="WTI vs 10Y real (30d)" value={signed(yieldCorr)} note={`${yieldDays} shared days`} />
+              ) : null}
+              {dollarCorr60 != null && dollarDays60 != null ? (
+                <Stat label="WTI vs USD (60d)" value={signed(dollarCorr60)} note={`${dollarDays60} shared days`} />
+              ) : null}
+              {yieldCorr60 != null && yieldDays60 != null ? (
+                <Stat label="WTI vs 10Y real (60d)" value={signed(yieldCorr60)} note={`${yieldDays60} shared days`} />
+              ) : null}
+              {brentDollar60 != null ? (
+                <Stat label="Brent vs USD (60d)" value={signed(brentDollar60)} note="FRED DCOILBRENTEU" />
+              ) : null}
+              {brentYield60 != null ? (
+                <Stat label="Brent vs 10Y real (60d)" value={signed(brentYield60)} note="FRED DCOILBRENTEU" />
               ) : null}
             </dl>
           );

@@ -43,14 +43,16 @@ export function pageMeta(
   title: string,
   description: string,
   path: string,
-  options?: { dynamicImage?: boolean }
+  options?: { dynamicImage?: boolean; keywords?: string[] }
 ): Metadata {
   const url = `${SITE.url}${path}`;
   const named = pageTitle(title);
   const dynamicImage = options?.dynamicImage === true;
+  const keywords = options?.keywords;
   return {
     title: named.title,
     description,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: { canonical: url },
     openGraph: {
       title: named.social,

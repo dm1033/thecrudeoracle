@@ -48,9 +48,13 @@ const routes = findPageRoutes(APP_DIR).sort();
 async function renderedTitle(mod: Record<string, unknown>, route: string): Promise<string> {
   let meta = mod.metadata as Metadata | undefined;
   if (!meta && typeof mod.generateMetadata === "function") {
-    const params: Record<string, string> = route.includes("[date]") ? { date: "2026-10-27" } : {};
-    meta = await (mod.generateMetadata as (arg: { params: Record<string, string> }) => Metadata | Promise<Metadata>)({
-      params,
+    const params: Record<string, string> = route.includes("[date]")
+      ? { date: "2026-10-27" }
+      : route.includes("[id]")
+        ? { id: "opec-spare-capacity-forensics-2026" }
+        : {};
+    meta = await (mod.generateMetadata as (arg: { params: Promise<Record<string, string>> | Record<string, string> }) => Metadata | Promise<Metadata>)({
+      params: Promise.resolve(params),
     });
   }
   return documentTitle(meta?.title);
@@ -64,9 +68,9 @@ const EXCLUDED_FROM_SITEMAP = new Set([
   "/account",
   "/payment/cancelled",
   "/payment/success",
-  // Dated copies are added by sitemap() from EIA trade dates. The template
-  // path itself is not a URL.
+  // Dynamic templates whose concrete URLs are pushed dynamically inside sitemap().
   "/daily/[date]",
+  "/research-library/[id]",
 ]);
 
 describe("route inventory", () => {

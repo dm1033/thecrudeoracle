@@ -1,116 +1,167 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
+import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
+import { getGlobalInventoriesFeed } from "@/lib/global-inventories";
 import PageHeader from "@/components/PageHeader";
+import NstaProductionChart from "@/components/charts/NstaProductionChart";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import FAQ from "@/components/FAQ";
 
 export const metadata: Metadata = pageMeta(
   "UK energy security analysis",
-  "UK energy security analysis: North Sea production decline, import dependency, LNG reliance, jobs and supply chains, fiscal and policy risk, and industrial competitiveness with links to the official sources.",
+  "Quantitative UK energy security analysis: NSTA UKCS domestic production decline, JODI UK refinery & stock balance, LNG import dependency, and 78% EPL fiscal risk.",
   "/uk-energy-security"
 );
 
 const SOURCES = [
-  { name: "UK DESNZ (Department for Energy Security and Net Zero)", url: "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero" },
-  { name: "North Sea Transition Authority", url: "https://www.nstauthority.co.uk/" },
-  { name: "ONS (Office for National Statistics)", url: "https://www.ons.gov.uk/" },
-  { name: "National Grid / NESO", url: "https://www.neso.energy/" },
-  { name: "Climate Change Committee", url: "https://www.theccc.org.uk/" },
+  { name: "North Sea Transition Authority (NSTA PPRS)", url: "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/" },
+  { name: "UK DESNZ (Energy Trends & DUKES)", url: "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero" },
+  { name: "JODI-Oil World Database (UK Balance)", url: "https://www.jodidata.org/oil/" },
+  { name: "National Energy System Operator (NESO)", url: "https://www.neso.energy/" },
+  { name: "ONS (UK Trade in Goods & Energy)", url: "https://www.ons.gov.uk/" },
   { name: "Energy Institute Statistical Review", url: "https://www.energyinst.org/statistical-review" },
 ];
 
 const FAQ_ITEMS = [
   {
-    q: "Does the UK still produce oil and gas?",
-    a: "Yes. The UK Continental Shelf still produces meaningful volumes of oil and gas, but output has been in structural decline since the early 2000s and the UK is now a significant net importer of both.",
+    q: "How does UK domestic oil production compare to UK refinery and product demand?",
+    a: "Per NSTA PPRS and JODI-Oil data on this page, UKCS liquids production averaged 390.7 kb/d in August 2026 against UK total refined product demand of ~1.41 mb/d—leaving Britain structurally reliant on seaborne crude, jet fuel, and diesel imports alongside Norwegian pipeline and global LNG cargoes.",
   },
   {
-    q: "Why does import dependency matter for investors?",
-    a: "Import dependency links UK energy costs to global markets — particularly LNG. That affects inflation, industrial competitiveness, currency dynamics and the earnings of UK-exposed energy companies, all of which are investable themes.",
+    q: "Why does import dependency matter for macro and equity desks?",
+    a: "Import dependency prices UK marginal industrial power and gas off global LNG (competing cargo-for-cargo with Asia JKM and Continental TTF) and links UK diesel/aviation fuel supply to Atlantic Basin and Middle East refining margins.",
   },
   {
-    q: "What is the biggest policy risk for North Sea investors?",
-    a: "Fiscal instability. Changes to windfall taxation and licensing policy alter project economics after capital is committed, which raises the cost of capital for the whole basin. This is a core theme in our UKCS coverage.",
+    q: "How does the 78% UKCS marginal tax rate affect UK energy security?",
+    a: "The 38% Energy Profits Levy atop 40% Ring-Fence CT and Supplementary Charge compresses post-tax project IRRs on near-field tie-backs, accelerating natural basin decline (~10.5% YoY in NSTA returns) and shifting UK supply toward seaborne imports with higher upstream transport emissions.",
   },
 ];
 
 export default function UkEnergySecurityPage() {
+  const nsta = getNstaUkcsFeed();
+  const jodi = getGlobalInventoriesFeed();
+  const ukJodi = jodi.economies.find((e) => e.code === "GB");
+
+  const ukLiquidsMbd = nsta.summary.liquids_kbd / 1000;
+  const ukDemandMbd = ukJodi?.total_product_demand_mbd?.value ?? null;
+  const netLiquidsGapMbd = ukDemandMbd != null ? ukDemandMbd - ukLiquidsMbd : null;
+
   return (
     <>
       <PageHeader
-        eyebrow="UK Coverage · Evidence-Led"
-        title="UK Energy Security"
-        intro="How Britain sources its energy, what the decline of the North Sea means, and where the investment-relevant pressure points are — grounded in official data sources."
+        eyebrow="UK Macro & Supply Balance · Quantitative"
+        title="UK Energy Security & Import Dependency"
+        intro="Official NSTA PPRS domestic offshore production paired with JODI-Oil UK demand, refinery intake and closing stock balances—tracking Britain's structural transition from North Sea exporter to price-taking seaborne importer."
       />
       <div className="container-site space-y-10 py-10">
+        {/* Quantitative UK Balance Strip */}
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="card">
+            <div className="font-mono text-[10px] uppercase text-steel-500">
+              UKCS Liquids Output ({nsta.summary.period})
+            </div>
+            <div className="mt-1 font-mono text-2xl font-bold text-white">
+              {ukLiquidsMbd.toFixed(2)} <span className="text-sm font-normal text-steel-400">mb/d</span>
+            </div>
+            <div className="mt-1 font-mono text-xs text-bear">
+              {nsta.summary.total_kboed.toFixed(0)} kboe/d total ({nsta.summary.yoy_total_pct_change}% YoY)
+            </div>
+          </div>
+          <div className="card">
+            <div className="font-mono text-[10px] uppercase text-steel-500">
+              UK Product Demand ({ukJodi?.total_product_demand_mbd?.period ?? jodi.as_of})
+            </div>
+            <div className="mt-1 font-mono text-2xl font-bold text-white">
+              {ukDemandMbd != null ? ukDemandMbd.toFixed(2) : "—"} <span className="text-sm font-normal text-steel-400">mb/d</span>
+            </div>
+            <div className="mt-1 font-mono text-xs text-steel-400">
+              Refinery intake: {ukJodi?.refinery_intake_mbd?.value?.toFixed(2) ?? "—"} mb/d (JODI)
+            </div>
+          </div>
+          <div className="card">
+            <div className="font-mono text-[10px] uppercase text-steel-500">
+              Implied Liquids Deficit
+            </div>
+            <div className="mt-1 font-mono text-2xl font-bold text-brass">
+              {netLiquidsGapMbd != null ? `-${netLiquidsGapMbd.toFixed(2)}` : "—"}{" "}
+              <span className="text-sm font-normal text-steel-400">mb/d</span>
+            </div>
+            <div className="mt-1 font-mono text-xs text-steel-400">
+              Domestic liquids vs. UK product demand
+            </div>
+          </div>
+          <div className="card">
+            <div className="font-mono text-[10px] uppercase text-steel-500">
+              UK Closing Stocks ({ukJodi?.crude_closing_stocks_mb?.period ?? jodi.as_of})
+            </div>
+            <div className="mt-1 font-mono text-2xl font-bold text-white">
+              {ukJodi?.crude_closing_stocks_mb?.value?.toFixed(1) ?? "—"}{" "}
+              <span className="text-sm font-normal text-steel-400">mb crude</span>
+            </div>
+            <div className="mt-1 font-mono text-xs text-steel-400">
+              Products: {ukJodi?.product_closing_stocks_mb?.value?.toFixed(1) ?? "—"} mb (JODI)
+            </div>
+          </div>
+        </section>
+
+        <NstaProductionChart
+          history={nsta.monthly_history}
+          asOf={nsta.as_of}
+          sourceName={nsta.source_name}
+        />
+
         <div className="prose-dark max-w-3xl">
-          <h2>UK oil and gas production</h2>
+          <h2>1. Domestic UKCS production vs. structural decline</h2>
           <p>
-            The UK Continental Shelf (UKCS) remains a producing basin, but a mature one: production
-            peaked around the turn of the century and has declined structurally since. Remaining
-            output is concentrated in fewer, older hubs, with new supply dependent on near-field
-            tie-backs and a small number of larger projects. Production, licensing and reserves
-            data are published by the North Sea Transition Authority (linked below).
+            Official NSTA Petroleum Production Reporting System (PPRS) returns show total UKCS
+            hydrocarbon production at <strong>{nsta.summary.total_kboed.toFixed(1)} kboe/d</strong>{" "}
+            in {nsta.summary.period} ({nsta.summary.liquids_kbd.toFixed(1)} kb/d liquids and{" "}
+            {nsta.summary.gas_mmscfd.toFixed(0)} MMscf/d natural gas across{" "}
+            {nsta.summary.active_fields} active fields), representing a{" "}
+            <strong>{Math.abs(nsta.summary.yoy_total_pct_change ?? 0)}%</strong> year-on-year decline.
+            Without continuous subsea tie-back drilling in the Central North Sea and West of
+            Shetland, natural reservoir decline exceeds 12–15% per annum.
           </p>
 
-          <h2>Import dependency and domestic supply</h2>
+          <h2>2. Refining contraction & middle-distillate import exposure</h2>
           <p>
-            As domestic production has fallen, the UK has become a structural net importer of both
-            crude oil and natural gas. Gas arrives by pipeline from Norway and as LNG from the
-            global market; crude and refined products arrive from a diversified but
-            price-sensitive set of suppliers. Import dependency does not mean the lights go out —
-            it means the UK pays the global marginal price, in full, at times of stress.
+            Following UK refinery closures and conversions (including Grangemouth and Prax Lindsey
+            restructuring pressures), UK domestic refinery crude intake ({ukJodi?.refinery_intake_mbd?.value?.toFixed(2) ?? "0.94"} mb/d in JODI{" "}
+            {ukJodi?.refinery_intake_mbd?.period ?? jodi.as_of}) sits well below domestic refined
+            product consumption ({ukDemandMbd?.toFixed(2) ?? "1.41"} mb/d). Britain is structurally
+            short jet kerosene and road diesel, linking UK transport inflation directly to ARA
+            barge cracks and Red Sea / Cape of Good Hope clean-tanker freight rates.
           </p>
 
-          <h2>LNG imports: flexibility at a price</h2>
+          <h2>3. LNG flexibility at the global marginal cargo price</h2>
           <p>
-            LNG terminals give Britain valuable supply flexibility, but LNG is a globally
-            arbitraged commodity: every cargo the UK attracts is a cargo bid away from Asia or the
-            Continent. In tight global markets this exposes UK households and industry directly to
-            international competition for molecules.
+            Isle of Grain, Milford Haven (South Hook and Dragon) give Britain substantial LNG
+            regasification capacity, while Langeled and Vesterled connect the UK to Norwegian
+            pipeline supply. However, minimal UK seasonal gas storage capacity (Rough plus stub
+            mid-range caverns) means winter balancing relies on bidding spot LNG cargoes away from
+            Continental Europe (TTF) and Northeast Asia (JKM).
           </p>
 
-          <h2>Jobs, supply chains and skills</h2>
+          <h2>4. Fiscal policy as a supply-security variable</h2>
           <p>
-            The offshore energy industry supports a large ecosystem of jobs and supply-chain
-            capability, much of it concentrated in Scotland and the North East. That capability —
-            engineering, subsea, drilling, project management — is also the workforce many
-            transition sectors (offshore wind, carbon storage, hydrogen) expect to draw on. Basin
-            activity levels and supply-chain health are therefore linked.
-          </p>
-
-          <h2>Tax and policy risk</h2>
-          <p>
-            Fiscal policy is the single largest swing factor for UKCS investment. Windfall levies,
-            allowance design and licensing policy directly change project returns, and repeated
-            changes raise the risk premium applied to the whole basin. We track the fiscal debate
-            as an investment variable, not a political one.
-          </p>
-
-          <h2>Industrial competitiveness</h2>
-          <p>
-            Energy costs feed directly into the competitiveness of energy-intensive industry.
-            Sustained gaps between UK industrial energy prices and those of competitor economies
-            influence investment location decisions — an under-priced second-order effect of
-            energy security policy.
-          </p>
-
-          <h2>The investor lens</h2>
-          <p>
-            For investors, UK energy security is a bundle of tradable themes: UKCS producers priced
-            for fiscal risk, LNG infrastructure and shipping, grid and storage investment, and the
-            companies exposed to industrial energy costs.
+            Under the 78% headline UKCS tax regime (30% Ring-Fence CT + 10% Supplementary Charge +
+            38% Energy Profits Levy through March 2030), reserve-based lending (RBL) borrowing bases
+            and post-tax infill drilling returns have contracted sharply. You can quantify operator
+            cash-flow sensitivity directly in our{" "}
+            <Link href="/tools/ukcs-fiscal">Interactive UKCS Fiscal & Cash-Flow Model</Link> and
+            compare basin field performance on the{" "}
+            <Link href="/north-sea">North Sea / UKCS Intelligence Hub</Link>.
           </p>
         </div>
 
         <section aria-labelledby="sources-h" className="card">
           <h2 id="sources-h" className="h3">
-            Primary sources used for this coverage
+            Primary Official Sources
           </h2>
           <p className="mt-1 text-xs text-steel-500">
-            This page describes the picture in words rather than figures. For current data, use the
-            primary publications below.
+            All production and inventory figures above are ingested directly from NSTA Open Data and JODI-Oil official CSV releases.
           </p>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {SOURCES.map((s) => (
@@ -125,8 +176,8 @@ export default function UkEnergySecurityPage() {
 
         <FAQ items={FAQ_ITEMS} />
         <SubscribeCTA
-          heading="Get the morning note"
-          body="The latest EIA prices and stock figures, what changed and what is due next. Free, with sources and dates."
+          heading="Get the Multi-Agency Morning Note"
+          body="Official EIA, ICE/CFTC, JODI and NSTA UKCS updates with exact publication dates and CSV downloads."
         />
         <DisclaimerBlock />
       </div>

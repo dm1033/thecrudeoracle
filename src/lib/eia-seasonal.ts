@@ -33,6 +33,8 @@ export interface SeasonalSeries {
   unit: "million barrels";
   points: SeasonalWeek[];
   bands: SeasonalBand[];
+  /** Five-year seasonal band excluding distorted 2020–2021 COVID years. */
+  bandsExCovid: SeasonalBand[];
   asOf: string | null;
 }
 
@@ -40,6 +42,8 @@ export interface SeasonalSuite {
   series: SeasonalSeries[];
   fetchedAt: string;
 }
+
+const COVID_DISTORTION_YEARS = new Set([2020, 2021]);
 
 /** ISO week of a YYYY-MM-DD date. Week 1 is the week of the year's first Thursday. */
 export function isoWeekParts(date: string): { isoYear: number; isoWeek: number } {
@@ -62,26 +66,14 @@ function round3(value: number): number {
   return Math.round(value * 1000) / 1000;
 }
 
-/**
- * Builds the 5-year ISO-week band from weekly stocks.
- * History is the five ISO years before the newest print. A change is recorded
- * only when the previous week-ending date is exactly seven days earlier.
- */
-export function buildSeasonalSeries(id: string, name: string, raw: readonly WeeklyPoint[]): SeasonalSeries {
-  const points = [...raw].sort((a, b) => a.date.localeCompare(b.date));
-  const byDate = new Map(points.map((point) => [point.date, point.value]));
-  const dated = points.map((point) => {
-    const prior = byDate.get(shiftDays(point.date, -7));
-    return {
-      ...isoWeekParts(point.date),
-      date: point.date,
-      value: point.value,
-      change: prior == null ? null : round3(point.value - prior),
-    };
-  });
-  const latest = dated.at(-1);
-  const currentYear = latest?.isoYear ?? 0;
-  const history = dated.filter((point) => point.isoYear >= currentYear - 5 && point.isoYear < currentYear);
+function computeBands(dated: readonly SeasonalWeek[], currentYear: number, excludeCovid: boolean): SeasonalBand[] {
+  const candidateYears = Array.from(new Set(dated.map((p) => p.isoYear)))
+    .filter((yr) => yr < currentYear && (!excludeCovid || !COVID_DISTORTION_YEARS.has(yr)))
+    .sort((a, b) => b - a)
+    .slice(0, 5);
+  const yearSet = new Set(candidateYears);
+  const history = dated.filter((point) => yearSet.has(point.isoYear));
+
   const bands: SeasonalBand[] = [];
   for (let week = 1; week <= 53; week += 1) {
     const sample = history.filter((point) => point.isoWeek === week).map((point) => point.value);
@@ -98,17 +90,40 @@ export function buildSeasonalSeries(id: string, name: string, raw: readonly Week
       prior,
     });
   }
+  return bands;
+}
+
+/**
+ * Builds both the standard 5-year ISO-week band and the non-COVID 5-year band
+ * (excluding 2020–2021) from weekly stocks.
+ */
+export function buildSeasonalSeries(id: string, name: string, raw: readonly WeeklyPoint[]): SeasonalSeries {
+  const points = [...raw].sort((a, b) => a.date.localeCompare(b.date));
+  const byDate = new Map(points.map((point) => [point.date, point.value]));
+  const dated = points.map((point) => {
+    const prior = byDate.get(shiftDays(point.date, -7));
+    return {
+      ...isoWeekParts(point.date),
+      date: point.date,
+      value: point.value,
+      change: prior == null ? null : round3(point.value - prior),
+    };
+  });
+  const latest = dated.at(-1);
+  const currentYear = latest?.isoYear ?? 0;
+
   return {
     id,
     name,
     unit: "million barrels",
     points: dated,
-    bands,
+    bands: computeBands(dated, currentYear, false),
+    bandsExCovid: computeBands(dated, currentYear, true),
     asOf: latest?.date ?? null,
   };
 }
 
-/** About five years of EIA weekly stocks, from the same read as /eia-weekly. */
+/** Multi-year EIA weekly stocks, from the same read as /eia-weekly. */
 export async function getEiaSeasonalSuite(now = new Date()): Promise<SeasonalSuite | null> {
   const feed = await getEiaWeekly();
   if (!feed) return null;
