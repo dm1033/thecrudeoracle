@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-11-29T15:33:14Z",
+  "generated_utc": "2026-12-01T10:21:05Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
@@ -14,25 +14,25 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-11-29T15:33:14Z",
-      "as_of": "2026-11-17",
+      "fetched_utc": "2026-12-01T10:21:05Z",
+      "as_of": "2026-11-24",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
       "data_type": "delayed",
       "values": {
-        "managed_money_long": 153611,
-        "managed_money_short": 137797,
-        "managed_money_net": 15814,
-        "managed_money_net_pct_open_interest": 0.85,
-        "open_interest": 1869789,
-        "producer_merchant_net": 385227,
-        "net_change": -9900,
-        "previous_report_date": "2026-11-10",
-        "net_change_vs_usual": -0.69,
+        "managed_money_long": 147143,
+        "managed_money_short": 135229,
+        "managed_money_net": 11914,
+        "managed_money_net_pct_open_interest": 0.65,
+        "open_interest": 1823549,
+        "producer_merchant_net": 380687,
+        "net_change": -3900,
+        "previous_report_date": "2026-11-17",
+        "net_change_vs_usual": -0.28,
         "net_changes_compared": 51,
-        "net_position_in_range_pct": 35.5,
+        "net_position_in_range_pct": 31.9,
         "reports_in_range": 52,
-        "range_low_net": -37010,
+        "range_low_net": -34768,
         "range_high_net": 111731
       }
     },
@@ -76,93 +76,17 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-11-29T15:33:14Z",
-      "as_of": "2026-11-29T14:00:00Z",
+      "fetched_utc": "2026-12-01T10:21:05Z",
+      "as_of": "2026-12-01T04:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.1647,
-        "share_7d_average_pct": 0.1886,
-        "share_last_24h_vs_7d_average": 0.87,
-        "timeline_points": 90,
+        "share_last_24h_pct": 0.3942,
+        "share_7d_average_pct": 0.2086,
+        "share_last_24h_vs_7d_average": 1.89,
+        "timeline_points": 93,
         "timeline": [
-          {
-            "t": "2026-11-22T16:00:00Z",
-            "share_pct": 0.0
-          },
-          {
-            "t": "2026-11-22T18:00:00Z",
-            "share_pct": 0.2712
-          },
-          {
-            "t": "2026-11-22T19:00:00Z",
-            "share_pct": 0.1796
-          },
-          {
-            "t": "2026-11-22T20:00:00Z",
-            "share_pct": 0.3299
-          },
-          {
-            "t": "2026-11-22T21:00:00Z",
-            "share_pct": 0.4961
-          },
-          {
-            "t": "2026-11-22T22:00:00Z",
-            "share_pct": 0.3825
-          },
-          {
-            "t": "2026-11-23T00:00:00Z",
-            "share_pct": 0.0
-          },
-          {
-            "t": "2026-11-23T02:00:00Z",
-            "share_pct": 0.1131
-          },
-          {
-            "t": "2026-11-23T03:00:00Z",
-            "share_pct": 0.0593
-          },
-          {
-            "t": "2026-11-23T21:00:00Z",
-            "share_pct": 0.1692
-          },
-          {
-            "t": "2026-11-23T22:00:00Z",
-            "share_pct": 0.2611
-          },
-          {
-            "t": "2026-11-24T00:00:00Z",
-            "share_pct": 0.3256
-          },
-          {
-            "t": "2026-11-24T01:00:00Z",
-            "share_pct": 0.2323
-          },
-          {
-            "t": "2026-11-24T02:00:00Z",
-            "share_pct": 0.3076
-          },
-          {
-            "t": "2026-11-24T03:00:00Z",
-            "share_pct": 0.4912
-          },
-          {
-            "t": "2026-11-24T04:00:00Z",
-            "share_pct": 0.3612
-          },
-          {
-            "t": "2026-11-24T05:00:00Z",
-            "share_pct": 0.2922
-          },
-          {
-            "t": "2026-11-24T06:00:00Z",
-            "share_pct": 0.1529
-          },
-          {
-            "t": "2026-11-24T07:00:00Z",
-            "share_pct": 0.2432
-          },
           {
             "t": "2026-11-24T20:00:00Z",
             "share_pct": 0.1842
@@ -446,6 +370,94 @@
           {
             "t": "2026-11-29T14:00:00Z",
             "share_pct": 0.4807
+          },
+          {
+            "t": "2026-11-29T15:00:00Z",
+            "share_pct": 0.3455
+          },
+          {
+            "t": "2026-11-29T16:00:00Z",
+            "share_pct": 0.0516
+          },
+          {
+            "t": "2026-11-29T17:00:00Z",
+            "share_pct": 0.3185
+          },
+          {
+            "t": "2026-11-29T18:00:00Z",
+            "share_pct": 0.246
+          },
+          {
+            "t": "2026-11-29T19:00:00Z",
+            "share_pct": 0.1496
+          },
+          {
+            "t": "2026-11-29T20:00:00Z",
+            "share_pct": 0.1029
+          },
+          {
+            "t": "2026-11-29T21:00:00Z",
+            "share_pct": 0.5198
+          },
+          {
+            "t": "2026-11-30T00:00:00Z",
+            "share_pct": 0.3458
+          },
+          {
+            "t": "2026-11-30T01:00:00Z",
+            "share_pct": 0.1056
+          },
+          {
+            "t": "2026-11-30T02:00:00Z",
+            "share_pct": 0.2881
+          },
+          {
+            "t": "2026-11-30T03:00:00Z",
+            "share_pct": 0.4838
+          },
+          {
+            "t": "2026-11-30T04:00:00Z",
+            "share_pct": 0.1978
+          },
+          {
+            "t": "2026-11-30T05:00:00Z",
+            "share_pct": 0.3284
+          },
+          {
+            "t": "2026-11-30T06:00:00Z",
+            "share_pct": 0.111
+          },
+          {
+            "t": "2026-11-30T11:00:00Z",
+            "share_pct": 0.1812
+          },
+          {
+            "t": "2026-11-30T21:00:00Z",
+            "share_pct": 0.3432
+          },
+          {
+            "t": "2026-11-30T22:00:00Z",
+            "share_pct": 0.2735
+          },
+          {
+            "t": "2026-12-01T00:00:00Z",
+            "share_pct": 0.3401
+          },
+          {
+            "t": "2026-12-01T01:00:00Z",
+            "share_pct": 0.4959
+          },
+          {
+            "t": "2026-12-01T02:00:00Z",
+            "share_pct": 0.7896
+          },
+          {
+            "t": "2026-12-01T03:00:00Z",
+            "share_pct": 0.6582
+          },
+          {
+            "t": "2026-12-01T04:00:00Z",
+            "share_pct": 0.4207
           }
         ],
         "search_terms": [
@@ -458,91 +470,66 @@
         ],
         "headlines": [
           {
-            "title": "Iran War Day 274 : U . S ., Iran Trade Tanker Strikes",
-            "domain": "theamericanconservative.com",
-            "url": "https://www.theamericanconservative.com/iran-war-day-274-u-s-iran-trade-tanker-strikes/",
-            "seen_utc": "2026-11-28T20:30:00Z"
+            "title": "Oil alliance delays key output decisions amid growing internal rifts",
+            "domain": "primamedia.ru",
+            "url": "https://primamedia.ru/news/2698779/",
+            "seen_utc": "2026-12-01T04:30:00Z"
           },
           {
-            "title": "Iran says it shot down reconnaissance drone over Strait of Hormuz",
-            "domain": "middleeasteye.net",
-            "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-it-shot-down-reconnaissance-drone-over-strait-hormuz",
-            "seen_utc": "2026-11-28T19:45:00Z"
+            "title": "Saudi minister says OPEC not breaking up amid report Iraq plans to leave or suspend OPEC membership : Baghdad clarifies",
+            "domain": "livemint.com",
+            "url": "https://www.livemint.com/news/world/saudi-minister-says-opec-not-breaking-up-amid-report-iraq-plans-to-leave-or-suspend-opec-membership-baghdad-clarifies-11796087964354.html",
+            "seen_utc": "2026-12-01T03:30:00Z"
           },
           {
-            "title": "Iran Vows to Break U . S . Blockade and Close Strait of Hormuz | News Radio 1200 WOAI",
-            "domain": "woai.iheart.com",
-            "url": "https://woai.iheart.com/featured/san-antonios-first-news/content/2026-11-28-iran-vows-to-break-us-blockade-and-close-strait-of-hormuz/",
-            "seen_utc": "2026-11-28T18:15:00Z"
+            "title": "Oil edges higher as Mideast disruptions counter supply glut concern",
+            "domain": "933thedrive.com",
+            "url": "https://www.933thedrive.com/2026/11/30/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern/",
+            "seen_utc": "2026-12-01T02:30:00Z"
           },
           {
-            "title": "Iran warns Iraq against cooperating with Trump as US naval blockade hurts oil exports",
-            "domain": "nypost.com",
-            "url": "https://nypost.com/2026/11/28/world-news/iran-warns-iraq-against-cooperating-with-trump-as-us-naval-blockade-hurts-oil-exports/",
-            "seen_utc": "2026-11-28T15:30:00Z"
+            "title": "OPEC+ members end meeting without disclosing 2027 production targets",
+            "domain": "dailynews.com",
+            "url": "https://www.dailynews.com/2026/11/30/opec-members-meeting-2027/",
+            "seen_utc": "2026-11-30T21:45:00Z"
           },
           {
-            "title": "The Middle East war - Oil notches first weekly gain in November on supply fears",
-            "domain": "thestar.com.my",
-            "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/28/the-middle-east-war---oil-notches-first-weekly-gain-in-november-on-supply-fears",
-            "seen_utc": "2026-11-28T15:15:00Z"
+            "title": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge",
+            "domain": "zawya.com",
+            "url": "https://www.zawya.com/en/business/commodities/opec-fails-to-make-progress-on-key-2027-decisions-as-rifts-emerge-2621289",
+            "seen_utc": "2026-11-30T21:45:00Z"
           },
           {
-            "title": "The Iran war could shatter rising expectations of surplus oil supply in coming months",
-            "domain": "cnbc.com",
-            "url": "https://www.cnbc.com/2026/11/28/oil-price-iran-war-strait-hormuz-surplus.html",
-            "seen_utc": "2026-11-28T15:15:00Z"
-          },
-          {
-            "title": "Strait of Hormuz risks may impact oil import bills , maritime freight rates : Finance Ministry",
-            "domain": "ianslive.in",
-            "url": "https://ianslive.in/strait-of-hormuz-risks-may-impact-oil-import-bills-maritime-freight-rates-finance-ministry--20261128150848",
-            "seen_utc": "2026-11-28T10:45:00Z"
-          },
-          {
-            "title": "Strait of Hormuz risks may impact oil import bills , maritime freight rates : Finance Ministry",
-            "domain": "prokerala.com",
-            "url": "https://www.prokerala.com/news/articles/a1842191.html",
-            "seen_utc": "2026-11-28T10:30:00Z"
-          },
-          {
-            "title": "UAE Residents : Key Updates on Regional Tensions , Mecca Pact , and Hormuz Standoff",
-            "domain": "gulfnews.com",
-            "url": "https://gulfnews.com/uae/uae-residents-update-regional-tensions-mecca-pact-and-hormuz-standoff-1.500763959",
-            "seen_utc": "2026-11-28T09:45:00Z"
-          },
-          {
-            "title": "Strait of Hormuz risks may add to inflationary pressures : Finance Ministry",
-            "domain": "moneycontrol.com",
-            "url": "https://www.moneycontrol.com/news/commodities/crude-oil/strait-of-hormuz-risks-may-add-to-inflationary-pressures-finance-ministry-14090762.html",
-            "seen_utc": "2026-11-28T09:45:00Z"
+            "title": "Oil rebounds as Hormuz tensions persist , OPEC+ faces policy rift",
+            "domain": "news.az",
+            "url": "https://news.az/news/oil-rebounds-as-hormuz-tensions-persist-opec-faces-policy-rift",
+            "seen_utc": "2026-11-30T06:45:00Z"
           }
         ],
-        "headlines_note": "Headlines are from the previous fetch. A newer article list was not available.",
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-11-29T14:00:00Z",
-            "share_last_24h_pct": 0.1472,
-            "share_7d_average_pct": 0.1796,
-            "share_last_24h_vs_7d_average": 0.82,
-            "fetched_utc": "2026-11-29T15:38:18Z"
+            "as_of": "2026-12-01T04:00:00Z",
+            "share_last_24h_pct": 0.3728,
+            "share_7d_average_pct": 0.1957,
+            "share_last_24h_vs_7d_average": 1.9,
+            "fetched_utc": "2026-12-01T10:25:43Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2026-11-28T22:00:00Z",
-            "share_last_24h_pct": 0.0115,
-            "share_7d_average_pct": 0.009,
-            "share_last_24h_vs_7d_average": 1.27,
-            "fetched_utc": "2026-11-29T02:51:24Z"
+            "as_of": "2026-11-30T05:00:00Z",
+            "share_last_24h_pct": 0.0137,
+            "share_7d_average_pct": 0.0115,
+            "share_last_24h_vs_7d_average": 1.18,
+            "fetched_utc": "2026-11-30T19:18:21Z"
           },
           {
             "term": "OPEC quota",
-            "as_of": "2026-11-29T14:00:00Z",
+            "as_of": "2026-11-30T05:00:00Z",
             "share_last_24h_pct": 0.0,
             "share_7d_average_pct": 0.0006,
             "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-11-29T15:38:18Z"
+            "fetched_utc": "2026-11-30T19:18:21Z"
           },
           {
             "term": "Suez Canal",
@@ -556,11 +543,11 @@
         "terms_without_figures": [
           {
             "term": "Red Sea tanker",
-            "reason": "api.gdeltproject.org answered HTTP 429"
+            "reason": "GDELT returned too few timeline points"
           },
           {
             "term": "Libya oilfield",
-            "reason": "api.gdeltproject.org answered HTTP 429"
+            "reason": "GDELT returned too few timeline points"
           }
         ]
       }

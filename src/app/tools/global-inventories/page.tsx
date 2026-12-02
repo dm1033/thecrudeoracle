@@ -12,8 +12,8 @@ import { SITE } from "@/lib/site";
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Global oil inventories & JODI",
-  "4-hub global visible oil inventory synthesis: U.S. EIA WPSR commercial and SPR stocks, JODI 11-economy national closing stocks, refinery intake and demand, plus Fujairah FOIZ and Japan PAJ hub links.",
+  "JODI Global Oil Stocks: 11 Economies",
+  "4-hub global visible oil stock synthesis: US EIA commercial & SPR stocks, JODI 11-economy national crude & product stocks, plus Fujairah FOIZ & PAJ hub links.",
   "/tools/global-inventories"
 );
 

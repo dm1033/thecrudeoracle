@@ -17,7 +17,51 @@ interface ArticleBody {
   relatedLinks: { label: string; href: string }[];
 }
 
+export const revalidate = 7200;
+
 const ARTICLE_CONTENT: Record<string, ArticleBody> = {
+  "brent-wti-cot-crowding-divergence-2026": {
+    shortTitle: "Brent vs WTI COT Crowding Forensics",
+    keyTakeaways: [
+      "Single-exchange CFTC screens miss over half of global crude speculative risk: in November 2026, NYMEX WTI (CFTC code 067651) compressed to +15,814 Managed-Money net lots (0.85% of open interest, 1.11× L/S ratio, -1.37σ stretched-short) while ICE Brent held +171,603 net lots (7.05% of OI, 2.45× L/S ratio, -0.67σ neutral).",
+      "The +0.70σ transatlantic crowding spread reflects distinct venue microstructure: systematic US CTA momentum shorts concentrated in NYMEX WTI vs. macro inflation/geopolitical risk premia and European refinery hedging anchored in ICE Futures Europe Brent.",
+      "Historically, when NYMEX WTI Managed-Money Z-scores drop below -1.25σ while Cushing commercial stocks sit near operational tank-bottom thresholds, physical US Gulf Coast export draws force rapid short-covering rallies.",
+    ],
+    sections: [
+      {
+        heading: "1. Why CFTC-Only Positioning Screens Blindside Macro Desks",
+        paragraphs: [
+          "Most retail and generalist macro dashboards ingest only the U.S. Commodity Futures Trading Commission (CFTC) Disaggregated Commitments of Traders report because it is published via a single Socrata API endpoint on Friday afternoons in Washington. Yet waterborne international crude oil—and European middle distillates—clear primarily on ICE Futures Europe in London.",
+          "Synchronising both exchanges reveals a stark late-2026 divergence. In the CFTC report dated 17 November 2026, NYMEX WTI Managed-Money longs stood at 153,611 lots against 137,797 gross shorts, leaving just +15,814 net lots (0.85% of 1,869,789 open interest, a 1.11× long-to-short ratio, and a -1.37σ trailing 52-week Z-score). By contrast, ICE Brent Managed Money held 290,089 longs against 118,486 shorts (+171,603 net lots, 7.05% of 2,433,965 open interest, 2.45× L/S ratio, and -0.67σ neutral).",
+        ],
+      },
+      {
+        heading: "2. Microstructure of the +0.70σ Transatlantic Crowding Spread",
+        paragraphs: [
+          "Why did speculative accounts press gross shorts to 137,797 lots in NYMEX WTI while leaving ICE Brent more than twice as net-long per unit of open interest? Three structural mechanisms explain the split. First, US trend-following CTAs execute systematic North American supply-surplus expressions predominantly in front-month NYMEX WTI where electronic bid-ask spreads are tightest during New York hours.",
+          "Second, sovereign, shipping, and European macro desks express Strait of Hormuz and Atlantic Basin supply-tail protection in ICE Brent and ICE Gasoil rather than landlocked Oklahoma delivery contracts. Third, Producer/Merchant short hedging in ICE Brent (-390,763 net lots) absorbs speculative length differently from US Permian swap-dealer books.",
+        ],
+      },
+      {
+        heading: "3. Physical Validation: Cushing Stocks & the WCRNTUS2 Adjustment Factor",
+        paragraphs: [
+          "Paper crowding extremes only resolve into sustained price moves when validated—or falsified—by physical inventory flows. When NYMEX WTI enters a stretched-short regime (Z ≤ -0.75σ, approaching the -1.50σ crowded-short threshold), institutional desks immediately cross-check two U.S. EIA Weekly Petroleum Status Report series: Cushing, Oklahoma commercial crude stocks (W_EPC0_SAX_YCUOK_MBBL) and weekly unaccounted crude oil supply (WCRNTUS2).",
+          "If Cushing stocks draw toward the 20–24 million barrel operational minimum while the Brent–WTI spot spread (RBRTE minus RWTC) widens enough to keep Corpus Christi and Houston VLCC export docks running near capacity, domestic US prompt timespreads tighten—forcing systematic NYMEX WTI shorts to cover into thin offer liquidity.",
+        ],
+      },
+      {
+        heading: "4. Repeatable Weekly Checklist on The Crude Oracle",
+        paragraphs: [
+          "Every Friday following the CFTC (15:30 ET) and ICE Futures Europe weekly releases, Module 5 (/tools/positioning) recomputes 52-week percentiles, Z-scores, net percentage of open interest, and crowding regime badges across all seven energy benchmarks without manual parameter overrides. Desks can export the full CSV/PNG matrix and pair it directly with /eia-weekly and /tools/global-inventories.",
+        ],
+      },
+    ],
+    relatedLinks: [
+      { label: "Dual CFTC & ICE Positioning Engine", href: "/tools/positioning" },
+      { label: "EIA Weekly WPSR & SPR Forensics", href: "/eia-weekly" },
+      { label: "Brent & WTI Spot Spread", href: "/crude-oil-prices" },
+    ],
+  },
   "opec-spare-capacity-forensics-2026": {
     shortTitle: "2026 OPEC Spare Capacity Forensics",
     keyTakeaways: [

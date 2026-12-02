@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
@@ -16,8 +17,8 @@ import { BrentWtiChart } from "@/components/charts/Charts";
 import UnlicensedMarks from "@/components/UnlicensedMarks";
 
 export const metadata: Metadata = pageMeta(
-  "Crude Oil Prices — Brent and WTI",
-  "Daily Brent (RBRTE) and WTI (RWTC) crude oil spot prices and the Brent–WTI spread from the U.S. EIA, with trade dates, percentage changes and source links. Delayed public prints, 100% free.",
+  "Brent & WTI Crude Oil Prices & Spread",
+  "Daily Brent (RBRTE) and WTI (RWTC) crude oil spot prices and the Brent–WTI spread from the U.S. EIA Open Data API, with verified trade dates and CSV/PNG export.",
   "/crude-oil-prices",
   {
     keywords: [
@@ -148,15 +149,63 @@ export default async function CrudeOilPricesPage() {
         intro="Brent and WTI from the EIA daily spot, with the trade date on every card. Dubai is a licensed assessment and is not shown."
       />
       <div className="container-site space-y-10 py-10">
+        <div
+          data-speakable="summary"
+          className="rounded-lg border border-border-hairline bg-surface-1 px-4 py-3 text-xs leading-relaxed text-steel-300"
+        >
+          <strong className="text-white">Executive Summary:</strong> Daily Europe Brent FOB (<code className="font-mono text-brass">RBRTE</code>) and Cushing WTI (<code className="font-mono text-brass">RWTC</code>) spot crude oil prices and the transatlantic Brent–WTI spread sourced directly from the U.S. Energy Information Administration Open Data API v2, stamped with exact trade dates.
+        </div>
+
         <section aria-labelledby="benchmarks-h">
           <h2 id="benchmarks-h" className="h2">
-            Benchmark prices
+            Benchmark prices &amp; transatlantic spread
           </h2>
           <PriceFreshness feed={feed} />
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {crude.map((p) => (
               <MarketCard key={p.ticker} price={p} />
             ))}
+            <div className="card flex flex-col justify-between">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+                  Brent–WTI Spot Spread (RBRTE − RWTC)
+                </div>
+                <div className="num mt-1 text-2xl font-bold text-brass">
+                  {spreadValue != null ? `${spreadValue >= 0 ? "+" : ""}$${spreadValue.toFixed(2)}` : "—"}
+                  <span className="ml-1 text-xs font-normal text-steel-400">/bbl</span>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-steel-400">
+                  {sameDay && brent
+                    ? `Same-day EIA print (${formatPriceDate(brent.last_updated)}). Governs US Gulf Coast crude export parity into Europe.`
+                    : "Computed only when Brent and WTI share the same EIA trade date."}
+                </p>
+              </div>
+              <Link
+                href="/tools/positioning"
+                className="mt-3 inline-block font-mono text-xs font-semibold text-gold-400 underline hover:text-gold-300"
+              >
+                Brent vs WTI COT Z-Scores →
+              </Link>
+            </div>
+            <div className="card flex flex-col justify-between border-brass/40">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">
+                  Refining &amp; Curve Structure
+                </div>
+                <div className="mt-1 text-base font-semibold text-white">
+                  3-2-1 Cracks &amp; Forward Strip
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-steel-400">
+                  Inspect NY Harbor RBOB gasoline &amp; ULSD diesel crack spreads, interactive refinery margins, and physical CFD/EFS linkages.
+                </p>
+              </div>
+              <Link
+                href="/tools/curve-monitor"
+                className="mt-3 inline-block font-mono text-xs font-semibold text-gold-400 underline hover:text-gold-300"
+              >
+                Open Curve &amp; Crack Monitor →
+              </Link>
+            </div>
           </div>
           {(brentShown || wtiShown) && (
             <div className="mt-6 overflow-x-auto rounded-lg border border-ink-700">
@@ -243,9 +292,9 @@ export default async function CrudeOilPricesPage() {
           )}
         </section>
 
-        <section aria-labelledby="trend-h">
-          <h2 id="trend-h" className="sr-only">
-            Price trend
+        <section aria-labelledby="trend-h" className="space-y-3">
+          <h2 id="trend-h" className="h2">
+            Brent &amp; WTI Spot History &amp; Spread Trajectory
           </h2>
           <BrentWtiChart points={feed.brentWtiHistory} />
         </section>
@@ -253,16 +302,21 @@ export default async function CrudeOilPricesPage() {
         <UnlicensedMarks />
 
         <section className="prose-dark max-w-3xl">
-          <h2>Reading the crude complex</h2>
+          <h2>Reading the transatlantic crude complex</h2>
           <p>
-            Benchmark prices are only the headline. Professionals read them alongside timespreads
-            (the shape of the futures curve), physical differentials, inventories against seasonal
-            norms, and freight. A rising flat price with weakening spreads tells a very different
-            story from a rally led by the prompt.
+            Flat benchmark prices are only the headline. Institutional physical desks evaluate Europe
+            Brent FOB spot (<code className="font-mono text-xs">RBRTE</code>) and Cushing WTI spot (
+            <code className="font-mono text-xs">RWTC</code>) alongside prompt calendar spreads, refinery
+            3-2-1 crack margins, Cushing tank-bottom headroom, and transatlantic Dirty Tanker (Aframax /
+            VLCC) freight rates.
           </p>
           <p>
-            The morning note gives the latest EIA prints every trading day, free, and the dashboard
-            shows the supply, demand and positioning figures alongside them.
+            Because WTI Midland is deliverable into the North Sea Dated Brent basket, the Brent–WTI
+            spread acts as the physical pipeline-plus-maritime arbitrage valve linking Permian Basin
+            gatherers, Corpus Christi / Houston export terminals, and Northwest European refiners. Cross-check
+            today&apos;s spot spread against{" "}
+            <Link href="/eia-weekly">weekly EIA commercial &amp; Cushing stocks</Link> and{" "}
+            <Link href="/tools/positioning">Dual CFTC + ICE Managed-Money positioning</Link>.
           </p>
         </section>
 

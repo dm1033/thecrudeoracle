@@ -1,10 +1,27 @@
 {
   "meta": {
     "description": "The Crude Oracle Institutional Research Library. Authored by Founder & Chief Analyst David John Miller CEng using verifiable public energy datasets.",
-    "last_published": "2026-11-25T08:00:00Z",
+    "last_published": "2026-12-01T08:00:00Z",
     "status": "published"
   },
   "notes": [
+    {
+      "id": "brent-wti-cot-crowding-divergence-2026",
+      "title": "Dual-Exchange COT Forensics: Why NYMEX WTI Hit Stretched-Short (-1.37σ) While ICE Brent Stayed Neutral",
+      "author": "David John Miller CEng",
+      "category": "Positioning Forensics",
+      "access": "free",
+      "summary": "Decomposing the +0.70σ transatlantic Managed-Money crowding divergence between NYMEX WTI (+15,814 net lots, -1.37σ stretched-short) and ICE Brent (+171,603 net lots, -0.67σ neutral) across Cushing tank bottoms, USGC export parity, and CTA trend signals.",
+      "date": "2026-12-01",
+      "reading_time": "13 min",
+      "sources": [
+        "CFTC Disaggregated COT Futures Only (Code 067651)",
+        "ICE Futures Europe Commitments of Traders (ICE Brent, ICE Gasoil)",
+        "EIA Weekly Petroleum Status Report (Cushing W_EPC0_SAX_YCUOK_MBBL)"
+      ],
+      "status": "published",
+      "data_type": "manual"
+    },
     {
       "id": "opec-spare-capacity-forensics-2026",
       "title": "2026 OPEC Spare Capacity Forensics: UAE Exit, Hormuz Shut-Ins & EIA STEO Accounting",
@@ -43,7 +60,7 @@
       "title": "Spare Capacity: The Market's Thinning Safety Margin",
       "author": "David John Miller CEng",
       "category": "Supply",
-      "access": "premium",
+      "access": "free",
       "summary": "Why effective 90-day sustainable spare capacity is far more geographically concentrated — and logistically constrained — than nameplate estimates suggest, and how tail-risk premia form in prompt crude spreads.",
       "date": "2026-06-28",
       "reading_time": "12 min",
@@ -60,7 +77,7 @@
       "title": "UKCS Fiscal Risk: Modelling the 78% EPL & Decommissioning Asymmetry",
       "author": "David John Miller CEng",
       "category": "UK / North Sea",
-      "access": "premium",
+      "access": "free",
       "summary": "A quantitative engineering and tax framework for stress-testing UK Continental Shelf producers across 30% RFCT, 10% SC, 38% EPL, capital allowance shields, and non-deductible abandonment liabilities.",
       "date": "2026-06-21",
       "reading_time": "15 min",
@@ -77,7 +94,7 @@
       "title": "The Second LNG Wave: 2026–2029 Liquefaction Surge vs. Asian Demand Elasticity",
       "author": "David John Miller CEng",
       "category": "Gas / LNG",
-      "access": "premium",
+      "access": "free",
       "summary": "Mapping North American (Corpus Christi Stage 3, Plaquemines, Golden Pass, LNG Canada) and Qatari North Field liquefaction additions against coal-to-gas switching thresholds in South and East Asia.",
       "date": "2026-06-14",
       "reading_time": "14 min",
@@ -94,7 +111,7 @@
       "title": "Tanker Cycle Notes: VLCC Fleet Age, Shadow Tonnage & the Ton-Mile Multiplier",
       "author": "David John Miller CEng",
       "category": "Shipping",
-      "access": "premium",
+      "access": "free",
       "summary": "Why an ageing 20+ year VLCC cohort, shipyard berth congestion, and Atlantic-to-Asia crude trade elongation keep dirty and clean tanker utilization sensitive to incremental barrel shifts.",
       "date": "2026-06-07",
       "reading_time": "10 min",

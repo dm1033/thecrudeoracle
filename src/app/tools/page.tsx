@@ -6,8 +6,8 @@ import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
 
 export const metadata: Metadata = pageMeta(
-  "Tools by trading approach",
-  "9 live automated oil market tools built on official EIA, CFTC, ICE Futures Europe, FRED, JODI-Oil, GIE AGSI+, GDELT and UK NSTA data—plus CSV/PNG export and UKCS fiscal modelling.",
+  "Quantitative Crude Oil & Gas Data Tools",
+  "9 automated oil & gas tools built on EIA, CFTC, ICE Futures Europe, JODI-Oil, UK NSTA, FRED and GIE AGSI+ data—with CSV/PNG export and UKCS 78% EPL modelling.",
   "/tools"
 );
 

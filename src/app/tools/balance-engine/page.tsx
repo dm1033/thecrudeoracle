@@ -16,8 +16,8 @@ import {
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Global oil balance engine",
-  "World oil supply, demand, OPEC surplus capacity, unplanned outages and OECD stocks from the EIA Short-Term Energy Outlook, plus the IEA vs OPEC vs EIA balance reconciliation framework.",
+  "Global Oil Supply, Demand & STEO Model",
+  "World liquid fuels supply, demand, OPEC spare capacity, unplanned outages and OECD stocks from EIA STEO, plus our Three-Agency (EIA/IEA/OPEC) comparison matrix.",
   "/tools/balance-engine"
 );
 

@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { getPublishedPrices } from "@/lib/published-prices";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
+import JsonLd from "@/components/JsonLd";
 import UkcsFiscalCalculator from "@/components/tools/UkcsFiscalCalculator";
+import SubscribeCTA from "@/components/SubscribeCTA";
 import PresentedBy from "@/components/PresentedBy";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 
+export const revalidate = 7200;
+
 export const metadata: Metadata = pageMeta(
-  "UKCS fiscal & cash-flow model",
-  "Interactive UK Continental Shelf (UKCS) fiscal regime model: Ring-Fence Corporation Tax (30%), Supplementary Charge (10%), Energy Profits Levy (38% -> 78% marginal rate), capital allowances and decommissioning cash-flow sensitivity.",
+  "UKCS 78% EPL Tax & Cash-Flow Model",
+  "Interactive UK Continental Shelf fiscal calculator: 30% Ring-Fence CT, 10% SC, 38% Energy Profits Levy (78% marginal rate), capex shields and decommissioning.",
   "/tools/ukcs-fiscal"
 );
 
@@ -19,8 +24,23 @@ export default async function UkcsFiscalToolPage() {
   const brentRow = feed.prices.find((p) => p.asset.toLowerCase().includes("brent"));
   const brentSpot = brentRow && brentRow.price > 0 ? brentRow.price : 72;
 
+  const softwareLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "UKCS Ring-Fence & 78% Energy Profits Levy Cash-Flow Model",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Web",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+    url: `${SITE.url}/tools/ukcs-fiscal`,
+    description:
+      "Deterministic UK offshore upstream tax calculator modelling 30% RFCT, 10% Supplementary Charge, 38% Energy Profits Levy (78% combined marginal rate), capital allowances, and non-deductible decommissioning sensitivity.",
+    publisher: { "@id": `${SITE.url}/#organization` },
+  };
+
   return (
     <>
+      <JsonLd data={softwareLd} />
       <PageHeader
         eyebrow="Toolkit · Module 12 · UKCS Fiscal Forensics"
         title="UKCS Ring-Fence & Energy Profits Levy Cash-Flow Model"
@@ -39,8 +59,8 @@ export default async function UkcsFiscalToolPage() {
             <Link href="/north-sea" className="font-mono text-gold-400 underline">
               UKCS Basin Hub →
             </Link>
-            <Link href="/watchlist" className="font-mono text-gold-400 underline">
-              Listed UKCS Operators →
+            <Link href="/company-intelligence" className="font-mono text-gold-400 underline">
+              UKCS Operator Dossiers →
             </Link>
           </div>
         </div>
@@ -66,6 +86,10 @@ export default async function UkcsFiscalToolPage() {
         </section>
 
         <PresentedBy location="ukcs_fiscal_sponsor" enquireHref="/advertise#ukcs-basin-partner" />
+        <SubscribeCTA
+          heading="UKCS Fiscal & NSTA Production Briefings"
+          body="Receive monthly NSTA PPRS field updates, UKCS M&A notes and daily global crude benchmarks — 100% free."
+        />
         <DisclaimerBlock />
       </div>
     </>

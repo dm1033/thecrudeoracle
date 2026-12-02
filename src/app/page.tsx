@@ -3,17 +3,20 @@ import type { Metadata } from "next";
 import DataCardView from "@/components/DataCardView";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import FAQ from "@/components/FAQ";
-import BeehiivSignup from "@/components/BeehiivSignup";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
 import JsonLd from "@/components/JsonLd";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import PresentedBy from "@/components/PresentedBy";
 import SeaborneTerminalMap from "@/components/viz/SeaborneTerminalMap";
 import { DeferredSeasonalChart, DeferredSpotChart } from "@/components/viz/DeferredCharts";
 import { getDashboardCards, pickCards } from "@/lib/dashboard-cards";
 import { loadDailyNote } from "@/lib/daily-feed";
 import { formatLongDate } from "@/lib/daily-note";
-import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
+import { getEiaSeasonalSuite, type SeasonalSuite } from "@/lib/eia-seasonal";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
+import { newsletterFormReady } from "@/lib/newsletter";
+import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
+import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { pageMeta } from "@/lib/seo";
 import { upcomingReleases } from "@/lib/release-calendar";
 import { SITE } from "@/lib/site";
@@ -21,60 +24,128 @@ import { SITE } from "@/lib/site";
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "The Crude Oracle — Daily Brent & WTI Oil Intelligence (Free)",
-  "Professional oil and gas intelligence platform — now 100% free: daily crude oil market dashboard, Brent and WTI oil prices, gas and LNG signals, OPEC monitoring, UK energy security and investor-focused research.",
+  "Brent & WTI Oil Prices & EIA Data | The Crude Oracle",
+  "Institutional crude oil intelligence: EIA Brent & WTI spot prices, WPSR & SPR stock forensics, Dual CFTC/ICE COT Z-scores, JODI global stocks, and UKCS 78% EPL models.",
   "/",
   {
     dynamicImage: true,
     keywords: [
       "oil price",
       "crude oil price",
-      "oil prices",
       "Brent crude oil price",
       "WTI crude oil price",
       "Brent WTI spread",
-      "EIA oil price",
-      "US crude oil stocks",
-      "Henry Hub natural gas",
-      "daily oil market intelligence",
+      "EIA WPSR crude stocks",
+      "CFTC ICE Brent COT positioning",
+      "UK North Sea NSTA production",
+      "JODI global oil inventories",
+      "The Crude Oracle",
     ],
   }
 );
 
+const PILLAR_HUBS = [
+  {
+    eyebrow: "EIA Spot · RBRTE & RWTC",
+    title: "Crude Oil Prices & Spread",
+    body: "Europe Brent, Cushing WTI, transatlantic export spread & 3-2-1 refining cracks.",
+    href: "/crude-oil-prices",
+  },
+  {
+    eyebrow: "Wednesdays 10:30 ET",
+    title: "EIA WPSR, SPR & WCRNTUS2",
+    body: "Commercial + SPR stock reconciliation, 4-week adjustment forensics & ex-COVID bands.",
+    href: "/eia-weekly",
+  },
+  {
+    eyebrow: "Fridays · 7 Benchmarks",
+    title: "Dual CFTC & ICE COT Z-Scores",
+    body: "52-week managed-money crowding across NYMEX WTI (-1.37σ), ICE Brent & Gasoil.",
+    href: "/tools/positioning",
+  },
+  {
+    eyebrow: "JODI-Oil · 11 Economies",
+    title: "Global 4-Hub Stock Tracker",
+    body: "Closing crude & product stocks across US, China, India, Japan, Singapore & Europe.",
+    href: "/tools/global-inventories",
+  },
+  {
+    eyebrow: "UK NSTA PPRS · 170 Fields",
+    title: "North Sea & 78% EPL Model",
+    body: "Field & JV operator rankings (814.6 kboe/d) + interactive 78% EPL cash-flow calculator.",
+    href: "/north-sea",
+  },
+  {
+    eyebrow: "25 Issuers · 12 Dossiers",
+    title: "Energy Watchlist & Filings",
+    body: "Factual non-recommendation LSE RNS, SEC EDGAR & NSTA equity coverage.",
+    href: "/watchlist",
+  },
+] as const;
+
 const FAQ_ITEMS = [
   {
     q: "Is The Crude Oracle financial advice?",
-    a: "No. The Crude Oracle provides market commentary, educational content and investment research for information purposes only. It is not financial advice, investment advice or a recommendation to buy, sell or hold any security or commodity. Always do your own research and consult a regulated financial adviser where appropriate.",
+    a: "No. The Crude Oracle provides factual market data synthesis, engineering analysis and educational research for information purposes only. It is not financial advice or a recommendation to buy, sell or hold any security, commodity or derivative.",
   },
   {
-    q: "Who is the platform for?",
-    a: "Investors, traders and energy professionals who want daily crude oil, gas and energy-security intelligence presented clearly and concisely, without the noise of general financial media.",
+    q: "Who is the platform built for?",
+    a: "Physical and paper commodity traders, hedge fund and investment bank analysts, energy journalists, and institutional allocators seeking auditable EIA, CFTC, ICE, JODI and UK NSTA datasets with one-click CSV and PNG exports.",
   },
   {
-    q: "Is the market data live?",
-    a: "No. Brent, WTI and Henry Hub are delayed public EIA spot prints, with the trade date and source on each card. The site does not display live or real-time prices. Series that need a licence are left without a figure.",
+    q: "Are the benchmark prices real-time exchange ticks?",
+    a: "No. Brent (RBRTE), WTI (RWTC) and Henry Hub (RNGWHHD) are official public U.S. EIA FOB spot prints carrying their exact trade date. Licensed exchange marks (live ICE futures, TTF, NBP, Platts Dubai/JKM) are never fabricated.",
   },
   {
-    q: "How much does it cost?",
-    a: "Nothing. The Crude Oracle is free. Every dashboard, briefing, watchlist and tool is open.",
+    q: "How much does access cost?",
+    a: "Nothing. The Crude Oracle is 100% open-access: all 9 live analytical modules, the Monthly Global & UKCS Oil Chartbook, the 25-company watchlist, 12 company dossiers, and CSV/PNG chart exports are free.",
   },
   {
-    q: "How often is the intelligence updated?",
-    a: "Prices, stocks and the dashboard figures are read from public sources such as the EIA and refresh as those sources publish, each with its own date. They are delayed. The watchlist and company-note pages are open, and they currently publish no names or notes.",
+    q: "How often are prices, positioning, inventories and UKCS data updated?",
+    a: "EIA spot benchmarks and 10-series WPSR/SPR balances update on EIA's release schedule (Wednesdays post-10:30 ET); Dual CFTC and ICE COT Z-scores update Fridays; JODI 11-economy stocks and UK NSTA PPRS 170-field production update monthly alongside our 25-company watchlist and 12 company intelligence dossiers.",
   },
   {
     q: "How can I add The Crude Oracle as a preferred source on Google?",
-    a: "Use the Add as a preferred source on Google button on this page or open https://www.google.com/preferences/source?q=thecrudeoracle.com to select The Crude Oracle. Once selected, our daily Brent and WTI oil price notes and EIA stock reports are prioritised in your Google Search Top Stories and carry a Preferred badge in Google AI Overviews and AI Mode.",
+    a: "Click the Prefer on Google button on this page or open https://www.google.com/preferences/source?q=thecrudeoracle.com to prioritise The Crude Oracle in Google Top Stories, AI Overviews and AI Mode.",
   },
 ];
 
+/** Trim multi-year RSC payloads to the active display window so initial `/` HTML stays fast and lean. */
+function trimSeasonalSuite(suite: SeasonalSuite | null): SeasonalSuite | null {
+  if (!suite) return null;
+  return {
+    ...suite,
+    series: suite.series.slice(0, 3).map((s) => ({
+      ...s,
+      points: s.points.slice(-65),
+    })),
+  };
+}
+
 export default async function HomePage() {
-  const [cards, history, seasonal, noteResult] = await Promise.all([
+  const [cards, rawHistory, rawSeasonal, noteResult] = await Promise.all([
     getDashboardCards(),
     getHistoricalSpotSeries(),
     getEiaSeasonalSuite(),
     loadDailyNote("latest"),
   ]);
+
+  const history = rawHistory
+    ? {
+        ...rawHistory,
+        brent: rawHistory.brent.slice(-260),
+        wti: rawHistory.wti.slice(-260),
+        spread: rawHistory.spread.slice(-260),
+        henryHub: rawHistory.henryHub.slice(-260),
+      }
+    : null;
+  const seasonal = trimSeasonalSuite(rawSeasonal);
+
+  const positioning = getGlobalPositioningFeed();
+  const nsta = getNstaUkcsFeed();
+  const wtiCot = positioning.contracts.find((c) => c.id === "cftc-wti");
+  const brentCot = positioning.contracts.find((c) => c.id === "ice-brent");
+
   const signals = pickCards(cards, ["us-crude", "steo-cops_opec", "wti-positioning", "supply-news", "cushing"], 5);
   const releases = upcomingReleases(new Date()).slice(0, 3);
   const latestNote = noteResult.status === "ready" ? noteResult.note : null;
@@ -86,44 +157,36 @@ export default async function HomePage() {
         "@type": "WebPage",
         "@id": `${SITE.url}/#webpage`,
         url: SITE.url,
-        name: "The Crude Oracle — Daily Brent & WTI Oil Price & Market Intelligence",
+        name: "The Crude Oracle — Institutional Crude Oil, Storage & Positioning Intelligence",
         description:
-          "Free daily Brent (RBRTE) and WTI (RWTC) crude oil prices, Brent–WTI spread, Henry Hub natural gas (RNGWHHD), weekly EIA petroleum stocks and seaborne oil market intelligence.",
+          "Open-access Brent (RBRTE) and WTI (RWTC) crude oil prices, EIA WPSR & SPR stock forensics, Dual CFTC & ICE COT Z-scores, JODI 11-economy stocks, and UK NSTA field economics.",
         inLanguage: "en-GB",
         isPartOf: { "@id": `${SITE.url}/#website` },
         about: [
           { "@type": "Thing", name: "Crude oil price" },
           { "@type": "Thing", name: "Brent crude oil" },
           { "@type": "Thing", name: "West Texas Intermediate (WTI)" },
-          { "@type": "Thing", name: "Henry Hub natural gas" },
+          { "@type": "Thing", name: "Commitments of Traders" },
+          { "@type": "Thing", name: "UK Continental Shelf" },
         ],
         speakable: {
           "@type": "SpeakableSpecification",
-          cssSelector: ["header h1", "header p", "aside h2", "aside p"],
+          cssSelector: ["header h1", "header p", "[data-speakable='home-summary']"],
         },
       },
       {
         "@type": "Dataset",
         "@id": `${SITE.url}/#oil-price-dataset`,
-        name: "The Crude Oracle — Daily Brent & WTI Crude Oil Prices and EIA Stocks",
+        name: "The Crude Oracle — Multi-Agency Crude Oil Prices, COT Positioning, JODI Stocks & UKCS Production",
         description:
-          "Delayed public U.S. EIA daily spot prices for Europe Brent (RBRTE) and WTI Cushing (RWTC) crude oil in USD per barrel, Henry Hub natural gas (RNGWHHD) in USD per MMBtu, and weekly US commercial crude oil stocks (WCESTUS1).",
+          "Official U.S. EIA daily spot prices for Europe Brent (RBRTE) and WTI Cushing (RWTC), 10-series WPSR & SPR crude stocks, Dual CFTC + ICE COT positioning Z-scores, JODI 11-economy stocks, and UK NSTA PPRS field production.",
         url: SITE.url,
-        keywords: [
-          "oil price",
-          "crude oil price",
-          "Brent crude oil price",
-          "WTI crude oil price",
-          "Brent-WTI spread",
-          "US crude oil stocks",
-          "EIA oil price",
-        ],
         isAccessibleForFree: true,
         license: `${SITE.url}/data-sources`,
         creator: {
           "@type": "Organization",
-          name: "U.S. Energy Information Administration",
-          url: "https://www.eia.gov/",
+          name: "U.S. Energy Information Administration, CFTC, ICE Futures Europe, JODI & UK NSTA",
+          url: `${SITE.url}/data-sources`,
         },
         publisher: { "@id": `${SITE.url}/#organization` },
         ...(latestNote
@@ -158,7 +221,12 @@ export default async function HomePage() {
               ],
             }
           : {
-              variableMeasured: ["Brent crude oil (EIA RBRTE)", "WTI crude oil (EIA RWTC)", "Henry Hub natural gas (EIA RNGWHHD)"],
+              variableMeasured: [
+                "Brent crude oil (EIA RBRTE)",
+                "WTI crude oil (EIA RWTC)",
+                "CFTC & ICE COT Positioning",
+                "UK NSTA PPRS Production",
+              ],
             }),
       },
     ],
@@ -167,21 +235,102 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={homeSchema} />
-      <header className="container-site border-b border-border-hairline px-4 py-8 sm:py-10">
-        <p className="eyebrow">The Crude Oracle</p>
-        <h1 className="mt-2 max-w-3xl font-serif text-4xl text-ink-primary sm:text-5xl">Crude oil intelligence without the noise</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-          Delayed public prices for Brent, WTI and Henry Hub, weekly EIA stocks, and a seaborne map. The prices carry the trade date of the print. Not financial advice.
+
+      {/* 1. Above-the-Fold Institutional Header + 4-Card Live Telemetry Strip */}
+      <header className="container-site border-b border-border-hairline px-4 py-7 sm:py-9">
+        <p className="eyebrow">Official EIA · CFTC & ICE COT · JODI · UK NSTA · 100% Open Access</p>
+        <h1 className="mt-2 max-w-4xl font-serif text-3xl text-ink-primary sm:text-5xl">
+          Institutional Crude Oil, Storage & Positioning Intelligence
+        </h1>
+        <p
+          data-speakable="home-summary"
+          className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-secondary"
+        >
+          Auditable U.S. EIA Brent (RBRTE) and WTI (RWTC) spot benchmarks, Wednesday WPSR commercial + SPR stock and WCRNTUS2 adjustment forensics, Dual CFTC and ICE 52-week crowding Z-scores, JODI 11-economy stocks, and UK Continental Shelf NSTA field economics — timestamped to primary agencies.
         </p>
+
+        {/* 4-Card Above-the-Fold Telemetry Strip */}
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Link href="/crude-oil-prices" className="card card-hover block p-3.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+              Brent vs WTI Spot (EIA)
+            </span>
+            <span className="num mt-1 block text-lg font-bold text-ink-primary">
+              {latestNote
+                ? `$${latestNote.brent.window.latest.value.toFixed(2)} / $${latestNote.wti.window.latest.value.toFixed(2)}`
+                : "See Spot Board →"}
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-brass">
+              {latestNote?.spread
+                ? `Spread ${latestNote.spread.value >= 0 ? "+" : ""}$${latestNote.spread.value.toFixed(2)}/bbl · ${latestNote.date}`
+                : "Series RBRTE & RWTC →"}
+            </span>
+          </Link>
+
+          <Link href="/tools/positioning" className="card card-hover block p-3.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+              WTI vs ICE Brent COT ({positioning.as_of})
+            </span>
+            <span className="num mt-1 block text-lg font-bold text-ink-primary">
+              {wtiCot?.zscore_52w != null ? `${wtiCot.zscore_52w.toFixed(2)}σ` : "—"} vs{" "}
+              {brentCot?.zscore_52w != null ? `${brentCot.zscore_52w.toFixed(2)}σ` : "—"}
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-brass">
+              WTI {wtiCot?.managed_money_net.toLocaleString("en-GB")} · Brent {brentCot?.managed_money_net.toLocaleString("en-GB")} net →
+            </span>
+          </Link>
+
+          <Link href="/north-sea" className="card card-hover block p-3.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+              UKCS NSTA Output ({nsta.as_of})
+            </span>
+            <span className="num mt-1 block text-lg font-bold text-ink-primary">
+              {nsta.summary.total_kboed.toFixed(1)} kboe/d
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-bear">
+              {nsta.summary.yoy_total_pct_change}% YoY · {nsta.summary.active_fields} fields · 78% EPL →
+            </span>
+          </Link>
+
+          <Link href="/chartbook" className="card card-hover block border-brass/50 p-3.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">
+              Executive Briefing Pack
+            </span>
+            <span className="mt-1 block text-base font-bold text-ink-primary">
+              Monthly Oil Chartbook →
+            </span>
+            <span className="mt-0.5 block font-mono text-[11px] text-ink-secondary">
+              Printable PDF · CSV & Press PNGs
+            </span>
+          </Link>
+        </div>
       </header>
-      <SeaborneTerminalMap load="desktop" />
+
+      {/* 2. Above-the-Fold 1-Step Morning Brief Capture */}
+      <div className="container-site py-5">
+        <NewsletterSignup
+          configured={newsletterFormReady()}
+          location="home"
+          eyebrow="Newsletter"
+          heading="Free weekday morning oil brief"
+          body="A weekday morning note from delayed public oil data: what moved, why, and what matters next. Market commentary for information only. It is not financial advice."
+          buttonLabel="Get the weekday brief"
+        />
+      </div>
+
+      {/* 3. Primary Benchmark Chart + Daily Note & Release Countdown (Above Map!) */}
       <div className="container-site space-y-px bg-border-hairline py-px">
         <div className="hairline-grid lg:grid-cols-12">
           <section className="bg-canvas lg:col-span-8">
-            <header className="flex items-center justify-between border-b border-border-hairline px-4 py-3">
-              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Brent, WTI, spread, Henry Hub</h2>
-              <Link href="/crude-oil-prices" className="font-mono text-[10px] tracking-[0.08em] text-brass">
-                PRICES
+            <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline px-4 py-3">
+              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                Brent, WTI, Spread & Henry Hub (EIA Spot)
+              </h2>
+              <Link
+                href="/crude-oil-prices"
+                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
+              >
+                Open Prices & Spreads →
               </Link>
             </header>
             <DeferredSpotChart data={history} />
@@ -205,15 +354,26 @@ export default async function HomePage() {
             ) : (
               <>
                 <p className="eyebrow">Daily note</p>
-                <h2 className="mt-2 font-serif text-2xl text-ink-primary">Daily note</h2>
+                <h2 className="mt-2 font-serif text-2xl text-ink-primary">Daily Briefing</h2>
                 <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                  The latest daily note is not available. No archived briefing is shown in its place.
+                  Read our 11-part multi-agency synthesis across EIA WPSR, Dual CFTC+ICE COT, JODI global stocks, and UK NSTA field returns.
                 </p>
               </>
             )}
-            <Link href="/daily" className="mt-4 inline-block font-mono text-[10px] tracking-[0.08em] text-brass">
-              DAILY NOTE
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link
+                href="/daily"
+                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
+              >
+                Read Morning Note →
+              </Link>
+              <Link
+                href="/daily-briefing"
+                className="inline-flex min-h-[32px] items-center rounded border border-border-strong px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-ink-secondary hover:text-ink-primary"
+              >
+                11-Part Briefing →
+              </Link>
+            </div>
             <ul className="mt-6 space-y-2 border-t border-border-hairline pt-4">
               {releases.map((item) => (
                 <li key={item.id} className="flex justify-between gap-3 font-mono text-[11px] text-ink-secondary">
@@ -224,18 +384,48 @@ export default async function HomePage() {
             </ul>
           </aside>
         </div>
+
+        {/* 4. Crawlable 6-Card Institutional Pillar Hub Grid */}
+        <section aria-labelledby="pillar-hubs-h" className="bg-surface-1 p-4 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="pillar-hubs-h" className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+              Core Data Monitors & Quantitative Models
+            </h2>
+            <Link href="/tools" className="font-mono text-xs text-brass underline">
+              All 9 Live Tools →
+            </Link>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {PILLAR_HUBS.map((hub) => (
+              <Link key={hub.href} href={hub.href} className="card card-hover block p-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">{hub.eyebrow}</span>
+                <h3 className="mt-1 text-base font-semibold text-ink-primary">{hub.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{hub.body}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. EIA Ex-COVID 5-Year Stock Band + Supply & Demand Cards */}
         <div className="hairline-grid lg:grid-cols-12">
           <section className="flex flex-col bg-canvas lg:col-span-7">
-            <header className="flex items-center justify-between border-b border-border-hairline px-4 py-3">
-              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">EIA five-year stock band</h2>
-              <Link href="/eia-weekly" className="font-mono text-[10px] tracking-[0.08em] text-brass">
-                WPSR
+            <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline px-4 py-3">
+              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+                EIA Five-Year Stock Band (Ex-COVID Toggle)
+              </h2>
+              <Link
+                href="/eia-weekly"
+                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
+              >
+                Open WPSR & SPR Forensics →
               </Link>
             </header>
             <DeferredSeasonalChart suite={seasonal} />
           </section>
           <section className="bg-surface-1 p-4 lg:col-span-5">
-            <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">Supply and demand</h2>
+            <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+              Supply, Positioning & Physical Signals
+            </h2>
             <div className="mt-3 space-y-3">
               {signals.map((card) => (
                 <DataCardView key={card.id} card={card} />
@@ -244,17 +434,47 @@ export default async function HomePage() {
           </section>
         </div>
       </div>
-      <section className="container-site flex flex-wrap gap-2 py-6">
-        {["/eia-summary", "/spread brent-wti", "/cot-extremes", "/chokepoint hormuz", "/balance-global"].map((command) => (
-          <Link key={command} href={`/desk-bot?cmd=${encodeURIComponent(command)}`} className="border border-border-strong px-3 py-2 font-mono text-[11px] text-brass">
-            {command}
+
+      {/* 6. Maritime Chokepoint Map (Desktop live; Mobile collapsible to prevent 850px scroll wall) */}
+      <div className="hidden lg:block">
+        <SeaborneTerminalMap load="desktop" />
+      </div>
+      <details className="container-site my-4 border border-border-hairline bg-surface-1 p-4 lg:hidden">
+        <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.08em] text-brass">
+          Expand Global Maritime Chokepoint Map (Hormuz, Bab el-Mandeb, Suez, Malacca)
+        </summary>
+        <div className="mt-3">
+          <SeaborneTerminalMap load="desktop" />
+        </div>
+      </details>
+
+      {/* 7. Desk Bot Quick Queries (nofollow on parameterized links to protect crawl budget) */}
+      <section aria-labelledby="desk-queries-h" className="container-site py-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="desk-queries-h" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+            Instant Desk Bot Slash Queries (CSV Exportable):
+          </h2>
+          <Link href="/desk-bot" className="font-mono text-xs text-brass underline">
+            Open Full Desk Terminal →
           </Link>
-        ))}
+        </div>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {["/cot-global", "/ukcs-fields", "/global-stocks", "/eia-summary", "/spread brent-wti", "/chokepoint hormuz"].map((command) => (
+            <Link
+              key={command}
+              href={`/desk-bot?cmd=${encodeURIComponent(command)}`}
+              rel="nofollow"
+              className="min-h-[32px] border border-border-strong px-3 py-1.5 font-mono text-[11px] text-brass hover:border-brass"
+            >
+              {command}
+            </Link>
+          ))}
+        </div>
       </section>
+
       <div className="container-site space-y-10 pb-16">
         <PresentedBy location="home_sponsor" enquireHref="/advertise#price-board" />
         <GooglePreferredSource location="home" />
-        <BeehiivSignup location="home" />
         <FAQ items={FAQ_ITEMS} />
         <DisclaimerBlock />
       </div>

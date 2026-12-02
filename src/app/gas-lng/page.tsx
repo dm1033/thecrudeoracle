@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { getPublishedPrices } from "@/lib/published-prices";
+import { getGlobalPositioningFeed, regimeLabel } from "@/lib/cot-positioning";
+import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
@@ -10,83 +13,157 @@ import { HenryHubChart } from "@/components/charts/Charts";
 import UnlicensedMarks from "@/components/UnlicensedMarks";
 
 export const metadata: Metadata = pageMeta(
-  "Gas & LNG — Henry Hub from the EIA",
-  "Henry Hub natural gas daily spot from the U.S. EIA (series RNGWHHD), with the trade date and source. UK NBP and Dutch TTF are not shown.",
+  "Henry Hub, LNG & UKCS Gas Monitor",
+  "U.S. EIA Henry Hub natural gas spot (RNGWHHD), CFTC Henry Hub COT positioning Z-score, oil thermal barrel parity, and UK NSTA domestic gas basin output.",
   "/gas-lng"
 );
 
 const FAQ_ITEMS = [
   {
-    q: "Why are NBP and TTF not on this page?",
-    a: "UK NBP and Dutch TTF are ICE prices. This site does not republish licensed exchange marks. Henry Hub is shown because the U.S. EIA publishes that spot in the public domain.",
+    q: "Why are UK NBP and Dutch TTF spot futures not displayed on this page?",
+    a: "UK NBP and Dutch TTF are proprietary ICE exchange contracts requiring a commercial redistribution licence. We publish U.S. EIA Henry Hub (public domain), CFTC Henry Hub COT positioning, and UK NSTA PPRS domestic offshore gas production (UK Open Government Licence v3.0).",
   },
   {
-    q: "What is the JKM LNG marker?",
-    a: "JKM (Japan-Korea Marker) is the benchmark spot price for LNG delivered into North-East Asia. It sets the arbitrage against European hubs and drives where flexible cargoes flow. A licensed assessment is required, so this page does not show a JKM figure.",
+    q: "How much natural gas does the UK Continental Shelf produce domestically?",
+    a: "Per official UK NSTA PPRS returns on this page, UKCS domestic gas output averaged 2,458.51 MMscf/d across 170 active reporting fields in August 2026—including 682.62 MMscf/d from 45 pure-gas fields in the Southern North Sea (0.00 kb/d oil).",
   },
   {
-    q: "How does LNG affect UK energy security?",
-    a: "As UKCS production declines, Britain increasingly relies on imported LNG competing in a global market. That links UK household and industrial energy costs to Asian demand and global shipping conditions — a core theme in our UK Energy Security coverage.",
+    q: "What is oil-equivalent thermal barrel parity for Henry Hub?",
+    a: "One barrel of crude oil contains approximately 5.8 MMBtu of thermal energy. Multiplying Henry Hub ($/MMBtu) by 5.8 converts U.S. pipeline gas into $/boe thermal equivalence to measure the structural energy discount of North American gas versus Brent and WTI liquids.",
   },
 ];
 
 export const revalidate = 7200;
 
 export default async function GasLngPage() {
-  const feed = await getPublishedPrices();
-  const gas = feed.prices.filter((p) => ["HH", "JKM*"].includes(p.ticker));
-  const gasUpdated = gas.reduce((best, price) => (price.last_updated > best ? price.last_updated : best), gas[0]?.last_updated ?? "");
+  const [feed, cotFeed, nsta] = await Promise.all([
+    getPublishedPrices(),
+    Promise.resolve(getGlobalPositioningFeed()),
+    Promise.resolve(getNstaUkcsFeed()),
+  ]);
+
+  const gas = feed.prices.filter((p) => p.ticker === "HH");
+  const hhSpot = gas[0]?.price ?? null;
+  const wtiSpot = feed.prices.find((p) => p.ticker === "WTI")?.price ?? null;
+  const hhThermalBoe = hhSpot != null && hhSpot > 0 ? hhSpot * 5.8 : null;
+  const hhCot = cotFeed.contracts.find((c) => c.id === "cftc-ng");
 
   return (
     <>
       <PageHeader
-        eyebrow="Market Data · Indicative"
-        title="Gas / LNG Dashboard"
-        intro="Henry Hub from the EIA daily spot. UK NBP and Dutch TTF are licensed ICE marks and are not shown. The Asian LNG marker is not available – licensed data required."
+        eyebrow="U.S. EIA · CFTC COT · UK NSTA PPRS"
+        title="Natural Gas, LNG Feedgas & UKCS Gas Monitor"
+        intro="Official U.S. EIA Henry Hub spot (RNGWHHD), CFTC managed-money gas positioning, $/boe thermal parity against crude, and UK Continental Shelf domestic offshore gas production."
       />
       <div className="container-site space-y-10 py-10">
+        <p
+          data-speakable="summary"
+          className="rounded border border-border-hairline bg-surface-1 px-4 py-3 text-xs leading-relaxed text-steel-300"
+        >
+          The Crude Oracle tracks public U.S. EIA Henry Hub daily natural gas spot prices (series RNGWHHD), CFTC Henry Hub managed-money positioning, and UK Continental Shelf PPRS domestic gas output ({nsta.summary.gas_mmscfd.toLocaleString("en-GB")} mmscf/d across {nsta.summary.active_fields} active fields), without republishing licensed European marks.
+        </p>
+
+        {/* 4-Card Gas, Thermal Parity, COT & UKCS Strip */}
         <section aria-labelledby="gas-h">
           <h2 id="gas-h" className="h2">
-            Hub prices
+            Public Gas Benchmarks, Thermal Parity &amp; Speculative Positioning
           </h2>
-          {gasUpdated && (
-            <p className="mt-2 text-sm text-steel-300">
-              Each card carries its own trade date. Henry Hub uses the EIA print when that feed is loaded. Information
-              only, not investment advice.
-            </p>
-          )}
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {gas.map((p) => (
               <MarketCard key={p.ticker} price={p} />
             ))}
+            <div className="card">
+              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+                Henry Hub Thermal Parity (5.8×)
+              </p>
+              <p className="num mt-1 text-2xl font-bold text-white">
+                {hhThermalBoe != null ? `$${hhThermalBoe.toFixed(2)}/boe` : "—"}
+              </p>
+              <p className="mt-1 font-mono text-xs text-steel-400">
+                {hhThermalBoe != null && wtiSpot != null && wtiSpot > 0
+                  ? `${((hhThermalBoe / wtiSpot) * 100).toFixed(0)}% of WTI energy value`
+                  : "5.8 MMBtu per boe"}
+              </p>
+            </div>
+            <div className="card">
+              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+                CFTC Henry Hub MM Net ({hhCot?.report_date ?? cotFeed.as_of})
+              </p>
+              <p className="num mt-1 text-2xl font-bold text-white">
+                {hhCot ? hhCot.managed_money_net.toLocaleString("en-GB") : "—"}
+              </p>
+              <p className="mt-1 font-mono text-xs text-brass">
+                {hhCot
+                  ? `Z=${hhCot.zscore_52w?.toFixed(2) ?? "0.00"}σ · ${regimeLabel(hhCot.crowding_regime)}`
+                  : "CFTC Disaggregated COT"}
+              </p>
+            </div>
+            <div className="card">
+              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+                UKCS Domestic Gas ({nsta.as_of})
+              </p>
+              <p className="num mt-1 text-2xl font-bold text-white">
+                {nsta.summary.gas_mmscfd.toLocaleString("en-GB", { maximumFractionDigits: 0 })}{" "}
+                <span className="text-sm font-normal text-steel-400">MMscf/d</span>
+              </p>
+              <p className="mt-1 font-mono text-xs text-steel-400">
+                <Link href="/north-sea" className="text-gold-400 underline">
+                  NSTA PPRS Basin Breakdown →
+                </Link>
+              </p>
+            </div>
           </div>
         </section>
 
-        <section className="grid gap-4 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+        <section className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <HenryHubChart points={feed.henryHubHistory.map((point) => ({ date: point.date, hh: point.value }))} />
           </div>
-          <div className="card text-sm leading-relaxed text-steel-400">
-            <h3 className="text-sm font-semibold text-white">LNG and European storage</h3>
-            <p className="mt-2">
-              No LNG or European gas-storage figure is shown. LNG price markers are licensed, and the storage feed
-              from Gas Infrastructure Europe is not connected.
+          <div className="card lg:col-span-5">
+            <h3 className="h3">UKCS Domestic Gas Output by Basin ({nsta.as_of})</h3>
+            <p className="mt-1 text-xs text-steel-400">
+              Official NSTA PPRS returns. Note that all 45 active Southern North Sea fields produce 0.00 kb/d crude oil and 682.6 MMscf/d pure domestic gas under the 78% EPL regime.
             </p>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-border-hairline font-mono text-[10px] uppercase text-steel-500">
+                    <th className="py-2 pr-2">Basin</th>
+                    <th className="py-2 px-2 text-right">Fields</th>
+                    <th className="py-2 px-2 text-right">Oil (kb/d)</th>
+                    <th className="py-2 pl-2 text-right">Gas (MMscf/d)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border-hairline font-mono">
+                  {nsta.basins.map((b) => (
+                    <tr key={b.basin_code}>
+                      <td className="py-2 pr-2 font-sans font-medium text-white">{b.basin}</td>
+                      <td className="py-2 px-2 text-right text-steel-400">{b.field_count}</td>
+                      <td className="py-2 px-2 text-right text-steel-300">{b.oil_kbd.toFixed(1)}</td>
+                      <td className="py-2 pl-2 text-right font-semibold text-brass">{b.gas_mmscfd.toFixed(1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3 text-xs">
+              <Link href="/research-library/lng-wave" className="font-mono text-gold-400 underline">
+                Second LNG Wave Research Paper →
+              </Link>
+              <Link href="/tools/ukcs-fiscal" className="font-mono text-gold-400 underline">
+                Model 78% EPL Gas Economics →
+              </Link>
+            </div>
           </div>
-        </section>
-
-        <section className="prose-dark max-w-3xl">
-          <h2>The global gas system in one paragraph</h2>
-          <p>
-            US Henry Hub, published by the EIA, is the public price this page can show. European
-            hub prices are exchange marks and are not republished here. The daily briefing stays
-            factual and does not recommend gas equities.
-          </p>
         </section>
 
         <UnlicensedMarks />
         <FAQ items={FAQ_ITEMS} />
-        <SubscribeCTA />
+        <SubscribeCTA
+          location="gas_lng"
+          heading="Track Henry Hub, EU Gas Storage & UKCS Gas Supply"
+          body="Receive daily Henry Hub prints, GIE AGSI+ European storage levels, and monthly UKCS domestic gas updates in the Morning Brief."
+        />
         <DisclaimerBlock />
       </div>
     </>

@@ -9,16 +9,22 @@ import SubscribeCTA from "@/components/SubscribeCTA";
 import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
+export const revalidate = 7200;
+
 export const metadata: Metadata = pageMeta(
   "Research Library — Oil & Gas Deep Dives",
-  "Institutional energy research notes by David John Miller CEng: 2026 OPEC spare capacity forensics, UKCS 78% EPL fiscal modelling, LNG liquefaction waves, tanker ton-miles and EIA inventory forensics.",
+  "Open-access institutional energy research by David John Miller CEng: Dual COT crowding forensics, 2026 OPEC spare capacity, UKCS 78% EPL, LNG & tanker ton-miles.",
   "/research-library"
 );
 
 export default function ResearchLibraryPage() {
   const published = researchNotes.filter((n) => n.status === "published");
-  const free = published.filter((n) => n.access === "free");
-  const indepth = published.filter((n) => n.access === "premium");
+  const free = published.filter(
+    (n) => n.category.includes("Forensics") || n.category === "Education"
+  );
+  const indepth = published.filter(
+    (n) => !n.category.includes("Forensics") && n.category !== "Education"
+  );
   const articles = published.map((note) => ({
     "@type": "TechArticle",
     headline: note.title,
@@ -46,31 +52,57 @@ export default function ResearchLibraryPage() {
         intro="In-depth quantitative and engineering research notes authored by Founder & Chief Analyst David John Miller CEng. Every paper is open-access, verifiable against primary public agency series, and strictly non-recommendation."
       />
       <div className="container-site space-y-10 py-10">
-        {/* Featured 2026 Forensics Banner */}
-        <section
-          aria-labelledby="featured-forensics-h"
-          className="rounded-xl border border-brass/50 bg-surface-1 p-6 sm:p-8"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="eyebrow">Flagship Technical Note · November 2026</p>
-            <span className="font-mono text-xs text-steel-400">
-              By David John Miller CEng · 14 min read
-            </span>
-          </div>
-          <h2 id="featured-forensics-h" className="mt-2 text-xl font-bold text-white sm:text-2xl">
-            2026 OPEC Spare Capacity Forensics: UAE Exit, Hormuz Shut-Ins & EIA STEO Accounting
-          </h2>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-steel-300">
-            Why did the U.S. EIA Short-Term Energy Outlook series <code className="font-mono text-brass">COPS_OPEC</code> collapse toward 0.00–0.02 mb/d in mid-2026? We reconcile the UAE&apos;s formal exit from OPEC effective 1 May 2026 (~4.2 mb/d capacity base shift), Strait of Hormuz export bottlenecks, EIA&apos;s 30-day/90-day sustainable definition, and <code className="font-mono text-brass">PADI_OPEC</code> unplanned outage reclassification.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/research-library/opec-spare-capacity-forensics-2026" className="btn-primary">
-              Read Full Forensics Paper →
-            </Link>
-            <Link href="/chartbook" className="btn-secondary">
-              Open Monthly Global & UKCS Chartbook →
-            </Link>
-          </div>
+        {/* Featured December 2026 Forensics Grid */}
+        <section aria-labelledby="featured-forensics-h" className="grid gap-6 lg:grid-cols-2">
+          <article className="rounded-xl border border-brass/50 bg-surface-1 p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="eyebrow">New Forensics Note · December 2026</p>
+                <span className="font-mono text-xs text-steel-400">
+                  By David John Miller CEng · 13 min read
+                </span>
+              </div>
+              <h2 id="featured-forensics-h" className="mt-2 text-lg font-bold text-white sm:text-xl">
+                Dual-Exchange COT Forensics: Why NYMEX WTI Hit Stretched-Short (−1.37σ) While ICE Brent Stayed Neutral
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-steel-300">
+                Decomposing the <code className="font-mono text-brass">+0.70σ</code> transatlantic Managed-Money crowding spread between NYMEX WTI (+15,814 net lots, 0.85% of OI) and ICE Futures Europe Brent (+171,603 net lots, 7.05% of OI) across CTA momentum flows and Cushing export parity.
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/research-library/brent-wti-cot-crowding-divergence-2026" className="btn-primary">
+                Read COT Forensics Paper →
+              </Link>
+              <Link href="/tools/positioning" className="btn-secondary">
+                Live COT Matrix →
+              </Link>
+            </div>
+          </article>
+
+          <article className="rounded-xl border border-ink-700 bg-surface-1 p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="eyebrow">Flagship Supply Note · November 2026</p>
+                <span className="font-mono text-xs text-steel-400">
+                  By David John Miller CEng · 14 min read
+                </span>
+              </div>
+              <h2 className="mt-2 text-lg font-bold text-white sm:text-xl">
+                2026 OPEC Spare Capacity Forensics: UAE Exit, Hormuz Shut-Ins &amp; EIA STEO Accounting
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-steel-300">
+                Why did U.S. EIA STEO series <code className="font-mono text-brass">COPS_OPEC</code> drop toward 0.00–0.02 mb/d in mid-2026? Reconciling the UAE&apos;s May 2026 OPEC exit (~4.2 mb/d capacity shift), Hormuz transit constraints, and <code className="font-mono text-brass">PADI_OPEC</code> outage accounting.
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/research-library/opec-spare-capacity-forensics-2026" className="btn-primary">
+                Read Supply Forensics →
+              </Link>
+              <Link href="/chartbook" className="btn-secondary">
+                Monthly Chartbook →
+              </Link>
+            </div>
+          </article>
         </section>
 
         {/* Downloadable Reserves Report */}

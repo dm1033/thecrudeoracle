@@ -12,8 +12,8 @@ import { STEO_SPARE_CAPACITY_METHODOLOGY_NOTE } from "@/lib/steo";
 import FAQ from "@/components/FAQ";
 
 export const metadata: Metadata = pageMeta(
-  "OPEC & Supply Risk Monitor",
-  "OPEC crude production, effective spare capacity (COPS_OPEC), unplanned production outages (PADI_OPEC, PADI_NONOPEC), UAE May 2026 OPEC exit accounting, US crude stocks and chokepoint news volume.",
+  "OPEC Spare Capacity & STEO Outages",
+  "OPEC crude production, effective spare capacity (COPS_OPEC), unplanned outages (PADI_OPEC), UAE May 2026 exit forensics, US stocks and chokepoint news velocity.",
   "/opec-supply-risk"
 );
 
@@ -45,6 +45,13 @@ export default async function OpecSupplyRiskPage() {
         intro="Automated monthly EIA STEO OPEC production, effective surplus capacity and unplanned disruption series alongside weekly US stocks and GDELT chokepoint coverage. Zero manual risk scores."
       />
       <div className="container-site space-y-10 py-10">
+        <div
+          data-speakable="summary"
+          className="rounded-lg border border-border-hairline bg-surface-1 px-4 py-3 text-xs leading-relaxed text-steel-300"
+        >
+          <strong className="text-white">Executive Summary:</strong> Tracks monthly EIA Short-Term Energy Outlook OPEC crude production (<code className="font-mono text-brass">COPR_OPEC</code>), 30/90-day deliverable surplus capacity (<code className="font-mono text-brass">COPS_OPEC</code>), unplanned supply disruptions (<code className="font-mono text-brass">PADI_OPEC</code>) and GDELT maritime chokepoint news velocity.
+        </div>
+
         <section
           aria-labelledby="anomaly-h"
           className="rounded-lg border border-gold-600/50 bg-ink-900 p-5 sm:p-6"

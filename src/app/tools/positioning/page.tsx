@@ -3,6 +3,8 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import SubscribeCTA from "@/components/SubscribeCTA";
+import PresentedBy from "@/components/PresentedBy";
 import ChartExportBar from "@/components/charts/ChartExportBar";
 import DualCotChart from "@/components/charts/DualCotChart";
 import { CftcManagedMoneySnapshot } from "@/components/MarketSnapshot";
@@ -17,8 +19,8 @@ import {
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "CFTC & ICE positioning & crowd risk",
-  "Dual CFTC and ICE Futures Europe Commitments of Traders positioning across ICE Brent, NYMEX WTI, ICE Gasoil, ULSD, RBOB and Henry Hub with 52-week percentiles and crowding Z-scores.",
+  "Brent & WTI COT Crowding Z-Scores",
+  "Dual CFTC & ICE Futures Europe COT positioning across ICE Brent, NYMEX WTI, Gasoil, ULSD, RBOB and Henry Hub with 52-week percentiles and crowding Z-scores.",
   "/tools/positioning"
 );
 
@@ -116,6 +118,17 @@ export default function PositioningPage() {
   const feed = getGlobalPositioningFeed();
   const contracts = feed.contracts;
 
+  const wti = contracts.find((c) => c.id === "cftc-wti");
+  const brent = contracts.find((c) => c.id === "ice-brent");
+  const mostShort = [...contracts].sort((a, b) => (a.zscore_52w ?? 0) - (b.zscore_52w ?? 0))[0];
+  const largestFlow = [...contracts].sort(
+    (a, b) => Math.abs(b.net_change ?? 0) - Math.abs(a.net_change ?? 0)
+  )[0];
+  const zSpread =
+    brent?.zscore_52w != null && wti?.zscore_52w != null
+      ? brent.zscore_52w - wti.zscore_52w
+      : null;
+
   const csvColumns = [
     { key: "instrument", label: "Instrument" },
     { key: "exchange", label: "Exchange" },
@@ -153,6 +166,71 @@ export default function PositioningPage() {
         intro="Automated weekly Managed-Money positioning across ICE Futures Europe (Brent, Gasoil, Dubai 1st Line) and CME NYMEX (WTI, ULSD, RBOB, Henry Hub) — with trailing 52-week percentiles and crowding Z-scores."
       />
       <div className="container-site space-y-10 py-10">
+        {/* 4-Card Extreme Crowding Telemetry Strip */}
+        <section aria-label="Positioning Extremes Telemetry" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {mostShort && (
+            <div className="card">
+              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+                Most Stretched Short
+              </div>
+              <div className="mt-1 text-sm font-semibold text-white">{mostShort.instrument}</div>
+              <div className="num mt-1 font-mono text-2xl font-bold text-gold-400">
+                {signedDec(mostShort.zscore_52w)}σ
+              </div>
+              <div className="mt-1 font-mono text-[11px] text-steel-400">
+                {mostShort.percentile_52w.toFixed(1)}%ile · Net {signedInt(mostShort.managed_money_net)}
+              </div>
+            </div>
+          )}
+          {brent && (
+            <div className="card">
+              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+                ICE Brent Managed Money
+              </div>
+              <div className="mt-1 text-sm font-semibold text-white">ICE Futures Europe</div>
+              <div className="num mt-1 font-mono text-2xl font-bold text-white">
+                {signedInt(brent.managed_money_net)}
+              </div>
+              <div className="mt-1 font-mono text-[11px] text-steel-400">
+                {signedDec(brent.zscore_52w)}σ · {brent.percentile_52w.toFixed(1)}%ile ({regimeLabel(brent.crowding_regime)})
+              </div>
+            </div>
+          )}
+          {largestFlow && (
+            <div className="card">
+              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+                Largest Weekly Flow (Δ w/w)
+              </div>
+              <div className="mt-1 text-sm font-semibold text-white">{largestFlow.instrument}</div>
+              <div className="num mt-1 font-mono text-2xl font-bold text-steel-100">
+                {signedInt(largestFlow.net_change)}
+              </div>
+              <div className="mt-1 font-mono text-[11px] text-steel-400">
+                Lots week-on-week · As of {largestFlow.report_date}
+              </div>
+            </div>
+          )}
+          <div className="card flex flex-col justify-between border-brass/40">
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">
+                Brent–WTI Crowding Spread
+              </div>
+              <div className="num mt-1 font-mono text-2xl font-bold text-white">
+                {zSpread != null ? `${signedDec(zSpread)}σ` : "—"}
+              </div>
+              <p className="mt-1 text-[11px] leading-relaxed text-steel-400">
+                ICE Brent Z minus NYMEX WTI Z ({brent ? signedDec(brent.zscore_52w) : "—"} vs {wti ? signedDec(wti.zscore_52w) : "—"}).
+              </p>
+            </div>
+            <Link
+              href="/research-library/brent-wti-cot-crowding-divergence-2026"
+              className="mt-2 inline-block font-mono text-[11px] font-semibold text-gold-400 underline hover:text-gold-300"
+            >
+              Read COT Divergence Forensics →
+            </Link>
+          </div>
+        </section>
+
         <section aria-labelledby="dual-cot-h">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="dual-cot-h" className="h2">
@@ -174,7 +252,9 @@ export default function PositioningPage() {
               </caption>
               <thead className="bg-ink-900">
                 <tr>
-                  <th scope="col">Contract</th>
+                  <th scope="col" className="sticky left-0 z-10 bg-ink-900">
+                    Contract
+                  </th>
                   <th scope="col">As-Of Date</th>
                   <th scope="col" className="text-right">MM Net</th>
                   <th scope="col" className="text-right">Δ w/w</th>
@@ -188,7 +268,7 @@ export default function PositioningPage() {
               <tbody>
                 {contracts.map((c) => (
                   <tr key={c.id} className="transition-colors hover:bg-ink-800/60">
-                    <th scope="row" className="font-medium text-steel-200">
+                    <th scope="row" className="sticky left-0 z-10 bg-ink-900/95 font-medium text-steel-200">
                       <a
                         href={c.source_url}
                         target="_blank"
@@ -287,6 +367,11 @@ export default function PositioningPage() {
           </div>
         </div>
 
+        <PresentedBy location="positioning_sponsor" enquireHref="/advertise#positioning-friday-partner" />
+        <SubscribeCTA
+          heading="Friday COT Crowding & Monday Morning Oil Brief"
+          body="Receive weekly CFTC + ICE Managed-Money crowding Z-scores alongside official EIA spot and stock updates — 100% free."
+        />
         <DisclaimerBlock />
       </div>
     </>

@@ -12,6 +12,7 @@ import { getEiaWeekly } from "@/lib/eia-weekly";
 import { getMarketSnapshot } from "@/lib/market-snapshot";
 import { formatPriceDate, priceFigureShown } from "@/lib/price-stamp";
 import { getPublishedPrices } from "@/lib/published-prices";
+import { FEED_TYPE, FEED_URL, googleSiteVerification } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 const newsreader = localFont({
@@ -24,6 +25,7 @@ const newsreader = localFont({
     { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-600-italic.woff2", weight: "600", style: "italic" },
   ],
   display: "swap",
+  preload: false,
   variable: "--font-newsreader",
 });
 
@@ -46,6 +48,7 @@ const jetbrains = localFont({
     { path: "../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2", weight: "700", style: "normal" },
   ],
   display: "swap",
+  preload: false,
   variable: "--font-jetbrains",
 });
 
@@ -54,6 +57,8 @@ const jetbrains = localFont({
  * page and does not wait on EIA, FRED, CFTC or AIS.
  */
 export const revalidate = 7200;
+
+const googleVerification = googleSiteVerification();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -80,6 +85,7 @@ export const metadata: Metadata = {
   alternates: {
     types: {
       "text/plain": "/llms.txt",
+      [FEED_TYPE]: FEED_URL,
     },
   },
   openGraph: {
@@ -108,6 +114,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -149,8 +156,9 @@ const siteSchema = {
         "Henry Hub natural gas spot price (EIA RNGWHHD)",
         "EIA Weekly Petroleum Status Report",
         "US commercial crude oil stocks",
+        "CFTC and ICE Commitments of Traders oil positioning",
         "OPEC oil production and spare capacity",
-        "UK energy security and North Sea basin",
+        "UK energy security and North Sea NSTA field production",
       ],
     },
     {

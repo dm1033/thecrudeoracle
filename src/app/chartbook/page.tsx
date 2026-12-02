@@ -3,6 +3,8 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { getPublishedPrices } from "@/lib/published-prices";
+import { priceFigureShown } from "@/lib/price-stamp";
+import { newsletterFormReady } from "@/lib/newsletter";
 import { getEiaWeekly } from "@/lib/eia-weekly";
 import { getSteoFeed } from "@/lib/steo";
 import { getGlobalPositioningFeed, regimeLabel } from "@/lib/cot-positioning";
@@ -17,9 +19,11 @@ import PresentedBy from "@/components/PresentedBy";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 
+export const revalidate = 7200;
+
 export const metadata: Metadata = pageMeta(
   "Monthly Global & UKCS Oil Chartbook",
-  "Printable institutional oil and gas chartbook: EIA spot spreads & WPSR/SPR stocks, STEO global balance, Dual CFTC + ICE COT positioning, JODI 11-economy stocks, and UK NSTA PPRS production.",
+  "Printable institutional oil & gas chartbook: EIA spot spreads & WPSR/SPR stocks, STEO balance, Dual CFTC+ICE COT, JODI 11-economy stocks and UK NSTA output.",
   "/chartbook"
 );
 
@@ -35,7 +39,16 @@ export default async function MonthlyChartbookPage() {
 
   const brent = prices.prices.find((p) => p.ticker === "BRN");
   const wti = prices.prices.find((p) => p.ticker === "WTI");
-  const spread = brent && wti ? brent.price - wti.price : null;
+  const brentShown = Boolean(brent && priceFigureShown(brent));
+  const wtiShown = Boolean(wti && priceFigureShown(wti));
+  const sameDay = Boolean(
+    brentShown &&
+      wtiShown &&
+      brent &&
+      wti &&
+      brent.last_updated.slice(0, 10) === wti.last_updated.slice(0, 10)
+  );
+  const spread = sameDay && brent && wti ? brent.price - wti.price : null;
   const editionMonth = positioning.as_of.slice(0, 7);
 
   return (
@@ -241,7 +254,7 @@ export default async function MonthlyChartbookPage() {
           location="chartbook_sponsor"
           enquireHref="/advertise#monthly-chartbook-cobrand"
         />
-        <NewsletterSignup />
+        <NewsletterSignup configured={newsletterFormReady()} location="chartbook" />
         <DisclaimerBlock />
       </div>
     </>

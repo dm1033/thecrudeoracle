@@ -7,6 +7,7 @@ import DisclaimerBlock from "@/components/DisclaimerBlock";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
 import JsonLd from "@/components/JsonLd";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { newsletterFormReady } from "@/lib/newsletter";
 import BottomLineCard from "@/components/BottomLineCard";
 import PresentedBy from "@/components/PresentedBy";
 import { BrentWtiChart } from "@/components/charts/Charts";
@@ -19,9 +20,11 @@ import { getGlobalInventoriesFeed } from "@/lib/global-inventories";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { getMonitorFeed, num } from "@/lib/oracle-intelligence";
 
+export const revalidate = 7200;
+
 export const metadata: Metadata = pageMeta(
   "Daily crude market briefing",
-  "Automated 11-part institutional crude oil and gas morning briefing synthesized directly from live EIA spot/WPSR/STEO, CFTC & ICE COT, JODI global stocks, and NSTA UKCS feeds.",
+  "Automated 11-part institutional crude oil and gas morning briefing from EIA spot/WPSR/STEO, CFTC & ICE COT, JODI global stocks, and UK NSTA feeds.",
   "/daily-briefing"
 );
 
@@ -40,10 +43,10 @@ const ARCHIVE_SECTIONS: { key: keyof Briefing; label: string }[] = [
 
 function ArchiveBriefingArticle({ briefing }: { briefing: Briefing }) {
   return (
-    <article className="rounded border border-border-hairline bg-surface-1 p-5">
+    <article id={`briefing-${briefing.date}`} className="rounded border border-border-hairline bg-surface-1 p-5">
       <header className="border-b border-ink-700 pb-3">
         <p className="font-mono text-[11px] uppercase text-steel-500">
-          Historical Archive Edition — {briefing.date}
+          Historical Archive Edition — {briefing.date} · Published {briefing.last_updated.slice(0, 10)}
         </p>
         <h3 className="mt-1 text-base font-bold text-white">{briefing.headline}</h3>
       </header>
@@ -75,7 +78,7 @@ export default async function DailyBriefingPage() {
 
   const brent = feed.prices.find((p) => p.ticker === "BRN");
   const wti = feed.prices.find((p) => p.ticker === "WTI");
-  const hh = feed.prices.find((p) => p.ticker === "NG");
+  const hh = feed.prices.find((p) => p.ticker === "HH");
   const spread = brent && wti ? brent.price - wti.price : null;
 
   const wtiCot = positioning.contracts.find((c) => c.id === "cftc-wti");
@@ -84,7 +87,7 @@ export default async function DailyBriefingPage() {
 
   const commercialCrude = weekly?.report.lines.find((l) => l.seriesId === "WCESTUS1");
   const sprCrude = weekly?.report.lines.find((l) => l.seriesId === "WCSSTUS1");
-  const cushing = weekly?.report.lines.find((l) => l.seriesId === "WCRSTUS1");
+  const cushing = weekly?.report.lines.find((l) => l.seriesId === "W_EPC0_SAX_YCUOK_MBBL");
 
   const euGasPct = monitor.gas_storage.status === "ok" ? num(monitor.gas_storage.values, "eu_storage_pct_full") : null;
   const euGasDate = monitor.gas_storage.status === "ok" ? monitor.gas_storage.asOf : null;
@@ -99,7 +102,7 @@ export default async function DailyBriefingPage() {
       body:
         brent && wti && feed.eia
           ? `EIA Spot Europe Brent (RBRTE) printed $${brent.price.toFixed(2)}/bbl (${brent.daily_change >= 0 ? "+" : ""}${brent.daily_change.toFixed(2)}%) and Cushing WTI (RWTC) printed $${wti.price.toFixed(2)}/bbl (${wti.daily_change >= 0 ? "+" : ""}${wti.daily_change.toFixed(2)}%) as of ${liveDate}. The transatlantic Brent–WTI spread stands at $${(spread ?? 0).toFixed(2)}/bbl.`
-          : `Live EIA API key not active in this build; latest scheduled public monitor and positioning feeds remain active (${positioning.as_of}). Visit /crude-oil-prices for benchmark series verification.`,
+          : `EIA API key not active in this build; latest scheduled public monitor and positioning feeds remain active (${positioning.as_of}). Visit /crude-oil-prices for benchmark series verification.`,
     },
     {
       label: "2 · Natural Gas & EU Storage Signal",
@@ -124,7 +127,7 @@ export default async function DailyBriefingPage() {
       body: `${
         steo?.balance
           ? `EIA STEO estimates world liquid fuels consumption at ${steo.balance.demand.toFixed(2)} mb/d (${steo.balance.period}), implying a ${steo.balance.balance >= 0 ? "+" : ""}${steo.balance.balance.toFixed(2)} mb/d global balance.`
-          : `JODI-Oil global demand across 11 major economies (${jodi.as_of}) is live on /tools/global-inventories.`
+          : `JODI-Oil global demand across 11 major economies (${jodi.as_of}) is published on /tools/global-inventories.`
       } ${
         usdBroad != null && real10y != null
           ? `Macro backdrop (FRED): Trade-weighted Broad USD Index at ${usdBroad.toFixed(2)}; 10-Year US TIPS real yield at ${real10y.toFixed(2)}%.`
@@ -144,8 +147,8 @@ export default async function DailyBriefingPage() {
               : "latest print"
           })${
             sprCrude ? `, SPR at ${sprCrude.millionBarrels.toFixed(1)} mb` : ""
-          }${cushing ? `, and Cushing at ${cushing.millionBarrels.toFixed(1)} mb` : ""}. Combined Commercial + SPR reconciliation and 4-week adjustment forensics are live on /eia-weekly; JODI 11-economy stocks (${jodi.as_of}) are on /tools/global-inventories.`
-        : `JODI-Oil closing crude & product stocks across the US, China, India, Japan, Korea, Singapore and Europe (${jodi.as_of}) are live on /tools/global-inventories; US WPSR commercial + SPR reconciliation is on /eia-weekly.`,
+          }${cushing ? `, and Cushing at ${cushing.millionBarrels.toFixed(1)} mb` : ""}. Combined Commercial + SPR reconciliation and 4-week adjustment forensics are on /eia-weekly; JODI 11-economy stocks (${jodi.as_of}) are on /tools/global-inventories.`
+        : `JODI-Oil closing crude & product stocks across the US, China, India, Japan, Korea, Singapore and Europe (${jodi.as_of}) are on /tools/global-inventories; US WPSR commercial + SPR reconciliation is on /eia-weekly.`,
     },
     {
       label: "7 · Dual CFTC & ICE Speculative Positioning",
@@ -174,8 +177,9 @@ export default async function DailyBriefingPage() {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: `The Crude Oracle Automated Multi-Agency Energy Briefing (${liveDate})`,
-    datePublished: liveDate,
+    datePublished: `${liveDate.slice(0, 10)}T00:00:00Z`,
     dateModified: positioning.fetched_utc,
+    image: [`${SITE.url}/og-logo.jpg`],
     description:
       "Daily institutional crude oil, natural gas, COT positioning, JODI inventory, and NSTA UKCS market briefing.",
     articleSection: "Daily Energy Briefing",
@@ -190,7 +194,7 @@ export default async function DailyBriefingPage() {
     <>
       <JsonLd data={liveJsonLd} />
       <PageHeader
-        eyebrow={`Live Multi-Agency Edition · Data as of ${liveDate}`}
+        eyebrow={`Multi-Agency Edition · Data as of ${liveDate}`}
         title="The Crude Oracle Daily Briefing"
         intro="Automated 11-part institutional morning note synthesized directly from official US EIA, CFTC, ICE Futures Europe, GIE AGSI+, JODI-Oil and UK NSTA public feeds—every figure dated, sourced and reproducible."
       />
@@ -198,11 +202,11 @@ export default async function DailyBriefingPage() {
         <BottomLineCard feed={feed} />
         <BrentWtiChart points={feed.brentWtiHistory} />
 
-        {/* Live 11-Part Multi-Agency Briefing */}
+        {/* 11-Part Multi-Agency Briefing */}
         <article className="card p-6 sm:p-8">
           <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink-700 pb-5">
             <div>
-              <p className="eyebrow">Live Automated Desk Note — {liveDate}</p>
+              <p className="eyebrow">Automated Desk Note — {liveDate}</p>
               <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">
                 Global Crude Benchmarks, Dual CFTC/ICE Positioning, 4-Hub Stocks & UKCS Field Output
               </h2>
@@ -233,7 +237,7 @@ export default async function DailyBriefingPage() {
 
         <PresentedBy location="daily_briefing_sponsor" enquireHref="/advertise#morning-brief-presenting" />
         <GooglePreferredSource location="daily_briefing" />
-        <NewsletterSignup />
+        <NewsletterSignup configured={newsletterFormReady()} location="daily_briefing" />
 
         {/* Collapsible July 2026 Historical Editorial Archive */}
         <details className="card group">

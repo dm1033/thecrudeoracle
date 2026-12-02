@@ -1,8 +1,12 @@
 import type { MetadataRoute } from "next";
 import { ROUTE_LASTMOD } from "@/lib/content-dates";
 import { listDailyNoteDates } from "@/lib/daily-feed";
+import { isNoteDate } from "@/lib/daily-note";
 import { researchNotes } from "@/lib/data";
 import { SITE } from "@/lib/site";
+
+/** Same window as the daily note. Dated note URLs refresh with that read. */
+export const revalidate = 7200;
 
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"] }[] = [
   { path: "/", priority: 1.0, changeFrequency: "daily" },
@@ -17,20 +21,20 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/company-intelligence", priority: 0.8, changeFrequency: "weekly" },
   { path: "/tools", priority: 0.8, changeFrequency: "weekly" },
   { path: "/tools/balance-engine", priority: 0.8, changeFrequency: "daily" },
-  { path: "/tools/flow-map", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/tools/flow-map", priority: 0.5, changeFrequency: "monthly" },
   { path: "/tools/curve-monitor", priority: 0.8, changeFrequency: "daily" },
-  { path: "/tools/news-to-barrels", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/tools/news-to-barrels", priority: 0.5, changeFrequency: "monthly" },
   { path: "/tools/positioning", priority: 0.8, changeFrequency: "weekly" },
   { path: "/tools/global-inventories", priority: 0.8, changeFrequency: "monthly" },
   { path: "/tools/ukcs-fiscal", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/tools/hypothesis-builder", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/tools/hypothesis-builder", priority: 0.5, changeFrequency: "monthly" },
   { path: "/tools/public-data-monitor", priority: 0.8, changeFrequency: "daily" },
   { path: "/tools/what-changed", priority: 0.8, changeFrequency: "daily" },
   { path: "/tools/supply-news", priority: 0.7, changeFrequency: "daily" },
   { path: "/tools/event-study", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/portfolio", priority: 0.9, changeFrequency: "daily" },
-  { path: "/portfolio/dashboard", priority: 0.8, changeFrequency: "daily" },
-  { path: "/paper-book", priority: 0.9, changeFrequency: "daily" },
+  { path: "/portfolio", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/portfolio/dashboard", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/paper-book", priority: 0.6, changeFrequency: "monthly" },
   { path: "/crude-oil-prices", priority: 0.9, changeFrequency: "daily" },
   { path: "/gas-lng", priority: 0.8, changeFrequency: "daily" },
   { path: "/opec-supply-risk", priority: 0.8, changeFrequency: "daily" },
@@ -38,7 +42,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/north-sea", priority: 0.8, changeFrequency: "monthly" },
   { path: "/oil-truth", priority: 0.7, changeFrequency: "monthly" },
   { path: "/research-library", priority: 0.8, changeFrequency: "weekly" },
-  { path: "/subscribe", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/subscribe", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" },
   { path: "/advertise", priority: 0.5, changeFrequency: "monthly" },
   { path: "/media-kit", priority: 0.5, changeFrequency: "monthly" },
@@ -52,7 +56,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/editorial-policy", priority: 0.3, changeFrequency: "yearly" },
 ];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export function sitemapEntries(noteDates: readonly string[]): MetadataRoute.Sitemap {
   const today = new Date().toISOString().slice(0, 10);
   const entries: MetadataRoute.Sitemap = ROUTES.map((route) => {
     const stamp = route.path === "/daily" || route.path === "/eia-weekly" ? `${today}T00:00:00Z` : ROUTE_LASTMOD[route.path];
@@ -63,22 +67,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: route.priority,
     };
   });
-  const dates = await listDailyNoteDates().catch(() => [] as string[]);
-  for (const date of dates) {
+  const seen = new Set(entries.map((entry) => entry.url));
+  for (const date of noteDates) {
+    if (!isNoteDate(date)) continue;
+    const url = `${SITE.url}/daily/${date}`;
+    if (seen.has(url)) continue;
+    seen.add(url);
     entries.push({
-      url: `${SITE.url}/daily/${date}`,
+      url,
       lastModified: new Date(`${date}T00:00:00Z`),
       changeFrequency: "weekly",
       priority: 0.5,
     });
   }
   for (const note of researchNotes.filter((n) => n.status === "published")) {
+    const url = `${SITE.url}/research-library/${note.id}`;
+    if (seen.has(url)) continue;
+    seen.add(url);
     entries.push({
-      url: `${SITE.url}/research-library/${note.id}`,
+      url,
       lastModified: new Date(`${note.date}T00:00:00Z`),
       changeFrequency: "monthly",
       priority: 0.7,
     });
   }
   return entries;
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const dates = await listDailyNoteDates().catch(() => [] as string[]);
+  return sitemapEntries(dates);
 }

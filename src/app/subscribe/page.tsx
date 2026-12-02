@@ -8,10 +8,11 @@ import DisclaimerBlock from "@/components/DisclaimerBlock";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import FAQ from "@/components/FAQ";
+import { newsletterFormReady } from "@/lib/newsletter";
 
 export const metadata: Metadata = pageMeta(
   "Free Access — The Crude Oracle is now 100% free",
-  "The Crude Oracle is 100% open-access: live EIA, CFTC/ICE, JODI and NSTA dashboards, 9 quantitative tools, 25 verified watchlist companies, 12 company dossiers, and the Monthly Oil Chartbook.",
+  "The Crude Oracle is 100% open-access: live EIA, CFTC/ICE, JODI and NSTA dashboards, 9 quantitative tools, 25 watchlist companies, 12 dossiers & Oil Chartbook.",
   "/subscribe"
 );
 
@@ -25,7 +26,7 @@ const INCLUDED = [
   ...(PAPER_FUND_PUBLISHED
     ? [["$100,000,000 paper fund", "/portfolio", "The live paper fund: every open line, the closed trade, and the profit on each. Virtual capital."] as const]
     : []),
-  ["Research library", "/research-library", "8 full-text open-access technical papers by David John Miller CEng, including 2026 OPEC Spare Capacity Forensics."],
+  ["Research library", "/research-library", "9 full-text open-access technical papers by David John Miller CEng, including Dual-Exchange COT & 2026 OPEC Spare Capacity Forensics."],
   ["North Sea & UK security", "/north-sea", "Live NSTA PPRS field, operator and basin production data paired with UK import-dependency analysis."],
 ] as const;
 
@@ -93,7 +94,7 @@ export default function FreeAccessPage() {
           </div>
         </section>
 
-        <NewsletterSignup />
+        <NewsletterSignup configured={newsletterFormReady()} location="subscribe" />
         <GooglePreferredSource location="subscribe" />
 
         <section aria-labelledby="faq-h">

@@ -5,6 +5,8 @@ import DisclaimerBlock from "@/components/DisclaimerBlock";
 import DataMeta from "@/components/DataMeta";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
 import PresentedBy from "@/components/PresentedBy";
+import SubscribeCTA from "@/components/SubscribeCTA";
+import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
 import { EiaCrudeStocksSnapshot } from "@/components/MarketSnapshot";
 import {
@@ -24,11 +26,30 @@ import { SITE } from "@/lib/site";
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "EIA weekly petroleum stocks",
-  "US commercial crude, Strategic Petroleum Reserve (SPR), Cushing, gasoline and distillate stocks, refinery runs, crude imports/exports and weekly adjustment factor forensics from the EIA Weekly Petroleum Status Report.",
+  "EIA WPSR & WCRNTUS2 Stock Forensics",
+  "EIA Weekly Petroleum Status Report: US commercial + SPR crude stocks, Cushing, refinery runs, WCRNTUS2 adjustment forensics, and ex-COVID 5-year bands.",
   "/eia-weekly",
   { dynamicImage: true }
 );
+
+const WPSR_FAQ = [
+  {
+    q: "What is the EIA crude oil adjustment factor (series WCRNTUS2)?",
+    a: "WCRNTUS2 ('Unaccounted-for Crude Oil') is the balancing residual reconciling EIA weekly survey estimates of domestic field production, net imports, refinery inputs and stock changes. Persistent positive readings signal understated US condensate/crude output or export-customs timing lags.",
+  },
+  {
+    q: "Why track combined US Commercial Crude (WCESTUS1) plus SPR (WCSSTUS1)?",
+    a: "Strategic Petroleum Reserve releases add physical barrels to the commercial market while SPR buybacks remove them. Reconciling WCESTUS1 + WCSSTUS1 measures true net U.S. sovereign-plus-private crude stock builds and draws.",
+  },
+  {
+    q: "Why exclude 2020–2021 from the 5-year seasonal inventory band?",
+    a: "Pandemic demand lockdowns in 2020–2021 created extreme outlier storage gluts that artificially inflate trailing 5-year seasonal averages and highs. Our interactive Excl. 2020–21 COVID toggle isolates normalised pre/post-pandemic storage ranges.",
+  },
+  {
+    q: "When is the EIA Weekly Petroleum Status Report published?",
+    a: "EIA releases the WPSR every Wednesday at 10:30 a.m. US Eastern (15:30 London) covering the week ending the prior Friday, shifting to Thursday at 11:00 a.m. US Eastern following US federal holidays.",
+  },
+];
 
 function signed(value: number, digits = 3): string {
   const text = value.toFixed(digits);
@@ -261,12 +282,21 @@ export default async function EiaWeeklyPage() {
         intro="US commercial crude, Strategic Petroleum Reserve (SPR), Cushing, gasoline and distillate stocks, plus refinery runs, crude trade flows and adjustment-factor forensics from the EIA Weekly Petroleum Status Report."
       />
       <div className="container-site space-y-8 py-10">
+        <p
+          data-speakable="summary"
+          className="rounded border border-border-hairline bg-surface-1 px-4 py-3 text-xs leading-relaxed text-steel-300"
+        >
+          The Crude Oracle&apos;s EIA WPSR monitor reconciles U.S. commercial crude stocks (WCESTUS1) with Strategic Petroleum Reserve balances (WCSSTUS1), isolates the unaccounted crude adjustment factor (WCRNTUS2), and benchmarks inventories against ex-2020–2021 five-year seasonal bands to remove pandemic-era storage distortions for analysts.
+        </p>
+
+        {feed?.report.sprReconciliation ? <SprReconciliationCard rec={feed.report.sprReconciliation} /> : null}
+
         <section className="border border-border-hairline" aria-label="Five-year seasonal band">
           <SeasonalChart suite={seasonal} />
         </section>
+
         {feed ? (
           <>
-            {feed.report.sprReconciliation ? <SprReconciliationCard rec={feed.report.sprReconciliation} /> : null}
             <section className="rounded-lg border border-ink-700 bg-ink-900 p-4 text-sm leading-relaxed text-steel-300" aria-label="Latest EIA print">
               <p className="text-lg font-semibold text-white">Latest EIA print: {formatLongDate(feed.report.weekEnding)}</p>
               <p className="mt-2">
@@ -357,6 +387,12 @@ export default async function EiaWeeklyPage() {
           </Link>
         </div>
 
+        <SubscribeCTA
+          location="eia_weekly"
+          heading="Get Wednesday WPSR + SPR Reconciliation & WCRNTUS2 Forensics"
+          body="Receive weekly US commercial + SPR stock deltas, adjustment-factor diagnostics, and daily Brent/WTI prints free on trading days."
+        />
+        <FAQ items={WPSR_FAQ} />
         <PresentedBy location="eia_weekly_sponsor" enquireHref="/advertise#eia-wednesday-takeover" />
         <GooglePreferredSource location="eia_weekly" />
         <p className="text-sm font-medium text-steel-200">Not financial advice.</p>

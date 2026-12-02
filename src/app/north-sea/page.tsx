@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
-import { watchlistCompanies } from "@/lib/data";
+import { SITE } from "@/lib/site";
+import { companyIntel, watchlistCompanies } from "@/lib/data";
 import { isSampleInstrument } from "@/lib/sample-marks";
 import { getNstaUkcsFeed, OPERATOR_LISTING_MAP } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
+import JsonLd from "@/components/JsonLd";
+import ChartExportBar from "@/components/charts/ChartExportBar";
 import NstaProductionChart from "@/components/charts/NstaProductionChart";
 import PresentedBy from "@/components/PresentedBy";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import FAQ from "@/components/FAQ";
 
+export const revalidate = 7200;
+
 export const metadata: Metadata = pageMeta(
-  "North Sea / UKCS — Basin Intelligence",
-  "North Sea and UK Continental Shelf intelligence: official NSTA PPRS field & operator production data, 78% EPL fiscal calculator, decommissioning, and listed UKCS companies.",
+  "North Sea & UKCS Oil Production & EPL",
+  "UK Continental Shelf basin intelligence: official NSTA PPRS field & operator production data, 78% EPL fiscal calculator, decommissioning and listed operators.",
   "/north-sea"
 );
 
@@ -59,6 +64,8 @@ const FAQ_ITEMS = [
   },
 ];
 
+const DOSSIER_TICKERS = new Set(companyIntel.map((c) => c.ticker));
+
 export default function NorthSeaPage() {
   const nsta = getNstaUkcsFeed();
   const ukcsNames = watchlistCompanies.filter(
@@ -67,14 +74,55 @@ export default function NorthSeaPage() {
       !isSampleInstrument([c.ticker, c.company, c.market_cap, c.investment_theme])
   );
 
+  const topFieldRows = nsta.top_fields.slice(0, 15).map((f) => ({
+    field_name: f.field_name,
+    basin: f.basin,
+    operator_group: f.operator_group,
+    oil_kbd: f.oil_kbd.toFixed(2),
+    condensate_kbd: f.condensate_kbd.toFixed(2),
+    gas_mmscfd: f.gas_mmscfd.toFixed(1),
+    total_kboed: f.total_kboed.toFixed(2),
+  }));
+
+  const datasetLd = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: `UK Continental Shelf (UKCS) Field & Basin Production (${nsta.as_of})`,
+    description:
+      "Monthly UK Continental Shelf oil, condensate and natural gas production by field, basin and operator group from the North Sea Transition Authority (NSTA) PPRS under UK Open Government Licence v3.0.",
+    url: `${SITE.url}/north-sea`,
+    dateModified: nsta.fetched_utc,
+    temporalCoverage: nsta.as_of,
+    isAccessibleForFree: true,
+    license: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    creator: {
+      "@type": "Organization",
+      name: "North Sea Transition Authority (NSTA)",
+      url: "https://www.nstauthority.co.uk/",
+    },
+    publisher: { "@id": `${SITE.url}/#organization` },
+  };
+
   return (
     <>
+      <JsonLd data={datasetLd} />
       <PageHeader
         eyebrow="Basin Coverage · Official NSTA PPRS Data"
         title="North Sea / UKCS Basin Intelligence"
         intro="Quantitative coverage of the UK Continental Shelf: live NSTA field, basin and operator production returns, interactive 78% EPL fiscal modelling, decommissioning economics, and listed UKCS operators."
       />
       <div className="container-site space-y-10 py-10">
+        <div
+          data-speakable="summary"
+          className="rounded-lg border border-border-hairline bg-surface-1 px-4 py-3 text-xs leading-relaxed text-steel-300"
+        >
+          <strong className="text-white">Executive Summary:</strong> Official NSTA PPRS returns for{" "}
+          <strong className="text-white">{nsta.summary.period}</strong> record UK Continental Shelf output of{" "}
+          <strong className="font-mono text-white">{nsta.summary.total_kboed.toFixed(1)} kboe/d</strong> across{" "}
+          {nsta.summary.active_fields} fields ({nsta.summary.liquids_kbd.toFixed(1)} kb/d liquids and{" "}
+          {nsta.summary.gas_mmscfd.toLocaleString("en-GB", { maximumFractionDigits: 0 })} MMscf/d gas), subject to the 78% Ring-Fence + EPL marginal tax rate.
+        </div>
+
         {/* Live NSTA Headline Strip */}
         <section aria-label="NSTA UKCS Headline Metrics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="card">
@@ -175,14 +223,14 @@ export default function NorthSeaPage() {
           <section className="card lg:col-span-7">
             <h2 className="h3">Top UKCS Gross Operators & Listed Equity Mapping ({nsta.as_of})</h2>
             <p className="mt-1 text-xs text-steel-400">
-              Gross operated field volumes reported to NSTA, cross-referenced to public equity tickers where applicable.
+              Gross operated field volumes reported to NSTA, deep-linked to Company Intelligence dossiers and our 78% EPL model.
             </p>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-border-hairline font-mono text-[10px] uppercase text-steel-500">
                     <th className="py-2 pr-2">NSTA Operator Group</th>
-                    <th className="py-2 px-2">Listed Link</th>
+                    <th className="py-2 px-2">Dossier / Fiscal</th>
                     <th className="py-2 px-2 text-right">Fields</th>
                     <th className="py-2 px-2 text-right">Liquids (kb/d)</th>
                     <th className="py-2 pl-2 text-right">Total (kboe/d)</th>
@@ -191,14 +239,24 @@ export default function NorthSeaPage() {
                 <tbody className="divide-y divide-border-hairline font-mono">
                   {nsta.top_operators.slice(0, 12).map((op) => {
                     const link = OPERATOR_LISTING_MAP[op.operator_group];
+                    const primaryTicker = link ? link.ticker.split(" / ")[0] : null;
+                    const dossierHref =
+                      primaryTicker && DOSSIER_TICKERS.has(primaryTicker)
+                        ? `/company-intelligence#${primaryTicker.replace(/[^a-zA-Z0-9]/g, "")}`
+                        : "/watchlist";
                     return (
                       <tr key={op.operator_group}>
                         <td className="py-2 pr-2 font-sans font-medium text-white">{op.operator_group}</td>
                         <td className="py-2 px-2 text-[11px]">
                           {link ? (
-                            <Link href="/watchlist" className="text-gold-400 underline" title={link.equity_note}>
-                              {link.ticker}
-                            </Link>
+                            <span className="inline-flex flex-wrap items-center gap-2">
+                              <Link href={dossierHref} className="text-gold-400 underline hover:text-gold-300" title={link.equity_note}>
+                                {link.ticker}
+                              </Link>
+                              <Link href="/tools/ukcs-fiscal" className="text-[10px] text-brass hover:underline">
+                                EPL →
+                              </Link>
+                            </span>
                           ) : (
                             <span className="font-sans text-steel-500">Private / NOC</span>
                           )}
@@ -255,6 +313,24 @@ export default function NorthSeaPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="mt-4 border-t border-ink-700 pt-3">
+            <ChartExportBar
+              title={`Top 15 Producing UKCS Fields (${nsta.as_of})`}
+              sourceLine="North Sea Transition Authority (NSTA) PPRS Open Data (OGL v3.0)"
+              asOf={nsta.as_of}
+              slug="nsta-ukcs-top-15-fields"
+              columns={[
+                { key: "field_name", label: "Field Name" },
+                { key: "basin", label: "Basin" },
+                { key: "operator_group", label: "Operator Group" },
+                { key: "oil_kbd", label: "Oil (kb/d)" },
+                { key: "condensate_kbd", label: "Condensate (kb/d)" },
+                { key: "gas_mmscfd", label: "Gas (MMscf/d)" },
+                { key: "total_kboed", label: "Total (kboe/d)" },
+              ]}
+              rows={topFieldRows}
+            />
           </div>
         </section>
 
