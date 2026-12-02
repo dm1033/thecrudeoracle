@@ -502,10 +502,23 @@ def build_macro(wti_history):
             warn(f"macro: correlations left out ({exc})")
     if wti_history:
         for key, series in (("wti_vs_broad_dollar", dollar), ("wti_vs_real_yield_10y", real_yield)):
-            correlation, days = change_correlation(wti_history, series)
+            correlation, days = change_correlation(wti_history, series, window=30)
             if correlation is not None:
                 values[f"{key}_correlation"] = correlation
                 values[f"{key}_days"] = days
+            corr60, days60 = change_correlation(wti_history, series, window=60)
+            if corr60 is not None:
+                values[f"{key}_60d_correlation"] = corr60
+                values[f"{key}_60d_days"] = days60
+    try:
+        brent_history = fred_series("DCOILBRENTEU")
+        for key, series in (("brent_vs_broad_dollar", dollar), ("brent_vs_real_yield_10y", real_yield)):
+            corr60, days60 = change_correlation(brent_history, series, window=60)
+            if corr60 is not None:
+                values[f"{key}_60d_correlation"] = corr60
+                values[f"{key}_60d_days"] = days60
+    except NotLoaded as exc:
+        warn(f"macro: brent 60d correlations left out ({exc})")
     return {
         "as_of": max(dollar[0][0], real_yield[0][0]),
         "source_name": "Board of Governors of the Federal Reserve System, via FRED",

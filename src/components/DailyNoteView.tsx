@@ -3,6 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import BeehiivSignup from "@/components/BeehiivSignup";
+import GooglePreferredSource from "@/components/GooglePreferredSource";
 import PresentedBy from "@/components/PresentedBy";
 import { EIA_SERIES } from "@/lib/eia";
 import {
@@ -131,7 +132,8 @@ function SeriesRow({ series }: { series: DailyNoteSeries }) {
 function SponsorAndNewsletter() {
   return (
     <>
-      <PresentedBy sponsor={DAILY_NOTE_SPONSOR} location="daily_sponsor_slot" enquireHref="/advertise#daily-note-primary" />
+      <PresentedBy sponsor={DAILY_NOTE_SPONSOR} location="daily_sponsor_slot" enquireHref="/advertise#morning-brief-presenting" />
+      <GooglePreferredSource location="daily_note" />
       <BeehiivSignup location="daily_note" />
     </>
   );
@@ -237,10 +239,20 @@ export default function DailyNoteView({
     "@context": "https://schema.org",
     "@type": ["NewsArticle", "Article"],
     headline,
-    datePublished: note.date,
+    image: [`${SITE.url}/daily/opengraph-image`],
+    datePublished: `${note.date}T00:00:00Z`,
     dateModified: fetchedAt,
     description: note.summary[0],
     articleBody: note.summary.join(" "),
+    keywords: [
+      "oil price",
+      "crude oil price",
+      "Brent crude oil price",
+      "WTI crude oil price",
+      "Brent-WTI spread",
+      "Henry Hub natural gas price",
+      "EIA daily spot",
+    ],
     inLanguage: "en-GB",
     isAccessibleForFree: true,
     mainEntityOfPage: url,
@@ -251,6 +263,10 @@ export default function DailyNoteView({
       name: SITE.name,
       url: SITE.url,
       logo: { "@type": "ImageObject", url: `${SITE.url}/icon-192.png` },
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["[aria-label='Latest EIA print']", "#summary-h", ".prose-dark p"],
     },
     citation: [SOURCE_URL.RBRTE, SOURCE_URL.RWTC, SOURCE_URL.RNGWHHD],
     isBasedOn: "https://www.eia.gov/opendata/",
@@ -263,6 +279,14 @@ export default function DailyNoteView({
     description:
       "Brent (RBRTE), WTI (RWTC) and Henry Hub (RNGWHHD) daily spot prices from the U.S. Energy Information Administration.",
     url,
+    keywords: [
+      "oil price",
+      "crude oil price",
+      "Brent crude oil price",
+      "WTI crude oil price",
+      "Brent-WTI spread",
+      "Henry Hub natural gas price",
+    ],
     temporalCoverage: note.date,
     isAccessibleForFree: true,
     license: "https://www.eia.gov/about/copyrights_reuse.php",

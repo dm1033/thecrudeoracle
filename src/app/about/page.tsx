@@ -4,6 +4,7 @@ import Image from "next/image";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import GooglePreferredSource from "@/components/GooglePreferredSource";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import { SITE } from "@/lib/site";
 
@@ -222,6 +223,7 @@ export default function AboutPage() {
             TTF are not priced here.
           </p>
         </div>
+        <GooglePreferredSource location="about" />
         <SubscribeCTA />
         <DisclaimerBlock />
       </div>

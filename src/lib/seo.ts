@@ -48,14 +48,16 @@ export function pageMeta(
   title: string,
   description: string,
   path: string,
-  options?: { dynamicImage?: boolean }
+  options?: { dynamicImage?: boolean; keywords?: string[] }
 ): Metadata {
   const url = `${SITE.url}${path}`;
   const named = pageTitle(title);
   const dynamicImage = options?.dynamicImage === true;
+  const keywords = options?.keywords;
   return {
     title: named.title,
     description,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: url,
       types: { [FEED_TYPE]: FEED_URL },
@@ -67,7 +69,7 @@ export function pageMeta(
       siteName: SITE.name,
       type: "website",
       locale: "en_GB",
-      ...(dynamicImage ? {} : { images: [OG_IMAGE] }),
+      ...(dynamicImage ? {} : { images: [{ ...OG_IMAGE, alt: named.social }] }),
     },
     twitter: {
       card: "summary_large_image",

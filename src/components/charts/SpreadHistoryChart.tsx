@@ -1,7 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import EChart from "./EChart";
 import ChartDataTable from "./ChartDataTable";
+import ChartExportBar from "./ChartExportBar";
 import type { SpreadHistoryRow } from "@/lib/curve";
 import { THEME } from "@/lib/theme-tokens";
 
@@ -13,16 +15,20 @@ const LINES = [
 ] as const;
 
 export default function SpreadHistoryChart({ rows }: { rows: SpreadHistoryRow[] }) {
+  const chartRef = useRef<HTMLDivElement>(null);
   const shown = LINES.filter((line) => rows.some((row) => typeof row[line.key] === "number"));
   if (rows.length < 2 || !shown.length) return null;
   const title = `Spreads over the last ${rows.length} trading days`;
+  const asOf = rows[rows.length - 1]?.date ?? "";
+  const columns = [{ key: "date", label: "Date" }, ...shown.map((line) => ({ key: line.key, label: `${line.name} (USD/bbl)` }))];
+  const tableRows = rows.map((row) => ({ ...row }) as Record<string, string | number>);
   return (
     <figure className="card">
       <figcaption className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <span className="text-sm font-semibold text-white">{title}</span>
         <span className="text-[10px] uppercase tracking-wide text-steel-500">USD/bbl · from EIA daily spot prices</span>
       </figcaption>
-      <div aria-hidden className="h-72 w-full">
+      <div ref={chartRef} aria-hidden className="h-72 w-full">
         <EChart
           option={{
             backgroundColor: "transparent",
@@ -44,8 +50,17 @@ export default function SpreadHistoryChart({ rows }: { rows: SpreadHistoryRow[] 
       </div>
       <ChartDataTable
         caption={`${title}: data table`}
-        columns={[{ key: "date", label: "Date" }, ...shown.map((line) => ({ key: line.key, label: `${line.name} (USD/bbl)` }))]}
-        rows={rows.map((row) => ({ ...row }) as Record<string, string | number>)}
+        columns={columns}
+        rows={tableRows}
+      />
+      <ChartExportBar
+        title={title}
+        sourceLine="U.S. Energy Information Administration (EIA daily spot)"
+        asOf={asOf}
+        slug="eia-crude-product-spreads-cracks"
+        columns={columns}
+        rows={tableRows}
+        chartContainerRef={chartRef}
       />
     </figure>
   );

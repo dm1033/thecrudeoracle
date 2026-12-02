@@ -4,6 +4,7 @@ import sitemap, { sitemapEntries } from "@/app/sitemap";
 import { beehiivReady, isValidEmail, newsletterConfig, newsletterFormReady, subscribeEmail } from "@/lib/newsletter";
 import { getPublishedPrices, resetPublishedPricesCache } from "@/lib/published-prices";
 import { FEED_URL, googleSiteVerification, pageMeta, pageTitle } from "@/lib/seo";
+import { ROUTE_LASTMOD } from "@/lib/content-dates";
 import { SITE } from "@/lib/site";
 
 describe("page titles", () => {
@@ -51,7 +52,8 @@ describe("sitemap lastmod", () => {
     const daily = entries.find((entry) => entry.url === `${SITE.url}/daily`);
     const weekly = entries.find((entry) => entry.url === `${SITE.url}/eia-weekly`);
     const today = new Date().toISOString().slice(0, 10);
-    expect(home?.lastModified).toEqual(new Date("2026-07-15T07:00:00Z"));
+    expect(home?.lastModified).toEqual(new Date(ROUTE_LASTMOD["/"]));
+    expect((home?.lastModified as Date).getTime()).toBeGreaterThan(Date.parse("2026-11-01T00:00:00Z"));
     expect(fund?.lastModified).toEqual(new Date("2026-07-04T07:00:00Z"));
     expect(book?.lastModified).toEqual(new Date("2026-10-08T06:18:54.557178+00:00"));
     expect(about?.lastModified).toEqual(new Date("2026-10-29T00:00:00Z"));

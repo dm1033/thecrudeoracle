@@ -1,8 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import EChart from "./EChart";
 import ChartDataTable, { type ChartTableColumn } from "./ChartDataTable";
+import ChartExportBar from "./ChartExportBar";
 import { THEME } from "@/lib/theme-tokens";
 
 export type BrentWtiPoint = { date: string; brent: number; wti: number };
@@ -30,19 +32,29 @@ function ChartFrame({
   columns: ChartTableColumn[];
   option: EChartsCoreOption;
 }) {
+  const chartRef = useRef<HTMLDivElement>(null);
   return (
     <figure className="card">
       <figcaption className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <span className="text-sm font-semibold text-white">{title}</span>
         <span className="text-[10px] uppercase tracking-wide text-steel-500">{note}</span>
       </figcaption>
-      <div aria-hidden className="h-64 w-full">
+      <div ref={chartRef} aria-hidden className="h-64 w-full">
         <EChart option={option} />
       </div>
       <ChartDataTable caption={`${title} — data table`} columns={columns} rows={data} />
       <p className="mt-2 text-[11px] text-steel-300">
         Last updated <time dateTime={updated}>{updated}</time> · Source: EIA
       </p>
+      <ChartExportBar
+        title={title}
+        sourceLine="U.S. Energy Information Administration (EIA Open Data API)"
+        asOf={updated}
+        slug={title}
+        columns={columns}
+        rows={data}
+        chartContainerRef={chartRef}
+      />
     </figure>
   );
 }

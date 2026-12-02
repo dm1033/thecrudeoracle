@@ -1,21 +1,56 @@
 {
   "meta": {
-    "description": "The Crude Oracle research library index. SAMPLE entries — replace with real research notes. See docs/DAILY_UPDATE_GUIDE.md.",
-    "last_published": "2026-07-03T07:00:00Z",
+    "description": "The Crude Oracle Institutional Research Library. Authored by Founder & Chief Analyst David John Miller CEng using verifiable public energy datasets.",
+    "last_published": "2026-12-01T08:00:00Z",
     "status": "published"
   },
   "notes": [
     {
+      "id": "brent-wti-cot-crowding-divergence-2026",
+      "title": "Dual-Exchange COT Forensics: Why NYMEX WTI Hit Stretched-Short (-1.37σ) While ICE Brent Stayed Neutral",
+      "author": "David John Miller CEng",
+      "category": "Positioning Forensics",
+      "access": "free",
+      "summary": "Decomposing the +0.70σ transatlantic Managed-Money crowding divergence between NYMEX WTI (+15,814 net lots, -1.37σ stretched-short) and ICE Brent (+171,603 net lots, -0.67σ neutral) across Cushing tank bottoms, USGC export parity, and CTA trend signals.",
+      "date": "2026-12-01",
+      "reading_time": "13 min",
+      "sources": [
+        "CFTC Disaggregated COT Futures Only (Code 067651)",
+        "ICE Futures Europe Commitments of Traders (ICE Brent, ICE Gasoil)",
+        "EIA Weekly Petroleum Status Report (Cushing W_EPC0_SAX_YCUOK_MBBL)"
+      ],
+      "status": "published",
+      "data_type": "manual"
+    },
+    {
+      "id": "opec-spare-capacity-forensics-2026",
+      "title": "2026 OPEC Spare Capacity Forensics: UAE Exit, Hormuz Shut-Ins & EIA STEO Accounting",
+      "author": "David John Miller CEng",
+      "category": "Supply Forensics",
+      "access": "free",
+      "summary": "Why EIA STEO series COPC_OPEC fell below 1.0 mb/d in mid-2026: decomposing the UAE's exit from OPEC, Strait of Hormuz transit constraints, unplanned outages (PADI_OPEC), and IEA vs. EIA spare-capacity definitional divergence.",
+      "date": "2026-11-25",
+      "reading_time": "14 min",
+      "sources": [
+        "EIA Short-Term Energy Outlook (COPC_OPEC, PADI_OPEC)",
+        "OPEC Secretariat Communiqués",
+        "IEA Oil Market Report Methodology"
+      ],
+      "status": "published",
+      "data_type": "manual"
+    },
+    {
       "id": "energy-reserves-years-remaining",
       "title": "Energy Reserves and Years Remaining",
+      "author": "David John Miller CEng",
       "category": "Education",
       "access": "free",
-      "summary": "How much oil, gas and coal is actually left — reserve concentration by country, R/P ratios, the production-to-reserves paradox and carbon-constraint risk. Downloadable PDF report with summary infographic.",
+      "summary": "How much oil, gas and coal is actually left — reserve concentration by country, R/P ratios, the production-to-reserves paradox and carbon-constraint risk. Includes downloadable PDF report and summary infographic.",
       "date": "2026-07-04",
-      "reading_time": "PDF report",
+      "reading_time": "11 min + PDF",
       "sources": [
-        "Energy Institute Statistical Review",
-        "EIA public data"
+        "Energy Institute Statistical Review of World Energy",
+        "EIA International Energy Statistics"
       ],
       "status": "published",
       "data_type": "manual"
@@ -23,89 +58,99 @@
     {
       "id": "spare-capacity-2026",
       "title": "Spare Capacity: The Market's Thinning Safety Margin",
+      "author": "David John Miller CEng",
       "category": "Supply",
-      "access": "premium",
-      "summary": "Why effective global spare capacity is more concentrated — and more fragile — than headline numbers suggest, and what that means for tail-risk pricing in crude.",
+      "access": "free",
+      "summary": "Why effective 90-day sustainable spare capacity is far more geographically concentrated — and logistically constrained — than nameplate estimates suggest, and how tail-risk premia form in prompt crude spreads.",
       "date": "2026-06-28",
       "reading_time": "12 min",
       "sources": [
-        "IEA Oil Market Report (public pages)",
-        "OPEC Monthly Oil Market Report (public pages)"
+        "EIA Short-Term Energy Outlook",
+        "IEA Oil Market Report (public methodology)",
+        "OPEC Monthly Oil Market Report"
       ],
       "status": "published",
       "data_type": "manual"
     },
     {
       "id": "ukcs-fiscal-risk",
-      "title": "UKCS Fiscal Risk: Pricing Policy Uncertainty in North Sea Equities",
+      "title": "UKCS Fiscal Risk: Modelling the 78% EPL & Decommissioning Asymmetry",
+      "author": "David John Miller CEng",
       "category": "UK / North Sea",
-      "access": "premium",
-      "summary": "A framework for valuing UK North Sea producers under alternative windfall-tax and licensing scenarios.",
+      "access": "free",
+      "summary": "A quantitative engineering and tax framework for stress-testing UK Continental Shelf producers across 30% RFCT, 10% SC, 38% EPL, capital allowance shields, and non-deductible abandonment liabilities.",
       "date": "2026-06-21",
       "reading_time": "15 min",
       "sources": [
-        "North Sea Transition Authority",
-        "UK DESNZ publications",
-        "Company RNS announcements"
+        "North Sea Transition Authority (NSTA PPRS)",
+        "HM Treasury / HMRC Ring-Fence & EPL Guidance",
+        "LSE RNS Operator Filings"
       ],
       "status": "published",
       "data_type": "manual"
     },
     {
       "id": "lng-wave",
-      "title": "The Second LNG Wave: Supply Surge vs Asian Demand Elasticity",
+      "title": "The Second LNG Wave: 2026–2029 Liquefaction Surge vs. Asian Demand Elasticity",
+      "author": "David John Miller CEng",
       "category": "Gas / LNG",
-      "access": "premium",
-      "summary": "Mapping the 2026–2029 liquefaction build-out against price-sensitive Asian demand, and the implications for TTF, JKM and LNG equities.",
+      "access": "free",
+      "summary": "Mapping North American (Corpus Christi Stage 3, Plaquemines, Golden Pass, LNG Canada) and Qatari North Field liquefaction additions against coal-to-gas switching thresholds in South and East Asia.",
       "date": "2026-06-14",
       "reading_time": "14 min",
       "sources": [
-        "IEA Gas Market Report (public pages)",
-        "Company investor presentations"
+        "EIA Natural Gas & LNG Export Data",
+        "GIIGNL & GIE AGSI+ Public Storage Records",
+        "Operator SEC 10-K / 20-F Filings"
       ],
       "status": "published",
       "data_type": "manual"
     },
     {
       "id": "tanker-cycle",
-      "title": "Tanker Cycle Notes: Fleet Age, Orderbook and the Rerouting Premium",
+      "title": "Tanker Cycle Notes: VLCC Fleet Age, Shadow Tonnage & the Ton-Mile Multiplier",
+      "author": "David John Miller CEng",
       "category": "Shipping",
-      "access": "premium",
-      "summary": "Why tanker supply fundamentals remain tight even if geopolitical rerouting normalises.",
+      "access": "free",
+      "summary": "Why an ageing 20+ year VLCC cohort, shipyard berth congestion, and Atlantic-to-Asia crude trade elongation keep dirty and clean tanker utilization sensitive to incremental barrel shifts.",
       "date": "2026-06-07",
       "reading_time": "10 min",
       "sources": [
-        "UNCTAD shipping data",
-        "Company fleet status reports"
+        "UNCTAD Review of Maritime Transport",
+        "Listed Tanker Fleet Status Filings (SEC 20-F)"
       ],
       "status": "published",
       "data_type": "manual"
     },
     {
       "id": "oil-101-demand",
-      "title": "Oil 101: Where Demand Really Comes From",
+      "title": "Oil 101: Petrochemical Feedstocks, Aviation & Where Global Demand Actually Sits",
+      "author": "David John Miller CEng",
       "category": "Education",
       "access": "free",
-      "summary": "A free primer on the structure of global oil demand — transport, petrochemicals, aviation, industry — and why 'peak demand' timing is contested.",
+      "summary": "Decomposing global ~103+ mb/d liquid fuels consumption across road diesel, motor gasoline, petrochemical naphtha/LPG/ethane, jet kerosene and marine bunkers — and why passenger EVs displace only one slice of the barrel.",
       "date": "2026-05-30",
       "reading_time": "8 min",
       "sources": [
         "Energy Institute Statistical Review",
-        "IEA public data"
+        "JODI-Oil Global Product Demand Database",
+        "EIA STEO"
       ],
       "status": "published",
       "data_type": "manual"
     },
     {
       "id": "inventory-signals",
-      "title": "Reading Inventory Data Like a Professional",
+      "title": "Reading EIA & Global Inventory Data Like a Physical Desk",
+      "author": "David John Miller CEng",
       "category": "Education",
       "access": "free",
-      "summary": "How to interpret weekly EIA inventory reports: headline vs adjustment factors, Cushing, SPR, and product stocks.",
+      "summary": "How institutional crude analysts separate commercial vs. SPR stocks, diagnose the EIA WPSR crude oil adjustment factor (WCRNTUS2), remove 2020–2021 COVID seasonal distortions, and cross-check JODI global hubs.",
       "date": "2026-05-22",
       "reading_time": "9 min",
       "sources": [
-        "EIA Weekly Petroleum Status Report"
+        "EIA Weekly Petroleum Status Report",
+        "JODI-Oil World Database"
       ],
       "status": "published",
       "data_type": "manual"

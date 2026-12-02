@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { watchlistCompanies } from "@/lib/data";
 import MarketCard from "@/components/MarketCard";
 import { DataCardGrid } from "@/components/DataCardView";
@@ -8,6 +9,8 @@ import { getDashboardCards } from "@/lib/dashboard-cards";
 import BottomLineCard from "@/components/BottomLineCard";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import GooglePreferredSource from "@/components/GooglePreferredSource";
+import JsonLd from "@/components/JsonLd";
 import PriceFreshness from "@/components/PriceFreshness";
 import { getPublishedPrices } from "@/lib/published-prices";
 import { isSampleInstrument } from "@/lib/sample-marks";
@@ -22,7 +25,17 @@ export const revalidate = 7200;
 export const metadata: Metadata = pageMeta(
   "Daily oil market dashboard",
   "Free daily crude oil market snapshot: Brent, WTI and Henry Hub from the EIA daily spot, with sources, trade dates and update times.",
-  "/dashboard"
+  "/dashboard",
+  {
+    keywords: [
+      "oil price dashboard",
+      "crude oil price",
+      "Brent WTI oil price",
+      "daily oil market dashboard",
+      "EIA oil stocks",
+      "Henry Hub gas price",
+    ],
+  }
 );
 
 const INTEL_GROUPS = [
@@ -54,6 +67,28 @@ export default async function DashboardPage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Dataset",
+          name: "Daily Oil Market Dashboard — Brent, WTI, Henry Hub & EIA Supply/Demand",
+          description:
+            "Free daily crude oil market dashboard showing delayed public EIA Brent (RBRTE), WTI (RWTC) and Henry Hub (RNGWHHD) spot prices, US petroleum stocks, OPEC production and spare capacity, and CFTC WTI positioning.",
+          url: `${SITE.url}/dashboard`,
+          keywords: [
+            "oil price",
+            "crude oil price",
+            "Brent crude oil price",
+            "WTI crude oil price",
+            "oil market dashboard",
+            "EIA crude stocks",
+          ],
+          isAccessibleForFree: true,
+          license: `${SITE.url}/data-sources`,
+          creator: { "@id": `${SITE.url}/#organization` },
+          dateModified: feed.eiaUpdated ?? feed.manualUpdated,
+        }}
+      />
       <PageHeader
         eyebrow="Full Dashboard · Free For Everyone"
         title="Daily Oil Dashboard"
@@ -187,6 +222,8 @@ export default async function DashboardPage() {
             Open the Balance Engine →
           </Link>
         </section>
+
+        <GooglePreferredSource location="dashboard" />
 
         <DisclaimerBlock />
       </div>

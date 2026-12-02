@@ -288,6 +288,102 @@ export const EIA_SERIES = {
       "excluding SPR of Crude Oil (Thousand Barrels)'. The guessed id WCESTOK1 has no navigator page. " +
       "Same petroleum/stoc/wstk route and thousand-barrel conversion as commercial crude.",
   },
+  US_SPR_CRUDE_STOCKS: {
+    key: "US_SPR_CRUDE_STOCKS",
+    route: "petroleum/stoc/wstk",
+    seriesId: "WCSSTUS1",
+    frequency: "weekly",
+    description: "Weekly U.S. Ending Stocks of Crude Oil in SPR (thousand barrels)",
+    expectedUnits: "MBBL",
+    outputUnit: "mb",
+    unitConversion: toMillionBarrels,
+    sourcePageUrl: "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCSSTUS1&f=W",
+    confidence: "high",
+    verificationNote:
+      "Route petroleum/stoc/wstk, series WCSSTUS1 ('Weekly U.S. Ending Stocks of Crude Oil in SPR, Thousand Barrels').",
+  },
+  US_CRUDE_PRODUCTION: {
+    key: "US_CRUDE_PRODUCTION",
+    route: "petroleum/sum/sndw",
+    seriesId: "WCRFPUS2",
+    frequency: "weekly",
+    description: "Weekly U.S. Field Production of Crude Oil (thousand barrels per day)",
+    expectedUnits: "MBBL/D",
+    outputUnit: "mb/d",
+    unitConversion: toMillionBarrels,
+    sourcePageUrl: "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCRFPUS2&f=W",
+    confidence: "high",
+    verificationNote:
+      "Route petroleum/sum/sndw, series WCRFPUS2 ('Weekly U.S. Field Production of Crude Oil, Thousand Barrels per Day').",
+  },
+  US_REFINERY_CRUDE_INPUTS: {
+    key: "US_REFINERY_CRUDE_INPUTS",
+    route: "petroleum/sum/sndw",
+    seriesId: "WGIRIUS2",
+    frequency: "weekly",
+    description: "Weekly U.S. Gross Inputs into Refineries (thousand barrels per day)",
+    expectedUnits: "MBBL/D",
+    outputUnit: "mb/d",
+    unitConversion: toMillionBarrels,
+    sourcePageUrl: "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WGIRIUS2&f=W",
+    confidence: "high",
+    verificationNote:
+      "Route petroleum/sum/sndw, series WGIRIUS2 ('Weekly U.S. Gross Inputs into Refineries, Thousand Barrels per Day').",
+  },
+  US_REFINERY_UTILIZATION: {
+    key: "US_REFINERY_UTILIZATION",
+    route: "petroleum/pnp/wiup",
+    seriesId: "WPULEUS3",
+    frequency: "weekly",
+    description: "Weekly U.S. Percent Utilization of Refinery Operable Capacity (%)",
+    expectedUnits: "PCT",
+    outputUnit: "%",
+    sourcePageUrl: "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WPULEUS3&f=W",
+    confidence: "high",
+    verificationNote:
+      "Route petroleum/pnp/wiup, series WPULEUS3 ('Weekly U.S. Percent Utilization of Refinery Operable Capacity').",
+  },
+  US_CRUDE_IMPORTS: {
+    key: "US_CRUDE_IMPORTS",
+    route: "petroleum/move/wkly",
+    seriesId: "WCRIMUS2",
+    frequency: "weekly",
+    description: "Weekly U.S. Imports of Crude Oil (thousand barrels per day)",
+    expectedUnits: "MBBL/D",
+    outputUnit: "mb/d",
+    unitConversion: toMillionBarrels,
+    sourcePageUrl: "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCRIMUS2&f=W",
+    confidence: "high",
+    verificationNote:
+      "Route petroleum/move/wkly, series WCRIMUS2 ('Weekly U.S. Imports of Crude Oil, Thousand Barrels per Day').",
+  },
+  US_CRUDE_EXPORTS: {
+    key: "US_CRUDE_EXPORTS",
+    route: "petroleum/move/wkly",
+    seriesId: "WCREXUS2",
+    frequency: "weekly",
+    description: "Weekly U.S. Exports of Crude Oil (thousand barrels per day)",
+    expectedUnits: "MBBL/D",
+    outputUnit: "mb/d",
+    unitConversion: toMillionBarrels,
+    sourcePageUrl: "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W",
+    confidence: "high",
+    verificationNote:
+      "Route petroleum/move/wkly, series WCREXUS2 ('Weekly U.S. Exports of Crude Oil, Thousand Barrels per Day').",
+  },
+  US_CRUDE_ADJUSTMENT: {
+    key: "US_CRUDE_ADJUSTMENT",
+    route: "petroleum/sum/sndw",
+    seriesId: "WCRNTUS2",
+    frequency: "weekly",
+    description: "Weekly U.S. Unaccounted-for Crude Oil / Adjustment Factor (thousand barrels per day)",
+    expectedUnits: "MBBL/D",
+    outputUnit: "kb/d",
+    sourcePageUrl: "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCRNTUS2&f=W",
+    confidence: "high",
+    verificationNote:
+      "Route petroleum/sum/sndw, series WCRNTUS2 ('Weekly U.S. Unaccounted-for Crude Oil, Thousand Barrels per Day').",
+  },
 } as const satisfies Record<string, EiaSeriesDef>;
 
 export type EiaSeriesKey = keyof typeof EIA_SERIES;
@@ -319,8 +415,9 @@ function sleep(ms: number): Promise<void> {
 export function recentEiaWindow(frequency: "daily" | "weekly", now = new Date()): { start: string; length: number } {
   const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   if (frequency === "weekly") {
-    start.setUTCDate(start.getUTCDate() - 6 * 366);
-    return { start: start.toISOString().slice(0, 10), length: 400 };
+    // 8 years covers 5 prior non-COVID ISO years when 2020–2021 are excluded.
+    start.setUTCDate(start.getUTCDate() - 8 * 366);
+    return { start: start.toISOString().slice(0, 10), length: 450 };
   }
   start.setUTCDate(start.getUTCDate() - 460);
   return { start: start.toISOString().slice(0, 10), length: 360 };

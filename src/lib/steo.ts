@@ -21,10 +21,15 @@ export const STEO_SERIES = [
   { id: "COPR_OPEC", role: "supply" },
   { id: "COPRPUS", role: "supply" },
   { id: "COPS_OPEC", role: "supply" },
+  { id: "PADI_OPEC", role: "supply" },
+  { id: "PADI_NONOPEC", role: "supply" },
   { id: "PATC_OECD", role: "demand" },
   { id: "PATC_NON_OECD", role: "demand" },
   { id: "PASC_OECD_T3", role: "stocks" },
 ] as const;
+
+export const STEO_SPARE_CAPACITY_METHODOLOGY_NOTE =
+  "EIA defines OPEC surplus crude production capacity (COPS_OPEC) as volume that can be brought online within 30 days and sustained for at least 90 days. Following 2026 Strait of Hormuz transit disruptions and the UAE's formal exit from OPEC/OPEC+ effective 1 May 2026 (~4.2 mb/d capacity removed from OPEC totals), EIA reclassifies export-constrained Gulf barrels under unplanned production disruptions (PADI_OPEC) rather than available spare capacity — explaining why COPS_OPEC prints near 0.00–0.02 mb/d.";
 
 export type SteoRole = (typeof STEO_SERIES)[number]["role"];
 

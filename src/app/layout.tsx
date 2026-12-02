@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -24,6 +25,7 @@ const newsreader = localFont({
     { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-600-italic.woff2", weight: "600", style: "italic" },
   ],
   display: "swap",
+  preload: false,
   variable: "--font-newsreader",
 });
 
@@ -46,6 +48,7 @@ const jetbrains = localFont({
     { path: "../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2", weight: "700", style: "normal" },
   ],
   display: "swap",
+  preload: false,
   variable: "--font-jetbrains",
 });
 
@@ -64,6 +67,27 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
+  keywords: [
+    "oil price",
+    "crude oil price",
+    "oil prices",
+    "Brent crude oil price",
+    "WTI crude oil price",
+    "Brent WTI spread",
+    "EIA oil price",
+    "daily crude oil price",
+    "US crude oil stocks",
+    "Henry Hub natural gas price",
+    "OPEC oil supply",
+    "crude oil intelligence",
+    "The Crude Oracle",
+  ],
+  alternates: {
+    types: {
+      "text/plain": "/llms.txt",
+      [FEED_TYPE]: FEED_URL,
+    },
+  },
   openGraph: {
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
@@ -79,9 +103,16 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: ["/og-logo.jpg"],
   },
-  robots: { index: true, follow: true },
-  alternates: {
-    types: { [FEED_TYPE]: FEED_URL },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   ...(googleVerification ? { verification: { google: googleVerification } } : {}),
   manifest: "/manifest.json",
@@ -104,6 +135,7 @@ const siteSchema = {
       "@type": "Organization",
       "@id": orgId,
       name: SITE.name,
+      alternateName: "Crude Oracle",
       url: SITE.url,
       logo: {
         "@type": "ImageObject",
@@ -114,15 +146,38 @@ const siteSchema = {
       description: SITE.description,
       email: SITE.contactEmail,
       sameAs: [SITE.xProfile],
+      publishingPrinciples: `${SITE.url}/editorial-policy`,
+      knowsAbout: [
+        "Oil price",
+        "Crude oil price",
+        "Brent crude oil spot price (EIA RBRTE)",
+        "WTI crude oil spot price (EIA RWTC)",
+        "Brent-WTI crude oil spread",
+        "Henry Hub natural gas spot price (EIA RNGWHHD)",
+        "EIA Weekly Petroleum Status Report",
+        "US commercial crude oil stocks",
+        "CFTC and ICE Commitments of Traders oil positioning",
+        "OPEC oil production and spare capacity",
+        "UK energy security and North Sea NSTA field production",
+      ],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
       name: SITE.name,
+      alternateName: "Crude Oracle — Daily Oil Price & Market Intelligence",
       url: SITE.url,
       description: SITE.description,
       inLanguage: "en-GB",
       publisher: { "@id": orgId },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${SITE.url}/desk-bot?cmd={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
     },
   ],
 };
@@ -195,7 +250,10 @@ async function tape(): Promise<TapeCell[]> {
     {
       label: "WTI MM NET",
       ...cotRead,
-      delta: cot?.netChange == null ? null : signed(cot.netChange, 0),
+      delta:
+        cot?.netChange == null
+          ? null
+          : `${cot.netChange > 0 ? "+" : ""}${cot.netChange.toLocaleString("en-GB")}`,
     },
   ];
   return cells;
@@ -220,6 +278,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </TerminalChrome>
         <Footer />
         <JsonLd data={siteSchema} />
+        <Script src={SITE.googlePreferredSourceScript} strategy="afterInteractive" />
         <Analytics />
         <SpeedInsights />
         <AdvertisingScripts />

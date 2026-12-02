@@ -29,7 +29,7 @@ describe("sponsor enquiry", () => {
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
     const href = decodeURIComponent(sponsorEnquiryMailto(parsed.value, "intelligence@thecrudeoracle.com"));
-    expect(href).toContain("Sponsorship enquiry: Price board, presented by");
+    expect(href).toContain("Sponsorship enquiry: Homepage & Benchmark Price Board Partner");
     expect(href).toContain("price-board");
     expect(href).toContain("Homepage price board");
   });

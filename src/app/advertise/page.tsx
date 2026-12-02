@@ -6,17 +6,21 @@ import { AdvertiseCtaLink, TrackOnMount } from "@/components/analytics-events";
 import SlotBooking from "@/components/SlotBooking";
 import SponsorEnquiryForm from "@/components/SponsorEnquiryForm";
 import JsonLd from "@/components/JsonLd";
-import { RATE_PACKAGES, sponsorOffersJsonLd } from "@/lib/rate-card";
+import {
+  PRIORITY_SPONSOR_CATEGORIES,
+  RATE_PACKAGES,
+  sponsorOffersJsonLd,
+} from "@/lib/rate-card";
 import { SITE } from "@/lib/site";
 import { SPONSOR_SLOTS } from "@/lib/sponsor-slots";
 
 export const metadata: Metadata = pageMeta(
-  "Advertise",
-  "Every sponsorship slot on The Crude Oracle is $100 per month (USD). Sponsored content is labelled Sponsored.",
+  "Institutional B2B Sponsorship",
+  "Institutional B2B sponsorship and data-barter partnerships on The Crude Oracle: category-exclusive placements across daily crude briefings, EIA Wednesday forensics, CFTC/ICE positioning, and UKCS intelligence.",
   "/advertise",
 );
 
-const MAILTO = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("Sponsorship enquiry")}`;
+const MAILTO = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("Institutional B2B Sponsorship Enquiry")}`;
 
 export default function AdvertisePage() {
   return (
@@ -24,118 +28,70 @@ export default function AdvertisePage() {
       <TrackOnMount name="advertise_view" />
       <JsonLd data={sponsorOffersJsonLd()} />
       <PageHeader
-        eyebrow="Sponsorship"
-        title="Advertise"
-        intro="Every sponsorship slot is $100 per month (USD)."
+        eyebrow="Institutional B2B Partnerships"
+        title="Sponsor The Crude Oracle"
+        intro="Category-exclusive B2B brand placements and Founding Market-Data Barter partnerships reaching physical & paper crude desks, macro pods, UKCS corporate advisers, and energy researchers."
       />
-      <div className="container-site space-y-10 py-10">
+      <div className="container-site space-y-12 py-10">
         <div className="prose-dark max-w-3xl">
           <p>
-            Sponsorship enquiries:{" "}
+            Institutional partnership & rate-card enquiries:{" "}
             <AdvertiseCtaLink href={MAILTO} location="advertise_intro">
               {SITE.contactEmail}
             </AdvertiseCtaLink>
-            . Say who you are, which slot you want, and how many months you have
-            in mind.
-          </p>
-          <p>
-            Every slot is $100 per month, paid monthly in advance, and a sponsor
-            can cancel at any time with no notice period. The site does not
-            publish traffic, subscriber or revenue numbers, and these prices are
-            not market data. The same inventory is on the{" "}
-            <Link href="/media-kit">media kit</Link>, which is the page to
-            print.
+            . Every placement listed below is live on the platform today—no unbuilt or speculative inventory is offered. Print our executive one-sheet on the{" "}
+            <Link href="/media-kit">Institutional Media Kit</Link>.
           </p>
         </div>
 
-        <section aria-labelledby="slots-h">
-          <h2 id="slots-h" className="h2">
-            Slots
+        {/* Priority Enterprise B2B Categories */}
+        <section aria-labelledby="categories-h">
+          <h2 id="categories-h" className="h2">
+            Priority Enterprise B2B Partner Categories
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-steel-400">
-            Every slot is $100 per month. Five slots have a placement today and
-            can be booked. The others stay on the card so the price is visible,
-            and show Not yet placed until their page or email exists. Ask about
-            any of them with the form below. The slot is already selected.
+            We partner exclusively with institutional B2B data, technology, execution, and advisory firms whose workflows align with professional energy analysts. Retail CFDs, unverified crypto tokens, and tip-sheet promotions are declined.
           </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {SPONSOR_SLOTS.filter((slot) => slot.available).map((slot) => (
-              <article key={slot.id} id={slot.id} className="card scroll-mt-32 border-brass/40">
-                <p className="eyebrow">Sponsored · Advertisement</p>
-                <h3 className="mt-3 font-serif text-2xl text-ink-primary">Sponsor this</h3>
-                <p className="mt-2 font-mono text-lg text-brass">{slot.price}</p>
-                <p className="mt-3 text-sm font-semibold text-ink-primary">{slot.name}</p>
-                <p className="mt-1 text-sm leading-relaxed text-steel-400">Appears on {slot.placement}.</p>
-                <div className="mt-4">
-                  <SlotBooking slot={slot} />
-                </div>
-              </article>
-            ))}
-          </div>
           <div className="mt-4 overflow-x-auto rounded-lg border border-ink-700">
-            <table className="table-dark min-w-[760px]">
-              <caption className="sr-only">
-                Sponsorship slots at $100 per month
-              </caption>
+            <table className="table-dark min-w-[720px]">
               <thead>
                 <tr>
-                  <th scope="col">Slot</th>
-                  <th scope="col">Where</th>
-                  <th scope="col">Price</th>
-                  <th scope="col">Book</th>
+                  <th scope="col">Enterprise Partner Vertical</th>
+                  <th scope="col">Institutional Workflow Alignment</th>
+                  <th scope="col">Recommended Placements</th>
                 </tr>
               </thead>
               <tbody>
-                {SPONSOR_SLOTS.map((slot) => (
-                  <tr key={slot.id} id={slot.available ? undefined : slot.id}>
-                    <th scope="row" className="font-medium text-steel-200">
-                      {slot.name}
-                      <span className="mt-1 block text-xs font-normal text-steel-500">
-                        {slot.description}
-                      </span>
+                {PRIORITY_SPONSOR_CATEGORIES.map((row) => (
+                  <tr key={row.category}>
+                    <th scope="row" className="font-semibold text-white">
+                      {row.category}
                     </th>
-                    <td>{slot.placement}</td>
-                    <td className="whitespace-nowrap">{slot.price}</td>
-                    <td>
-                      <SlotBooking slot={slot} />
-                    </td>
+                    <td className="text-steel-300">{row.fit}</td>
+                    <td className="text-gold-400">{row.recommendedPlacements}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-4 max-w-3xl text-sm text-steel-400">
-            Sponsor this, on an open card, opens one Stripe Payment Link shared
-            by every slot. The slot is attached to the payment, so you do not
-            type the slot name at checkout. The amount is the $100 per month on
-            that card. After payment, use Send artwork and details. That email
-            is how the name, link and artwork reach the desk. Every placement
-            on the site is labelled Sponsored.
-          </p>
         </section>
 
-        <SponsorEnquiryForm slots={SPONSOR_SLOTS} source="advertise" />
-
+        {/* Founding Partner Packages (incl. Data API Barter) */}
         <section aria-labelledby="packages-h">
           <h2 id="packages-h" className="h2">
-            Packages
+            Founding Partner & Market-Data Barter Mandates
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-steel-400">
-            Each slot in a package is $100 per month. The figure on the card is
-            the sum of the slots named. A package that includes a slot not yet
-            placed starts once that placement exists. Use the enquiry form and
-            choose the package in the message.
+            Structured quarterly and annual multi-touch mandates, including Phase 1 Founding Data Barter for licensed exchange curve, physical PRA, or AIS maritime feed providers.
           </p>
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
             {RATE_PACKAGES.map((pack) => (
-              <article key={pack.name} className="card">
-                <h3 className="text-base font-semibold text-white">
-                  {pack.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-steel-400">
+              <article key={pack.name} className="card flex flex-col border-brass/40">
+                <h3 className="text-base font-semibold text-white">{pack.name}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-steel-400">
                   {pack.includes}
                 </p>
-                <p className="mt-4 text-sm font-semibold text-gold-400">
+                <p className="mt-4 font-mono text-xs font-semibold uppercase tracking-wider text-gold-400">
                   {pack.price}
                 </p>
               </article>
@@ -143,31 +99,52 @@ export default function AdvertisePage() {
           </div>
         </section>
 
-        <div className="prose-dark max-w-3xl">
-          <h2>Labels and review</h2>
-          <p>
-            Every sponsored placement is labelled <strong>Sponsored</strong>, or
-            &ldquo;Presented by [name] (sponsor)&rdquo;, on the page and in the
-            email. Links use <code>rel=&quot;sponsored&quot;</code>. Sponsored
-            content is kept visually separate from the prices and the editorial
-            note.
+        {/* 6 Live Institutional Placements */}
+        <section aria-labelledby="slots-h">
+          <h2 id="slots-h" className="h2">
+            Live Institutional Placements (6 Category-Exclusive Slots)
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-steel-400">
+            All six placements are live in production with dedicated sponsor containers and strict editorial separation. Request our quarterly B2B rate card or propose a custom mandate using the form below.
           </p>
-          <p>
-            Advertisements that invite people to trade or invest — including
-            brokers, funds and promotions of listed-company shares — are
-            financial promotions and are subject to review before they run. This
-            page is not legal advice and it is not an offer of terms.
-          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {SPONSOR_SLOTS.map((slot) => (
+              <article key={slot.id} id={slot.id} className="card scroll-mt-32 flex flex-col border-brass/40">
+                <p className="eyebrow">Sponsored · B2B Placement</p>
+                <h3 className="mt-2 text-lg font-bold text-white">{slot.name}</h3>
+                <p className="mt-1 font-mono text-xs text-brass">{slot.price}</p>
+                <p className="mt-2 flex-1 text-xs leading-relaxed text-steel-400">{slot.description}</p>
+                <p className="mt-2 font-mono text-[11px] text-steel-500">Surface: {slot.placement}</p>
+                <div className="mt-4">
+                  <SlotBooking slot={slot} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-          <h2>What a sponsor does not get</h2>
+        <div id="enquire" className="scroll-mt-24">
+          <SponsorEnquiryForm slots={SPONSOR_SLOTS} source="advertise" />
+        </div>
+
+        <div className="prose-dark max-w-3xl">
+          <h2>Compliance, FCA Financial Promotions & Editorial Firewall</h2>
           <p>
-            Sponsors do not see copy, data or charts before publication, and
-            they do not influence what the desk writes. That rule is the{" "}
-            <Link href="/editorial-policy">editorial policy</Link>.
+            Every sponsored placement is explicitly labelled <strong>Sponsored</strong> and{" "}
+            <strong>Advertisement</strong>, or &ldquo;Presented by [Partner]&rdquo;, using{" "}
+            <code>rel=&quot;sponsored&quot;</code>. Sponsors never preview, edit, or influence data series,
+            quantitative models, company dossiers, or research notes before publication—governed by our{" "}
+            <Link href="/editorial-policy">Editorial Policy</Link>.
+          </p>
+          <p>
+            Under UK Financial Services and Markets Act (FSMA) rules, any advertisement constituting a
+            financial promotion directed at UK persons must be issued or approved by an FCA-authorised
+            firm or qualify under an applicable FPO institutional/investment-professional exemption prior
+            to going live.
           </p>
           <p>
             <AdvertiseCtaLink href={MAILTO} location="advertise_footer">
-              Email a sponsorship enquiry
+              Contact Institutional Partnerships ({SITE.contactEmail})
             </AdvertiseCtaLink>
           </p>
         </div>

@@ -7,8 +7,8 @@ import SubscribeCTA from "@/components/SubscribeCTA";
 import FAQ from "@/components/FAQ";
 
 export const metadata: Metadata = pageMeta(
-  "Why crude oil still matters",
-  "A clear, evidence-led explanation of what crude oil is, what oil and gas are actually used for — plastics, medicine, fertilisers, transport, aviation, construction — and why they remain central to global energy systems.",
+  "Crude Oil Demand, Refining & R/P Guide",
+  "Evidence-led primer on crude oil refining fractions, petrochemicals, aviation, fertilisers, inflation pass-through, and global reserves-to-production ratios.",
   "/oil-truth"
 );
 
@@ -36,6 +36,13 @@ export default function OilTruthPage() {
         intro="A plain-English, evidence-led primer for people who want to understand the commodity before they follow the market. No politics — just how the system actually works."
       />
       <div className="container-site space-y-10 py-10">
+        <div
+          data-speakable="summary"
+          className="max-w-3xl rounded-lg border border-border-hairline bg-surface-1 px-4 py-3 text-xs leading-relaxed text-steel-300"
+        >
+          <strong className="text-white">Executive Summary:</strong> Crude oil and natural gas underpin road diesel, aviation kerosene, marine bunkers, petrochemical plastics, sterile medical supplies, and ammonia fertilisers—explaining why global liquids consumption exceeds 103 mb/d alongside gradual power-sector electrification.
+        </div>
+
         <div className="prose-dark max-w-3xl">
           <h2>What crude oil is</h2>
           <p>
@@ -168,7 +175,7 @@ export default function OilTruthPage() {
         <FAQ items={FAQ_ITEMS} />
         <SubscribeCTA
           heading="Ready to go beyond the basics?"
-          body="The daily briefing, dashboards and research library are free. The watchlist has no names published yet."
+          body="The daily briefing, live EIA/COT/NSTA dashboards, 25-company watchlist, 12 company dossiers and research library are 100% open-access."
         />
         <DisclaimerBlock />
       </div>

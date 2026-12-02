@@ -4,6 +4,9 @@ import chartData from "../../data/chart-data.json";
 import flowMap from "../../data/flow-map.json";
 import newsToBarrels from "../../data/news-to-barrels.json";
 import positioning from "../../data/positioning-engine.json";
+import globalPositioning from "../../public/data/global_positioning.json";
+import globalInventories from "../../public/data/global_inventories.json";
+import nstaUkcs from "../../public/data/nsta_ukcs.json";
 import { monitorLastData } from "@/lib/oracle-intelligence";
 import hypothesis from "../../data/hypothesis-builder.json";
 import portfolio from "../../data/virtual-portfolio.json";
@@ -18,10 +21,15 @@ function latest(...values: Array<string | undefined>): string | undefined {
   let iso: string | undefined;
   for (const value of values) {
     if (!value) continue;
-    const parsed = Date.parse(value.includes("T") ? value : `${value}T00:00:00Z`);
+    const normalized = /^\d{4}-\d{2}$/.test(value)
+      ? `${value}-01T00:00:00Z`
+      : value.includes("T")
+        ? value
+        : `${value}T00:00:00Z`;
+    const parsed = Date.parse(normalized);
     if (Number.isNaN(parsed) || parsed <= best) continue;
     best = parsed;
-    iso = value.includes("T") ? value : `${value}T00:00:00Z`;
+    iso = normalized;
   }
   return iso;
 }
@@ -31,42 +39,54 @@ const briefing = dailyBriefing.briefings[0]?.last_updated;
 const charts = chartData.meta.last_published;
 const flows = latest(flowMap.meta.last_published, vesselAttachments.meta.last_published);
 const news = newsToBarrels.meta.last_published;
-const positioningAt = positioning.meta.last_published;
+const cotAt = latest(globalPositioning.fetched_utc, positioning.meta.last_published);
+const jodiAt = globalInventories.fetched_utc;
+const nstaAt = nstaUkcs.fetched_utc;
 const hypothesisAt = hypothesis.meta.last_published;
 const fund = portfolio.meta.last_published;
 const watch = watchlist.meta.last_published;
 const companies = companyIntel.meta.last_published;
 const notes = research.meta.last_published;
 const monitorAt = monitorLastData();
-const tools = latest(flows, news, positioningAt, hypothesisAt, monitorAt ?? undefined);
+const tools = latest(flows, news, cotAt, jodiAt, nstaAt, hypothesisAt, monitorAt ?? undefined);
 
 /**
- * Content timestamps for sitemap lastmod. Pages with no dataset are omitted
- * so they are not stamped with the build clock.
+ * Content timestamps for sitemap lastmod. Uses real fetched timestamps from
+ * scheduled public-agency feeds so Googlebot sees accurate freshness on /,
+ * /crude-oil-prices, /north-sea, and all 9 live /tools/* routes.
  */
 export const ROUTE_LASTMOD: Record<string, string> = {
-  "/": latest(prices, charts, fund)!,
+  "/": latest(prices, charts, fund, monitorAt ?? undefined)!,
   "/dashboard": latest(prices, charts, watch, monitorAt ?? undefined)!,
-  "/desk-bot": latest(prices, monitorAt ?? undefined)!,
+  "/desk-bot": latest(prices, cotAt, nstaAt, monitorAt ?? undefined)!,
   "/daily-briefing": briefing,
   "/watchlist": watch,
   "/company-intelligence": companies,
   "/tools": tools!,
+  "/tools/balance-engine": latest(charts, monitorAt ?? undefined)!,
+  "/tools/curve-monitor": latest(prices, monitorAt ?? undefined)!,
+  "/tools/event-study": latest(prices, monitorAt ?? undefined)!,
   "/tools/flow-map": flows!,
   "/tools/news-to-barrels": news,
-  "/tools/positioning": positioningAt,
+  "/tools/positioning": cotAt!,
+  "/tools/global-inventories": jodiAt,
+  "/tools/ukcs-fiscal": nstaAt,
   "/tools/hypothesis-builder": hypothesisAt,
   ...(monitorAt ? { "/tools/public-data-monitor": monitorAt, "/tools/what-changed": monitorAt, "/tools/supply-news": monitorAt } : {}),
   "/portfolio": fund,
   "/portfolio/dashboard": fund,
   "/paper-book": paperBook.generated_at,
-  "/crude-oil-prices": prices,
-  "/gas-lng": latest(prices, charts)!,
+  "/crude-oil-prices": latest(prices, monitorAt ?? undefined)!,
+  "/gas-lng": latest(prices, charts, cotAt, nstaAt, monitorAt ?? undefined)!,
   "/opec-supply-risk": latest(charts, monitorAt ?? undefined)!,
+  "/uk-energy-security": latest(nstaAt, jodiAt)!,
+  "/north-sea": nstaAt,
+  "/oil-truth": notes,
   "/research-library": notes,
+  "/chartbook": latest(notes, cotAt, jodiAt, nstaAt, monitorAt ?? undefined)!,
   "/about": "2026-10-29T00:00:00Z",
-  "/advertise": "2026-10-29T00:00:00Z",
-  "/media-kit": "2026-10-29T00:00:00Z",
+  "/advertise": "2026-11-29T00:00:00Z",
+  "/media-kit": "2026-11-29T00:00:00Z",
   "/corrections": "2026-10-29T00:00:00Z",
   "/calendar": "2026-11-15T00:00:00Z",
 };

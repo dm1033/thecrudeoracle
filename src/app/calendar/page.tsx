@@ -100,7 +100,7 @@ export default function CalendarPage() {
           .
         </p>
 
-        <PresentedBy location="release_calendar_sponsor" enquireHref="/advertise#release-calendar" />
+        <PresentedBy location="release_calendar_sponsor" enquireHref="/advertise#positioning-friday-partner" />
         <p className="text-sm font-medium text-steel-200">Not financial advice.</p>
         <DisclaimerBlock />
       </div>

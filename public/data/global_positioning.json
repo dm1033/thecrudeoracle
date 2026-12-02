@@ -1,0 +1,1485 @@
+{
+  "schema_version": "1.0.0",
+  "fetched_utc": "2026-11-29T20:34:53Z",
+  "as_of": "2026-11-17",
+  "methodology": "Managed-money futures-only positioning from official weekly CFTC Disaggregated COT (NYMEX WTI, RBOB, ULSD, Henry Hub) and ICE Futures Europe COT (ICE Brent Crude, ICE Gasoil, ICE Dubai 1st Line). 52-week percentiles and z-scores are computed directly from the trailing 52 weekly observations per contract with zero assumed parameters. Delayed public data; not financial advice.",
+  "contracts": [
+    {
+      "id": "ice-brent",
+      "code": "ICE Brent Crude Futures - ICE Futures Europe",
+      "instrument": "ICE Brent Crude Futures",
+      "benchmark_group": "Crude Oil",
+      "exchange": "ICE Futures Europe",
+      "source_name": "ICE Futures Europe Commitments of Traders",
+      "source_url": "https://www.theice.com/marketdata/reports/122",
+      "report_date": "2026-11-03",
+      "previous_report_date": "2026-10-27",
+      "open_interest": 2433965,
+      "managed_money_long": 290089,
+      "managed_money_short": 118486,
+      "managed_money_net": 171603,
+      "net_change": -48466,
+      "prod_merc_long": 796682,
+      "prod_merc_short": 1187445,
+      "prod_merc_net": -390763,
+      "mm_net_pct_open_interest": 7.05,
+      "long_short_ratio": 2.45,
+      "percentile_52w": 38.3,
+      "zscore_52w": -0.67,
+      "crowding_regime": "neutral",
+      "weeks_in_sample": 52,
+      "range_52w_low": 40988,
+      "range_52w_high": 382072,
+      "history": [
+        {
+          "date": "2026-05-12",
+          "net": 315849,
+          "long": 398036,
+          "short": 82187,
+          "open_interest": 2810011
+        },
+        {
+          "date": "2026-05-19",
+          "net": 313264,
+          "long": 400490,
+          "short": 87226,
+          "open_interest": 2855733
+        },
+        {
+          "date": "2026-05-26",
+          "net": 272627,
+          "long": 380088,
+          "short": 107461,
+          "open_interest": 2844602
+        },
+        {
+          "date": "2026-06-02",
+          "net": 246909,
+          "long": 363035,
+          "short": 116126,
+          "open_interest": 2672462
+        },
+        {
+          "date": "2026-06-09",
+          "net": 218090,
+          "long": 338224,
+          "short": 120134,
+          "open_interest": 2656533
+        },
+        {
+          "date": "2026-06-16",
+          "net": 174807,
+          "long": 329415,
+          "short": 154608,
+          "open_interest": 2725446
+        },
+        {
+          "date": "2026-06-23",
+          "net": 138638,
+          "long": 303820,
+          "short": 165182,
+          "open_interest": 2689409
+        },
+        {
+          "date": "2026-06-30",
+          "net": 101151,
+          "long": 271135,
+          "short": 169984,
+          "open_interest": 2666332
+        },
+        {
+          "date": "2026-07-07",
+          "net": 96437,
+          "long": 265669,
+          "short": 169232,
+          "open_interest": 2605224
+        },
+        {
+          "date": "2026-07-14",
+          "net": 167751,
+          "long": 319311,
+          "short": 151560,
+          "open_interest": 2613572
+        },
+        {
+          "date": "2026-07-21",
+          "net": 188075,
+          "long": 322915,
+          "short": 134840,
+          "open_interest": 2672950
+        },
+        {
+          "date": "2026-07-28",
+          "net": 204525,
+          "long": 331984,
+          "short": 127459,
+          "open_interest": 2660884
+        },
+        {
+          "date": "2026-08-04",
+          "net": 194084,
+          "long": 325317,
+          "short": 131233,
+          "open_interest": 2546246
+        },
+        {
+          "date": "2026-08-11",
+          "net": 245941,
+          "long": 368997,
+          "short": 123056,
+          "open_interest": 2625514
+        },
+        {
+          "date": "2026-08-18",
+          "net": 247091,
+          "long": 367808,
+          "short": 120717,
+          "open_interest": 2705660
+        },
+        {
+          "date": "2026-08-25",
+          "net": 225261,
+          "long": 345087,
+          "short": 119826,
+          "open_interest": 2705043
+        },
+        {
+          "date": "2026-09-01",
+          "net": 249964,
+          "long": 352427,
+          "short": 102463,
+          "open_interest": 2692553
+        },
+        {
+          "date": "2026-09-08",
+          "net": 259481,
+          "long": 356802,
+          "short": 97321,
+          "open_interest": 2663058
+        },
+        {
+          "date": "2026-09-15",
+          "net": 275879,
+          "long": 363609,
+          "short": 87730,
+          "open_interest": 2742493
+        },
+        {
+          "date": "2026-09-22",
+          "net": 228721,
+          "long": 331905,
+          "short": 103184,
+          "open_interest": 2704463
+        },
+        {
+          "date": "2026-09-29",
+          "net": 195463,
+          "long": 311738,
+          "short": 116275,
+          "open_interest": 2578636
+        },
+        {
+          "date": "2026-10-06",
+          "net": 186288,
+          "long": 299417,
+          "short": 113129,
+          "open_interest": 2473319
+        },
+        {
+          "date": "2026-10-13",
+          "net": 206930,
+          "long": 314487,
+          "short": 107557,
+          "open_interest": 2646864
+        },
+        {
+          "date": "2026-10-20",
+          "net": 221344,
+          "long": 328285,
+          "short": 106941,
+          "open_interest": 2608506
+        },
+        {
+          "date": "2026-10-27",
+          "net": 220069,
+          "long": 323688,
+          "short": 103619,
+          "open_interest": 2596278
+        },
+        {
+          "date": "2026-11-03",
+          "net": 171603,
+          "long": 290089,
+          "short": 118486,
+          "open_interest": 2433965
+        }
+      ]
+    },
+    {
+      "id": "cftc-wti",
+      "code": "067651",
+      "instrument": "NYMEX WTI Crude Oil",
+      "benchmark_group": "Crude Oil",
+      "exchange": "CME / NYMEX",
+      "source_name": "CFTC Disaggregated COT (Futures Only)",
+      "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
+      "report_date": "2026-11-17",
+      "previous_report_date": "2026-11-10",
+      "open_interest": 1869789,
+      "managed_money_long": 153611,
+      "managed_money_short": 137797,
+      "managed_money_net": 15814,
+      "net_change": -9900,
+      "prod_merc_long": null,
+      "prod_merc_short": null,
+      "prod_merc_net": null,
+      "mm_net_pct_open_interest": 0.85,
+      "long_short_ratio": 1.11,
+      "percentile_52w": 35.5,
+      "zscore_52w": -1.37,
+      "crowding_regime": "stretched_short",
+      "weeks_in_sample": 52,
+      "range_52w_low": -37010,
+      "range_52w_high": 111731,
+      "history": [
+        {
+          "date": "2026-05-26",
+          "net": 79924,
+          "long": 200581,
+          "short": 120657,
+          "open_interest": 2003795
+        },
+        {
+          "date": "2026-06-02",
+          "net": 90765,
+          "long": 218787,
+          "short": 128022,
+          "open_interest": 2025180
+        },
+        {
+          "date": "2026-06-09",
+          "net": 94725,
+          "long": 213483,
+          "short": 118758,
+          "open_interest": 2006635
+        },
+        {
+          "date": "2026-06-16",
+          "net": 96228,
+          "long": 220173,
+          "short": 123945,
+          "open_interest": 2007709
+        },
+        {
+          "date": "2026-06-23",
+          "net": 82872,
+          "long": 209683,
+          "short": 126811,
+          "open_interest": 1911877
+        },
+        {
+          "date": "2026-06-30",
+          "net": 81282,
+          "long": 203601,
+          "short": 122319,
+          "open_interest": 1914443
+        },
+        {
+          "date": "2026-07-07",
+          "net": 64041,
+          "long": 193113,
+          "short": 129072,
+          "open_interest": 1905761
+        },
+        {
+          "date": "2026-07-14",
+          "net": 61974,
+          "long": 181161,
+          "short": 119187,
+          "open_interest": 1875496
+        },
+        {
+          "date": "2026-07-21",
+          "net": 63979,
+          "long": 187469,
+          "short": 123490,
+          "open_interest": 1864487
+        },
+        {
+          "date": "2026-07-28",
+          "net": 92943,
+          "long": 193959,
+          "short": 101016,
+          "open_interest": 1859795
+        },
+        {
+          "date": "2026-08-04",
+          "net": 86958,
+          "long": 189518,
+          "short": 102560,
+          "open_interest": 1886816
+        },
+        {
+          "date": "2026-08-11",
+          "net": 79916,
+          "long": 190554,
+          "short": 110638,
+          "open_interest": 1892429
+        },
+        {
+          "date": "2026-08-18",
+          "net": 87479,
+          "long": 195538,
+          "short": 108059,
+          "open_interest": 1888960
+        },
+        {
+          "date": "2026-08-25",
+          "net": 84020,
+          "long": 196882,
+          "short": 112862,
+          "open_interest": 1906740
+        },
+        {
+          "date": "2026-09-01",
+          "net": 94281,
+          "long": 205300,
+          "short": 111019,
+          "open_interest": 1921085
+        },
+        {
+          "date": "2026-09-08",
+          "net": 111731,
+          "long": 218960,
+          "short": 107229,
+          "open_interest": 1939911
+        },
+        {
+          "date": "2026-09-15",
+          "net": 106279,
+          "long": 221896,
+          "short": 115617,
+          "open_interest": 1955764
+        },
+        {
+          "date": "2026-09-22",
+          "net": 101828,
+          "long": 223190,
+          "short": 121362,
+          "open_interest": 1841811
+        },
+        {
+          "date": "2026-09-29",
+          "net": 79592,
+          "long": 209028,
+          "short": 129436,
+          "open_interest": 1878576
+        },
+        {
+          "date": "2026-10-06",
+          "net": 53598,
+          "long": 178353,
+          "short": 124755,
+          "open_interest": 1889422
+        },
+        {
+          "date": "2026-10-13",
+          "net": 40574,
+          "long": 171973,
+          "short": 131399,
+          "open_interest": 1900179
+        },
+        {
+          "date": "2026-10-20",
+          "net": 36187,
+          "long": 163413,
+          "short": 127226,
+          "open_interest": 1835144
+        },
+        {
+          "date": "2026-10-27",
+          "net": 31128,
+          "long": 157433,
+          "short": 126305,
+          "open_interest": 1886280
+        },
+        {
+          "date": "2026-11-03",
+          "net": 21728,
+          "long": 147382,
+          "short": 125654,
+          "open_interest": 1908732
+        },
+        {
+          "date": "2026-11-10",
+          "net": 25714,
+          "long": 148092,
+          "short": 122378,
+          "open_interest": 1917473
+        },
+        {
+          "date": "2026-11-17",
+          "net": 15814,
+          "long": 153611,
+          "short": 137797,
+          "open_interest": 1869789
+        }
+      ]
+    },
+    {
+      "id": "ice-dubai",
+      "code": "ICE Dubai 1st Line Futures",
+      "instrument": "ICE Dubai 1st Line Futures",
+      "benchmark_group": "Crude Oil",
+      "exchange": "ICE Futures Europe",
+      "source_name": "ICE Futures Europe Commitments of Traders",
+      "source_url": "https://www.theice.com/marketdata/reports/122",
+      "report_date": "2026-11-03",
+      "previous_report_date": "2026-10-27",
+      "open_interest": 556134,
+      "managed_money_long": 19134,
+      "managed_money_short": 14124,
+      "managed_money_net": 5010,
+      "net_change": 480,
+      "prod_merc_long": 219425,
+      "prod_merc_short": 235507,
+      "prod_merc_net": -16082,
+      "mm_net_pct_open_interest": 0.9,
+      "long_short_ratio": 1.35,
+      "percentile_52w": 49.9,
+      "zscore_52w": -0.21,
+      "crowding_regime": "neutral",
+      "weeks_in_sample": 52,
+      "range_52w_low": -27763,
+      "range_52w_high": 37895,
+      "history": [
+        {
+          "date": "2026-05-12",
+          "net": 11519,
+          "long": 20630,
+          "short": 9111,
+          "open_interest": 614189
+        },
+        {
+          "date": "2026-05-19",
+          "net": 16380,
+          "long": 26052,
+          "short": 9672,
+          "open_interest": 647325
+        },
+        {
+          "date": "2026-05-26",
+          "net": 15377,
+          "long": 24641,
+          "short": 9264,
+          "open_interest": 687826
+        },
+        {
+          "date": "2026-06-02",
+          "net": 6442,
+          "long": 13472,
+          "short": 7030,
+          "open_interest": 562390
+        },
+        {
+          "date": "2026-06-09",
+          "net": 3600,
+          "long": 11582,
+          "short": 7982,
+          "open_interest": 626616
+        },
+        {
+          "date": "2026-06-16",
+          "net": 6297,
+          "long": 15218,
+          "short": 8921,
+          "open_interest": 717760
+        },
+        {
+          "date": "2026-06-23",
+          "net": 7775,
+          "long": 15456,
+          "short": 7681,
+          "open_interest": 794128
+        },
+        {
+          "date": "2026-06-30",
+          "net": 4137,
+          "long": 13509,
+          "short": 9372,
+          "open_interest": 886638
+        },
+        {
+          "date": "2026-07-07",
+          "net": 2149,
+          "long": 14538,
+          "short": 12389,
+          "open_interest": 773886
+        },
+        {
+          "date": "2026-07-14",
+          "net": 4298,
+          "long": 17440,
+          "short": 13142,
+          "open_interest": 794115
+        },
+        {
+          "date": "2026-07-21",
+          "net": 6490,
+          "long": 20680,
+          "short": 14190,
+          "open_interest": 819718
+        },
+        {
+          "date": "2026-07-28",
+          "net": 9329,
+          "long": 25398,
+          "short": 16069,
+          "open_interest": 927385
+        },
+        {
+          "date": "2026-08-04",
+          "net": 11747,
+          "long": 24169,
+          "short": 12422,
+          "open_interest": 787072
+        },
+        {
+          "date": "2026-08-11",
+          "net": 5396,
+          "long": 22730,
+          "short": 17334,
+          "open_interest": 853880
+        },
+        {
+          "date": "2026-08-18",
+          "net": 5545,
+          "long": 25510,
+          "short": 19965,
+          "open_interest": 931832
+        },
+        {
+          "date": "2026-08-25",
+          "net": -3239,
+          "long": 26538,
+          "short": 29777,
+          "open_interest": 1010157
+        },
+        {
+          "date": "2026-09-01",
+          "net": -7770,
+          "long": 28905,
+          "short": 36675,
+          "open_interest": 1064731
+        },
+        {
+          "date": "2026-09-08",
+          "net": -27763,
+          "long": 13169,
+          "short": 40932,
+          "open_interest": 837315
+        },
+        {
+          "date": "2026-09-15",
+          "net": -23073,
+          "long": 13233,
+          "short": 36306,
+          "open_interest": 866180
+        },
+        {
+          "date": "2026-09-22",
+          "net": -21078,
+          "long": 14317,
+          "short": 35395,
+          "open_interest": 896776
+        },
+        {
+          "date": "2026-09-29",
+          "net": -11864,
+          "long": 17006,
+          "short": 28870,
+          "open_interest": 889021
+        },
+        {
+          "date": "2026-10-06",
+          "net": -105,
+          "long": 18000,
+          "short": 18105,
+          "open_interest": 675027
+        },
+        {
+          "date": "2026-10-13",
+          "net": 2797,
+          "long": 20336,
+          "short": 17539,
+          "open_interest": 695744
+        },
+        {
+          "date": "2026-10-20",
+          "net": 4700,
+          "long": 20462,
+          "short": 15762,
+          "open_interest": 714499
+        },
+        {
+          "date": "2026-10-27",
+          "net": 4530,
+          "long": 18300,
+          "short": 13770,
+          "open_interest": 745179
+        },
+        {
+          "date": "2026-11-03",
+          "net": 5010,
+          "long": 19134,
+          "short": 14124,
+          "open_interest": 556134
+        }
+      ]
+    },
+    {
+      "id": "ice-gasoil",
+      "code": "ICE Gasoil Futures - ICE Futures Europe",
+      "instrument": "ICE Low Sulphur Gasoil Futures",
+      "benchmark_group": "Refined Products",
+      "exchange": "ICE Futures Europe",
+      "source_name": "ICE Futures Europe Commitments of Traders",
+      "source_url": "https://www.theice.com/marketdata/reports/122",
+      "report_date": "2026-11-03",
+      "previous_report_date": "2026-10-27",
+      "open_interest": 728507,
+      "managed_money_long": 79068,
+      "managed_money_short": 23152,
+      "managed_money_net": 55916,
+      "net_change": -7984,
+      "prod_merc_long": 195640,
+      "prod_merc_short": 265664,
+      "prod_merc_net": -70024,
+      "mm_net_pct_open_interest": 7.68,
+      "long_short_ratio": 3.42,
+      "percentile_52w": 46.0,
+      "zscore_52w": -0.71,
+      "crowding_regime": "neutral",
+      "weeks_in_sample": 52,
+      "range_52w_low": 18316,
+      "range_52w_high": 100021,
+      "history": [
+        {
+          "date": "2026-05-12",
+          "net": 59360,
+          "long": 93833,
+          "short": 34473,
+          "open_interest": 815667
+        },
+        {
+          "date": "2026-05-19",
+          "net": 58278,
+          "long": 93903,
+          "short": 35625,
+          "open_interest": 819246
+        },
+        {
+          "date": "2026-05-26",
+          "net": 54373,
+          "long": 88965,
+          "short": 34592,
+          "open_interest": 809251
+        },
+        {
+          "date": "2026-06-02",
+          "net": 52360,
+          "long": 86529,
+          "short": 34169,
+          "open_interest": 805731
+        },
+        {
+          "date": "2026-06-09",
+          "net": 51763,
+          "long": 82624,
+          "short": 30861,
+          "open_interest": 791192
+        },
+        {
+          "date": "2026-06-16",
+          "net": 61053,
+          "long": 87423,
+          "short": 26370,
+          "open_interest": 798936
+        },
+        {
+          "date": "2026-06-23",
+          "net": 62036,
+          "long": 90099,
+          "short": 28063,
+          "open_interest": 822102
+        },
+        {
+          "date": "2026-06-30",
+          "net": 60005,
+          "long": 90381,
+          "short": 30376,
+          "open_interest": 818080
+        },
+        {
+          "date": "2026-07-07",
+          "net": 71636,
+          "long": 99901,
+          "short": 28265,
+          "open_interest": 839254
+        },
+        {
+          "date": "2026-07-14",
+          "net": 72246,
+          "long": 98917,
+          "short": 26671,
+          "open_interest": 804041
+        },
+        {
+          "date": "2026-07-21",
+          "net": 83841,
+          "long": 109745,
+          "short": 25904,
+          "open_interest": 828027
+        },
+        {
+          "date": "2026-07-28",
+          "net": 88971,
+          "long": 115352,
+          "short": 26381,
+          "open_interest": 845515
+        },
+        {
+          "date": "2026-08-04",
+          "net": 87595,
+          "long": 114012,
+          "short": 26417,
+          "open_interest": 830744
+        },
+        {
+          "date": "2026-08-11",
+          "net": 89663,
+          "long": 113602,
+          "short": 23939,
+          "open_interest": 806194
+        },
+        {
+          "date": "2026-08-18",
+          "net": 90987,
+          "long": 114651,
+          "short": 23664,
+          "open_interest": 812478
+        },
+        {
+          "date": "2026-08-25",
+          "net": 87253,
+          "long": 109856,
+          "short": 22603,
+          "open_interest": 833753
+        },
+        {
+          "date": "2026-09-01",
+          "net": 86993,
+          "long": 108305,
+          "short": 21312,
+          "open_interest": 840624
+        },
+        {
+          "date": "2026-09-08",
+          "net": 89551,
+          "long": 111180,
+          "short": 21629,
+          "open_interest": 808605
+        },
+        {
+          "date": "2026-09-15",
+          "net": 89527,
+          "long": 109242,
+          "short": 19715,
+          "open_interest": 790134
+        },
+        {
+          "date": "2026-09-22",
+          "net": 86164,
+          "long": 103170,
+          "short": 17006,
+          "open_interest": 779959
+        },
+        {
+          "date": "2026-09-29",
+          "net": 69345,
+          "long": 93584,
+          "short": 24239,
+          "open_interest": 749721
+        },
+        {
+          "date": "2026-10-06",
+          "net": 66406,
+          "long": 89788,
+          "short": 23382,
+          "open_interest": 728546
+        },
+        {
+          "date": "2026-10-13",
+          "net": 69705,
+          "long": 91274,
+          "short": 21569,
+          "open_interest": 699567
+        },
+        {
+          "date": "2026-10-20",
+          "net": 70149,
+          "long": 91440,
+          "short": 21291,
+          "open_interest": 723689
+        },
+        {
+          "date": "2026-10-27",
+          "net": 63900,
+          "long": 87028,
+          "short": 23128,
+          "open_interest": 711977
+        },
+        {
+          "date": "2026-11-03",
+          "net": 55916,
+          "long": 79068,
+          "short": 23152,
+          "open_interest": 728507
+        }
+      ]
+    },
+    {
+      "id": "cftc-ulsd",
+      "code": "022651",
+      "instrument": "NYMEX NY Harbor ULSD (Diesel)",
+      "benchmark_group": "Refined Products",
+      "exchange": "CME / NYMEX",
+      "source_name": "CFTC Disaggregated COT (Futures Only)",
+      "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
+      "report_date": "2026-11-17",
+      "previous_report_date": "2026-11-10",
+      "open_interest": 256214,
+      "managed_money_long": 25455,
+      "managed_money_short": 20919,
+      "managed_money_net": 4536,
+      "net_change": 1878,
+      "prod_merc_long": null,
+      "prod_merc_short": null,
+      "prod_merc_net": null,
+      "mm_net_pct_open_interest": 1.77,
+      "long_short_ratio": 1.22,
+      "percentile_52w": 33.5,
+      "zscore_52w": -1.19,
+      "crowding_regime": "stretched_short",
+      "weeks_in_sample": 52,
+      "range_52w_low": -5460,
+      "range_52w_high": 24377,
+      "history": [
+        {
+          "date": "2026-05-26",
+          "net": 7689,
+          "long": 25271,
+          "short": 17582,
+          "open_interest": 248371
+        },
+        {
+          "date": "2026-06-02",
+          "net": 11997,
+          "long": 30147,
+          "short": 18150,
+          "open_interest": 249449
+        },
+        {
+          "date": "2026-06-09",
+          "net": 9507,
+          "long": 30002,
+          "short": 20495,
+          "open_interest": 254634
+        },
+        {
+          "date": "2026-06-16",
+          "net": 9519,
+          "long": 31819,
+          "short": 22300,
+          "open_interest": 271983
+        },
+        {
+          "date": "2026-06-23",
+          "net": 6408,
+          "long": 29976,
+          "short": 23568,
+          "open_interest": 270034
+        },
+        {
+          "date": "2026-06-30",
+          "net": 8481,
+          "long": 33123,
+          "short": 24642,
+          "open_interest": 263160
+        },
+        {
+          "date": "2026-07-07",
+          "net": 4786,
+          "long": 34566,
+          "short": 29780,
+          "open_interest": 275975
+        },
+        {
+          "date": "2026-07-14",
+          "net": 10705,
+          "long": 36372,
+          "short": 25667,
+          "open_interest": 262842
+        },
+        {
+          "date": "2026-07-21",
+          "net": 13381,
+          "long": 36734,
+          "short": 23353,
+          "open_interest": 259203
+        },
+        {
+          "date": "2026-07-28",
+          "net": 11246,
+          "long": 37032,
+          "short": 25786,
+          "open_interest": 249594
+        },
+        {
+          "date": "2026-08-04",
+          "net": 11097,
+          "long": 35595,
+          "short": 24498,
+          "open_interest": 253378
+        },
+        {
+          "date": "2026-08-11",
+          "net": 13574,
+          "long": 36292,
+          "short": 22718,
+          "open_interest": 266020
+        },
+        {
+          "date": "2026-08-18",
+          "net": 15883,
+          "long": 39534,
+          "short": 23651,
+          "open_interest": 271139
+        },
+        {
+          "date": "2026-08-25",
+          "net": 16641,
+          "long": 39164,
+          "short": 22523,
+          "open_interest": 271269
+        },
+        {
+          "date": "2026-09-01",
+          "net": 20344,
+          "long": 40889,
+          "short": 20545,
+          "open_interest": 265540
+        },
+        {
+          "date": "2026-09-08",
+          "net": 15359,
+          "long": 36642,
+          "short": 21283,
+          "open_interest": 265080
+        },
+        {
+          "date": "2026-09-15",
+          "net": 12700,
+          "long": 35227,
+          "short": 22527,
+          "open_interest": 277030
+        },
+        {
+          "date": "2026-09-22",
+          "net": 9437,
+          "long": 35142,
+          "short": 25705,
+          "open_interest": 274811
+        },
+        {
+          "date": "2026-09-29",
+          "net": 12945,
+          "long": 35805,
+          "short": 22860,
+          "open_interest": 238533
+        },
+        {
+          "date": "2026-10-06",
+          "net": 11427,
+          "long": 31649,
+          "short": 20222,
+          "open_interest": 242852
+        },
+        {
+          "date": "2026-10-13",
+          "net": 12074,
+          "long": 32794,
+          "short": 20720,
+          "open_interest": 268475
+        },
+        {
+          "date": "2026-10-20",
+          "net": 13313,
+          "long": 32834,
+          "short": 19521,
+          "open_interest": 269131
+        },
+        {
+          "date": "2026-10-27",
+          "net": 8446,
+          "long": 29571,
+          "short": 21125,
+          "open_interest": 251837
+        },
+        {
+          "date": "2026-11-03",
+          "net": 7038,
+          "long": 26332,
+          "short": 19294,
+          "open_interest": 244833
+        },
+        {
+          "date": "2026-11-10",
+          "net": 2658,
+          "long": 22397,
+          "short": 19739,
+          "open_interest": 250308
+        },
+        {
+          "date": "2026-11-17",
+          "net": 4536,
+          "long": 25455,
+          "short": 20919,
+          "open_interest": 256214
+        }
+      ]
+    },
+    {
+      "id": "cftc-rbob",
+      "code": "111659",
+      "instrument": "NYMEX RBOB Gasoline",
+      "benchmark_group": "Refined Products",
+      "exchange": "CME / NYMEX",
+      "source_name": "CFTC Disaggregated COT (Futures Only)",
+      "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
+      "report_date": "2026-11-17",
+      "previous_report_date": "2026-11-10",
+      "open_interest": 332213,
+      "managed_money_long": 88102,
+      "managed_money_short": 8357,
+      "managed_money_net": 79745,
+      "net_change": -6766,
+      "prod_merc_long": null,
+      "prod_merc_short": null,
+      "prod_merc_net": null,
+      "mm_net_pct_open_interest": 24.0,
+      "long_short_ratio": 10.54,
+      "percentile_52w": 62.8,
+      "zscore_52w": 0.41,
+      "crowding_regime": "neutral",
+      "weeks_in_sample": 52,
+      "range_52w_low": 49065,
+      "range_52w_high": 97908,
+      "history": [
+        {
+          "date": "2026-05-26",
+          "net": 67062,
+          "long": 71673,
+          "short": 4611,
+          "open_interest": 300935
+        },
+        {
+          "date": "2026-06-02",
+          "net": 67773,
+          "long": 72765,
+          "short": 4992,
+          "open_interest": 302492
+        },
+        {
+          "date": "2026-06-09",
+          "net": 64125,
+          "long": 70760,
+          "short": 6635,
+          "open_interest": 314521
+        },
+        {
+          "date": "2026-06-16",
+          "net": 67420,
+          "long": 76364,
+          "short": 8944,
+          "open_interest": 310469
+        },
+        {
+          "date": "2026-06-23",
+          "net": 71095,
+          "long": 82306,
+          "short": 11211,
+          "open_interest": 316160
+        },
+        {
+          "date": "2026-06-30",
+          "net": 71924,
+          "long": 82710,
+          "short": 10786,
+          "open_interest": 302285
+        },
+        {
+          "date": "2026-07-07",
+          "net": 71249,
+          "long": 86313,
+          "short": 15064,
+          "open_interest": 316181
+        },
+        {
+          "date": "2026-07-14",
+          "net": 68725,
+          "long": 82375,
+          "short": 13650,
+          "open_interest": 324652
+        },
+        {
+          "date": "2026-07-21",
+          "net": 73707,
+          "long": 88601,
+          "short": 14894,
+          "open_interest": 330490
+        },
+        {
+          "date": "2026-07-28",
+          "net": 73877,
+          "long": 86809,
+          "short": 12932,
+          "open_interest": 321258
+        },
+        {
+          "date": "2026-08-04",
+          "net": 69885,
+          "long": 82582,
+          "short": 12697,
+          "open_interest": 304431
+        },
+        {
+          "date": "2026-08-11",
+          "net": 69851,
+          "long": 82232,
+          "short": 12381,
+          "open_interest": 325194
+        },
+        {
+          "date": "2026-08-18",
+          "net": 74081,
+          "long": 86610,
+          "short": 12529,
+          "open_interest": 335534
+        },
+        {
+          "date": "2026-08-25",
+          "net": 79652,
+          "long": 92717,
+          "short": 13065,
+          "open_interest": 346134
+        },
+        {
+          "date": "2026-09-01",
+          "net": 89215,
+          "long": 103442,
+          "short": 14227,
+          "open_interest": 353876
+        },
+        {
+          "date": "2026-09-08",
+          "net": 92848,
+          "long": 106371,
+          "short": 13523,
+          "open_interest": 365028
+        },
+        {
+          "date": "2026-09-15",
+          "net": 83171,
+          "long": 95916,
+          "short": 12745,
+          "open_interest": 358003
+        },
+        {
+          "date": "2026-09-22",
+          "net": 96038,
+          "long": 108324,
+          "short": 12286,
+          "open_interest": 361099
+        },
+        {
+          "date": "2026-09-29",
+          "net": 94186,
+          "long": 104795,
+          "short": 10609,
+          "open_interest": 342854
+        },
+        {
+          "date": "2026-10-06",
+          "net": 97086,
+          "long": 109150,
+          "short": 12064,
+          "open_interest": 348700
+        },
+        {
+          "date": "2026-10-13",
+          "net": 97908,
+          "long": 107045,
+          "short": 9137,
+          "open_interest": 340268
+        },
+        {
+          "date": "2026-10-20",
+          "net": 93712,
+          "long": 103945,
+          "short": 10233,
+          "open_interest": 337457
+        },
+        {
+          "date": "2026-10-27",
+          "net": 91442,
+          "long": 98749,
+          "short": 7307,
+          "open_interest": 334170
+        },
+        {
+          "date": "2026-11-03",
+          "net": 86971,
+          "long": 94164,
+          "short": 7193,
+          "open_interest": 319402
+        },
+        {
+          "date": "2026-11-10",
+          "net": 86511,
+          "long": 90840,
+          "short": 4329,
+          "open_interest": 319630
+        },
+        {
+          "date": "2026-11-17",
+          "net": 79745,
+          "long": 88102,
+          "short": 8357,
+          "open_interest": 332213
+        }
+      ]
+    },
+    {
+      "id": "cftc-ng",
+      "code": "023651",
+      "instrument": "NYMEX Henry Hub Natural Gas",
+      "benchmark_group": "Natural Gas",
+      "exchange": "CME / NYMEX",
+      "source_name": "CFTC Disaggregated COT (Futures Only)",
+      "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
+      "report_date": "2026-11-17",
+      "previous_report_date": "2026-11-10",
+      "open_interest": 1630218,
+      "managed_money_long": 180973,
+      "managed_money_short": 392518,
+      "managed_money_net": -211545,
+      "net_change": 12918,
+      "prod_merc_long": null,
+      "prod_merc_short": null,
+      "prod_merc_net": null,
+      "mm_net_pct_open_interest": -12.98,
+      "long_short_ratio": 0.46,
+      "percentile_52w": 6.1,
+      "zscore_52w": -2.37,
+      "crowding_regime": "crowded_short",
+      "weeks_in_sample": 52,
+      "range_52w_low": -225359,
+      "range_52w_high": -47,
+      "history": [
+        {
+          "date": "2026-05-26",
+          "net": -134426,
+          "long": 180797,
+          "short": 315223,
+          "open_interest": 1640082
+        },
+        {
+          "date": "2026-06-02",
+          "net": -114854,
+          "long": 189645,
+          "short": 304499,
+          "open_interest": 1664003
+        },
+        {
+          "date": "2026-06-09",
+          "net": -122617,
+          "long": 190936,
+          "short": 313553,
+          "open_interest": 1637740
+        },
+        {
+          "date": "2026-06-16",
+          "net": -84909,
+          "long": 199050,
+          "short": 283959,
+          "open_interest": 1644546
+        },
+        {
+          "date": "2026-06-23",
+          "net": -82722,
+          "long": 202818,
+          "short": 285540,
+          "open_interest": 1613059
+        },
+        {
+          "date": "2026-06-30",
+          "net": -64808,
+          "long": 221288,
+          "short": 286096,
+          "open_interest": 1634535
+        },
+        {
+          "date": "2026-07-07",
+          "net": -60295,
+          "long": 238317,
+          "short": 298612,
+          "open_interest": 1669775
+        },
+        {
+          "date": "2026-07-14",
+          "net": -105709,
+          "long": 227169,
+          "short": 332878,
+          "open_interest": 1663336
+        },
+        {
+          "date": "2026-07-21",
+          "net": -102756,
+          "long": 233978,
+          "short": 336734,
+          "open_interest": 1679435
+        },
+        {
+          "date": "2026-07-28",
+          "net": -105826,
+          "long": 238465,
+          "short": 344291,
+          "open_interest": 1672441
+        },
+        {
+          "date": "2026-08-04",
+          "net": -126933,
+          "long": 228575,
+          "short": 355508,
+          "open_interest": 1705908
+        },
+        {
+          "date": "2026-08-11",
+          "net": -110630,
+          "long": 248156,
+          "short": 358786,
+          "open_interest": 1692411
+        },
+        {
+          "date": "2026-08-18",
+          "net": -100080,
+          "long": 265239,
+          "short": 365319,
+          "open_interest": 1727378
+        },
+        {
+          "date": "2026-08-25",
+          "net": -71673,
+          "long": 269125,
+          "short": 340798,
+          "open_interest": 1747730
+        },
+        {
+          "date": "2026-09-01",
+          "net": -89481,
+          "long": 258649,
+          "short": 348130,
+          "open_interest": 1807497
+        },
+        {
+          "date": "2026-09-08",
+          "net": -96742,
+          "long": 262109,
+          "short": 358851,
+          "open_interest": 1823243
+        },
+        {
+          "date": "2026-09-15",
+          "net": -100205,
+          "long": 264362,
+          "short": 364567,
+          "open_interest": 1820003
+        },
+        {
+          "date": "2026-09-22",
+          "net": -65547,
+          "long": 266563,
+          "short": 332110,
+          "open_interest": 1837146
+        },
+        {
+          "date": "2026-09-29",
+          "net": -132799,
+          "long": 220522,
+          "short": 353321,
+          "open_interest": 1782129
+        },
+        {
+          "date": "2026-10-06",
+          "net": -144537,
+          "long": 218758,
+          "short": 363295,
+          "open_interest": 1815990
+        },
+        {
+          "date": "2026-10-13",
+          "net": -126481,
+          "long": 227211,
+          "short": 353692,
+          "open_interest": 1741163
+        },
+        {
+          "date": "2026-10-20",
+          "net": -157409,
+          "long": 202570,
+          "short": 359979,
+          "open_interest": 1710685
+        },
+        {
+          "date": "2026-10-27",
+          "net": -206317,
+          "long": 198900,
+          "short": 405217,
+          "open_interest": 1681043
+        },
+        {
+          "date": "2026-11-03",
+          "net": -225359,
+          "long": 198985,
+          "short": 424344,
+          "open_interest": 1678554
+        },
+        {
+          "date": "2026-11-10",
+          "net": -224463,
+          "long": 188001,
+          "short": 412464,
+          "open_interest": 1642671
+        },
+        {
+          "date": "2026-11-17",
+          "net": -211545,
+          "long": 180973,
+          "short": 392518,
+          "open_interest": 1630218
+        }
+      ]
+    }
+  ]
+}

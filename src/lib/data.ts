@@ -86,6 +86,7 @@ export interface CompanyIntel {
 export interface ResearchNote {
   id: string;
   title: string;
+  author?: string;
   category: string;
   access: string;
   summary: string;

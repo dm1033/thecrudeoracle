@@ -1,4 +1,7 @@
 import { CHOKEPOINTS, chokepointById } from "@/lib/chokepoints";
+import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
+import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
+import { getGlobalInventoriesFeed } from "@/lib/global-inventories";
 
 export interface DeskBotTraceStep {
   step: string;
@@ -270,6 +273,130 @@ function eiaSummary(ctx: DeskCommandContext): DeskCommandResult {
   };
 }
 
+function cotGlobal(): DeskCommandResult {
+  const feed = getGlobalPositioningFeed();
+  return {
+    command: "/cot-global",
+    trace: [
+      { step: "Read Dual CFTC & ICE COT feed", detail: `${feed.contracts.length} global contracts (${feed.as_of}).`, status: "ok", ms: 1 },
+    ],
+    citations: feed.contracts.map((c) => ({
+      id: c.id,
+      badge: c.exchange.includes("ICE") ? "ICE" : "CFTC",
+      source: c.source_name,
+      seriesId: c.code,
+      asOf: c.report_date,
+      url: c.source_url,
+      dataType: "delayed",
+      rawValue: String(c.managed_money_net),
+    })),
+    artifact: tableArtifact(
+      "cot-global",
+      "cftc_cot",
+      "Global Dual CFTC & ICE COT Positioning",
+      "Managed-money net contracts, weekly delta, 52-week percentile and Z-score across 7 benchmarks.",
+      feed.as_of,
+      "CFTC Disaggregated COT & ICE Futures Europe COT",
+      ["instrument", "exchange", "mm_net", "wow_change", "pct_52w", "zscore_52w", "report_date"],
+      feed.contracts.map((c) => ({
+        instrument: c.instrument,
+        exchange: c.exchange,
+        mm_net: c.managed_money_net,
+        wow_change: c.net_change,
+        pct_52w: c.percentile_52w,
+        zscore_52w: c.zscore_52w,
+        report_date: c.report_date,
+      })),
+    ),
+  };
+}
+
+function ukcsFields(): DeskCommandResult {
+  const nsta = getNstaUkcsFeed();
+  return {
+    command: "/ukcs-fields",
+    trace: [
+      {
+        step: "Read NSTA PPRS UKCS field returns",
+        detail: `${nsta.summary.total_kboed.toFixed(1)} kboe/d across ${nsta.summary.active_fields} active fields (${nsta.as_of}).`,
+        status: "ok",
+        ms: 1,
+      },
+    ],
+    citations: [
+      {
+        id: "nsta-pprs",
+        badge: "NSTA",
+        source: nsta.source_name,
+        seriesId: "PPRS-WGS84",
+        asOf: nsta.as_of,
+        url: nsta.source_url,
+        dataType: "delayed",
+        rawValue: `${nsta.summary.total_kboed} kboe/d`,
+      },
+    ],
+    artifact: tableArtifact(
+      "nsta-ukcs-fields",
+      "table",
+      `Top 15 UKCS Producing Fields (${nsta.as_of})`,
+      `UKCS total ${nsta.summary.total_kboed.toFixed(1)} kboe/d (${nsta.summary.yoy_total_pct_change}% YoY) — NSTA Open Data.`,
+      nsta.as_of,
+      nsta.source_name,
+      ["field_name", "basin", "operator_group", "oil_kbd", "gas_mmscfd", "total_kboed"],
+      nsta.top_fields.slice(0, 15).map((f) => ({
+        field_name: f.field_name,
+        basin: f.basin_code,
+        operator_group: f.operator_group,
+        oil_kbd: f.oil_kbd,
+        gas_mmscfd: f.gas_mmscfd,
+        total_kboed: f.total_kboed,
+      })),
+    ),
+  };
+}
+
+function globalStocks(): DeskCommandResult {
+  const jodi = getGlobalInventoriesFeed();
+  return {
+    command: "/global-stocks",
+    trace: [
+      {
+        step: "Read JODI-Oil 11-economy stocks",
+        detail: `As of ${jodi.as_of} across ${jodi.economies.length} major economies.`,
+        status: "ok",
+        ms: 1,
+      },
+    ],
+    citations: [
+      {
+        id: "jodi-oil",
+        badge: "JODI",
+        source: jodi.source_name,
+        asOf: jodi.as_of,
+        url: jodi.source_url,
+        dataType: "delayed",
+      },
+    ],
+    artifact: tableArtifact(
+      "jodi-global-stocks",
+      "table",
+      `Global Closing Stocks & Demand (${jodi.as_of})`,
+      "Official JODI-Oil primary & secondary CSV database across 11 major economies.",
+      jodi.as_of,
+      jodi.source_name,
+      ["country", "crude_stocks_mb", "product_stocks_mb", "refinery_intake_mbd", "demand_mbd", "period"],
+      jodi.economies.map((e) => ({
+        country: e.country,
+        crude_stocks_mb: e.crude_closing_stocks_mb?.value ?? null,
+        product_stocks_mb: e.product_closing_stocks_mb?.value ?? null,
+        refinery_intake_mbd: e.refinery_intake_mbd?.value ?? null,
+        demand_mbd: e.total_product_demand_mbd?.value ?? null,
+        period: e.crude_closing_stocks_mb?.period ?? jodi.as_of,
+      })),
+    ),
+  };
+}
+
 /** Resolves a slash command. A normal question returns an empty command and no artifact. */
 export function resolveDeskCommand(message: string, ctx: DeskCommandContext): DeskCommandResult {
   const text = message.trim().toLowerCase();
@@ -277,7 +404,10 @@ export function resolveDeskCommand(message: string, ctx: DeskCommandContext): De
     return { command: null, trace: [], citations: [], artifact: null };
   }
   if (text.startsWith("/spread")) return spread(ctx);
+  if (text.startsWith("/cot-global")) return cotGlobal();
   if (text.startsWith("/cot")) return cot(ctx);
+  if (text.startsWith("/ukcs")) return ukcsFields();
+  if (text.startsWith("/global-stocks")) return globalStocks();
   if (text.startsWith("/balance")) return balance(ctx);
   if (text.startsWith("/eia")) return eiaSummary(ctx);
   if (text.startsWith("/chokepoint")) {

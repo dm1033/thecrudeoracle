@@ -1,116 +1,316 @@
 {
   "meta": {
-    "description": "The Crude Oracle company intelligence notes. SAMPLE content — anonymised placeholder profiles. Not recommendations. See docs/DAILY_UPDATE_GUIDE.md.",
-    "last_published": "2026-07-03T07:00:00Z",
+    "description": "The Crude Oracle Structured Company Intelligence Dossiers. Factual operational, NSTA PPRS basin, reserves and balance-sheet profiles — NOT investment recommendations.",
+    "last_published": "2026-11-28T07:00:00Z",
     "status": "published"
   },
   "companies": [
     {
-      "company": "Global Upstream Major (Sample A)",
-      "ticker": "SMPL-A",
+      "company": "Harbour Energy plc",
+      "ticker": "HBR",
       "exchange": "LSE",
       "country": "United Kingdom",
-      "description": "Large-cap integrated energy company with global upstream, LNG and marketing operations. Placeholder profile — replace with real coverage.",
-      "production_exposure": "~2.3 mboe/d (placeholder), roughly 60% liquids / 40% gas, diversified across OECD and non-OECD basins.",
-      "reserves_note": "Reserve life around 9 years on a proved basis (placeholder); resource depth supplemented by LNG contract portfolio.",
-      "financial_health_note": "Investment-grade balance sheet, gearing within stated target band, dividend covered at conservative planning prices.",
-      "valuation_note": "Trades at a discount to US peers on cash-flow multiples (placeholder observation) — the 'UK listing discount' debate is a live theme.",
-      "management_note": "Capital allocation framework prioritises base dividend, then balance-sheet strength, then buybacks. Track record of hitting guidance.",
-      "catalyst": "Capital markets day; quarterly shareholder-return updates; portfolio rotation announcements.",
-      "risk": "Oil price downside, windfall/political tax risk, long-run demand uncertainty, execution on transition projects.",
-      "latest_update": "Maintained buyback run-rate at Q2 results; reiterated full-year production guidance. (Sample note.)",
+      "description": "Largest London-listed independent oil and gas producer following the transformative acquisition of Wintershall Dea's upstream portfolio across Norway, Germany, Argentina, Mexico and North Africa alongside core UKCS hubs.",
+      "production_exposure": "Global pro-forma production ~450–475 kboe/d (~60% gas / ~40% liquids). Within the UKCS, NSTA PPRS August 2026 returns record 115.2 kboe/d gross operated output across 21 active fields (39.3 kb/d liquids, 439.8 MMscf/d gas), including J-Area, Greater Britannia, Armada and AELE.",
+      "reserves_note": "2P reserves + 2C resources expanded materially via Norwegian Continental Shelf and Vaca Muerta (Argentina) long-life gas and condensate assets, offsetting natural UKCS hub maturity.",
+      "financial_health_note": "Upgraded to investment-grade corporate credit ratings (Baa2/BBB-) post-Wintershall Dea closing, shifting debt funding from UKCS RBL reliance to long-dated Eurobonds.",
+      "valuation_note": "Market debate centres on re-rating from a UKCS-discounted single-basin multiple toward Norwegian/global E&P peers as non-UK cash flow exceeds 70% of group EBITDAX.",
+      "management_note": "Led by CEO Linda Cook and CFO Alexander Krane; track record of counter-cyclical M&A (Chrysaor, Premier Oil, Wintershall Dea) and disciplined commodity hedging.",
+      "catalyst": "Norwegian tie-back start-ups, Fenix (Argentina) & Zama/Kan (Mexico) project milestones, and free-cash-flow allocation above the $455m base dividend.",
+      "risk": "78% UKCS marginal tax rate through March 2030, non-deductible UK decommissioning outflows (~$250m+/yr), and European TTF gas volatility.",
+      "latest_update": "NSTA PPRS August 2026 data confirms Harbour as #4 gross UKCS operator (115.2 kboe/d across 21 fields) behind NEO Next+, Adura Energy and BP.",
       "sources": [
         {
-          "name": "Annual report",
-          "url": "https://www.londonstockexchange.com/"
+          "name": "Harbour Energy LSE RNS Filings",
+          "url": "https://www.harbourenergy.com/investors/"
         },
         {
-          "name": "Investor presentation",
-          "url": "https://www.londonstockexchange.com/"
+          "name": "NSTA PPRS Field Production Data",
+          "url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/"
         }
       ],
-      "last_updated": "2026-07-01",
+      "last_updated": "2026-11-28",
       "data_type": "manual"
     },
     {
-      "company": "US Shale Producer (Sample B)",
-      "ticker": "SMPL-B",
-      "exchange": "NYSE",
-      "country": "United States",
-      "description": "Permian-focused independent E&P with a decade-plus of core inventory at sub-$45 WTI break-evens (placeholder profile).",
-      "production_exposure": "~700 kboe/d (placeholder), oil-weighted, concentrated in the Midland and Delaware basins.",
-      "reserves_note": "Inventory depth is the key debate: management guides to 12+ years of core locations (placeholder).",
-      "financial_health_note": "Net debt / EBITDA below 1.0x; base-plus-variable dividend framework returns the majority of free cash flow.",
-      "valuation_note": "Valuation tracks WTI strip and inventory-per-share metrics; consolidation has re-rated the basin (placeholder observation).",
-      "management_note": "Founder-led, strong operational track record, disciplined M&A history.",
-      "catalyst": "Well productivity trends, bolt-on acquisitions, variable dividend declarations.",
-      "risk": "WTI weakness, service cost inflation, degradation of well productivity, basin takeaway constraints.",
-      "latest_update": "Raised full-year oil guidance ~2% on strong well performance; service costs flat sequentially. (Sample note.)",
-      "sources": [
-        {
-          "name": "10-K / 10-Q filings",
-          "url": "https://www.sec.gov/"
-        },
-        {
-          "name": "Investor presentation",
-          "url": "https://www.sec.gov/"
-        }
-      ],
-      "last_updated": "2026-07-01",
-      "data_type": "manual"
-    },
-    {
-      "company": "North Sea Independent (Sample I)",
-      "ticker": "SMPL-I",
-      "exchange": "LSE / AIM",
+      "company": "Ithaca Energy plc",
+      "ticker": "ITH",
+      "exchange": "LSE",
       "country": "United Kingdom",
-      "description": "Mid-cap UKCS producer with operated hub infrastructure and a mix of producing assets and near-field development options (placeholder profile).",
-      "production_exposure": "~45 kboe/d (placeholder), Brent-linked liquids with associated NBP gas.",
-      "reserves_note": "2P reserves ~150 mmboe (placeholder); near-field tie-back inventory dependent on fiscal stability.",
-      "financial_health_note": "RBL headroom adequate; hedging covers ~60% of near-term production; decommissioning liabilities are the long-term balance-sheet consideration.",
-      "valuation_note": "Trades at a steep discount to NAV (placeholder observation) reflecting UK fiscal risk — the central controversy for the whole UKCS peer group.",
-      "management_note": "Experienced North Sea operating team; capital allocation paused pending fiscal clarity.",
-      "catalyst": "UK fiscal regime decisions, reserves updates, consolidation among UKCS independents.",
-      "risk": "Windfall tax extension/expansion, licensing policy shifts, single-basin concentration, decommissioning cost inflation.",
-      "latest_update": "Deferred FID on a tie-back project citing fiscal uncertainty; production guidance unchanged. (Sample note.)",
+      "description": "Leading UK Continental Shelf pure-play E&P operator enlarged by the all-share combination with Eni UK's upstream assets, combining operated hubs (Captain, Cygnus, Greater Stella) with tier-1 non-operated JV stakes (Rosebank, Schiehallion, Mariner, Elgin-Franklin).",
+      "production_exposure": "Net group UKCS production ~100–110 kboe/d post-Eni UK combination. NSTA PPRS August 2026 returns show 55.7 kboe/d gross direct Ithaca-operated output led by Cygnus (26.5 kboe/d) and Captain, supplemented by non-operated equity in Adura, BP and NEO Next+ hubs.",
+      "reserves_note": "Largest resource holder among UKCS independents (>600 mmboe 2P + 2C), anchored by 20% equity in Equinor/Adura-operated Rosebank West of Shetland and long-life Captain polymer EOR.",
+      "financial_health_note": "Substantial UK ring-fence corporation tax and supplementary charge loss pool shields near-term cash taxes against the 30% RFCT + 10% SC layers, while RBL and senior notes provide liquidity for Rosebank capex.",
+      "valuation_note": "Priced predominantly on dividend yield sustainability under the 78% EPL regime and the net present value of West of Shetland development optionality.",
+      "management_note": "Backed by majority shareholder Delek Group and Eni SpA (~38.5% strategic industrial shareholder), bringing supermajor technical support.",
+      "catalyst": "Rosebank FPSO modification & subsea campaign milestones, Captain EOR Phase II polymer response, and UKCS consolidation.",
+      "risk": "100% UKCS fiscal and Scope-3 environmental permitting judicial-review exposure, plus limited free float liquidity on LSE.",
+      "latest_update": "Cygnus Southern North Sea gas hub averaged 152.0 MMscf/d (26.5 kboe/d) in August 2026 NSTA PPRS field returns, ranking #5 among all UKCS fields.",
       "sources": [
         {
-          "name": "RNS announcements",
-          "url": "https://www.londonstockexchange.com/news"
+          "name": "Ithaca Energy Investor Relations",
+          "url": "https://www.ithacaenergy.com/investors"
         },
         {
-          "name": "North Sea Transition Authority",
-          "url": "https://www.nstauthority.co.uk/"
+          "name": "NSTA PPRS Field Production Data",
+          "url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/"
         }
       ],
-      "last_updated": "2026-07-01",
+      "last_updated": "2026-11-28",
       "data_type": "manual"
     },
     {
-      "company": "Global LNG Operator (Sample C)",
-      "ticker": "SMPL-C",
-      "exchange": "NYSE",
-      "country": "United States",
-      "description": "Large-scale LNG producer and exporter with contracted liquefaction capacity and brownfield expansion optionality (placeholder profile).",
-      "production_exposure": "~45 mtpa liquefaction capacity (placeholder), predominantly sold under long-term SPAs with oil- and Henry Hub-linked pricing.",
-      "reserves_note": "Feedgas sourced from US market — resource risk is commercial rather than geological.",
-      "financial_health_note": "Project-level debt amortising on schedule; corporate leverage declining; buyback authorised.",
-      "valuation_note": "Valued on contracted cash-flow duration plus expansion option value (placeholder observation).",
-      "management_note": "Commercial team regarded as best-in-class at SPA structuring; disciplined FID criteria.",
-      "catalyst": "Expansion FIDs, new long-term SPAs, US permitting policy developments.",
-      "risk": "Global LNG oversupply into the late 2020s, construction cost inflation, US permitting/political risk, contract counterparty risk.",
-      "latest_update": "Signed a new 20-year SPA with an Asian buyer (sample note); expansion FID targeted within 12 months.",
+      "company": "Serica Energy plc",
+      "ticker": "SQZ",
+      "exchange": "AIM (LSE)",
+      "country": "United Kingdom",
+      "description": "AIM-listed UKCS mid-cap independent operating the Northern North Sea Bruce/Keith/Rhum gas hub and holding a major stake in the Central North Sea Triton FPSO oil hub following the Tailwind Energy acquisition.",
+      "production_exposure": "Balanced ~50/50 UK NBP gas and Brent crude mix (~35–42 kboe/d net on normalised hub uptime). August 2026 NSTA PPRS returns reflect summer maintenance turnarounds (7.5 kboe/d gross operated across 12 fields during planned shutdown windows).",
+      "reserves_note": "2P reserves ~130–140 mmboe across Bruce and Triton hubs with short-cycle subsea infill well inventory (Bittern, Gannet E, Guillemot NW, Evelyn).",
+      "financial_health_note": "Conservative balance sheet with net cash / minimal net debt and inherited Tailwind ring-fence tax losses reducing effective cash tax below the 78% headline marginal rate until loss exhaustion.",
+      "valuation_note": "Trades at low EV/EBITDAX multiples reflecting AIM market liquidity and investor sensitivity to Triton FPSO single-vessel compressor reliability.",
+      "management_note": "Refreshed executive leadership actively screening cash-generative Norwegian and international M&A to diversify beyond the UK fiscal ring fence.",
+      "catalyst": "Post-turnaround Triton five-well infill ramp-up, Bruce well interventions, and international portfolio diversification.",
+      "risk": "Ageing third-party/JV FPSO mechanical reliability, exhaustion of historical CT/SC tax losses, and post-2030 UKCS fiscal replacement rules.",
+      "latest_update": "Completed summer NNS hub turnaround window reflected in August 2026 NSTA PPRS filings ahead of winter NBP gas demand season.",
       "sources": [
         {
-          "name": "SEC filings",
-          "url": "https://www.sec.gov/"
+          "name": "Serica Energy RNS Announcements",
+          "url": "https://www.serica-energy.com/investors/"
         },
         {
-          "name": "IEA Gas Market Report (public pages)",
-          "url": "https://www.iea.org/topics/gas-market-report"
+          "name": "NSTA PPRS Field Production Data",
+          "url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/"
         }
       ],
-      "last_updated": "2026-06-28",
+      "last_updated": "2026-11-28",
+      "data_type": "manual"
+    },
+    {
+      "company": "EnQuest plc",
+      "ticker": "ENQ",
+      "exchange": "LSE",
+      "country": "United Kingdom",
+      "description": "UKCS late-life production, decommissioning and energy-transition operator (Magnus, Kraken, Sullom Voe Terminal / Veri Energy) with growing international PSC gas and oil operations in Malaysia and Vietnam.",
+      "production_exposure": "Group net production ~40–45 kboe/d. NSTA PPRS August 2026 returns show 13.9 kboe/d gross UKCS operated liquids across 8 active fields during summer maintenance, supplemented by non-operated Golden Eagle and Malaysian Seligi volumes.",
+      "reserves_note": "2P reserves ~165–175 mmboe plus multi-tcf Seligi gas resource upside in Malaysia.",
+      "financial_health_note": "Multi-year deleveraging has cut net debt by >$1.5bn from peak levels; holds >$2bn of UK ring-fence corporation tax losses that shelter 40% RFCT+SC tax.",
+      "valuation_note": "Equity value is highly geared to Brent above $70/bbl, Kraken FPSO lease step-downs, and monetizing UK tax losses via value-accretive UKCS bolt-on acquisitions.",
+      "management_note": "Led by CEO Amjad Bseisu; dedicated EnQuest Decommissioning unit executes top-quartile plug-and-abandonment (P&A) well campaigns across Heather and Thistle.",
+      "catalyst": "Tax-advantaged UKCS producing asset acquisitions, Kraken FPSO lease rate reduction, and Southeast Asia PSC expansion.",
+      "risk": "38% EPL remains payable despite CT/SC losses, decommissioning expenditure is non-deductible against EPL, and heavy fuel/crude differential shifts on Kraken.",
+      "latest_update": "Maintained top-quartile NSTA P&A well execution while expanding Malaysian gas PSC footprint to balance UKCS EPL exposure.",
+      "sources": [
+        {
+          "name": "EnQuest LSE RNS Filings",
+          "url": "https://www.enquest.com/investors"
+        },
+        {
+          "name": "NSTA PPRS Field Production Data",
+          "url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/"
+        }
+      ],
+      "last_updated": "2026-11-28",
+      "data_type": "manual"
+    },
+    {
+      "company": "BP p.l.c.",
+      "ticker": "BP.",
+      "exchange": "LSE / NYSE",
+      "country": "United Kingdom",
+      "description": "FTSE 100 global integrated energy supermajor operating tier-1 deepwater hubs in the US Gulf of Mexico, West of Shetland (Clair Ridge), Azerbaijan and Angola, alongside BPX Permian shale, global LNG and refining.",
+      "production_exposure": "Global upstream ~2.3 mboe/d. In the UKCS, BP Exploration is the #3 gross operator in August 2026 NSTA PPRS returns at 144.3 kboe/d across 18 fields (124.2 kb/d crude oil), anchored by Clair Ridge (#2 UKCS field at 38.3 kboe/d) and Schiehallion/Glen Lyon.",
+      "reserves_note": "Proved reserve replacement bolstered by Paleogene Gulf of Mexico sanctions (Kaskida FID), Iraq Kirkuk/Rumaila agreements, and BPX liquids.",
+      "financial_health_note": "A-grade balance sheet; management refocused capital discipline on higher-return upstream oil/gas while moderating low-return transition capex.",
+      "valuation_note": "Trades at a notable EV/DACF valuation discount to ExxonMobil, Chevron and Shell—making upstream margin delivery and net debt reduction the primary equity debate.",
+      "management_note": "CEO Murray Auchincloss and CFO Kate Thomson prioritising $2bn+ structural cash cost reductions and high-grading capital toward oil and gas.",
+      "catalyst": "Quarterly net debt trajectory, Gulf of Mexico Paleogene & Middle East upstream milestones, and Castrol/downstream strategic review updates.",
+      "risk": "Higher financial leverage (incl. hybrid bonds and Macondo Gulf of Mexico payments) than peer supermajors if Brent tests $60/bbl.",
+      "latest_update": "Clair Ridge West of Shetland delivered 33.3 kb/d oil (38.3 kboe/d total) in August 2026 NSTA PPRS returns, remaining the largest oil-weighted field in the UKCS.",
+      "sources": [
+        {
+          "name": "BP Investor Relations & Form 20-F",
+          "url": "https://www.bp.com/en/global/corporate/investors.html"
+        },
+        {
+          "name": "NSTA PPRS Field Production Data",
+          "url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/"
+        }
+      ],
+      "last_updated": "2026-11-28",
+      "data_type": "manual"
+    },
+    {
+      "company": "Shell plc",
+      "ticker": "SHEL",
+      "exchange": "LSE / Euronext / NYSE",
+      "country": "United Kingdom",
+      "description": "Largest FTSE 100 company and premier global LNG supermajor (#1 IOC liquefaction & trading portfolio), deepwater oil leader (Brazil & US GoM), and 50% co-owner with Equinor of Adura Energy—now the #2 UKCS operator.",
+      "production_exposure": "Global upstream + integrated gas ~2.8 mboe/d plus >70 mtpa LNG sales. In the UKCS, August 2026 NSTA PPRS data captures Adura Energy (Shell/Equinor UK JV) at 148.7 kboe/d across 15 fields plus 22.7 kboe/d on remaining direct Shell licences.",
+      "reserves_note": "Deepwater Brazil pre-salt, Gulf of Mexico (Whale/Vito), Qatar North Field East/South, and LNG Canada underpin decade-long cash-flow longevity.",
+      "financial_health_note": "AA-/A+ balance sheet with structurally low net debt, enabling uninterrupted $3.0–$3.5bn quarterly share buyback cadence across oil price volatility.",
+      "valuation_note": "Commands a premium to European peers on free-cash-flow yield reliability, while narrowing—though not yet closing—the multiple gap vs. US supermajors.",
+      "management_note": "CEO Wael Sawan and CFO Sinead Gorman enforce strict 'performance, discipline and simplification' return hurdles across all business segments.",
+      "catalyst": "LNG Canada cargo ramp-up, Adura Energy UKCS JV tax & cost synergies, and Namibia Orange Basin deepwater evaluation.",
+      "risk": "Compression of global LNG trading arbitrage spreads post-2027 and structural overcapacity in global base chemicals.",
+      "latest_update": "Adura Energy (Shell/Equinor UK JV) recorded 148.7 kboe/d across 15 UKCS fields in August 2026 NSTA PPRS returns, second only to NEO Next+ Energy.",
+      "sources": [
+        {
+          "name": "Shell Investor Relations & Form 20-F",
+          "url": "https://www.shell.com/investors.html"
+        },
+        {
+          "name": "NSTA PPRS Field Production Data",
+          "url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/"
+        }
+      ],
+      "last_updated": "2026-11-28",
+      "data_type": "manual"
+    },
+    {
+      "company": "TotalEnergies SE",
+      "ticker": "TTE",
+      "exchange": "Euronext Paris / LSE / NYSE",
+      "country": "France",
+      "description": "Global multi-energy supermajor combining top-tier low-cost upstream liquids/gas growth, the world's #3 LNG portfolio, profitable Integrated Power, and strategic UKCS exposure through the NEO Next+ Energy joint venture.",
+      "production_exposure": "Global hydrocarbon output ~2.45–2.55 mboe/d. In the UKCS, NEO Next+ Energy (combining TotalEnergies UK, NEO Energy & Repsol UK) is the #1 gross operator in August 2026 NSTA PPRS returns at 188.4 kboe/d across 27 fields, led by Culzean (#1 UKCS field at 77.1 kboe/d) and Franklin (#3 at 33.3 kboe/d).",
+      "reserves_note": "12+ year proved reserve life index—highest among European majors—supported by Suriname Block 58, Brazil Atapu/Sépia, Uganda Tilenga and Qatar LNG.",
+      "financial_health_note": "Fortress balance sheet (<15% gearing) that maintained its dividend intact throughout 2020 while committing >40% of CFFO to shareholders.",
+      "valuation_note": "Benchmarked as the highest-ROACE European integrated major; pursuing NYSE continuous share conversion to capture US institutional energy inflows.",
+      "management_note": "Chairman & CEO Patrick Pouyanné has delivered consistent ~2–3%/yr upstream + LNG volume growth alongside disciplined Integrated Power ROACE targets.",
+      "catalyst": "Suriname GranMorgu execution, Namibia Venus development concept, and NEO Next+ UKCS JV cash distributions.",
+      "risk": "French corporate windfall taxation, European refining cracks, and security timeline for Mozambique LNG Train 1&2 construction.",
+      "latest_update": "Culzean HPHT gas-condensate hub produced 391.5 MMscf/d gas and 9.6 kb/d liquids (77.1 kboe/d) in August 2026 NSTA PPRS returns—more than double any other UKCS field.",
+      "sources": [
+        {
+          "name": "TotalEnergies Investor Relations",
+          "url": "https://totalenergies.com/investors"
+        },
+        {
+          "name": "NSTA PPRS Field Production Data",
+          "url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/"
+        }
+      ],
+      "last_updated": "2026-11-28",
+      "data_type": "manual"
+    },
+    {
+      "company": "Equinor ASA",
+      "ticker": "EQNR",
+      "exchange": "Oslo Børs / NYSE",
+      "country": "Norway",
+      "description": "Norwegian state-anchored (67% ownership) offshore operator commanding the Norwegian Continental Shelf (Troll, Oseberg, Johan Sverdrup,Johan Castberg) and 50% of UKCS joint venture Adura Energy.",
+      "production_exposure": "~2.0–2.1 mboe/d globally, heavily weighted to European piped natural gas and sub-$10/bbl opex Johan Sverdrup medium sour crude. Co-controls Adura Energy (148.7 kboe/d gross UKCS output in August 2026 NSTA returns, including Mariner at 29.5 kboe/d).",
+      "reserves_note": "High-grading NCS near-field subsea tie-backs under Norway's cash-flow-neutral petroleum tax regime alongside Johan Castberg Barents Sea oil and Brazil Bacalhau.",
+      "financial_health_note": "AA-rated sovereign-grade balance sheet with industry-low net debt and robust European gas free cash flow.",
+      "valuation_note": "Functions as the primary listed equity proxy for European TTF/NBP winter gas tightness and North Sea operational excellence.",
+      "management_note": "CEO Anders Opedal scaled back unsubsidised offshore wind growth targets to protect upstream ROACE and shareholder distributions.",
+      "catalyst": "Johan Castberg & Brazil Bacalhau plateau volumes, Rosebank UKCS project progress via Adura Energy, and European winter gas storage draws.",
+      "risk": "TTF gas price normalisation as US/Qatari LNG waves arrive in 2027+, Johan Sverdrup natural plateau evolution, and Empire Wind US capex exposure.",
+      "latest_update": "Mariner heavy-oil hub in the Northern North Sea averaged 28.3 kb/d oil (29.5 kboe/d) in August 2026 NSTA PPRS returns (#4 field in the UKCS).",
+      "sources": [
+        {
+          "name": "Equinor Investor Relations & Form 20-F",
+          "url": "https://www.equinor.com/investors"
+        },
+        {
+          "name": "NSTA PPRS Field Production Data",
+          "url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/"
+        }
+      ],
+      "last_updated": "2026-11-28",
+      "data_type": "manual"
+    },
+    {
+      "company": "Exxon Mobil Corporation",
+      "ticker": "XOM",
+      "exchange": "NYSE",
+      "country": "United States",
+      "description": "Largest Western integrated energy company, anchored by Guyana Stabroek deepwater oil, the enlarged Pioneer Permian Midland footprint, global LNG (PNG, Qatar, Golden Pass) and integrated refining/petrochemicals.",
+      "production_exposure": "~4.3–4.7 mboe/d following Pioneer Natural Resources integration, shifting upstream mix steadily toward sub-$35/bbl Brent breakeven short- and medium-cycle barrels.",
+      "reserves_note": "11+ billion boe gross recoverable resource base in Guyana Stabroek plus >15 years of contiguous Midland Basin multi-zone drilling inventory.",
+      "financial_health_note": "AA-rated balance sheet with industry-leading cash buffer, funding ~$20bn/yr share buyback pace alongside 40+ years of dividend increases.",
+      "valuation_note": "Trades at a structural premium to global integrated peers due to visible volume growth, downstream vertical integration, and zero European windfall tax drag.",
+      "management_note": "Chairman & CEO Darren Woods delivered >$11bn in structural cumulative cost savings vs. 2019 through centralized global engineering & trading.",
+      "catalyst": "Guyana Yellowtail, Uaru & Whiptail FPSO schedule beats, Golden Pass LNG first cargo, and Pioneer lateral-length recovery gains.",
+      "risk": "Global petrochemical polyethylene oversupply, refining crack compression, and macro oil-demand slowdowns.",
+      "latest_update": "Continued expansion of Guyana Stabroek gross FPSO capacity toward >1.3 mb/d decade-end trajectory alongside Midland cube-development synergies.",
+      "sources": [
+        {
+          "name": "ExxonMobil SEC EDGAR 10-K / 10-Q",
+          "url": "https://investor.exxonmobil.com/"
+        }
+      ],
+      "last_updated": "2026-11-28",
+      "data_type": "manual"
+    },
+    {
+      "company": "Cheniere Energy, Inc.",
+      "ticker": "LNG",
+      "exchange": "NYSE",
+      "country": "United States",
+      "description": "Flagship US Gulf Coast LNG exporter operating Sabine Pass (Louisiana) and Corpus Christi (Texas), accounting for roughly half of total US liquefied natural gas exports.",
+      "production_exposure": "Operates ~45 mtpa of nameplate liquefaction capacity expanding above 55 mtpa via Corpus Christi Stage 3 midscale trains (~7+ Bcf/d US feedgas intake).",
+      "reserves_note": "Not an upstream reserve holder; economic moat rests on brownfield FERC-permitted liquefaction trains and ~16-year weighted average remaining SPA contract life.",
+      "financial_health_note": "Investment-grade across both project subsidiaries (SPL/CCL) and parent CQP/LNG, backed by ~$4bn+ of contracted annual run-rate distributable cash flow.",
+      "valuation_note": "Valued on contracted EV/EBITDA infrastructure yield plus free-option upside from Cheniere Marketing (CMI) spot cargoes during European/Asian winter spikes.",
+      "management_note": "CEO Jack Fusco and CFO Zach Davis execute disciplined '20/20 Vision' capital allocation: debt paydown, Stage 3 brownfield capex, growing dividends and share buybacks.",
+      "catalyst": "Sequential commissioning of Corpus Christi Stage 3 trains, Midscale Trains 8 & 9 FID/execution, and share count reduction below 220m shares.",
+      "risk": "Narrowing JKM/TTF vs. Henry Hub arbitrage spreads in 2027–2029 reducing CMI spot margin above fixed tolling base.",
+      "latest_update": "Corpus Christi Stage 3 commissioning trains tracking ahead of schedule, supporting structural US Gulf Coast Henry Hub feedgas pull.",
+      "sources": [
+        {
+          "name": "Cheniere SEC EDGAR 10-K / 10-Q",
+          "url": "https://lngir.cheniere.com/"
+        }
+      ],
+      "last_updated": "2026-11-28",
+      "data_type": "manual"
+    },
+    {
+      "company": "Frontline plc",
+      "ticker": "FRO",
+      "exchange": "NYSE / Oslo Børs",
+      "country": "Cyprus",
+      "description": "World's premier listed crude tanker owner following the acquisition of 24 modern Eco VLCCs from Euronav, operating ~80+ vessels across VLCCs, Suezmaxes and LR2/Aframax tankers.",
+      "production_exposure": "Pure seaborne freight exposure: ~41 VLCCs, ~22 Suezmaxes and ~18 LR2 tankers traded predominantly in the spot physical market rather than multi-year time charters.",
+      "reserves_note": "Fleet average age ~6–7 years vs. a global VLCC fleet where >18% of tonnage exceeds 20 years of age and faces terminal/sanctions vetting restrictions.",
+      "financial_health_note": "Competitive fleet cash breakevens (~$25k–$29k/day on VLCCs including debt service) backed by scrubber fuel spreads and low-cost bank/sale-leaseback financing.",
+      "valuation_note": "Trades near 1.0x net asset value (NAV) of secondhand steel prices, functioning as the primary liquid institutional vehicle for physical crude ton-mile tightness.",
+      "management_note": "John Fredriksen / Hemen Holding anchor shareholder and CEO Lars Barstad maintain full spot-market exposure and quarterly cash dividend pass-through.",
+      "catalyst": "Atlantic Basin long-haul crude exports (Guyana, Brazil, USGC Ingleside to Asia), OPEC+ barrel returns, and stricter shadow-fleet sanctions enforcement.",
+      "risk": "Extended OPEC+ output cuts starving MEG–China (TD3C) VLCC stems, weak Chinese independent ('teapot') refinery runs, and rising 2027+ shipyard deliveries.",
+      "latest_update": "Positioned for northern hemisphere winter tanker rate seasonality with >90% Eco/scrubber-equipped VLCC spot days open.",
+      "sources": [
+        {
+          "name": "Frontline SEC Form 20-F & Oslo Filings",
+          "url": "https://www.frontlineplc.cy/investor-relations/"
+        }
+      ],
+      "last_updated": "2026-11-28",
+      "data_type": "manual"
+    },
+    {
+      "company": "SLB N.V. (Schlumberger)",
+      "ticker": "SLB",
+      "exchange": "NYSE",
+      "country": "United States",
+      "description": "Global leader in reservoir characterization, well construction, production systems (OneSubsea JV) and digital subsurface software, generating ~80% of revenue outside North America.",
+      "production_exposure": "Service revenue tied to NOC upstream sustainment (Aramco Jafurah gas, ADNOC offshore/sour gas, KOC Kuwait) and IOC deepwater subsea trees & completions.",
+      "reserves_note": "Asset-light technology & IP model enhanced by ChampionX production chemicals, shifting mix toward recurring opex-driven brownfield barrels.",
+      "financial_health_note": "A-rated balance sheet generating multi-billion-dollar annual free cash flow with ~25% adjusted EBITDA margins.",
+      "valuation_note": "Compressed historical forward EV/EBITDA multiple reflects market caution over North American land activity and Saudi offshore oil rig suspensions.",
+      "management_note": "CEO Olivier Le Peuch focused on high-margin Digital & Integration growth and ChampionX production-lifespan synergies.",
+      "catalyst": "Middle East unconventional gas expansion (Jafurah/UAE), OneSubsea deepwater backlog margin realization, and ChampionX cost/revenue synergies.",
+      "risk": "Prolonged NOC capex pauses if Brent falls below fiscal breakevens, FX devaluations in emerging markets, and NOC working-capital receivables.",
+      "latest_update": "International gas and deepwater subsea backlog resilience continues to offset flat US Lower 48 land completion activity.",
+      "sources": [
+        {
+          "name": "SLB SEC EDGAR 10-K / 10-Q",
+          "url": "https://investorcenter.slb.com/"
+        }
+      ],
+      "last_updated": "2026-11-28",
       "data_type": "manual"
     }
   ]

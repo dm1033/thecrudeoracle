@@ -3,7 +3,13 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { AUDIENCE_METRICS, filledAudienceMetrics } from "@/lib/audience";
 import { EIA_SERIES, isThousandBarrelUnits, type EiaSeriesDef } from "@/lib/eia";
-import { RATE_PACKAGES, RATE_SLOTS, sponsorOffersJsonLd, sponsorSlotOffer } from "@/lib/rate-card";
+import {
+  PRIORITY_SPONSOR_CATEGORIES,
+  RATE_PACKAGES,
+  RATE_SLOTS,
+  sponsorOffersJsonLd,
+  sponsorSlotOffer,
+} from "@/lib/rate-card";
 import { SPONSOR_SLOTS } from "@/lib/sponsor-slots";
 import { SITE } from "@/lib/site";
 
@@ -19,13 +25,15 @@ describe("EIA series mapping", () => {
     expect(EIA_SERIES.WTI_SPOT.seriesId).toBe("RWTC");
   });
 
-  it("reads weekly stocks in thousand barrels from petroleum/stoc/wstk", () => {
+  it("reads weekly stocks (including SPR) in thousand barrels from petroleum/stoc/wstk", () => {
     expect(EIA_SERIES.US_COMMERCIAL_CRUDE_STOCKS.seriesId).toBe("WCESTUS1");
+    expect(EIA_SERIES.US_SPR_CRUDE_STOCKS.seriesId).toBe("WCSSTUS1");
     expect(EIA_SERIES.US_GASOLINE_STOCKS.seriesId).toBe("WGTSTUS1");
     expect(EIA_SERIES.US_DISTILLATE_STOCKS.seriesId).toBe("WDISTUS1");
     expect(EIA_SERIES.CUSHING_CRUDE_STOCKS.seriesId).toBe("W_EPC0_SAX_YCUOK_MBBL");
     for (const series of [
       EIA_SERIES.US_COMMERCIAL_CRUDE_STOCKS,
+      EIA_SERIES.US_SPR_CRUDE_STOCKS,
       EIA_SERIES.US_GASOLINE_STOCKS,
       EIA_SERIES.US_DISTILLATE_STOCKS,
       EIA_SERIES.CUSHING_CRUDE_STOCKS,
@@ -51,21 +59,28 @@ describe("audience metrics", () => {
   });
 });
 
-describe("rate card", () => {
-  it("keeps the EIA inventory day slot on the shared card", () => {
-    expect(RATE_SLOTS.some((slot) => slot.slot === "EIA inventory day, presented by")).toBe(true);
+describe("institutional B2B rate card", () => {
+  it("publishes 6 live category-exclusive institutional placements with zero unbuilt slots", () => {
+    expect(SPONSOR_SLOTS).toHaveLength(6);
+    expect(SPONSOR_SLOTS.every((s) => s.available)).toBe(true);
+    expect(RATE_SLOTS.every((slot) => slot.price === "Custom B2B Quote")).toBe(true);
+    expect(SPONSOR_SLOTS.some((s) => s.id === "eia-wednesday-takeover")).toBe(true);
+    expect(SPONSOR_SLOTS.some((s) => s.id === "ukcs-basin-partner")).toBe(true);
+    expect(SPONSOR_SLOTS.some((s) => s.id === "monthly-chartbook-cobrand")).toBe(true);
   });
 
-  it("prices every slot and package in USD per month", () => {
-    expect(RATE_SLOTS.every((slot) => slot.price === "$100/month")).toBe(true);
-    expect(RATE_PACKAGES.map((pack) => [pack.name, pack.price])).toEqual([
-      ["A. Three founding sponsors", "$500/month"],
-      ["B. One anchor plus fill", "$800/month"],
-      ["C. North Sea-heavy", "$400/month"],
-    ]);
+  it("defines 3 Founding Partner tiers (including Market-Data API Barter) and 4 Priority Enterprise Categories", () => {
+    expect(RATE_PACKAGES).toHaveLength(3);
+    expect(RATE_PACKAGES[0].name).toContain("Barter");
+    expect(PRIORITY_SPONSOR_CATEGORIES).toHaveLength(4);
+    for (const pack of RATE_PACKAGES) {
+      for (const slotId of pack.slotIds) {
+        expect(SPONSOR_SLOTS.some((s) => s.id === slotId)).toBe(true);
+      }
+    }
   });
 
-  it("publishes a JSON-LD offer of 100 USD per month for every slot", () => {
+  it("publishes valid B2B schema.org Offer JSON-LD for every live placement", () => {
     const graph = sponsorOffersJsonLd()["@graph"];
     expect(graph).toHaveLength(SPONSOR_SLOTS.length);
     for (const slot of SPONSOR_SLOTS) {
@@ -73,15 +88,14 @@ describe("rate card", () => {
         "@type": "Offer",
         name: slot.name,
         url: `${SITE.url}/advertise#${slot.id}`,
-        price: "100",
         priceCurrency: "USD",
-        priceSpecification: { "@type": "UnitPriceSpecification", price: "100", priceCurrency: "USD", unitText: "month", unitCode: "MON" },
+        availability: "https://schema.org/InStock",
+        eligibleCustomerType: "https://schema.org/Business",
       });
     }
-    expect(graph.every((offer) => offer.price === "100" && offer.priceCurrency === "USD")).toBe(true);
   });
 
-  it("drops weekly sponsor prices from the public rate copy", () => {
+  it("removes legacy $100/month and unbuilt 'once they exist' copy from public rate pages", () => {
     const files = [
       "data/sponsor-slots.json",
       "public/llms.txt",
@@ -93,12 +107,12 @@ describe("rate card", () => {
     ];
     for (const file of files) {
       const text = readFileSync(resolve(process.cwd(), file), "utf8");
+      expect(text, file).not.toMatch(/\$100\s*\/?\s*(per\s+)?month/i);
+      expect(text, file).not.toMatch(/once they exist/i);
       expect(text, file).not.toMatch(/\$[0-9,]+\s*\/\s*week/i);
-      expect(text, file).not.toMatch(/per week/i);
       expect(text, file).not.toMatch(/indicative rate/i);
     }
     const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("Every sponsorship slot is $100 per month (USD)");
-    expect(llms).toContain("Every slot is $100 per month (USD)");
+    expect(llms).toContain("Custom B2B Quote");
   });
 });

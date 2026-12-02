@@ -148,7 +148,7 @@ export function buildDashboardCards(feed: MonitorFeed, steo: SteoFeed | null): D
     supply: [
       ...change("us-crude", WEEKLY_STALE),
       ...change("cushing", WEEKLY_STALE),
-      ...steoCards(["COPR_OPEC", "COPS_OPEC", "COPRPUS", "PAPR_WORLD"]),
+      ...steoCards(["COPR_OPEC", "COPS_OPEC", "PADI_OPEC", "PADI_NONOPEC", "COPRPUS", "PAPR_WORLD"]),
     ],
     demand: [...steoCards(["PATC_WORLD", "PATC_OECD", "PATC_NON_OECD"]), ...present(crackCard(feed))],
     context: [

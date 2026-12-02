@@ -40,13 +40,15 @@ jobs:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           AGSI_API_KEY: ${{ secrets.AGSI_API_KEY }}
-        run: python3 scripts/build_oracle_intelligence.py
+        run: |
+          python3 scripts/build_oracle_intelligence.py
+          python3 scripts/fetch_global_public_data.py
 
       # Actions cannot open pull requests in this repo. open-data-pr.sh publishes to main when that happens.
       - name: Open a pull request if the monitor changed
         env:
           GH_TOKEN: ${{ github.token }}
-          COMMIT_MESSAGE: "chore(data): update public data monitor"
-          PR_TITLE: "chore(data): update public data monitor"
-          PR_BODY: "Automated public-data monitor refresh. Review the figures before merging. Bots do not push to main."
-        run: bash scripts/open-data-pr.sh bot/oracle-intelligence public/data/oracle_intelligence.json
+          COMMIT_MESSAGE: "chore(data): update public data monitor & global feeds"
+          PR_TITLE: "chore(data): update public data monitor & global feeds"
+          PR_BODY: "Automated public-data monitor, Dual CFTC/ICE COT, JODI-Oil, and UK NSTA refresh."
+        run: bash scripts/open-data-pr.sh bot/oracle-intelligence public/data/oracle_intelligence.json public/data/global_positioning.json public/data/nsta_ukcs.json public/data/global_inventories.json

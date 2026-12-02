@@ -63,7 +63,15 @@
         "wti_vs_broad_dollar_correlation": 0.06,
         "wti_vs_broad_dollar_days": 30,
         "wti_vs_real_yield_10y_correlation": -0.13,
-        "wti_vs_real_yield_10y_days": 30
+        "wti_vs_real_yield_10y_days": 30,
+        "wti_vs_broad_dollar_60d_correlation": 0.16,
+        "wti_vs_broad_dollar_60d_days": 60,
+        "wti_vs_real_yield_10y_60d_correlation": 0.06,
+        "wti_vs_real_yield_10y_60d_days": 60,
+        "brent_vs_broad_dollar_60d_correlation": 0.13,
+        "brent_vs_broad_dollar_60d_days": 60,
+        "brent_vs_real_yield_10y_60d_correlation": 0.15,
+        "brent_vs_real_yield_10y_60d_days": 60
       }
     },
     "news": {

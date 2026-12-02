@@ -11,7 +11,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, status: "rejected" }, { status: 400 });
   }
 
-  const record = body && typeof body === "object" ? (body as { email?: unknown; company?: unknown }) : {};
+  const record =
+    body && typeof body === "object"
+      ? (body as {
+          email?: unknown;
+          company?: unknown;
+          institutionType?: unknown;
+          coverageFocus?: unknown;
+        })
+      : {};
   if (typeof record.company === "string" && record.company.trim() !== "") {
     return NextResponse.json({ ok: true, status: "subscribed" });
   }
@@ -21,7 +29,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, status: "rejected" }, { status: 400 });
   }
 
-  const result = await subscribeEmail(email);
+  const institutionType =
+    typeof record.institutionType === "string" && record.institutionType.trim() !== ""
+      ? record.institutionType.trim()
+      : undefined;
+  const coverageFocus =
+    typeof record.coverageFocus === "string" && record.coverageFocus.trim() !== ""
+      ? record.coverageFocus.trim()
+      : undefined;
+
+  const result = await subscribeEmail(email, process.env, { institutionType, coverageFocus });
   const status = result.ok ? 200 : 502;
   return NextResponse.json(result, { status });
 }

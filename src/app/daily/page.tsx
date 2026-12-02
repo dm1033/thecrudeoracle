@@ -8,8 +8,8 @@ import { pageMeta } from "@/lib/seo";
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Daily morning note",
-  "EIA daily spot for Brent (RBRTE), WTI (RWTC) and Henry Hub (RNGWHHD), with day-on-day, week-on-week and month-on-month changes. EIA posts each trading day's price once a week, with the Weekly Petroleum Status Report. Information only, not investment advice.",
+  "Daily Oil Market Note: Brent, WTI & Gas",
+  "Daily U.S. EIA spot prints for Brent (RBRTE), WTI (RWTC) and Henry Hub (RNGWHHD) with day, week and month deltas, Brent–WTI spread and release calendar.",
   "/daily",
   { dynamicImage: true }
 );
