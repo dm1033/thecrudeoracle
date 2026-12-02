@@ -1,207 +1,207 @@
 {
   "schema_version": "1.0.0",
-  "fetched_utc": "2026-11-29T20:34:57Z",
-  "as_of": "2026-08",
+  "fetched_utc": "2026-12-02T17:33:30Z",
+  "as_of": "2026-09",
   "source_name": "North Sea Transition Authority (NSTA) Open Data \u2014 Petroleum Production Reporting System (PPRS)",
   "source_url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/",
   "licence": "UK Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
   "summary": {
-    "period": "2026-08",
-    "oil_kbd": 388.71,
-    "condensate_kbd": 2.01,
-    "liquids_kbd": 390.72,
-    "gas_mmscfd": 2458.51,
-    "total_kboed": 814.57,
-    "active_fields": 170,
-    "yoy_total_kboed_change": -95.13,
-    "yoy_total_pct_change": -10.46
+    "period": "2026-09",
+    "oil_kbd": 515.07,
+    "condensate_kbd": 1.43,
+    "liquids_kbd": 516.49,
+    "gas_mmscfd": 2548.06,
+    "total_kboed": 955.78,
+    "active_fields": 173,
+    "yoy_total_kboed_change": 13.65,
+    "yoy_total_pct_change": 1.45
   },
   "basins": [
     {
       "basin_code": "CNS",
       "basin": "Central North Sea",
       "field_count": 87,
-      "oil_kbd": 230.45,
-      "gas_mmscfd": 1345.44,
-      "total_kboed": 462.41
-    },
-    {
-      "basin_code": "WoS",
-      "basin": "West of Shetland",
-      "field_count": 9,
-      "oil_kbd": 86.42,
-      "gas_mmscfd": 228.26,
-      "total_kboed": 125.81
-    },
-    {
-      "basin_code": "SNS",
-      "basin": "Southern North Sea",
-      "field_count": 45,
-      "oil_kbd": 0.0,
-      "gas_mmscfd": 682.62,
-      "total_kboed": 119.53
+      "oil_kbd": 311.99,
+      "gas_mmscfd": 1429.11,
+      "total_kboed": 558.37
     },
     {
       "basin_code": "NNS",
       "basin": "Northern North Sea",
-      "field_count": 29,
-      "oil_kbd": 71.84,
-      "gas_mmscfd": 195.04,
-      "total_kboed": 105.59
+      "field_count": 30,
+      "oil_kbd": 101.6,
+      "gas_mmscfd": 313.97,
+      "total_kboed": 155.89
+    },
+    {
+      "basin_code": "WoS",
+      "basin": "West of Shetland",
+      "field_count": 8,
+      "oil_kbd": 101.47,
+      "gas_mmscfd": 235.22,
+      "total_kboed": 142.03
+    },
+    {
+      "basin_code": "SNS",
+      "basin": "Southern North Sea",
+      "field_count": 46,
+      "oil_kbd": 0.0,
+      "gas_mmscfd": 486.37,
+      "total_kboed": 85.04
     },
     {
       "basin_code": "IS",
       "basin": "Irish Sea / East Irish Sea",
-      "field_count": 1,
+      "field_count": 3,
       "oil_kbd": 0.0,
-      "gas_mmscfd": 7.16,
-      "total_kboed": 1.23
+      "gas_mmscfd": 83.39,
+      "total_kboed": 14.45
     }
   ],
   "top_operators": [
     {
       "operator_group": "NEO NEXT+ ENERGY",
-      "field_count": 27,
-      "oil_kbd": 64.99,
-      "condensate_kbd": 0.12,
-      "gas_mmscfd": 715.05,
-      "total_kboed": 188.39
-    },
-    {
-      "operator_group": "ADURA ENERGY",
-      "field_count": 15,
-      "oil_kbd": 67.12,
-      "condensate_kbd": 0.04,
-      "gas_mmscfd": 472.96,
-      "total_kboed": 148.7
+      "field_count": 28,
+      "oil_kbd": 73.34,
+      "condensate_kbd": 0.16,
+      "gas_mmscfd": 707.6,
+      "total_kboed": 195.49
     },
     {
       "operator_group": "BP EXPLORATION",
       "field_count": 18,
-      "oil_kbd": 124.24,
+      "oil_kbd": 164.68,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 116.06,
-      "total_kboed": 144.25
+      "gas_mmscfd": 162.84,
+      "total_kboed": 192.76
+    },
+    {
+      "operator_group": "ADURA ENERGY",
+      "field_count": 16,
+      "oil_kbd": 82.3,
+      "condensate_kbd": 0.01,
+      "gas_mmscfd": 517.16,
+      "total_kboed": 171.46
     },
     {
       "operator_group": "HARBOUR ENERGY PLC",
-      "field_count": 21,
-      "oil_kbd": 38.66,
-      "condensate_kbd": 0.67,
-      "gas_mmscfd": 439.75,
-      "total_kboed": 115.15
+      "field_count": 20,
+      "oil_kbd": 50.61,
+      "condensate_kbd": 0.28,
+      "gas_mmscfd": 412.42,
+      "total_kboed": 121.98
     },
     {
       "operator_group": "ITHACA ENERGY",
       "field_count": 3,
-      "oil_kbd": 24.2,
-      "condensate_kbd": 0.27,
-      "gas_mmscfd": 181.37,
-      "total_kboed": 55.73
+      "oil_kbd": 31.88,
+      "condensate_kbd": 0.15,
+      "gas_mmscfd": 129.71,
+      "total_kboed": 54.39
+    },
+    {
+      "operator_group": "CNOOC INTERNATIONAL",
+      "field_count": 3,
+      "oil_kbd": 47.55,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 18.69,
+      "total_kboed": 50.77
+    },
+    {
+      "operator_group": "APACHE CORPORATION",
+      "field_count": 12,
+      "oil_kbd": 22.35,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 70.09,
+      "total_kboed": 34.43
+    },
+    {
+      "operator_group": "ENQUEST PLC",
+      "field_count": 9,
+      "oil_kbd": 23.44,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 12.92,
+      "total_kboed": 25.66
+    },
+    {
+      "operator_group": "SHELL PLC",
+      "field_count": 13,
+      "oil_kbd": 0.72,
+      "condensate_kbd": 0.51,
+      "gas_mmscfd": 136.41,
+      "total_kboed": 24.74
     },
     {
       "operator_group": "PERENCO OIL & GAS",
       "field_count": 23,
       "oil_kbd": 0.0,
+      "condensate_kbd": 0.1,
+      "gas_mmscfd": 139.57,
+      "total_kboed": 24.17
+    },
+    {
+      "operator_group": "SPIRIT ENERGY",
+      "field_count": 7,
+      "oil_kbd": 0.0,
       "condensate_kbd": 0.16,
-      "gas_mmscfd": 192.31,
-      "total_kboed": 33.32
+      "gas_mmscfd": 96.91,
+      "total_kboed": 16.87
     },
     {
-      "operator_group": "CNOOC INTERNATIONAL",
+      "operator_group": "SERICA ENERGY",
+      "field_count": 5,
+      "oil_kbd": 0.91,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 81.72,
+      "total_kboed": 15.0
+    },
+    {
+      "operator_group": "CNR INTERNATIONAL",
       "field_count": 4,
-      "oil_kbd": 26.06,
+      "oil_kbd": 7.56,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 12.5,
-      "total_kboed": 28.21
-    },
-    {
-      "operator_group": "APACHE CORPORATION",
-      "field_count": 12,
-      "oil_kbd": 15.01,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 49.0,
-      "total_kboed": 23.46
-    },
-    {
-      "operator_group": "SHELL PLC",
-      "field_count": 13,
-      "oil_kbd": 0.37,
-      "condensate_kbd": 0.48,
-      "gas_mmscfd": 126.64,
-      "total_kboed": 22.67
-    },
-    {
-      "operator_group": "ENQUEST PLC",
-      "field_count": 8,
-      "oil_kbd": 13.3,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 3.35,
-      "total_kboed": 13.88
+      "gas_mmscfd": 11.19,
+      "total_kboed": 9.49
     },
     {
       "operator_group": "INEOS INDUSTRIES",
       "field_count": 2,
       "oil_kbd": 0.0,
-      "condensate_kbd": 0.09,
-      "gas_mmscfd": 51.18,
-      "total_kboed": 8.92
-    },
-    {
-      "operator_group": "SERICA ENERGY",
-      "field_count": 5,
-      "oil_kbd": 0.63,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 40.04,
-      "total_kboed": 7.53
-    },
-    {
-      "operator_group": "SPIRIT ENERGY",
-      "field_count": 4,
-      "oil_kbd": 0.0,
-      "condensate_kbd": 0.15,
-      "gas_mmscfd": 25.95,
-      "total_kboed": 4.62
-    },
-    {
-      "operator_group": "CNR INTERNATIONAL",
-      "field_count": 4,
-      "oil_kbd": 3.35,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 5.82,
-      "total_kboed": 4.36
+      "condensate_kbd": 0.07,
+      "gas_mmscfd": 34.64,
+      "total_kboed": 6.04
     },
     {
       "operator_group": "TAQA EUROPA B.V.",
-      "field_count": 3,
-      "oil_kbd": 3.32,
+      "field_count": 2,
+      "oil_kbd": 3.73,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 2.64,
-      "total_kboed": 3.77
+      "gas_mmscfd": 2.02,
+      "total_kboed": 4.08
     },
     {
       "operator_group": "EQUINOR ASA",
       "field_count": 3,
-      "oil_kbd": 1.62,
+      "oil_kbd": 1.51,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 11.96,
-      "total_kboed": 3.68
-    },
-    {
-      "operator_group": "HIBISCUS PETROLEUM",
-      "field_count": 1,
-      "oil_kbd": 2.69,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 0.53,
-      "total_kboed": 2.78
+      "gas_mmscfd": 11.31,
+      "total_kboed": 3.46
     },
     {
       "operator_group": "ANASURIA OPERATING COMPANY LIMITED",
       "field_count": 2,
-      "oil_kbd": 2.07,
+      "oil_kbd": 1.93,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 1.04,
-      "total_kboed": 2.25
+      "gas_mmscfd": 0.81,
+      "total_kboed": 2.07
+    },
+    {
+      "operator_group": "HIBISCUS PETROLEUM",
+      "field_count": 1,
+      "oil_kbd": 1.72,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 0.3,
+      "total_kboed": 1.77
     }
   ],
   "top_fields": [
@@ -210,60 +210,90 @@
       "basin_code": "CNS",
       "basin": "Central North Sea",
       "operator_group": "NEO NEXT+ ENERGY",
-      "oil_kbd": 9.57,
+      "oil_kbd": 8.27,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 391.47,
-      "total_kboed": 77.06
-    },
-    {
-      "field_name": "CLAIR-RIDGE [Part of CLAIR]",
-      "basin_code": "WoS",
-      "basin": "West of Shetland",
-      "operator_group": "BP EXPLORATION",
-      "oil_kbd": 33.26,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 28.98,
-      "total_kboed": 38.25
-    },
-    {
-      "field_name": "FRANKLIN",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "NEO NEXT+ ENERGY",
-      "oil_kbd": 12.02,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 123.27,
-      "total_kboed": 33.27
-    },
-    {
-      "field_name": "MARINER",
-      "basin_code": "NNS",
-      "basin": "Northern North Sea",
-      "operator_group": "ADURA ENERGY",
-      "oil_kbd": 28.3,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 6.93,
-      "total_kboed": 29.5
-    },
-    {
-      "field_name": "CYGNUS",
-      "basin_code": "SNS",
-      "basin": "Southern North Sea",
-      "operator_group": "ITHACA ENERGY",
-      "oil_kbd": 0.0,
-      "condensate_kbd": 0.27,
-      "gas_mmscfd": 152.0,
-      "total_kboed": 26.47
+      "gas_mmscfd": 337.8,
+      "total_kboed": 66.5
     },
     {
       "field_name": "SCHIEHALLION",
       "basin_code": "WoS",
       "basin": "West of Shetland",
       "operator_group": "BP EXPLORATION",
-      "oil_kbd": 23.96,
+      "oil_kbd": 43.13,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 10.22,
-      "total_kboed": 25.72
+      "gas_mmscfd": 20.26,
+      "total_kboed": 46.62
+    },
+    {
+      "field_name": "BUZZARD",
+      "basin_code": "CNS",
+      "basin": "Central North Sea",
+      "operator_group": "CNOOC INTERNATIONAL",
+      "oil_kbd": 36.8,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 11.76,
+      "total_kboed": 38.83
+    },
+    {
+      "field_name": "FRANKLIN",
+      "basin_code": "CNS",
+      "basin": "Central North Sea",
+      "operator_group": "NEO NEXT+ ENERGY",
+      "oil_kbd": 14.01,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 142.93,
+      "total_kboed": 38.65
+    },
+    {
+      "field_name": "SEAGULL",
+      "basin_code": "CNS",
+      "basin": "Central North Sea",
+      "operator_group": "BP EXPLORATION",
+      "oil_kbd": 31.84,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 38.3,
+      "total_kboed": 38.44
+    },
+    {
+      "field_name": "CLAIR-RIDGE [Part of CLAIR]",
+      "basin_code": "WoS",
+      "basin": "West of Shetland",
+      "operator_group": "BP EXPLORATION",
+      "oil_kbd": 32.79,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 31.8,
+      "total_kboed": 38.27
+    },
+    {
+      "field_name": "MARINER",
+      "basin_code": "NNS",
+      "basin": "Northern North Sea",
+      "operator_group": "ADURA ENERGY",
+      "oil_kbd": 35.25,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 8.87,
+      "total_kboed": 36.78
+    },
+    {
+      "field_name": "CAPTAIN",
+      "basin_code": "CNS",
+      "basin": "Central North Sea",
+      "operator_group": "ITHACA ENERGY",
+      "oil_kbd": 27.64,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 5.59,
+      "total_kboed": 28.61
+    },
+    {
+      "field_name": "PIERCE",
+      "basin_code": "CNS",
+      "basin": "Central North Sea",
+      "operator_group": "ADURA ENERGY",
+      "oil_kbd": 8.59,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 102.28,
+      "total_kboed": 26.23
     },
     {
       "field_name": "VICTORY",
@@ -271,59 +301,99 @@
       "basin": "West of Shetland",
       "operator_group": "ADURA ENERGY",
       "oil_kbd": 0.0,
-      "condensate_kbd": 0.04,
-      "gas_mmscfd": 143.35,
-      "total_kboed": 24.75
+      "condensate_kbd": 0.01,
+      "gas_mmscfd": 150.33,
+      "total_kboed": 25.92
     },
     {
-      "field_name": "CLAIR-PHASE 1 [Part of CLAIR]",
-      "basin_code": "WoS",
-      "basin": "West of Shetland",
-      "operator_group": "BP EXPLORATION",
-      "oil_kbd": 22.17,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 8.97,
-      "total_kboed": 23.72
-    },
-    {
-      "field_name": "SEAGULL",
+      "field_name": "MURLACH [pt of MARNOCK-SKUA]",
       "basin_code": "CNS",
       "basin": "Central North Sea",
       "operator_group": "BP EXPLORATION",
-      "oil_kbd": 18.91,
+      "oil_kbd": 21.13,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 22.58,
-      "total_kboed": 22.8
+      "gas_mmscfd": 16.53,
+      "total_kboed": 23.98
     },
     {
-      "field_name": "PIERCE",
+      "field_name": "SHEARWATER",
       "basin_code": "CNS",
       "basin": "Central North Sea",
       "operator_group": "ADURA ENERGY",
-      "oil_kbd": 7.26,
+      "oil_kbd": 6.61,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 89.31,
-      "total_kboed": 22.66
+      "gas_mmscfd": 88.86,
+      "total_kboed": 21.93
     },
     {
-      "field_name": "CAPTAIN",
+      "field_name": "JUDY",
       "basin_code": "CNS",
       "basin": "Central North Sea",
-      "operator_group": "ITHACA ENERGY",
-      "oil_kbd": 21.77,
+      "operator_group": "HARBOUR ENERGY PLC",
+      "oil_kbd": 7.43,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 4.53,
-      "total_kboed": 22.55
+      "gas_mmscfd": 83.54,
+      "total_kboed": 21.83
     },
     {
       "field_name": "ELGIN",
       "basin_code": "CNS",
       "basin": "Central North Sea",
       "operator_group": "NEO NEXT+ ENERGY",
-      "oil_kbd": 8.86,
+      "oil_kbd": 8.53,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 69.38,
-      "total_kboed": 20.82
+      "gas_mmscfd": 66.36,
+      "total_kboed": 19.97
+    },
+    {
+      "field_name": "CLAIR-PHASE 1 [Part of CLAIR]",
+      "basin_code": "WoS",
+      "basin": "West of Shetland",
+      "operator_group": "BP EXPLORATION",
+      "oil_kbd": 18.15,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 7.83,
+      "total_kboed": 19.5
+    },
+    {
+      "field_name": "PENGUIN EAST",
+      "basin_code": "NNS",
+      "basin": "Northern North Sea",
+      "operator_group": "ADURA ENERGY",
+      "oil_kbd": 8.65,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 47.33,
+      "total_kboed": 16.81
+    },
+    {
+      "field_name": "BRITANNIA",
+      "basin_code": "CNS",
+      "basin": "Central North Sea",
+      "operator_group": "HARBOUR ENERGY PLC",
+      "oil_kbd": 1.92,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 72.92,
+      "total_kboed": 14.49
+    },
+    {
+      "field_name": "CYGNUS",
+      "basin_code": "SNS",
+      "basin": "Southern North Sea",
+      "operator_group": "ITHACA ENERGY",
+      "oil_kbd": 0.0,
+      "condensate_kbd": 0.15,
+      "gas_mmscfd": 79.98,
+      "total_kboed": 13.94
+    },
+    {
+      "field_name": "ERSKINE",
+      "basin_code": "CNS",
+      "basin": "Central North Sea",
+      "operator_group": "ITHACA ENERGY",
+      "oil_kbd": 4.24,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 44.14,
+      "total_kboed": 11.85
     },
     {
       "field_name": "TOLMOUNT",
@@ -331,141 +401,62 @@
       "basin": "Southern North Sea",
       "operator_group": "HARBOUR ENERGY PLC",
       "oil_kbd": 0.0,
-      "condensate_kbd": 0.67,
-      "gas_mmscfd": 116.03,
-      "total_kboed": 20.68
+      "condensate_kbd": 0.28,
+      "gas_mmscfd": 66.8,
+      "total_kboed": 11.79
     },
     {
-      "field_name": "JUDY",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "HARBOUR ENERGY PLC",
-      "oil_kbd": 6.6,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 79.83,
-      "total_kboed": 20.36
-    },
-    {
-      "field_name": "SHEARWATER",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "ADURA ENERGY",
-      "oil_kbd": 5.74,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 80.23,
-      "total_kboed": 19.57
-    },
-    {
-      "field_name": "BUZZARD",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "CNOOC INTERNATIONAL",
-      "oil_kbd": 16.59,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 5.16,
-      "total_kboed": 17.47
-    },
-    {
-      "field_name": "PENGUIN EAST",
-      "basin_code": "NNS",
-      "basin": "Northern North Sea",
-      "operator_group": "ADURA ENERGY",
-      "oil_kbd": 6.65,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 52.03,
-      "total_kboed": 15.62
-    },
-    {
-      "field_name": "TALBOT",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "HARBOUR ENERGY PLC",
-      "oil_kbd": 8.89,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 33.82,
-      "total_kboed": 14.72
-    },
-    {
-      "field_name": "BRITANNIA",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "HARBOUR ENERGY PLC",
-      "oil_kbd": 1.74,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 65.67,
-      "total_kboed": 13.06
-    },
-    {
-      "field_name": "JADE",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "HARBOUR ENERGY PLC",
-      "oil_kbd": 4.01,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 49.97,
-      "total_kboed": 12.63
-    },
-    {
-      "field_name": "MURLACH [pt of MARNOCK-SKUA]",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "BP EXPLORATION",
-      "oil_kbd": 10.53,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 8.4,
-      "total_kboed": 11.98
+      "field_name": "SOUTH MORECAMBE",
+      "basin_code": "IS",
+      "basin": "Irish Sea / East Irish Sea",
+      "operator_group": "SPIRIT ENERGY",
+      "oil_kbd": 0.0,
+      "condensate_kbd": 0.07,
+      "gas_mmscfd": 64.67,
+      "total_kboed": 11.22
     },
     {
       "field_name": "CLAYMORE",
       "basin_code": "CNS",
       "basin": "Central North Sea",
       "operator_group": "NEO NEXT+ ENERGY",
-      "oil_kbd": 10.54,
+      "oil_kbd": 10.84,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 2.11,
-      "total_kboed": 10.91
-    },
-    {
-      "field_name": "KRAKEN",
-      "basin_code": "NNS",
-      "basin": "Northern North Sea",
-      "operator_group": "ENQUEST PLC",
-      "oil_kbd": 10.34,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 2.28,
-      "total_kboed": 10.73
-    },
-    {
-      "field_name": "AFFLECK",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "NEO NEXT+ ENERGY",
-      "oil_kbd": 6.02,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 20.5,
-      "total_kboed": 9.56
+      "gas_mmscfd": 2.16,
+      "total_kboed": 11.21
     },
     {
       "field_name": "ARRAN",
       "basin_code": "CNS",
       "basin": "Central North Sea",
       "operator_group": "ADURA ENERGY",
-      "oil_kbd": 1.46,
+      "oil_kbd": 1.7,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 46.17,
-      "total_kboed": 9.42
+      "gas_mmscfd": 54.06,
+      "total_kboed": 11.02
+    },
+    {
+      "field_name": "TALBOT",
+      "basin_code": "CNS",
+      "basin": "Central North Sea",
+      "operator_group": "HARBOUR ENERGY PLC",
+      "oil_kbd": 6.36,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 26.59,
+      "total_kboed": 10.94
+    },
+    {
+      "field_name": "KRAKEN",
+      "basin_code": "NNS",
+      "basin": "Northern North Sea",
+      "operator_group": "ENQUEST PLC",
+      "oil_kbd": 10.37,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 2.49,
+      "total_kboed": 10.8
     }
   ],
   "monthly_history": [
-    {
-      "period": "2025-08",
-      "oil_kbd": 479.14,
-      "condensate_kbd": 2.34,
-      "liquids_kbd": 481.48,
-      "gas_mmscfd": 2483.89,
-      "total_kboed": 909.7,
-      "active_fields": 228
-    },
     {
       "period": "2025-09",
       "oil_kbd": 461.9,
@@ -567,12 +558,21 @@
     },
     {
       "period": "2026-08",
-      "oil_kbd": 388.71,
-      "condensate_kbd": 2.01,
-      "liquids_kbd": 390.72,
-      "gas_mmscfd": 2458.51,
-      "total_kboed": 814.57,
-      "active_fields": 170
+      "oil_kbd": 399.89,
+      "condensate_kbd": 2.13,
+      "liquids_kbd": 402.01,
+      "gas_mmscfd": 2473.08,
+      "total_kboed": 828.37,
+      "active_fields": 203
+    },
+    {
+      "period": "2026-09",
+      "oil_kbd": 515.07,
+      "condensate_kbd": 1.43,
+      "liquids_kbd": 516.49,
+      "gas_mmscfd": 2548.06,
+      "total_kboed": 955.78,
+      "active_fields": 173
     }
   ]
 }
