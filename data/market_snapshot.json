@@ -1,7 +1,7 @@
 {
   "source": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "license": "CC-BY-4.0",
-  "updated_at_utc": "2026-11-28T02:57:33Z",
+  "updated_at_utc": "2026-12-03T17:28:50Z",
   "eia_us_crude_stocks": {
     "updated_at_utc": null,
     "rows": [],
@@ -10,8 +10,17 @@
     "origin": "U.S. Energy Information Administration, API v2"
   },
   "cftc_wti_managed_money": {
-    "updated_at_utc": "2026-11-28T02:57:33Z",
+    "updated_at_utc": "2026-12-03T17:28:50Z",
     "rows": [
+      {
+        "report_date": "2026-11-24",
+        "contract": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+        "open_interest": 1823549,
+        "managed_money_long": 147143,
+        "managed_money_short": 135229,
+        "managed_money_spreading": 289694,
+        "managed_money_net": 11914
+      },
       {
         "report_date": "2026-11-17",
         "contract": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
@@ -110,15 +119,6 @@
         "managed_money_short": 107229,
         "managed_money_spreading": 284214,
         "managed_money_net": 111731
-      },
-      {
-        "report_date": "2026-09-01",
-        "contract": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
-        "open_interest": 1921085,
-        "managed_money_long": 205300,
-        "managed_money_short": 111019,
-        "managed_money_spreading": 295613,
-        "managed_money_net": 94281
       }
     ],
     "origin": "CFTC Disaggregated Futures-Only Commitments of Traders (72hh-3qpy)"
