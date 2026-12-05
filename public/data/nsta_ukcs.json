@@ -1,29 +1,29 @@
 {
   "schema_version": "1.0.0",
-  "fetched_utc": "2026-12-05T03:21:07Z",
+  "fetched_utc": "2026-12-05T15:54:08Z",
   "as_of": "2026-09",
   "source_name": "North Sea Transition Authority (NSTA) Open Data \u2014 Petroleum Production Reporting System (PPRS)",
   "source_url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/",
   "licence": "UK Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
   "summary": {
     "period": "2026-09",
-    "oil_kbd": 519.7,
+    "oil_kbd": 515.07,
     "condensate_kbd": 1.43,
-    "liquids_kbd": 521.12,
-    "gas_mmscfd": 2565.91,
-    "total_kboed": 963.49,
-    "active_fields": 175,
-    "yoy_total_kboed_change": 4.53,
-    "yoy_total_pct_change": 0.47
+    "liquids_kbd": 516.49,
+    "gas_mmscfd": 2548.06,
+    "total_kboed": 955.78,
+    "active_fields": 173,
+    "yoy_total_kboed_change": 13.65,
+    "yoy_total_pct_change": 1.45
   },
   "basins": [
     {
       "basin_code": "CNS",
       "basin": "Central North Sea",
-      "field_count": 89,
-      "oil_kbd": 316.62,
-      "gas_mmscfd": 1446.95,
-      "total_kboed": 566.08
+      "field_count": 87,
+      "oil_kbd": 311.99,
+      "gas_mmscfd": 1429.11,
+      "total_kboed": 558.37
     },
     {
       "basin_code": "NNS",
@@ -62,18 +62,18 @@
     {
       "operator_group": "NEO NEXT+ ENERGY",
       "field_count": 28,
-      "oil_kbd": 77.69,
+      "oil_kbd": 73.34,
       "condensate_kbd": 0.16,
-      "gas_mmscfd": 722.37,
-      "total_kboed": 202.38
+      "gas_mmscfd": 707.6,
+      "total_kboed": 195.49
     },
     {
       "operator_group": "BP EXPLORATION",
       "field_count": 18,
-      "oil_kbd": 164.97,
+      "oil_kbd": 164.68,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 165.92,
-      "total_kboed": 193.57
+      "gas_mmscfd": 162.84,
+      "total_kboed": 192.76
     },
     {
       "operator_group": "ADURA ENERGY",
@@ -386,16 +386,6 @@
       "total_kboed": 13.94
     },
     {
-      "field_name": "AFFLECK",
-      "basin_code": "CNS",
-      "basin": "Central North Sea",
-      "operator_group": "NEO NEXT+ ENERGY",
-      "oil_kbd": 8.69,
-      "condensate_kbd": 0.0,
-      "gas_mmscfd": 29.54,
-      "total_kboed": 13.79
-    },
-    {
       "field_name": "ERSKINE",
       "basin_code": "CNS",
       "basin": "Central North Sea",
@@ -454,125 +444,135 @@
       "condensate_kbd": 0.0,
       "gas_mmscfd": 26.59,
       "total_kboed": 10.94
+    },
+    {
+      "field_name": "KRAKEN",
+      "basin_code": "NNS",
+      "basin": "Northern North Sea",
+      "operator_group": "ENQUEST PLC",
+      "oil_kbd": 10.37,
+      "condensate_kbd": 0.0,
+      "gas_mmscfd": 2.49,
+      "total_kboed": 10.8
     }
   ],
   "monthly_history": [
     {
       "period": "2025-09",
-      "oil_kbd": 473.13,
+      "oil_kbd": 461.9,
       "condensate_kbd": 1.84,
-      "liquids_kbd": 474.97,
-      "gas_mmscfd": 2807.36,
-      "total_kboed": 958.96,
-      "active_fields": 229
+      "liquids_kbd": 463.74,
+      "gas_mmscfd": 2774.84,
+      "total_kboed": 942.13,
+      "active_fields": 225
     },
     {
       "period": "2025-10",
-      "oil_kbd": 577.79,
+      "oil_kbd": 564.86,
       "condensate_kbd": 2.54,
-      "liquids_kbd": 580.33,
-      "gas_mmscfd": 3303.12,
-      "total_kboed": 1149.79,
-      "active_fields": 240
+      "liquids_kbd": 567.4,
+      "gas_mmscfd": 3256.12,
+      "total_kboed": 1128.75,
+      "active_fields": 236
     },
     {
       "period": "2025-11",
-      "oil_kbd": 586.54,
+      "oil_kbd": 573.56,
       "condensate_kbd": 2.42,
-      "liquids_kbd": 588.96,
-      "gas_mmscfd": 3158.24,
-      "total_kboed": 1133.44,
-      "active_fields": 243
+      "liquids_kbd": 575.98,
+      "gas_mmscfd": 3111.63,
+      "total_kboed": 1112.43,
+      "active_fields": 239
     },
     {
       "period": "2025-12",
-      "oil_kbd": 582.0,
+      "oil_kbd": 569.64,
       "condensate_kbd": 2.59,
-      "liquids_kbd": 584.59,
-      "gas_mmscfd": 3098.68,
-      "total_kboed": 1118.8,
-      "active_fields": 240
+      "liquids_kbd": 572.23,
+      "gas_mmscfd": 3059.47,
+      "total_kboed": 1099.68,
+      "active_fields": 236
     },
     {
       "period": "2026-01",
-      "oil_kbd": 562.64,
+      "oil_kbd": 550.78,
       "condensate_kbd": 2.29,
-      "liquids_kbd": 564.93,
-      "gas_mmscfd": 3222.2,
-      "total_kboed": 1120.43,
-      "active_fields": 242
+      "liquids_kbd": 553.07,
+      "gas_mmscfd": 3177.5,
+      "total_kboed": 1100.87,
+      "active_fields": 238
     },
     {
       "period": "2026-02",
-      "oil_kbd": 584.55,
+      "oil_kbd": 573.0,
       "condensate_kbd": 2.19,
-      "liquids_kbd": 586.75,
-      "gas_mmscfd": 3227.92,
-      "total_kboed": 1143.24,
-      "active_fields": 235
+      "liquids_kbd": 575.19,
+      "gas_mmscfd": 3182.83,
+      "total_kboed": 1123.91,
+      "active_fields": 231
     },
     {
       "period": "2026-03",
-      "oil_kbd": 580.42,
+      "oil_kbd": 569.27,
       "condensate_kbd": 2.88,
-      "liquids_kbd": 583.3,
-      "gas_mmscfd": 3250.97,
-      "total_kboed": 1143.76,
-      "active_fields": 240
+      "liquids_kbd": 572.14,
+      "gas_mmscfd": 3209.15,
+      "total_kboed": 1125.4,
+      "active_fields": 236
     },
     {
       "period": "2026-04",
-      "oil_kbd": 557.84,
+      "oil_kbd": 550.54,
       "condensate_kbd": 2.87,
-      "liquids_kbd": 560.71,
-      "gas_mmscfd": 3096.33,
-      "total_kboed": 1094.51,
-      "active_fields": 230
+      "liquids_kbd": 553.41,
+      "gas_mmscfd": 3069.66,
+      "total_kboed": 1082.62,
+      "active_fields": 227
     },
     {
       "period": "2026-05",
-      "oil_kbd": 492.87,
+      "oil_kbd": 483.51,
       "condensate_kbd": 2.18,
-      "liquids_kbd": 495.05,
-      "gas_mmscfd": 2841.59,
-      "total_kboed": 984.94,
-      "active_fields": 222
+      "liquids_kbd": 485.68,
+      "gas_mmscfd": 2807.4,
+      "total_kboed": 969.68,
+      "active_fields": 219
     },
     {
       "period": "2026-06",
-      "oil_kbd": 497.56,
+      "oil_kbd": 489.19,
       "condensate_kbd": 2.17,
-      "liquids_kbd": 499.73,
-      "gas_mmscfd": 2955.59,
-      "total_kboed": 1009.28,
-      "active_fields": 210
+      "liquids_kbd": 491.36,
+      "gas_mmscfd": 2916.64,
+      "total_kboed": 994.19,
+      "active_fields": 208
     },
     {
       "period": "2026-07",
-      "oil_kbd": 473.3,
+      "oil_kbd": 467.22,
       "condensate_kbd": 2.06,
-      "liquids_kbd": 475.35,
-      "gas_mmscfd": 2835.23,
-      "total_kboed": 964.15,
-      "active_fields": 215
+      "liquids_kbd": 469.28,
+      "gas_mmscfd": 2806.17,
+      "total_kboed": 953.06,
+      "active_fields": 213
     },
     {
       "period": "2026-08",
-      "oil_kbd": 407.77,
+      "oil_kbd": 399.89,
       "condensate_kbd": 2.13,
-      "liquids_kbd": 409.9,
-      "gas_mmscfd": 2509.57,
-      "total_kboed": 842.55,
-      "active_fields": 205
+      "liquids_kbd": 402.01,
+      "gas_mmscfd": 2473.08,
+      "total_kboed": 828.37,
+      "active_fields": 203
     },
     {
       "period": "2026-09",
-      "oil_kbd": 519.7,
+      "oil_kbd": 515.07,
       "condensate_kbd": 1.43,
-      "liquids_kbd": 521.12,
-      "gas_mmscfd": 2565.91,
-      "total_kboed": 963.49,
-      "active_fields": 175
+      "liquids_kbd": 516.49,
+      "gas_mmscfd": 2548.06,
+      "total_kboed": 955.78,
+      "active_fields": 173
     }
   ]
 }
