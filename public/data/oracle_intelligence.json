@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-06T02:55:26Z",
+  "generated_utc": "2026-12-06T15:39:29Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
@@ -14,7 +14,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-06T02:55:26Z",
+      "fetched_utc": "2026-12-06T15:39:29Z",
       "as_of": "2026-12-01",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -76,7 +76,7 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-06T02:55:26Z",
+      "fetched_utc": "2026-12-06T15:39:29Z",
       "as_of": "2026-12-05T21:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
@@ -85,56 +85,8 @@
         "share_last_24h_pct": 0.3137,
         "share_7d_average_pct": 0.2439,
         "share_last_24h_vs_7d_average": 1.29,
-        "timeline_points": 62,
+        "timeline_points": 50,
         "timeline": [
-          {
-            "t": "2026-11-29T03:00:00Z",
-            "share_pct": 0.1702
-          },
-          {
-            "t": "2026-11-29T04:00:00Z",
-            "share_pct": 0.209
-          },
-          {
-            "t": "2026-11-29T05:00:00Z",
-            "share_pct": 0.1104
-          },
-          {
-            "t": "2026-11-29T06:00:00Z",
-            "share_pct": 0.2193
-          },
-          {
-            "t": "2026-11-29T07:00:00Z",
-            "share_pct": 0.2062
-          },
-          {
-            "t": "2026-11-29T08:00:00Z",
-            "share_pct": 0.0
-          },
-          {
-            "t": "2026-11-29T09:00:00Z",
-            "share_pct": 0.0688
-          },
-          {
-            "t": "2026-11-29T10:00:00Z",
-            "share_pct": 0.0983
-          },
-          {
-            "t": "2026-11-29T12:00:00Z",
-            "share_pct": 0.5143
-          },
-          {
-            "t": "2026-11-29T13:00:00Z",
-            "share_pct": 0.5035
-          },
-          {
-            "t": "2026-11-29T14:00:00Z",
-            "share_pct": 0.4807
-          },
-          {
-            "t": "2026-11-29T15:00:00Z",
-            "share_pct": 0.3455
-          },
           {
             "t": "2026-11-29T16:00:00Z",
             "share_pct": 0.0516
@@ -346,43 +298,66 @@
         ],
         "headlines": [
           {
-            "title": "Oil alliance delays key output decisions amid growing internal rifts",
-            "domain": "primamedia.ru",
-            "url": "https://primamedia.ru/news/2698779/",
-            "seen_utc": "2026-12-01T04:30:00Z"
+            "title": "Five oil tankers catch fire in Strait of Hormuz , Iran says | Peak Oil News and Message Boards",
+            "domain": "peakoil.com",
+            "url": "https://peakoil.com/publicpolicy/five-oil-tankers-catch-fire-in-strait-of-hormuz-iran-says",
+            "seen_utc": "2026-12-06T04:15:00Z"
           },
           {
-            "title": "Saudi minister says OPEC not breaking up amid report Iraq plans to leave or suspend OPEC membership : Baghdad clarifies",
-            "domain": "livemint.com",
-            "url": "https://www.livemint.com/news/world/saudi-minister-says-opec-not-breaking-up-amid-report-iraq-plans-to-leave-or-suspend-opec-membership-baghdad-clarifies-11796087964354.html",
-            "seen_utc": "2026-12-01T03:30:00Z"
+            "title": "FRIENDLY FIRE : U . S . F - 16 Downed Near Strait Of Hormuz Was Apparently Hit By Another American Fighter Jet",
+            "domain": "theyeshivaworld.com",
+            "url": "https://www.theyeshivaworld.com/news/israel-news/2632599/friendly-fire-u-s-f-16-downed-near-strait-of-hormuz-was-apparently-hit-by-another-american-fighter-jet.html",
+            "seen_utc": "2026-12-05T21:30:00Z"
           },
           {
-            "title": "Oil edges higher as Mideast disruptions counter supply glut concern",
-            "domain": "933thedrive.com",
-            "url": "https://www.933thedrive.com/2026/11/30/oil-edges-higher-as-mideast-disruptions-counter-supply-glut-concern/",
-            "seen_utc": "2026-12-01T02:30:00Z"
+            "title": "Five More Oil Tankers Explode In Eastern Strait Of Hormuz On Saturday : IRGC",
+            "domain": "zerohedge.com",
+            "url": "https://www.zerohedge.com/geopolitical/five-more-oil-tankers-explode-eastern-strait-hormuz-saturday-irgc",
+            "seen_utc": "2026-12-05T21:30:00Z"
           },
           {
-            "title": "OPEC+ members end meeting without disclosing 2027 production targets",
-            "domain": "dailynews.com",
-            "url": "https://www.dailynews.com/2026/11/30/opec-members-meeting-2027/",
-            "seen_utc": "2026-11-30T21:45:00Z"
+            "title": "New details on crash of F - 16 fighter jet over the Strait of Hormuz",
+            "domain": "jcpost.com",
+            "url": "https://jcpost.com/posts/dd8de2cb-2189-4f1c-824e-f746ba8294d3",
+            "seen_utc": "2026-12-05T12:30:00Z"
           },
           {
-            "title": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge",
-            "domain": "zawya.com",
-            "url": "https://www.zawya.com/en/business/commodities/opec-fails-to-make-progress-on-key-2027-decisions-as-rifts-emerge-2621289",
-            "seen_utc": "2026-11-30T21:45:00Z"
+            "title": "New details on crash of F - 16 fighter jet over the Strait of Hormuz",
+            "domain": "hayspost.com",
+            "url": "https://hayspost.com/posts/dd8de2cb-2189-4f1c-824e-f746ba8294d3",
+            "seen_utc": "2026-12-05T12:30:00Z"
           },
           {
-            "title": "Oil rebounds as Hormuz tensions persist , OPEC+ faces policy rift",
-            "domain": "news.az",
-            "url": "https://news.az/news/oil-rebounds-as-hormuz-tensions-persist-opec-faces-policy-rift",
-            "seen_utc": "2026-11-30T06:45:00Z"
+            "title": "US F - 16 pilot rescued after jet goes down in Strait of Hormuz",
+            "domain": "kenya-today.com",
+            "url": "https://kenya-today.com/report-us-f-16-pilot-rescued-after-jet-goes-down-in-strait-of-hormuz-38427/",
+            "seen_utc": "2026-12-05T12:30:00Z"
+          },
+          {
+            "title": "US F - 16 aircraft downed near Hormuz : What happened and how ?",
+            "domain": "aljazeera.com",
+            "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how",
+            "seen_utc": "2026-12-05T12:30:00Z"
+          },
+          {
+            "title": "Iran claims it seized unmanned US vessel in Strait of Hormuz",
+            "domain": "aa.com.tr",
+            "url": "https://aa.com.tr/en/middle-east/iran-claims-it-seized-unmanned-us-vessel-in-strait-of-hormuz/4148679",
+            "seen_utc": "2026-12-05T12:30:00Z"
+          },
+          {
+            "title": "Trump , admit your defeat - IRGC shock in Hormuz , hell for 150 tankers - The US split in three over Iran and the $100 bomb",
+            "domain": "bankingnews.gr",
+            "url": "https://www.bankingnews.gr/diethni/articles/914930/trump-admit-your-defeat-irgc-shock-in-hormuz-hell-for-150-tankers-the-us-split-in-three-over-iran-and-the-100-bomb%20title=",
+            "seen_utc": "2026-12-04T11:00:00Z"
+          },
+          {
+            "title": "Oil extends decline as rising US supply offsets Middle East disruptions",
+            "domain": "businesstimes.com.sg",
+            "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-extends-decline-rising-us-supply-offsets-middle-east-disruptions",
+            "seen_utc": "2026-12-04T06:30:00Z"
           }
         ],
-        "headlines_note": "Headlines are from the previous fetch. A newer article list was not available.",
         "terms": [
           {
             "term": "Strait of Hormuz",
@@ -412,9 +387,9 @@
             "term": "Suez Canal",
             "as_of": "2026-12-05T21:00:00Z",
             "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.009,
+            "share_7d_average_pct": 0.0061,
             "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-06T03:00:22Z"
+            "fetched_utc": "2026-12-06T15:43:09Z"
           }
         ],
         "terms_without_figures": [
