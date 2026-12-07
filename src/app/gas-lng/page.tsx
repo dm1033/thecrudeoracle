@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { getPublishedPrices } from "@/lib/published-prices";
+import { priceFigureShown } from "@/lib/price-stamp";
 import { getGlobalPositioningFeed, regimeLabel } from "@/lib/cot-positioning";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
@@ -42,8 +43,10 @@ export default async function GasLngPage() {
     Promise.resolve(getNstaUkcsFeed()),
   ]);
 
-  const gas = feed.prices.filter((p) => p.ticker === "HH");
-  const hhSpot = gas[0]?.price ?? null;
+  const hhRow = feed.prices.find((p) => p.ticker === "HH") ?? null;
+  const hhShown = hhRow && priceFigureShown(hhRow) ? hhRow : null;
+  const gas = hhShown ? [hhShown] : [];
+  const hhSpot = hhShown?.price ?? null;
   const wtiSpot = feed.prices.find((p) => p.ticker === "WTI")?.price ?? null;
   const hhThermalBoe = hhSpot != null && hhSpot > 0 ? hhSpot * 5.8 : null;
   const hhCot = cotFeed.contracts.find((c) => c.id === "cftc-ng");
