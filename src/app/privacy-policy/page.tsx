@@ -38,10 +38,12 @@ export default function PrivacyPolicyPage() {
               sponsor names, links and artwork.
             </li>
             <li>
-              <strong>Sponsorship enquiries:</strong> the name, email, organisation, slot, period and message you
-              send from the advertise or media-kit form. When a form service is configured, that service receives
-              the same fields and delivers them to the desk. When it is not, the form opens an email to{" "}
-              {SITE.contactEmail}. The email link stays on the page either way.
+              <strong>Sponsorship enquiries &amp; creative onboarding:</strong> the contact name, email, organisation,
+              slot, period, message and public brand creative (display name, destination URL and tagline) you send from
+              the advertise, media-kit or post-checkout onboarding form. When a form service is configured, that
+              service delivers those fields privately to the desk, and only non-personal public brand fields (sponsor
+              name, destination URL and tagline) are committed when a placement goes live. When it is not configured,
+              the form opens an email to {SITE.contactEmail}.
             </li>
             <li>
               <strong>Account data:</strong> if you sign in on the Account page, your email address.
@@ -70,9 +72,9 @@ export default function PrivacyPolicyPage() {
           <h2>4. Sharing</h2>
           <p>
             We share data only with service providers needed to run the Site: beehiiv (newsletter), Stripe
-            (sponsorship payments), Vercel (hosting and analytics), our email provider, and Web3Forms when a
-            sponsorship-enquiry key is configured. Each acts under its own compliance framework. We do not sell
-            personal data.
+            (sponsorship payments), Vercel (hosting and analytics), GitHub (hosting public repository &amp; non-personal
+            sponsor placement metadata), our email provider, and Web3Forms when a sponsorship-enquiry key is
+            configured. Each acts under its own compliance framework. We do not sell personal data.
           </p>
 
           <h2>5. Retention</h2>

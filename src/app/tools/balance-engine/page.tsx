@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DataMeta from "@/components/DataMeta";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import PresentedBy from "@/components/PresentedBy";
 import ChartExportBar from "@/components/charts/ChartExportBar";
 import { formatLondonTimestamp } from "@/lib/release-calendar";
 import {
@@ -317,6 +318,7 @@ export default async function BalanceEnginePage() {
           </div>
         </div>
 
+        <PresentedBy location="balance_engine_sponsor" enquireHref="/advertise#eia-wednesday-takeover" />
         <p className="text-sm font-medium text-steel-200">Not financial advice.</p>
         <DisclaimerBlock />
       </div>

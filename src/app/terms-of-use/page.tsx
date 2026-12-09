@@ -54,16 +54,20 @@ export default function TermsOfUsePage() {
 
           <h2>5. Sponsorship</h2>
           <p>
-            The Site is free to read and has no paid membership. Businesses can buy sponsorship placements,
-            listed with their prices on the <Link href="/advertise">Advertise</Link> page. Payments are
-            processed by Stripe; we do not store card details. Every sponsored placement is labelled
-            Sponsored, and a placement runs only once the desk has received and accepted the sponsor&apos;s
-            details and artwork. Sponsors have no say over prices, data or editorial content.
+            The Site is free to read and has no paid membership. Institutional B2B sponsors can book placements
+            directly via self-serve Stripe checkout ($100/month per placement) or agree multi-slot quarterly /
+            Founding Market-Data Barter mandates as listed on the <Link href="/advertise">Advertise</Link> page.
+            Card payments are processed by Stripe; we do not store card details. Every sponsored placement is
+            explicitly labelled <strong>Sponsored</strong> and <strong>Advertisement</strong> (using{" "}
+            <code>rel=&quot;sponsored&quot;</code>), and runs once the desk has verified the sponsor&apos;s
+            institutional B2B creative under our <Link href="/editorial-policy">Editorial Policy</Link> (including UK
+            FSMA financial-promotion rules where applicable; non-compliant creative is declined and refunded in full).
+            Sponsors have no say over prices, data or editorial content.
           </p>
           <p>
-            A sponsor can cancel at any time, with no notice period and no fee, by emailing{" "}
+            A self-serve sponsor can cancel at any time, with no notice period and no fee, by emailing{" "}
             {SITE.contactEmail}. No further payment is taken after cancellation, and the placement runs to
-            the end of the month already paid for.
+            the end of the period already paid for.
           </p>
 
           <h2>6. Availability and changes</h2>
@@ -93,7 +97,7 @@ export default function TermsOfUsePage() {
             <Link href="/contact">contact page</Link>.
           </p>
 
-          <p className="text-sm text-steel-500">Last updated: 18 November 2026</p>
+          <p className="text-sm text-steel-500">Last updated: 9 December 2026</p>
         </div>
       </div>
     </>

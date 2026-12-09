@@ -63,6 +63,7 @@ export const ROUTE_LASTMOD: Record<string, string> = {
   "/watchlist": watch,
   "/company-intelligence": companies,
   "/tools": tools!,
+  "/developers": tools!,
   "/tools/balance-engine": latest(charts, monitorAt ?? undefined)!,
   "/tools/curve-monitor": latest(prices, monitorAt ?? undefined)!,
   "/tools/event-study": latest(prices, monitorAt ?? undefined)!,
@@ -85,8 +86,8 @@ export const ROUTE_LASTMOD: Record<string, string> = {
   "/research-library": notes,
   "/chartbook": latest(notes, cotAt, jodiAt, nstaAt, monitorAt ?? undefined)!,
   "/about": "2026-10-29T00:00:00Z",
-  "/advertise": "2026-11-29T00:00:00Z",
-  "/media-kit": "2026-11-29T00:00:00Z",
+  "/advertise": "2026-12-09T00:00:00Z",
+  "/media-kit": "2026-12-09T00:00:00Z",
   "/corrections": "2026-10-29T00:00:00Z",
   "/calendar": "2026-11-15T00:00:00Z",
 };

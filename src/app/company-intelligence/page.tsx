@@ -5,6 +5,7 @@ import { companyIntel, type CompanyIntel } from "@/lib/data";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import PresentedBy from "@/components/PresentedBy";
 import PremiumGate from "@/components/PremiumGate";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { DataTypeBadge } from "@/components/DataMeta";
@@ -118,6 +119,7 @@ export default function CompanyIntelligencePage() {
             ))}
           </div>
         </PremiumGate>
+        <PresentedBy location="company_intel_sponsor" enquireHref="/advertise#ukcs-basin-partner" />
         <DisclaimerBlock />
       </div>
     </>

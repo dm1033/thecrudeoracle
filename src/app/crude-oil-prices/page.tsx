@@ -15,6 +15,7 @@ import { getPublishedPrices } from "@/lib/published-prices";
 import { SITE } from "@/lib/site";
 import { BrentWtiChart } from "@/components/charts/Charts";
 import UnlicensedMarks from "@/components/UnlicensedMarks";
+import PresentedBy from "@/components/PresentedBy";
 
 export const metadata: Metadata = pageMeta(
   "Brent & WTI Crude Oil Prices & Spread",
@@ -298,6 +299,8 @@ export default async function CrudeOilPricesPage() {
           </h2>
           <BrentWtiChart points={feed.brentWtiHistory} />
         </section>
+
+        <PresentedBy location="crude_oil_prices_sponsor" enquireHref="/advertise#price-board" />
 
         <UnlicensedMarks />
 

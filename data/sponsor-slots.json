@@ -3,62 +3,86 @@
     {
       "id": "price-board",
       "name": "Homepage & Benchmark Price Board Partner",
-      "description": "Exclusive institutional brand attribution across the primary EIA Brent/WTI terminal & /crude-oil-prices.",
-      "placement": "Homepage price board & /crude-oil-prices",
-      "price": "Custom B2B Quote",
-      "period": "quarter",
-      "stripePaymentLink": "",
-      "available": true
+      "description": "Exclusive institutional brand attribution across the primary EIA Brent/WTI terminal, /crude-oil-prices & /tools/curve-monitor.",
+      "placement": "Homepage price board, /crude-oil-prices & /tools/curve-monitor",
+      "price": "$100/month",
+      "priceUsd": 100,
+      "period": "month",
+      "stripePaymentLink": "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b",
+      "available": true,
+      "activeSponsor": null
     },
     {
       "id": "morning-brief-presenting",
       "name": "Morning Desk Note Presenting Partner",
       "description": "Headline 'Presented by' attribution across the daily morning note, 11-part briefing & institutional email distribution.",
       "placement": "Morning note (/daily), /daily-briefing & email edition",
-      "price": "Custom B2B Quote",
-      "period": "quarter",
-      "stripePaymentLink": "",
-      "available": true
+      "price": "$100/month",
+      "priceUsd": 100,
+      "period": "month",
+      "stripePaymentLink": "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b",
+      "available": true,
+      "activeSponsor": null
     },
     {
       "id": "eia-wednesday-takeover",
-      "name": "EIA Wednesday WPSR & SPR Takeover",
-      "description": "High-intent Wednesday petroleum stocks, SPR reconciliation & adjustment-factor forensics sponsorship.",
-      "placement": "Wednesday US stocks & SPR forensics (/eia-weekly)",
-      "price": "Custom B2B Quote",
-      "period": "quarter",
-      "stripePaymentLink": "",
-      "available": true
+      "name": "EIA Wednesday WPSR & Global Stocks Takeover",
+      "description": "High-intent petroleum stocks, SPR reconciliation, adjustment forensics & JODI 11-economy storage sponsorship.",
+      "placement": "EIA WPSR (/eia-weekly), Global JODI (/tools/global-inventories) & Balance Engine (/tools/balance-engine)",
+      "price": "$100/month",
+      "priceUsd": 100,
+      "period": "month",
+      "stripePaymentLink": "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b",
+      "available": true,
+      "activeSponsor": null
     },
     {
       "id": "positioning-friday-partner",
       "name": "Dual CFTC & ICE COT Positioning Partner",
       "description": "Institutional flow & CTA audience sponsorship across 7-contract CFTC/ICE positioning & the Release Calendar.",
       "placement": "Positioning engine (/tools/positioning) & Release Calendar (/calendar)",
-      "price": "Custom B2B Quote",
-      "period": "quarter",
-      "stripePaymentLink": "",
-      "available": true
+      "price": "$100/month",
+      "priceUsd": 100,
+      "period": "month",
+      "stripePaymentLink": "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b",
+      "available": true,
+      "activeSponsor": null
     },
     {
       "id": "ukcs-basin-partner",
       "name": "UKCS Basin & 78% EPL Fiscal Partner",
-      "description": "Targeted North Sea M&A, tax, legal and ETRM sponsorship across live NSTA field data & the 78% EPL model.",
-      "placement": "North Sea hub (/north-sea) & UKCS Fiscal Calculator (/tools/ukcs-fiscal)",
-      "price": "Custom B2B Quote",
-      "period": "quarter",
-      "stripePaymentLink": "",
-      "available": true
+      "description": "Targeted North Sea M&A, tax, legal and ETRM sponsorship across live NSTA field data, 78% EPL model & listed UKCS dossiers.",
+      "placement": "North Sea hub (/north-sea), UKCS Fiscal Model (/tools/ukcs-fiscal), /watchlist & /company-intelligence",
+      "price": "$100/month",
+      "priceUsd": 100,
+      "period": "month",
+      "stripePaymentLink": "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b",
+      "available": true,
+      "activeSponsor": null
     },
     {
       "id": "monthly-chartbook-cobrand",
       "name": "Monthly Global & UKCS Oil Chartbook Co-Brand",
       "description": "Executive PDF & web co-branding on the printable Monthly Global & UKCS Oil Chartbook.",
       "placement": "Printable Monthly Chartbook (/chartbook)",
-      "price": "Custom B2B Quote",
-      "period": "quarter",
-      "stripePaymentLink": "",
-      "available": true
+      "price": "$100/month",
+      "priceUsd": 100,
+      "period": "month",
+      "stripePaymentLink": "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b",
+      "available": true,
+      "activeSponsor": null
+    },
+    {
+      "id": "ai-mcp-partner",
+      "name": "Cursor MCP & Quantitative Developer API Partner",
+      "description": "Category-exclusive B2B attribution inside Cursor IDE / Claude MCP JSON-RPC responses (/api/mcp) and the /developers hub.",
+      "placement": "Cursor MCP Server (/api/mcp) & Developer Hub (/developers)",
+      "price": "$100/month",
+      "priceUsd": 100,
+      "period": "month",
+      "stripePaymentLink": "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b",
+      "available": true,
+      "activeSponsor": null
     }
   ]
 }
