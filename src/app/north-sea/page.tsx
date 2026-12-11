@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { companyIntel, watchlistCompanies } from "@/lib/data";
 import { isSampleInstrument } from "@/lib/sample-marks";
+import { ukcsProductionAnswer } from "@/lib/desk-vintage";
 import { getNstaUkcsFeed, OPERATOR_LISTING_MAP } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
@@ -49,11 +50,7 @@ const THEMES = [
   },
 ];
 
-const FAQ_ITEMS = [
-  {
-    q: "How much oil and gas does the UK Continental Shelf currently produce?",
-    a: "Per official North Sea Transition Authority (NSTA) Petroleum Production Reporting System (PPRS) field returns on this page, UKCS production in August 2026 averaged 814.6 kboe/d across 170 active reporting fields (390.7 kb/d of crude and condensate plus 2,458.5 MMscf/d of gas), down 10.5% year-on-year.",
-  },
+const FAQ_REST = [
   {
     q: "How is UKCS upstream profit taxed in 2026?",
     a: "UK ring-fence upstream profits are subject to 30% Ring-Fence Corporation Tax (RFCT), 10% Supplementary Charge (SC), and the 38% Energy Profits Levy (EPL) for a combined 78% headline marginal rate through 31 March 2030. You can stress-test operator EBITDA, capex shields and decommissioning cash flow in our interactive UKCS Fiscal Calculator.",
@@ -68,6 +65,13 @@ const DOSSIER_TICKERS = new Set(companyIntel.map((c) => c.ticker));
 
 export default function NorthSeaPage() {
   const nsta = getNstaUkcsFeed();
+  const faq = [
+    {
+      q: "How much oil and gas does the UK Continental Shelf currently produce?",
+      a: ukcsProductionAnswer(nsta),
+    },
+    ...FAQ_REST,
+  ];
   const ukcsNames = watchlistCompanies.filter(
     (c) =>
       (c.category === "North Sea / UKCS" || c.country === "United Kingdom") &&
@@ -412,7 +416,7 @@ export default function NorthSeaPage() {
         </section>
 
         <PresentedBy location="north_sea_sponsor" enquireHref="/advertise#ukcs-basin-partner" />
-        <FAQ items={FAQ_ITEMS} />
+        <FAQ items={faq} />
         <SubscribeCTA
           heading="Institutional Global & UKCS Intelligence"
           body="Official EIA, ICE/CFTC, JODI and NSTA UKCS field updates — delivered free with verifiable source timestamps."

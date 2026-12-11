@@ -4,6 +4,8 @@ import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import PublicDataMonitor from "@/components/PublicDataMonitor";
+import EuropeanFlowCards from "@/components/EuropeanFlowCards";
+import { loadEuropeanFlows } from "@/lib/european-flows";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
 
 export const revalidate = 7200;
@@ -36,6 +38,16 @@ const SOURCES = [
     what: "Aggregate EU gas storage, reported by storage operators.",
   },
   {
+    name: "ENTSOG Transparency Platform",
+    url: "https://transparency.entsog.eu/",
+    what: "Point-level European pipeline nominations. Not summed into a European total, and not a gas price.",
+  },
+  {
+    name: "Gas Infrastructure Europe, ALSI",
+    url: "https://alsi.gie.eu/",
+    what: "EU LNG terminal send-out. Blank when the feed does not return a figure.",
+  },
+  {
     name: "The GDELT Project",
     url: "https://www.gdeltproject.org/",
     what: "Share of monitored online news matching a fixed keyword list, and links to matching articles.",
@@ -43,7 +55,7 @@ const SOURCES = [
 ];
 
 export default async function PublicDataMonitorPage() {
-  const feed = await getMonitorFeedWithLiveEia();
+  const [feed, flows] = await Promise.all([getMonitorFeedWithLiveEia(), loadEuropeanFlows()]);
   return (
     <>
       <PageHeader
@@ -53,6 +65,7 @@ export default async function PublicDataMonitorPage() {
       />
       <div className="container-site space-y-10 py-10">
         <PublicDataMonitor feed={feed} />
+        <EuropeanFlowCards flows={flows} />
 
         <section aria-labelledby="pdm-method" className="card text-sm leading-relaxed text-steel-400">
           <h2 id="pdm-method" className="text-base font-semibold text-white">

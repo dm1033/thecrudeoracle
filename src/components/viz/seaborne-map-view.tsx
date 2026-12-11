@@ -311,6 +311,9 @@ export default function SeaborneMapView() {
         <div className="mt-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">Key · moving tankers</p>
           <p className="mt-1 font-mono text-[10px] text-ink-muted">{feed?.rule ?? "At least 1 knot."}</p>
+          <p className="mt-1 font-mono text-[10px] leading-snug text-ink-muted">
+            Hulls under 1 knot are excluded, including anchored, moored and drifting hulls, so this layer cannot detect floating storage.
+          </p>
           <ul className="mt-2 space-y-1">
             {CLASS_ORDER.map((id) => (
               <li key={id}>

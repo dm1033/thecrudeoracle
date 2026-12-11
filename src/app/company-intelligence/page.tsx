@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { companyIntel, type CompanyIntel } from "@/lib/data";
+import { operatorCrossReference } from "@/lib/desk-vintage";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
@@ -85,8 +86,7 @@ export default function CompanyIntelligencePage() {
       <div className="container-site space-y-8 py-10">
         <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-border-hairline bg-surface-1 px-4 py-3 text-xs text-steel-300">
           <div>
-            <span className="font-mono uppercase text-brass">Basin Cross-Reference:</span> UKCS operator profiles incorporate official NSTA PPRS{" "}
-            <strong className="font-mono text-white">{nsta.as_of}</strong> field returns (NEO Next+ 188.4 kboe/d · Adura Energy 148.7 kboe/d · BP 144.3 kboe/d · Harbour 115.2 kboe/d · Ithaca 55.7 kboe/d).
+            <span className="font-mono uppercase text-brass">Basin Cross-Reference:</span> {operatorCrossReference(nsta)} Dossier paragraphs that name August 2026 stay on that month.
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/watchlist" className="font-mono text-gold-400 underline">

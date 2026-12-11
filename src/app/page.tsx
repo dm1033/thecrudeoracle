@@ -16,6 +16,7 @@ import { getEiaSeasonalSuite, type SeasonalSuite } from "@/lib/eia-seasonal";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
 import { newsletterFormReady } from "@/lib/newsletter";
 import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
+import { monthLabel, positioningModuleCopy, ukcsModuleCopy } from "@/lib/desk-vintage";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { pageMeta } from "@/lib/seo";
 import { upcomingReleases } from "@/lib/release-calendar";
@@ -60,7 +61,7 @@ const PILLAR_HUBS = [
   {
     eyebrow: "Fridays · 7 Benchmarks",
     title: "Dual CFTC & ICE COT Z-Scores",
-    body: "52-week managed-money crowding across NYMEX WTI (-1.37σ), ICE Brent & Gasoil.",
+    body: "52-week managed-money crowding for NYMEX WTI and ICE Brent, the same print as the tape.",
     href: "/tools/positioning",
   },
   {
@@ -70,9 +71,9 @@ const PILLAR_HUBS = [
     href: "/tools/global-inventories",
   },
   {
-    eyebrow: "UK NSTA PPRS · 170 Fields",
+    eyebrow: "UK NSTA PPRS",
     title: "North Sea & 78% EPL Model",
-    body: "Field & JV operator rankings (814.6 kboe/d) + interactive 78% EPL cash-flow calculator.",
+    body: "Field and operator rankings for the current NSTA month, plus the 78% EPL calculator.",
     href: "/north-sea",
   },
   {
@@ -102,7 +103,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How often are prices, positioning, inventories and UKCS data updated?",
-    a: "EIA spot benchmarks and 10-series WPSR/SPR balances update on EIA's release schedule (Wednesdays post-10:30 ET); Dual CFTC and ICE COT Z-scores update Fridays; JODI 11-economy stocks and UK NSTA PPRS 170-field production update monthly alongside our 25-company watchlist and 12 company intelligence dossiers.",
+    a: "EIA spot benchmarks and WPSR stocks follow EIA's weekly release. Dual CFTC and ICE COT Z-scores follow the weekly reports. JODI stocks and UK NSTA PPRS production follow the monthly files, with the field count and month shown on the card.",
   },
   {
     q: "How can I add The Crude Oracle as a preferred source on Google?",
@@ -143,6 +144,21 @@ export default async function HomePage() {
 
   const positioning = getGlobalPositioningFeed();
   const nsta = getNstaUkcsFeed();
+  const positioningCopy = positioningModuleCopy(positioning);
+  const ukcsCopy = ukcsModuleCopy(nsta);
+  const hubs = PILLAR_HUBS.map((hub) => {
+    if (hub.href === "/tools/positioning") return { ...hub, eyebrow: positioningCopy.eyebrow, body: positioningCopy.body };
+    if (hub.href === "/north-sea") return { ...hub, eyebrow: ukcsCopy.eyebrow, body: ukcsCopy.body };
+    return hub;
+  });
+  const faq = FAQ_ITEMS.map((item) =>
+    item.q.startsWith("How often")
+      ? {
+          ...item,
+          a: `EIA spot benchmarks and WPSR stocks follow EIA's weekly release (Wednesday, or Thursday when a US holiday moves it). Dual CFTC and ICE COT Z-scores follow the weekly reports. JODI stocks and UK NSTA PPRS production follow the monthly files: ${nsta.summary.active_fields} fields and ${nsta.summary.total_kboed.toFixed(1)} kboe/d in ${monthLabel(nsta.summary.period || nsta.as_of)}, alongside the 25-company watchlist and 12 company dossiers.`,
+        }
+      : item
+  );
   const wtiCot = positioning.contracts.find((c) => c.id === "cftc-wti");
   const brentCot = positioning.contracts.find((c) => c.id === "ice-brent");
 
@@ -396,7 +412,7 @@ export default async function HomePage() {
             </Link>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {PILLAR_HUBS.map((hub) => (
+            {hubs.map((hub) => (
               <Link key={hub.href} href={hub.href} className="card card-hover block p-4">
                 <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">{hub.eyebrow}</span>
                 <h3 className="mt-1 text-base font-semibold text-ink-primary">{hub.title}</h3>
@@ -447,6 +463,9 @@ export default async function HomePage() {
           <SeaborneTerminalMap load="desktop" />
         </div>
       </details>
+      <p className="container-site mt-2 font-mono text-[10px] leading-relaxed text-ink-muted">
+        The tanker layer is delayed AIS for hulls at or above 1 knot. It leaves out anchored, moored and drifting hulls, so it cannot detect floating storage. A separate dwell count for Fujairah, Singapore, Rotterdam and the US Gulf Coast is on the physical flow map.
+      </p>
 
       {/* 7. Desk Bot Quick Queries (nofollow on parameterized links to protect crawl budget) */}
       <section aria-labelledby="desk-queries-h" className="container-site py-6">
@@ -475,7 +494,7 @@ export default async function HomePage() {
       <div className="container-site space-y-10 pb-16">
         <PresentedBy location="home_sponsor" enquireHref="/advertise#price-board" />
         <GooglePreferredSource location="home" />
-        <FAQ items={FAQ_ITEMS} />
+        <FAQ items={faq} />
         <DisclaimerBlock />
       </div>
     </>

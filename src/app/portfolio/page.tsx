@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta(
   PAPER_FUND_PUBLISHED ? "The Crude Oracle $100,000,000 Paper Fund" : "Paper fund",
   PAPER_FUND_PUBLISHED
     ? "The live published paper fund: every open line, the closed trade, and the profit on each. Virtual capital only. Last published desk marks. Not financial advice."
-    : "The paper fund is not published. Sample tickers and placeholder instruments are withheld. Virtual capital only. Not financial advice.",
+    : "Archived July 2026 methodology sandbox. Sample tickers are withheld. TTF and NBP prices are not shown. Virtual capital only. Not financial advice.",
   "/portfolio"
 );
 
@@ -54,9 +54,9 @@ export default function PortfolioPublicPage() {
     return (
       <>
         <PageHeader
-          eyebrow="Paper fund"
-          title="The paper fund is not published"
-          intro="Sample tickers and placeholder instruments are withheld. No performance figure from that book is shown."
+          eyebrow="Methodology sandbox · July 2026 archive"
+          title="Archived July 2026 paper-fund sandbox"
+          intro="Not a live book. Sample tickers stay off this page, and so do TTF and NBP prices from the July brief. No performance figure is shown."
         />
         <FundUnpublished />
       </>

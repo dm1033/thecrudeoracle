@@ -56,7 +56,7 @@ describe("sitemap lastmod", () => {
     expect((home?.lastModified as Date).getTime()).toBeGreaterThan(Date.parse("2026-11-01T00:00:00Z"));
     expect(fund?.lastModified).toEqual(new Date("2026-07-04T07:00:00Z"));
     expect(book?.lastModified).toEqual(new Date("2026-10-08T06:18:54.557178+00:00"));
-    expect(about?.lastModified).toEqual(new Date("2026-10-29T00:00:00Z"));
+    expect(about?.lastModified).toEqual(new Date("2026-12-11T00:00:00Z"));
     expect(daily?.lastModified).toEqual(new Date(`${today}T00:00:00Z`));
     expect(weekly?.lastModified).toEqual(new Date(`${today}T00:00:00Z`));
     expect(entries.some((entry) => entry.url === `${SITE.url}/media-kit`)).toBe(true);

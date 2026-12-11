@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
+import { monthLabel, yoyClause } from "@/lib/desk-vintage";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { getGlobalInventoriesFeed } from "@/lib/global-inventories";
 import PageHeader from "@/components/PageHeader";
@@ -24,18 +25,10 @@ const SOURCES = [
   { name: "Energy Institute Statistical Review", url: "https://www.energyinst.org/statistical-review" },
 ];
 
-const FAQ_ITEMS = [
-  {
-    q: "How does UK domestic oil production compare to UK refinery and product demand?",
-    a: "Per NSTA PPRS and JODI-Oil data on this page, UKCS liquids production averaged 390.7 kb/d in August 2026 against UK total refined product demand of ~1.41 mb/d—leaving Britain structurally reliant on seaborne crude, jet fuel, and diesel imports alongside Norwegian pipeline and global LNG cargoes.",
-  },
+const FAQ_REST = [
   {
     q: "Why does import dependency matter for macro and equity desks?",
-    a: "Import dependency prices UK marginal industrial power and gas off global LNG (competing cargo-for-cargo with Asia JKM and Continental TTF) and links UK diesel/aviation fuel supply to Atlantic Basin and Middle East refining margins.",
-  },
-  {
-    q: "How does the 78% UKCS marginal tax rate affect UK energy security?",
-    a: "The 38% Energy Profits Levy atop 40% Ring-Fence CT and Supplementary Charge compresses post-tax project IRRs on near-field tie-backs, accelerating natural basin decline (~10.5% YoY in NSTA returns) and shifting UK supply toward seaborne imports with higher upstream transport emissions.",
+    a: "Import dependency prices UK marginal industrial power and gas off global LNG cargoes and links UK diesel and aviation fuel supply to Atlantic Basin and Middle East refining margins. This page does not show a TTF, NBP or JKM price.",
   },
 ];
 
@@ -44,9 +37,22 @@ export default function UkEnergySecurityPage() {
   const jodi = getGlobalInventoriesFeed();
   const ukJodi = jodi.economies.find((e) => e.code === "GB");
 
+  const month = monthLabel(nsta.summary.period || nsta.as_of);
+  const yoy = yoyClause(nsta.summary.yoy_total_pct_change);
   const ukLiquidsMbd = nsta.summary.liquids_kbd / 1000;
   const ukDemandMbd = ukJodi?.total_product_demand_mbd?.value ?? null;
   const netLiquidsGapMbd = ukDemandMbd != null ? ukDemandMbd - ukLiquidsMbd : null;
+  const faq = [
+    {
+      q: "How does UK domestic oil production compare to UK refinery and product demand?",
+      a: `Per NSTA PPRS on this page, UKCS liquids production averaged ${ukLiquidsMbd.toFixed(2)} mb/d in ${month}. UK refined product demand on this page is ${ukDemandMbd != null ? `${ukDemandMbd.toFixed(2)} mb/d` : "blank when JODI has no UK demand figure"}. The cards above are that comparison.`,
+    },
+    ...FAQ_REST,
+    {
+      q: "How does the 78% UKCS marginal tax rate affect UK energy security?",
+      a: `The 38% Energy Profits Levy atop 30% ring-fence corporation tax and 10% supplementary charge is the 78% headline marginal rate in the UKCS calculator. NSTA PPRS on this page is ${yoy} for total hydrocarbons in ${month}. The calculator is not extended to Norway or the US Gulf Coast.`,
+    },
+  ];
 
   return (
     <>
@@ -65,8 +71,8 @@ export default function UkEnergySecurityPage() {
             <div className="mt-1 font-mono text-2xl font-bold text-white">
               {ukLiquidsMbd.toFixed(2)} <span className="text-sm font-normal text-steel-400">mb/d</span>
             </div>
-            <div className="mt-1 font-mono text-xs text-bear">
-              {nsta.summary.total_kboed.toFixed(0)} kboe/d total ({nsta.summary.yoy_total_pct_change}% YoY)
+            <div className="mt-1 font-mono text-xs text-steel-400">
+              {nsta.summary.total_kboed.toFixed(1)} kboe/d total ({yoy})
             </div>
           </div>
           <div className="card">
@@ -117,10 +123,9 @@ export default function UkEnergySecurityPage() {
           <p>
             Official NSTA Petroleum Production Reporting System (PPRS) returns show total UKCS
             hydrocarbon production at <strong>{nsta.summary.total_kboed.toFixed(1)} kboe/d</strong>{" "}
-            in {nsta.summary.period} ({nsta.summary.liquids_kbd.toFixed(1)} kb/d liquids and{" "}
+            in {month} ({nsta.summary.liquids_kbd.toFixed(1)} kb/d liquids and{" "}
             {nsta.summary.gas_mmscfd.toFixed(0)} MMscf/d natural gas across{" "}
-            {nsta.summary.active_fields} active fields), representing a{" "}
-            <strong>{Math.abs(nsta.summary.yoy_total_pct_change ?? 0)}%</strong> year-on-year decline.
+            {nsta.summary.active_fields} active fields), <strong>{yoy}</strong>.
             Without continuous subsea tie-back drilling in the Central North Sea and West of
             Shetland, natural reservoir decline exceeds 12–15% per annum.
           </p>
@@ -174,7 +179,7 @@ export default function UkEnergySecurityPage() {
           </ul>
         </section>
 
-        <FAQ items={FAQ_ITEMS} />
+        <FAQ items={faq} />
         <SubscribeCTA
           heading="Get the Multi-Agency Morning Note"
           body="Official EIA, ICE/CFTC, JODI and NSTA UKCS updates with exact publication dates and CSV downloads."
