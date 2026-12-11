@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "fetched_utc": "2026-12-11T11:24:54Z",
-  "as_of": "2026-12-01",
+  "fetched_utc": "2026-12-11T23:32:43Z",
+  "as_of": "2026-12-08",
   "methodology": "Managed-money futures-only positioning from official weekly CFTC Disaggregated COT (NYMEX WTI, RBOB, ULSD, Henry Hub) and ICE Futures Europe COT (ICE Brent Crude, ICE Gasoil, ICE Dubai 1st Line). 52-week percentiles and z-scores are computed directly from the trailing 52 weekly observations per contract with zero assumed parameters. Delayed public data; not financial advice.",
   "contracts": [
     {
@@ -223,32 +223,25 @@
       "exchange": "CME / NYMEX",
       "source_name": "CFTC Disaggregated COT (Futures Only)",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
-      "report_date": "2026-12-01",
-      "previous_report_date": "2026-11-24",
-      "open_interest": 1850112,
-      "managed_money_long": 143915,
-      "managed_money_short": 131953,
-      "managed_money_net": 11962,
-      "net_change": 48,
+      "report_date": "2026-12-08",
+      "previous_report_date": "2026-12-01",
+      "open_interest": 1859819,
+      "managed_money_long": 140388,
+      "managed_money_short": 146308,
+      "managed_money_net": -5920,
+      "net_change": -17882,
       "prod_merc_long": null,
       "prod_merc_short": null,
       "prod_merc_net": null,
-      "mm_net_pct_open_interest": 0.65,
-      "long_short_ratio": 1.09,
-      "percentile_52w": 10.6,
-      "zscore_52w": -1.74,
+      "mm_net_pct_open_interest": -0.32,
+      "long_short_ratio": 0.96,
+      "percentile_52w": 0.0,
+      "zscore_52w": -2.28,
       "crowding_regime": "crowded_short",
       "weeks_in_sample": 52,
-      "range_52w_low": 74,
+      "range_52w_low": -5920,
       "range_52w_high": 111731,
       "history": [
-        {
-          "date": "2026-06-09",
-          "net": 94725,
-          "long": 213483,
-          "short": 118758,
-          "open_interest": 2006635
-        },
         {
           "date": "2026-06-16",
           "net": 96228,
@@ -423,6 +416,13 @@
           "long": 143915,
           "short": 131953,
           "open_interest": 1850112
+        },
+        {
+          "date": "2026-12-08",
+          "net": -5920,
+          "long": 140388,
+          "short": 146308,
+          "open_interest": 1859819
         }
       ]
     },
@@ -856,32 +856,25 @@
       "exchange": "CME / NYMEX",
       "source_name": "CFTC Disaggregated COT (Futures Only)",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
-      "report_date": "2026-12-01",
-      "previous_report_date": "2026-11-24",
-      "open_interest": 254782,
-      "managed_money_long": 30220,
-      "managed_money_short": 22650,
-      "managed_money_net": 7570,
-      "net_change": 3079,
+      "report_date": "2026-12-08",
+      "previous_report_date": "2026-12-01",
+      "open_interest": 272898,
+      "managed_money_long": 27743,
+      "managed_money_short": 25369,
+      "managed_money_net": 2374,
+      "net_change": -5196,
       "prod_merc_long": null,
       "prod_merc_short": null,
       "prod_merc_net": null,
-      "mm_net_pct_open_interest": 2.97,
-      "long_short_ratio": 1.33,
-      "percentile_52w": 43.7,
-      "zscore_52w": -0.66,
-      "crowding_regime": "neutral",
+      "mm_net_pct_open_interest": 0.87,
+      "long_short_ratio": 1.09,
+      "percentile_52w": 26.3,
+      "zscore_52w": -1.39,
+      "crowding_regime": "stretched_short",
       "weeks_in_sample": 52,
       "range_52w_low": -5460,
       "range_52w_high": 24377,
       "history": [
-        {
-          "date": "2026-06-09",
-          "net": 9507,
-          "long": 30002,
-          "short": 20495,
-          "open_interest": 254634
-        },
         {
           "date": "2026-06-16",
           "net": 9519,
@@ -1056,6 +1049,13 @@
           "long": 30220,
           "short": 22650,
           "open_interest": 254782
+        },
+        {
+          "date": "2026-12-08",
+          "net": 2374,
+          "long": 27743,
+          "short": 25369,
+          "open_interest": 272898
         }
       ]
     },
@@ -1067,32 +1067,25 @@
       "exchange": "CME / NYMEX",
       "source_name": "CFTC Disaggregated COT (Futures Only)",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
-      "report_date": "2026-12-01",
-      "previous_report_date": "2026-11-24",
-      "open_interest": 316011,
-      "managed_money_long": 86547,
-      "managed_money_short": 12840,
-      "managed_money_net": 73707,
-      "net_change": -438,
+      "report_date": "2026-12-08",
+      "previous_report_date": "2026-12-01",
+      "open_interest": 323011,
+      "managed_money_long": 87129,
+      "managed_money_short": 9845,
+      "managed_money_net": 77284,
+      "net_change": 3577,
       "prod_merc_long": null,
       "prod_merc_short": null,
       "prod_merc_net": null,
-      "mm_net_pct_open_interest": 23.32,
-      "long_short_ratio": 6.74,
-      "percentile_52w": 50.5,
-      "zscore_52w": 0.01,
+      "mm_net_pct_open_interest": 23.93,
+      "long_short_ratio": 8.85,
+      "percentile_52w": 57.8,
+      "zscore_52w": 0.3,
       "crowding_regime": "neutral",
       "weeks_in_sample": 52,
       "range_52w_low": 49065,
       "range_52w_high": 97908,
       "history": [
-        {
-          "date": "2026-06-09",
-          "net": 64125,
-          "long": 70760,
-          "short": 6635,
-          "open_interest": 314521
-        },
         {
           "date": "2026-06-16",
           "net": 67420,
@@ -1267,6 +1260,13 @@
           "long": 86547,
           "short": 12840,
           "open_interest": 316011
+        },
+        {
+          "date": "2026-12-08",
+          "net": 77284,
+          "long": 87129,
+          "short": 9845,
+          "open_interest": 323011
         }
       ]
     },
@@ -1278,32 +1278,25 @@
       "exchange": "CME / NYMEX",
       "source_name": "CFTC Disaggregated COT (Futures Only)",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
-      "report_date": "2026-12-01",
-      "previous_report_date": "2026-11-24",
-      "open_interest": 1596726,
-      "managed_money_long": 169901,
-      "managed_money_short": 420550,
-      "managed_money_net": -250649,
-      "net_change": -10349,
+      "report_date": "2026-12-08",
+      "previous_report_date": "2026-12-01",
+      "open_interest": 1563022,
+      "managed_money_long": 161697,
+      "managed_money_short": 419175,
+      "managed_money_net": -257478,
+      "net_change": -6829,
       "prod_merc_long": null,
       "prod_merc_short": null,
       "prod_merc_net": null,
-      "mm_net_pct_open_interest": -15.7,
-      "long_short_ratio": 0.4,
+      "mm_net_pct_open_interest": -16.47,
+      "long_short_ratio": 0.39,
       "percentile_52w": 0.0,
-      "zscore_52w": -2.64,
+      "zscore_52w": -2.55,
       "crowding_regime": "crowded_short",
       "weeks_in_sample": 52,
-      "range_52w_low": -250649,
+      "range_52w_low": -257478,
       "range_52w_high": -47,
       "history": [
-        {
-          "date": "2026-06-09",
-          "net": -122617,
-          "long": 190936,
-          "short": 313553,
-          "open_interest": 1637740
-        },
         {
           "date": "2026-06-16",
           "net": -84909,
@@ -1478,6 +1471,13 @@
           "long": 169901,
           "short": 420550,
           "open_interest": 1596726
+        },
+        {
+          "date": "2026-12-08",
+          "net": -257478,
+          "long": 161697,
+          "short": 419175,
+          "open_interest": 1563022
         }
       ]
     }
