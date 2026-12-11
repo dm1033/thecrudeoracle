@@ -47,7 +47,7 @@ const ROWS: { dataset: string; source: string; terms: string; frequency: string 
     frequency: "Weekly Fridays (positions as of Tuesday close).",
   },
   {
-    dataset: "UK Continental Shelf Field & Operator Production (NSTA PPRS — 170 Active Fields)",
+    dataset: "UK Continental Shelf Field & Operator Production (NSTA PPRS, current monthly vintage)",
     source: "North Sea Transition Authority (NSTA) Open Data ArcGIS REST PPRS returns powering /north-sea & /tools/ukcs-fiscal.",
     terms: "UK Open Government Licence v3.0 (OGL v3.0).",
     frequency: "Monthly (~2-month statutory field reporting lag).",
@@ -59,8 +59,8 @@ const ROWS: { dataset: string; source: string; terms: string; frequency: string 
     frequency: "Monthly following national statistical submissions.",
   },
   {
-    dataset: "Macro Dollar & Real Yields (FRED DTWEXBGS, DFII10), EU Gas Storage (GIE AGSI+) & News Velocity (GDELT)",
-    source: "Federal Reserve Board via FRED, Gas Infrastructure Europe AGSI+, and The GDELT Project DOC 2.0.",
+    dataset: "Macro Dollar & Real Yields (FRED DTWEXBGS, DFII10), EU Gas Storage (GIE AGSI+), ENTSOG Nominations, GIE ALSI Send-out & News Velocity (GDELT)",
+    source: "Federal Reserve Board via FRED, Gas Infrastructure Europe AGSI+ and ALSI, the ENTSOG Transparency Platform, and The GDELT Project DOC 2.0.",
     terms: "Public statistical & open-research series credited per card on /tools/public-data-monitor.",
     frequency: "Scheduled 4x daily automated workflow refresh.",
   },

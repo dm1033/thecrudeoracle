@@ -73,6 +73,15 @@ export function isUnderway(speedKn: number, navStatus: string | null): boolean {
   return !STOPPED.some((item) => status === item || status.startsWith(`${item} `));
 }
 
+const DWELL_STATUS = ["at anchor", "moored", "drifting"];
+
+/** Anchored, moored or drifting, and slower than the moving-map cutoff. */
+export function isDwellHull(speedKn: number, navStatus: string | null): boolean {
+  if (!Number.isFinite(speedKn) || speedKn >= MOVING_SPEED_KN) return false;
+  const status = (navStatus ?? "").trim().toLowerCase();
+  return DWELL_STATUS.some((item) => status === item || status.startsWith(`${item} `));
+}
+
 function round(value: number, places: number): number {
   const factor = 10 ** places;
   return Math.round(value * factor) / factor;
@@ -164,9 +173,8 @@ export function unavailableMovingTankerFeed(retrievedAt: string): MovingTankerFe
   return envelope("unavailable", [], retrievedAt);
 }
 
-/** Server fetch of the documented live endpoint. Kept off the coastline module so the route stays small. */
-export async function loadMovingTankerFeed(): Promise<MovingTankerFeed> {
-  const retrievedAt = new Date().toISOString();
+/** Shared TankerMap read. Null when the endpoint does not answer. */
+export async function fetchTankerMapJson(): Promise<unknown | null> {
   try {
     const response = await fetch(TANKERMAP_LIVE_URL, {
       headers: {
@@ -176,9 +184,17 @@ export async function loadMovingTankerFeed(): Promise<MovingTankerFeed> {
       next: { revalidate: 1800 },
       signal: AbortSignal.timeout(4_000),
     });
-    if (!response.ok) return unavailableMovingTankerFeed(retrievedAt);
-    return buildMovingTankerFeed(await response.json(), retrievedAt);
+    if (!response.ok) return null;
+    return await response.json();
   } catch {
-    return unavailableMovingTankerFeed(retrievedAt);
+    return null;
   }
+}
+
+/** Server fetch of the documented live endpoint. Kept off the coastline module so the route stays small. */
+export async function loadMovingTankerFeed(): Promise<MovingTankerFeed> {
+  const retrievedAt = new Date().toISOString();
+  const payload = await fetchTankerMapJson();
+  if (payload == null) return unavailableMovingTankerFeed(retrievedAt);
+  return buildMovingTankerFeed(payload, retrievedAt);
 }

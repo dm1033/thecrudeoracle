@@ -3,6 +3,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { getPublishedPrices } from "@/lib/published-prices";
 import { getGlobalPositioningFeed, regimeLabel } from "@/lib/cot-positioning";
+import { monthLabel } from "@/lib/desk-vintage";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
@@ -18,14 +19,10 @@ export const metadata: Metadata = pageMeta(
   "/gas-lng"
 );
 
-const FAQ_ITEMS = [
+const FAQ_REST = [
   {
     q: "Why are UK NBP and Dutch TTF spot futures not displayed on this page?",
-    a: "UK NBP and Dutch TTF are proprietary ICE exchange contracts requiring a commercial redistribution licence. We publish U.S. EIA Henry Hub (public domain), CFTC Henry Hub COT positioning, and UK NSTA PPRS domestic offshore gas production (UK Open Government Licence v3.0).",
-  },
-  {
-    q: "How much natural gas does the UK Continental Shelf produce domestically?",
-    a: "Per official UK NSTA PPRS returns on this page, UKCS domestic gas output averaged 2,458.51 MMscf/d across 170 active reporting fields in August 2026—including 682.62 MMscf/d from 45 pure-gas fields in the Southern North Sea (0.00 kb/d oil).",
+    a: "UK NBP and Dutch TTF are proprietary ICE exchange contracts requiring a commercial redistribution licence. We publish U.S. EIA Henry Hub (public domain), CFTC Henry Hub COT positioning, and UK NSTA PPRS domestic offshore gas production (UK Open Government Licence v3.0). This page does not show an NBP or TTF price.",
   },
   {
     q: "What is oil-equivalent thermal barrel parity for Henry Hub?",
@@ -47,6 +44,20 @@ export default async function GasLngPage() {
   const wtiSpot = feed.prices.find((p) => p.ticker === "WTI")?.price ?? null;
   const hhThermalBoe = hhSpot != null && hhSpot > 0 ? hhSpot * 5.8 : null;
   const hhCot = cotFeed.contracts.find((c) => c.id === "cftc-ng");
+  const month = monthLabel(nsta.summary.period || nsta.as_of);
+  const sns = nsta.basins.find((basin) => basin.basin_code === "SNS");
+  const faq = [
+    FAQ_REST[0],
+    {
+      q: "How much natural gas does the UK Continental Shelf produce domestically?",
+      a: `Per NSTA PPRS on this page, UKCS gas output averaged ${nsta.summary.gas_mmscfd.toLocaleString("en-GB", { maximumFractionDigits: 2 })} MMscf/d across ${nsta.summary.active_fields} active fields in ${month}.${
+        sns
+          ? ` Southern North Sea in that file: ${sns.field_count} fields, ${sns.oil_kbd.toFixed(2)} kb/d oil and ${sns.gas_mmscfd.toFixed(2)} MMscf/d gas.`
+          : ""
+      }`,
+    },
+    FAQ_REST[1],
+  ];
 
   return (
     <>
@@ -122,7 +133,10 @@ export default async function GasLngPage() {
           <div className="card lg:col-span-5">
             <h3 className="h3">UKCS Domestic Gas Output by Basin ({nsta.as_of})</h3>
             <p className="mt-1 text-xs text-steel-400">
-              Official NSTA PPRS returns. Note that all 45 active Southern North Sea fields produce 0.00 kb/d crude oil and 682.6 MMscf/d pure domestic gas under the 78% EPL regime.
+              Official NSTA PPRS returns for {month}.
+              {sns
+                ? ` Southern North Sea in this file: ${sns.field_count} fields, ${sns.oil_kbd.toFixed(2)} kb/d oil and ${sns.gas_mmscfd.toFixed(2)} MMscf/d gas.`
+                : ""}
             </p>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-left text-xs">
@@ -158,7 +172,7 @@ export default async function GasLngPage() {
         </section>
 
         <UnlicensedMarks />
-        <FAQ items={FAQ_ITEMS} />
+        <FAQ items={faq} />
         <SubscribeCTA
           location="gas_lng"
           heading="Track Henry Hub, EU Gas Storage & UKCS Gas Supply"

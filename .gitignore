@@ -22,6 +22,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# beta alert subscriptions (runtime store; delivery is not live)
+/data/beta-subscriptions.json
+
 # local env files — never commit secrets
 .env
 .env.local

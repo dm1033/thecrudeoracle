@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { pageMeta } from "@/lib/seo";
 import { researchNotes } from "@/lib/data";
+import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
+import { positioningModuleCopy } from "@/lib/desk-vintage";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
@@ -19,6 +21,7 @@ export const metadata: Metadata = pageMeta(
 
 export default function ResearchLibraryPage() {
   const published = researchNotes.filter((n) => n.status === "published");
+  const positioningCopy = positioningModuleCopy(getGlobalPositioningFeed());
   const free = published.filter(
     (n) => n.category.includes("Forensics") || n.category === "Education"
   );
@@ -52,12 +55,26 @@ export default function ResearchLibraryPage() {
         intro="In-depth quantitative and engineering research notes authored by Founder & Chief Analyst David John Miller CEng. Every paper is open-access, verifiable against primary public agency series, and strictly non-recommendation."
       />
       <div className="container-site space-y-10 py-10">
-        {/* Featured December 2026 Forensics Grid */}
+        <section className="card border-brass/40 text-sm leading-relaxed text-steel-300">
+          <h2 className="text-base font-semibold text-white">Dated papers, not the live tape</h2>
+          <p className="mt-2">
+            {positioningCopy.body} That print is on the{" "}
+            <Link href="/tools/positioning" className="text-gold-400 underline">
+              positioning page
+            </Link>
+            . The note that cites −1.37σ is the CFTC report of 17 November 2026, kept as a dated paper. This library does not print US crude stocks. The weekly figure, or a blank when the EIA read fails, is on{" "}
+            <Link href="/eia-weekly" className="text-gold-400 underline">
+              EIA weekly
+            </Link>
+            .
+          </p>
+        </section>
+        {/* Featured forensics grid */}
         <section aria-labelledby="featured-forensics-h" className="grid gap-6 lg:grid-cols-2">
           <article className="rounded-xl border border-brass/50 bg-surface-1 p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="eyebrow">New Forensics Note · December 2026</p>
+                <p className="eyebrow">Dated paper · CFTC report 17 November 2026</p>
                 <span className="font-mono text-xs text-steel-400">
                   By David John Miller CEng · 13 min read
                 </span>
@@ -66,7 +83,7 @@ export default function ResearchLibraryPage() {
                 Dual-Exchange COT Forensics: Why NYMEX WTI Hit Stretched-Short (−1.37σ) While ICE Brent Stayed Neutral
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-steel-300">
-                Decomposing the <code className="font-mono text-brass">+0.70σ</code> transatlantic Managed-Money crowding spread between NYMEX WTI (+15,814 net lots, 0.85% of OI) and ICE Futures Europe Brent (+171,603 net lots, 7.05% of OI) across CTA momentum flows and Cushing export parity.
+                Figures in this paper are the CFTC report of 17 November 2026: NYMEX WTI +15,814 net lots and −1.37σ, against ICE Brent +171,603 net lots. They are not the live tape above.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">

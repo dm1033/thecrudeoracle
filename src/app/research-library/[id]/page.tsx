@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
 import { researchNotes } from "@/lib/data";
+import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
+import { positioningModuleCopy } from "@/lib/desk-vintage";
 import { SITE } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
 import SavePdfButton from "@/components/SavePdfButton";
@@ -23,7 +25,7 @@ const ARTICLE_CONTENT: Record<string, ArticleBody> = {
   "brent-wti-cot-crowding-divergence-2026": {
     shortTitle: "Brent vs WTI COT Crowding Forensics",
     keyTakeaways: [
-      "Single-exchange CFTC screens miss over half of global crude speculative risk: in November 2026, NYMEX WTI (CFTC code 067651) compressed to +15,814 Managed-Money net lots (0.85% of open interest, 1.11× L/S ratio, -1.37σ stretched-short) while ICE Brent held +171,603 net lots (7.05% of OI, 2.45× L/S ratio, -0.67σ neutral).",
+      "Dated paper on the CFTC report of 17 November 2026, not the live tape. NYMEX WTI (CFTC code 067651) was +15,814 Managed-Money net lots (-1.37σ). ICE Brent was +171,603 net lots (-0.67σ).",
       "The +0.70σ transatlantic crowding spread reflects distinct venue microstructure: systematic US CTA momentum shorts concentrated in NYMEX WTI vs. macro inflation/geopolitical risk premia and European refinery hedging anchored in ICE Futures Europe Brent.",
       "Historically, when NYMEX WTI Managed-Money Z-scores drop below -1.25σ while Cushing commercial stocks sit near operational tank-bottom thresholds, physical US Gulf Coast export draws force rapid short-covering rallies.",
     ],
@@ -337,6 +339,7 @@ export default async function ResearchNoteArticlePage({
   if (!note || !body) notFound();
 
   const authorName = note.author ?? "David John Miller CEng";
+  const positioningCopy = id === "brent-wti-cot-crowding-divergence-2026" ? positioningModuleCopy(getGlobalPositioningFeed()) : null;
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -379,6 +382,15 @@ export default async function ResearchNoteArticlePage({
             </Link>
           </div>
         </div>
+
+        {positioningCopy ? (
+          <section className="card border-brass/40 text-sm leading-relaxed text-steel-300">
+            <h2 className="text-base font-semibold text-white">Frozen to 17 November 2026</h2>
+            <p className="mt-2">
+              The −1.37σ figure in this note is the CFTC report dated 17 November 2026. It is not the live tape. {positioningCopy.body} US crude stocks are not printed here. When the weekly EIA read fails, that page leaves the stocks figure blank.
+            </p>
+          </section>
+        ) : null}
 
         {/* Executive Key Takeaways */}
         <section className="card border-brass/40">

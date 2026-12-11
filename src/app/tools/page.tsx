@@ -57,7 +57,7 @@ const LIVE_MODULES = [
     title: "Public Data & Macro Correlation Monitor",
     approach: "Cross-asset macro desks",
     description:
-      "EIA spot benchmarks and stocks, CFTC/ICE positioning, Federal Reserve Broad USD & 10Y TIPS real yields (with 30-day and 60-day rolling crude correlations), GIE AGSI+ EU gas storage, and GDELT chokepoint news velocity.",
+      "EIA spot benchmarks and stocks, CFTC/ICE positioning, Federal Reserve dollar and real-yield correlations, GIE AGSI+ storage, ENTSOG nominations, GIE ALSI LNG send-out, and GDELT news volume.",
     href: "/tools/public-data-monitor",
   },
   {
@@ -92,7 +92,7 @@ const SANDBOX_MODULES = [
     title: "Physical Flow Map (Methodology Template)",
     approach: "AIS / tanker flow schema",
     description:
-      "Static July 2026 methodology template illustrating how AIS VLCC/Suezmax loadings and discharge anomalies are structured when paired with a commercial maritime transponder license.",
+      "July 2026 loading tables stay a static template. The live map is delayed AIS for hulls at or above 1 knot, so it cannot detect floating storage. A separate dwell count covers slow hulls in four boxes.",
     href: "/tools/flow-map",
   },
   {
@@ -100,7 +100,7 @@ const SANDBOX_MODULES = [
     title: "News-to-Barrels Sizing Framework (Template)",
     approach: "Outage barrel-sizing taxonomy",
     description:
-      "Static July 2026 methodology template demonstrating how refinery fire, pipeline and port outage headlines are mapped into gross/net kb/d duration bands.",
+      "July 2026 manual template. kb/d figures were typed into that template. GDELT media counts are not barrel estimates.",
     href: "/tools/news-to-barrels",
   },
   {
@@ -108,7 +108,7 @@ const SANDBOX_MODULES = [
     title: "Structured Hypothesis Ledger (Template)",
     approach: "Falsifiable research documentation",
     description:
-      "Static July 2026 methodology template showing institutional thesis logging with explicit pre-committed invalidation criteria (never trading advice).",
+      "July 2026 schema only. There is no saved ledger, and the invalidation lines are not checked against EIA, stocks or COT z-scores.",
     href: "/tools/hypothesis-builder",
   },
 ] as const;

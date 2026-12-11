@@ -154,8 +154,8 @@ export default async function DailyBriefingPage() {
       label: "7 · Dual CFTC & ICE Speculative Positioning",
       body:
         wtiCot && brentCot
-          ? `As of ${positioning.as_of}: NYMEX WTI managed-money net sits at ${wtiCot.managed_money_net.toLocaleString("en-GB")} contracts (${wtiCot.percentile_52w.toFixed(0)}th 52w percentile, Z=${wtiCot.zscore_52w?.toFixed(2) ?? "0.00"}, ${regimeLabel(wtiCot.crowding_regime)}); ICE Brent managed-money net sits at ${brentCot.managed_money_net.toLocaleString("en-GB")} contracts (${brentCot.percentile_52w.toFixed(0)}th 52w percentile, Z=${brentCot.zscore_52w?.toFixed(2) ?? "0.00"}${
-              gasoilCot ? `); ICE Gasoil net sits at ${gasoilCot.managed_money_net.toLocaleString("en-GB")} contracts.` : ")."
+          ? `NYMEX WTI managed-money net, report ${wtiCot.report_date}, sits at ${wtiCot.managed_money_net.toLocaleString("en-GB")} contracts (${wtiCot.percentile_52w.toFixed(0)}th 52w percentile, Z=${wtiCot.zscore_52w?.toFixed(2) ?? "0.00"}, ${regimeLabel(wtiCot.crowding_regime)}). ICE Brent, report ${brentCot.report_date}, sits at ${brentCot.managed_money_net.toLocaleString("en-GB")} contracts (${brentCot.percentile_52w.toFixed(0)}th 52w percentile, Z=${brentCot.zscore_52w?.toFixed(2) ?? "0.00"}).${
+              gasoilCot ? ` ICE Gasoil, report ${gasoilCot.report_date}, net sits at ${gasoilCot.managed_money_net.toLocaleString("en-GB")} contracts.` : ""
             }`
           : "52-week CFTC and ICE Futures Europe COT positioning is published on /tools/positioning.",
     },
@@ -165,7 +165,10 @@ export default async function DailyBriefingPage() {
     },
     {
       label: "9 · UK Continental Shelf (NSTA PPRS) & Fiscal Note",
-      body: `Official NSTA PPRS returns (${nsta.summary.period}) show total UKCS output at ${nsta.summary.total_kboed.toFixed(1)} kboe/d (${nsta.summary.liquids_kbd.toFixed(1)} kb/d liquids, ${nsta.summary.gas_mmscfd.toFixed(0)} MMscf/d gas across ${nsta.summary.active_fields} active fields, ${nsta.summary.yoy_total_pct_change}% YoY), led by NEO Next+ (188.4 kboe/d), Adura Energy (148.7 kboe/d), BP (144.3 kboe/d) and Harbour Energy (115.2 kboe/d). Model 78% EPL cash flows on /tools/ukcs-fiscal.`,
+      body: `Official NSTA PPRS returns (${nsta.summary.period}) show total UKCS output at ${nsta.summary.total_kboed.toFixed(1)} kboe/d (${nsta.summary.liquids_kbd.toFixed(1)} kb/d liquids, ${nsta.summary.gas_mmscfd.toFixed(0)} MMscf/d gas across ${nsta.summary.active_fields} active fields, ${nsta.summary.yoy_total_pct_change}% YoY), led by ${nsta.top_operators
+        .slice(0, 4)
+        .map((row) => `${row.operator_group} (${row.total_kboed.toFixed(1)} kboe/d)`)
+        .join(", ")}. Model 78% EPL cash flows on /tools/ukcs-fiscal.`,
     },
     {
       label: "10 · Key Chart & Exportable Dataset",

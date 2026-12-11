@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta(
     : "Paper fund dashboard",
   PAPER_FUND_PUBLISHED
     ? "The live dashboard for The Crude Oracle $100,000,000 paper fund: every open line with its profit, the closed trade, full journal, exposure, drawdown ladder, benchmarks and the daily trading brief. Virtual capital."
-    : "The paper fund dashboard is not published. Sample tickers and placeholder instruments are withheld. Virtual capital only. Not financial advice.",
+    : "Archived July 2026 methodology sandbox. Sample tickers are withheld. TTF and NBP prices are not shown. Virtual capital only. Not financial advice.",
   "/portfolio/dashboard"
 );
 
@@ -387,9 +387,9 @@ export default function PortfolioDashboardPage() {
     return (
       <>
         <PageHeader
-          eyebrow="Paper fund"
-          title="The paper fund is not published"
-          intro="Sample tickers and placeholder instruments are withheld. Positions, journal and account totals stay off this page until every line is a real mark."
+          eyebrow="Methodology sandbox · July 2026 archive"
+          title="Archived July 2026 paper-fund sandbox"
+          intro="Not a live book. The 4 July 2026 file used sample tickers and mentioned TTF and NBP. Those prices and the account totals stay off this page."
         />
         <FundUnpublished />
       </>

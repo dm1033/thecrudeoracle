@@ -176,8 +176,7 @@ function BuilderContent() {
           <strong className="text-steel-300">Methodology:</strong> {hypoData.meta.methodology}
         </p>
         <p className="mt-2">
-          Hypotheses are retired when invalidated — and the invalidation is recorded, because a
-          framework you can&apos;t falsify is marketing, not research.
+          These invalidation lines are prose from July 2026. They are not checked against the series the desk stores, and they are not a price trigger. There is no saved ledger to update.
         </p>
       </div>
     </div>
@@ -190,7 +189,7 @@ export default function HypothesisBuilderPage() {
       <PageHeader
         eyebrow="Trader Toolkit · Module 6 · July 2026 archive"
         title="Trade Hypothesis Builder — July 2026 archive"
-        intro="Archive, not current research. These sample hypotheses were written in July 2026 and are not updated. They are not buy or sell signals, and they do not describe today's market."
+        intro="July 2026 schema, archived. There is no saved ledger. The invalidation lines are not compared with EIA spots, weekly stocks or COT z-scores, and they are not a live price trigger."
       />
       <div className="container-site space-y-10 py-10">
         <ArchiveNotice

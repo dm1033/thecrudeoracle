@@ -104,8 +104,11 @@ export default function AboutPage() {
               plain English, no jargon walls, no filler.
             </li>
             <li>
-              <strong>Independent:</strong> we do not recommend companies. No watchlist names or company
-              notes are published yet. A name, when one is published, is monitored and not a recommendation.
+              <strong>Independent:</strong> we do not recommend companies. The{" "}
+              <Link href="/watchlist">watchlist</Link> publishes factual filing notes for 25 listed issuers
+              across 12 segments, with links to LSE RNS, SEC EDGAR and company investor pages. Twelve longer
+              dossiers are on <Link href="/company-intelligence">company intelligence</Link>. A name on those
+              pages is monitored coverage, not a recommendation to buy, sell or hold.
             </li>
             <li>
               <strong>Honest about data:</strong> Brent, WTI and Henry Hub are delayed EIA daily
@@ -204,6 +207,25 @@ export default function AboutPage() {
               </tbody>
             </table>
           </div>
+
+          <h2>Open desk, delayed data</h2>
+          <p>
+            The web desk is open access. It shows delayed public data, not live prices. EIA posts Brent (RBRTE), WTI
+            (RWTC) and Henry Hub (RNGWHHD) once a week with the Weekly Petroleum Status Report, on Wednesday, or on
+            Thursday when a US federal holiday moves that report. The date on a price is the trade date, which is often
+            several days behind that release. A missing read is left blank.
+          </p>
+          <p>
+            An iPhone app also named Crude Oracle, App Store id 6760509555, is published by Bram Pek. This website does
+            not document a corporate relationship with that app or a shared feed licence. The app&apos;s marketing,
+            including on-device analysis, Monte Carlo simulation and live Brent and WTI, is not this website&apos;s
+            data. This site does not sell, embed or present that app as an official client.
+          </p>
+          <p>
+            A token-authenticated <Link href="/beta">beta read API</Link> exposes the nine live modules&apos; existing
+            public outputs. It has no paid quota. Alert subscriptions can be stored. Delivery to Slack or email is not
+            live.
+          </p>
 
           <h2>What we are not</h2>
           <p>

@@ -72,5 +72,6 @@ export const NAV_FOOTER_COMPANY: NavItem[] = [
   { label: "Media kit", href: "/media-kit" },
   { label: "Free Access", href: "/subscribe" },
   { label: "Contact", href: "/contact" },
+  { label: "Beta API", href: "/beta" },
   { label: "Release calendar", href: "/calendar" },
 ];

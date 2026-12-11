@@ -201,7 +201,7 @@ export default function NewsToBarrelsPage() {
       <PageHeader
         eyebrow="Trader Toolkit · Module 4 · July 2026 archive"
         title="News-to-Barrels — July 2026 archive"
-        intro="Archive, not current events. These sample events were written in July 2026 and are not updated. They show how a headline was sized in barrels. They do not describe today's market."
+        intro="July 2026 manual template, not a live outage engine. Any kb/d figure on this page was typed into that template. GDELT media counts are not barrel estimates. The site has no refinery-capacity database."
       />
       <div className="container-site space-y-10 py-10">
         <ArchiveNotice

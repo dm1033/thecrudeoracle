@@ -11,6 +11,7 @@ import { formatUpdated } from "@/lib/data";
 import { loadWatchedVessel } from "@/lib/tankermap-feed";
 import VesselWatch from "@/components/VesselWatch";
 import SeaborneTerminalMap from "@/components/viz/SeaborneTerminalMap";
+import AisDwellPanel from "@/components/AisDwellPanel";
 
 export const metadata: Metadata = pageMeta(
   "Physical tanker flow map",
@@ -186,10 +187,11 @@ export default async function FlowMapPage({
       <PageHeader
         eyebrow="Trader Toolkit · Module 2 · July 2026 archive"
         title="Physical Flow Map — July 2026 archive"
-        intro="Archive, not a current flow picture. The tables below were written in July 2026 and are not updated. The map above is separate: delayed TankerMap positions for hulls underway at 1 knot or more."
+        intro="The tables are a July 2026 methodology template and are not updated. The moving map is delayed AIS for hulls at or above 1 knot, so it cannot detect floating storage. The dwell count below is a separate hull count, not those tables."
       />
       <div className="container-site space-y-10 py-10">
         <SeaborneTerminalMap />
+        <AisDwellPanel />
         <ArchiveNotice
           what="The flow tables and anomalies"
           lastUpdated={flowData.meta.last_published}
