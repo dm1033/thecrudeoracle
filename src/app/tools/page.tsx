@@ -3,6 +3,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import PresentedBy from "@/components/PresentedBy";
 import SubscribeCTA from "@/components/SubscribeCTA";
 
 export const metadata: Metadata = pageMeta(
@@ -180,6 +181,23 @@ export default function ToolsPage() {
             ))}
           </div>
         </section>
+
+        <section className="rounded-xl border border-brass/50 bg-surface-1 p-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <p className="eyebrow">Model Context Protocol · Cursor IDE &amp; Quant Workflows</p>
+              <h2 className="h3 text-white">Connect All 6 Core Agency Feeds Directly to Cursor IDE</h2>
+              <p className="max-w-2xl text-xs leading-relaxed text-steel-400">
+                Query EIA Brent/WTI spot &amp; WPSR/SPR forensics, Dual CFTC+ICE COT Z-scores, JODI 11-economy stocks, and the 78% EPL UKCS fiscal calculator directly inside Cursor Agent over stateless MCP Streamable HTTP (<code className="font-mono text-gold-400">/api/mcp</code>).
+              </p>
+            </div>
+            <Link href="/developers" className="btn-primary shrink-0 text-xs">
+              Link to Cursor IDE →
+            </Link>
+          </div>
+        </section>
+
+        <PresentedBy location="tools_hub_sponsor" enquireHref="/advertise#ai-mcp-partner" />
 
         <SubscribeCTA
           heading="Open-Access Institutional Tools & 25-Company Coverage"

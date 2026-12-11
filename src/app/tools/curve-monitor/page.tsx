@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DataMeta from "@/components/DataMeta";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import PresentedBy from "@/components/PresentedBy";
 import SpreadHistoryChart from "@/components/charts/SpreadHistoryChart";
 import CrackAnalyzer from "@/components/tools/CrackAnalyzer";
 import { formatLongDate } from "@/lib/daily-note";
@@ -368,6 +369,7 @@ export default async function CurveMonitorPage() {
           </div>
         </div>
 
+        <PresentedBy location="curve_monitor_sponsor" enquireHref="/advertise#price-board" />
         <p className="text-sm font-medium text-steel-200">Not financial advice.</p>
         <DisclaimerBlock />
       </div>

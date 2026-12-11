@@ -1,0 +1,44 @@
+---
+description: Autonomous B2B Sponsorship Operations, Stripe Webhook Fulfillment, MCP Server invariants, and Route/SEO guardrails for The Crude Oracle
+globs:
+  - "data/sponsor-slots.json"
+  - "src/lib/sponsor-slots.ts"
+  - "src/lib/rate-card.ts"
+  - "src/lib/stripe-sponsor-webhook.ts"
+  - "src/lib/sponsor-onboarding.ts"
+  - "src/components/PresentedBy.tsx"
+  - "src/components/SponsorPreviewStudio.tsx"
+  - "src/components/SponsorOnboardingForm.tsx"
+  - "src/app/advertise/**"
+  - "src/app/media-kit/**"
+  - "src/app/developers/**"
+  - "src/app/api/mcp/**"
+  - "scripts/manage-sponsor-slot.mjs"
+alwaysApply: false
+---
+
+# Sponsorship & Cursor MCP Operations (`thecrudeoracle.com`)
+
+## 1. Atomic Sponsor Slot Management CLI
+Never hand-edit `data/sponsor-slots.json` without validation. Use the atomic CLI (`npm run sponsor:manage -- <cmd>`):
+- **List inventory:** `node scripts/manage-sponsor-slot.mjs list`
+- **Book a B2B partner:** `node scripts/manage-sponsor-slot.mjs book --slot ai-mcp-partner --sponsor-name "Partner Name" --sponsor-url "https://partner.example.com" --tagline "Institutional ETRM & Curve API"`
+- **Release a slot back to open inventory:** `node scripts/manage-sponsor-slot.mjs release --slot ai-mcp-partner`
+- **Configure Stripe Payment Link / pricing:** `node scripts/manage-sponsor-slot.mjs set-link --slot all --url "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b" --price "$100/month"`
+- Add `--dry-run` to preview diffs before touching `data/sponsor-slots.json`.
+
+## 2. Editorial Firewall & UK FSMA Compliance
+- Every paid placement must render visible **Sponsored** and **Advertisement** disclosure and use `rel="sponsored noopener noreferrer"` (`<SponsoredLink>` / `<PresentedBy>`).
+- Decline retail CFDs, unverified crypto tokens, binary options, and tip-sheet promotions. Only institutional B2B data, analytics, maritime AIS, broker/clearing, AI/quant developer tools, and UKCS corporate advisory partners qualify.
+- Sponsors never preview, edit, or influence EIA, CFTC, ICE, JODI, or NSTA figures.
+
+## 3. MCP Server (`/api/mcp`) & Data Integrity Invariants
+- Never fabricate missing series or prices. When `getEiaWeekly()` returns `null` (no `EIA_API_KEY`), return `{ available: false }` honestly.
+- Maintain stateless MCP Streamable HTTP compliance (`202 Accepted` on `notifications/initialized`, `405` on SSE-only `GET`, `200` discovery JSON on browser/agent `GET` and `/.well-known/mcp.json`).
+
+## 4. Route-Smoke & Sitemap Guardrails
+- Any new `src/app/**/page.tsx` route MUST:
+  1. Export a default component function.
+  2. Pass a `<= 41`-character title to `pageMeta(...)` so `documentTitle` (`%s | The Crude Oracle`) stays `<= 60` chars (`tests/routes/route-smoke.test.ts`).
+  3. Be registered in `ROUTES` in `src/app/sitemap.ts` and `ROUTE_LASTMOD` in `src/lib/content-dates.ts`.
+- Verify changes with `node scripts/check-visitor-placeholders.mjs && npm run lint && npm run test:run`.

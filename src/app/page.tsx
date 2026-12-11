@@ -385,15 +385,29 @@ export default async function HomePage() {
           </aside>
         </div>
 
+        {/* 3b. High-Visibility Compact Price Board Sponsor & Cursor IDE MCP Bar */}
+        <div className="bg-canvas px-4 py-3">
+          <PresentedBy
+            variant="compact"
+            location="home_price_board_strip"
+            enquireHref="/advertise#price-board"
+          />
+        </div>
+
         {/* 4. Crawlable 6-Card Institutional Pillar Hub Grid */}
         <section aria-labelledby="pillar-hubs-h" className="bg-surface-1 p-4 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="pillar-hubs-h" className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
               Core Data Monitors & Quantitative Models
             </h2>
-            <Link href="/tools" className="font-mono text-xs text-brass underline">
-              All 9 Live Tools →
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/developers" className="font-mono text-xs text-gold-400 underline hover:text-gold-300">
+                Link to Cursor IDE (MCP) →
+              </Link>
+              <Link href="/tools" className="font-mono text-xs text-brass underline">
+                All 9 Live Tools →
+              </Link>
+            </div>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PILLAR_HUBS.map((hub) => (

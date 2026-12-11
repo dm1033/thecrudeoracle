@@ -17,6 +17,15 @@ const nextConfig = {
       { source: "/desk-agent", destination: "/desk-bot", permanent: true },
       { source: "/offshore", destination: "/", permanent: true },
       { source: "/rss.xml", destination: "/feed.xml", permanent: true },
+      { source: "/cursor", destination: "/developers", permanent: false },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/.well-known/mcp.json",
+        destination: "/api/mcp?format=discovery",
+      },
     ];
   },
 };

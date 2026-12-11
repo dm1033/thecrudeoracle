@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "the-crude-oracle": {
+      "url": "https://www.thecrudeoracle.com/api/mcp"
+    }
+  }
+}

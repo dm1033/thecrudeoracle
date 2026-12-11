@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { AUDIENCE_METRICS, filledAudienceMetrics } from "@/lib/audience";
 import { EIA_SERIES, isThousandBarrelUnits, type EiaSeriesDef } from "@/lib/eia";
+import { getPlatformCoverageSummary } from "@/lib/platform-coverage";
 import {
   PRIORITY_SPONSOR_CATEGORIES,
   RATE_PACKAGES,
@@ -46,27 +47,37 @@ describe("EIA series mapping", () => {
   });
 });
 
-describe("audience metrics", () => {
-  it("hides empty metrics and shows only a filled value", () => {
+describe("audience & platform coverage telemetry", () => {
+  it("hides empty reader traffic metrics and computes deterministic dataset coverage counts", () => {
     expect(filledAudienceMetrics(AUDIENCE_METRICS)).toEqual([]);
     expect(
       filledAudienceMetrics([
         { id: "readers", label: "Readers", value: null, asOf: null },
         { id: "subscribers", label: "Newsletter subscribers", value: "  ", asOf: null },
         { id: "open-rate", label: "Email open rate", value: "measured later", asOf: "2026-10-29" },
-      ]).map((metric) => metric.id)
+      ]).map((metric) => metric.id),
     ).toEqual(["open-rate"]);
+
+    const coverage = getPlatformCoverageSummary();
+    expect(coverage.agencyFeeds).toBe(11);
+    expect(coverage.cotContracts).toBe(7);
+    expect(coverage.jodiEconomies).toBe(11);
+    expect(coverage.nstaActiveFields).toBeGreaterThanOrEqual(150);
+    expect(coverage.watchlistIssuers).toBe(25);
+    expect(coverage.companyDossiers).toBe(12);
+    expect(coverage.researchPapers).toBeGreaterThanOrEqual(9);
   });
 });
 
 describe("institutional B2B rate card", () => {
-  it("publishes 6 live category-exclusive institutional placements with zero unbuilt slots", () => {
-    expect(SPONSOR_SLOTS).toHaveLength(6);
+  it("publishes 7 live category-exclusive institutional placements with instant $100/month checkout", () => {
+    expect(SPONSOR_SLOTS).toHaveLength(7);
     expect(SPONSOR_SLOTS.every((s) => s.available)).toBe(true);
-    expect(RATE_SLOTS.every((slot) => slot.price === "Custom B2B Quote")).toBe(true);
+    expect(RATE_SLOTS.every((slot) => slot.price === "$100/month")).toBe(true);
     expect(SPONSOR_SLOTS.some((s) => s.id === "eia-wednesday-takeover")).toBe(true);
     expect(SPONSOR_SLOTS.some((s) => s.id === "ukcs-basin-partner")).toBe(true);
     expect(SPONSOR_SLOTS.some((s) => s.id === "monthly-chartbook-cobrand")).toBe(true);
+    expect(SPONSOR_SLOTS.some((s) => s.id === "ai-mcp-partner")).toBe(true);
   });
 
   it("defines 3 Founding Partner tiers (including Market-Data API Barter) and 4 Priority Enterprise Categories", () => {
@@ -80,7 +91,7 @@ describe("institutional B2B rate card", () => {
     }
   });
 
-  it("publishes valid B2B schema.org Offer JSON-LD for every live placement", () => {
+  it("publishes valid B2B schema.org Offer JSON-LD with numeric USD price and dynamic availability", () => {
     const graph = sponsorOffersJsonLd()["@graph"];
     expect(graph).toHaveLength(SPONSOR_SLOTS.length);
     for (const slot of SPONSOR_SLOTS) {
@@ -88,14 +99,25 @@ describe("institutional B2B rate card", () => {
         "@type": "Offer",
         name: slot.name,
         url: `${SITE.url}/advertise#${slot.id}`,
+        price: "100.00",
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         eligibleCustomerType: "https://schema.org/Business",
       });
     }
+
+    const occupied = sponsorSlotOffer({
+      ...SPONSOR_SLOTS[0],
+      available: false,
+      activeSponsor: {
+        name: "Partner",
+        href: "https://partner.example.com",
+      },
+    });
+    expect(occupied.availability).toBe("https://schema.org/OutOfStock");
   });
 
-  it("removes legacy $100/month and unbuilt 'once they exist' copy from public rate pages", () => {
+  it("aligns self-serve $100/month Stripe pricing across public rate pages with zero unbuilt inventory", () => {
     const files = [
       "data/sponsor-slots.json",
       "public/llms.txt",
@@ -107,12 +129,19 @@ describe("institutional B2B rate card", () => {
     ];
     for (const file of files) {
       const text = readFileSync(resolve(process.cwd(), file), "utf8");
-      expect(text, file).not.toMatch(/\$100\s*\/?\s*(per\s+)?month/i);
       expect(text, file).not.toMatch(/once they exist/i);
       expect(text, file).not.toMatch(/\$[0-9,]+\s*\/\s*week/i);
       expect(text, file).not.toMatch(/indicative rate/i);
     }
-    const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("Custom B2B Quote");
+    for (const pricedFile of [
+      "data/sponsor-slots.json",
+      "public/llms.txt",
+      "src/app/advertise/page.tsx",
+      "src/app/media-kit/page.tsx",
+      "src/app/terms-of-use/page.tsx",
+    ]) {
+      const text = readFileSync(resolve(process.cwd(), pricedFile), "utf8");
+      expect(text, pricedFile).toContain("$100/month");
+    }
   });
 });

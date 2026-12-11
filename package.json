@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "sponsor:manage": "node scripts/manage-sponsor-slot.mjs"
   },
   "dependencies": {
     "@deck.gl/core": "^9.4.2",

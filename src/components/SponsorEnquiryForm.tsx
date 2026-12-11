@@ -24,6 +24,9 @@ export default function SponsorEnquiryForm({ slots, source }: { slots: EnquirySl
     return [...open, ...closed];
   }, [slots]);
   const [slotId, setSlotId] = useState(ordered.find((slot) => slot.available)?.id ?? GENERAL_ENQUIRY_ID);
+  const [organisationPrefill, setOrganisationPrefill] = useState("");
+  const [monthsPrefill, setMonthsPrefill] = useState("1");
+  const [messagePrefill, setMessagePrefill] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "mailto" | "error">("idle");
   const [mailto, setMailto] = useState("");
   const [error, setError] = useState("");
@@ -33,6 +36,23 @@ export default function SponsorEnquiryForm({ slots, source }: { slots: EnquirySl
     const query = new URLSearchParams(window.location.search).get("slot");
     const id = query || hash;
     if (id && ordered.some((slot) => slot.id === id)) setSlotId(id);
+
+    function handlePrefill(e: Event) {
+      const detail = (e as CustomEvent<{
+        organisation?: string;
+        slotId?: string;
+        months?: string;
+        message?: string;
+      }>).detail;
+      if (!detail) return;
+      if (detail.organisation) setOrganisationPrefill(detail.organisation);
+      if (detail.slotId && ordered.some((s) => s.id === detail.slotId)) setSlotId(detail.slotId);
+      if (detail.months) setMonthsPrefill(detail.months);
+      if (detail.message) setMessagePrefill(detail.message);
+    }
+
+    window.addEventListener("tco:prefill-enquiry", handlePrefill);
+    return () => window.removeEventListener("tco:prefill-enquiry", handlePrefill);
   }, [ordered]);
 
   const chosen = ordered.find((slot) => slot.id === slotId);
@@ -107,13 +127,27 @@ export default function SponsorEnquiryForm({ slots, source }: { slots: EnquirySl
           <label htmlFor={`${baseId}-org`} className={labelClass}>
             Organisation
           </label>
-          <input id={`${baseId}-org`} name="organisation" autoComplete="organization" className={inputClass} placeholder="Optional" />
+          <input
+            id={`${baseId}-org`}
+            name="organisation"
+            autoComplete="organization"
+            value={organisationPrefill}
+            onChange={(e) => setOrganisationPrefill(e.target.value)}
+            className={inputClass}
+            placeholder="Optional"
+          />
         </div>
         <div>
           <label htmlFor={`${baseId}-months`} className={labelClass}>
             Months
           </label>
-          <select id={`${baseId}-months`} name="months" className={inputClass} defaultValue="1">
+          <select
+            id={`${baseId}-months`}
+            name="months"
+            className={inputClass}
+            value={monthsPrefill}
+            onChange={(e) => setMonthsPrefill(e.target.value)}
+          >
             <option value="">Not sure yet</option>
             <option value="1">1 month</option>
             <option value="3">3 months</option>
@@ -138,7 +172,7 @@ export default function SponsorEnquiryForm({ slots, source }: { slots: EnquirySl
           {ordered.map((slot) => (
             <option key={slot.id} value={slot.id}>
               {slot.name} — {slot.price}
-              {slot.available ? "" : " — not yet placed"}
+              {slot.available ? "" : " — booked"}
             </option>
           ))}
         </select>
@@ -148,7 +182,16 @@ export default function SponsorEnquiryForm({ slots, source }: { slots: EnquirySl
         <label htmlFor={`${baseId}-message`} className={labelClass}>
           Message
         </label>
-        <textarea id={`${baseId}-message`} name="message" required rows={5} className={inputClass} placeholder="Who you are, and what you want the placement to say." />
+        <textarea
+          id={`${baseId}-message`}
+          name="message"
+          required
+          rows={5}
+          value={messagePrefill}
+          onChange={(e) => setMessagePrefill(e.target.value)}
+          className={inputClass}
+          placeholder="Who you are, and what you want the placement to say."
+        />
       </div>
       <div className="absolute h-0 w-0 overflow-hidden" aria-hidden>
         <label htmlFor={`${baseId}-company`}>Company</label>

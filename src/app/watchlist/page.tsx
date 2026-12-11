@@ -5,6 +5,7 @@ import { watchlistCategories, watchlistCompanies, type WatchlistCompany } from "
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import PresentedBy from "@/components/PresentedBy";
 import PremiumGate from "@/components/PremiumGate";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { DataTypeBadge } from "@/components/DataMeta";
@@ -155,6 +156,7 @@ export default function WatchlistPage() {
         <PremiumGate title="Institutional Energy Watchlist">
           <WatchlistContent />
         </PremiumGate>
+        <PresentedBy location="watchlist_sponsor" enquireHref="/advertise#ukcs-basin-partner" />
         <DisclaimerBlock />
       </div>
     </>

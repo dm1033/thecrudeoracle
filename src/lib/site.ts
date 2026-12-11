@@ -50,6 +50,7 @@ const NAV_MAIN_ALL: NavItem[] = [
   { label: "North Sea", href: "/north-sea" },
   { label: "Oil Truth", href: "/oil-truth" },
   { label: "Research", href: "/research-library" },
+  { label: "Cursor MCP", href: "/developers" },
 ];
 
 export const NAV_MAIN: NavItem[] = PAPER_FUND_PUBLISHED
@@ -68,8 +69,9 @@ export const NAV_FOOTER_LEGAL: NavItem[] = [
 
 export const NAV_FOOTER_COMPANY: NavItem[] = [
   { label: "About", href: "/about" },
-  { label: "Advertise", href: "/advertise" },
+  { label: "Sponsor / Advertise", href: "/advertise" },
   { label: "Media kit", href: "/media-kit" },
+  { label: "Cursor MCP / API", href: "/developers" },
   { label: "Free Access", href: "/subscribe" },
   { label: "Contact", href: "/contact" },
   { label: "Release calendar", href: "/calendar" },

@@ -50,6 +50,9 @@ const ROUTES = [
   { label: "Supply news", href: "/tools/supply-news" },
   { label: "Balance engine", href: "/tools/balance-engine" },
   { label: "Desk Bot", href: "/desk-bot" },
+  { label: "Cursor MCP Server & API", href: "/developers" },
+  { label: "Sponsor / Advertise — Instant Booking", href: "/advertise" },
+  { label: "Institutional Media Kit (PDF)", href: "/media-kit" },
   { label: "Data sources", href: "/data-sources" },
 ];
 
@@ -174,10 +177,33 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               target="_blank"
               rel="noopener noreferrer"
               title="Add The Crude Oracle as a preferred source on Google Search & AI Overviews"
-              className="hidden border border-brass/50 px-2 py-1 font-mono text-[10px] tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary md:inline-flex"
+              className="hidden border border-brass/50 px-2 py-1 font-mono text-[10px] tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary 2xl:inline-flex"
             >
               ★ PREFER ON GOOGLE
             </a>
+            <Link
+              href="/developers"
+              aria-current={pathname === "/developers" ? "page" : undefined}
+              title="Connect The Crude Oracle to Cursor IDE via Model Context Protocol"
+              className={`hidden border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] xl:inline-flex ${
+                pathname === "/developers"
+                  ? "border-brass text-brass"
+                  : "border-border-strong text-ink-secondary hover:border-brass/60 hover:text-brass"
+              }`}
+            >
+              CURSOR MCP
+            </Link>
+            <Link
+              href="/advertise"
+              aria-current={pathname === "/advertise" ? "page" : undefined}
+              className={`hidden border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] md:inline-flex ${
+                pathname === "/advertise"
+                  ? "border-brass text-brass"
+                  : "border-brass/50 text-brass hover:border-brass hover:text-ink-primary"
+              }`}
+            >
+              SPONSOR
+            </Link>
             <button
               type="button"
               aria-label="Search routes, series and tools"
@@ -217,6 +243,25 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               {item.label}
             </Link>
           ))}
+          <span aria-hidden className="font-mono text-[10px] text-border-strong">|</span>
+          <Link
+            href="/developers"
+            aria-current={pathname === "/developers" ? "page" : undefined}
+            className={`whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.08em] ${
+              pathname === "/developers" ? "font-bold text-brass" : "text-ink-secondary"
+            }`}
+          >
+            Cursor MCP
+          </Link>
+          <Link
+            href="/advertise"
+            aria-current={pathname === "/advertise" ? "page" : undefined}
+            className={`whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.08em] ${
+              pathname === "/advertise" ? "font-bold text-brass" : "text-brass/90 hover:text-brass"
+            }`}
+          >
+            Sponsor
+          </Link>
         </nav>
       </div>
       {children}

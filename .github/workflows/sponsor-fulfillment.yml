@@ -1,0 +1,69 @@
+name: Sponsor Fulfillment & Auto-Expiry
+
+on:
+  repository_dispatch:
+    types: [stripe_sponsor_event, sponsor_onboarding_submitted]
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+    inputs:
+      slot_id:
+        description: "Optional slot ID to sweep or release"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  fulfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Apply sponsor dispatch or daily expiry sweep
+        env:
+          DISPATCH_EVENT_TYPE: ${{ github.event.action }}
+          SPONSOR_ACTION: ${{ github.event.client_payload.action }}
+          SPONSOR_SLOT_ID: ${{ github.event.client_payload.slotId || inputs.slot_id }}
+          SPONSOR_NAME: ${{ github.event.client_payload.sponsorName }}
+          SPONSOR_HREF: ${{ github.event.client_payload.sponsorHref }}
+          SPONSOR_TAGLINE: ${{ github.event.client_payload.tagline }}
+          SPONSOR_CTA_LABEL: ${{ github.event.client_payload.ctaLabel }}
+          SPONSOR_STARTS_AT: ${{ github.event.client_payload.startsAt }}
+          SPONSOR_ENDS_AT: ${{ github.event.client_payload.endsAt }}
+        run: node scripts/apply-sponsor-dispatch.mjs
+
+      - name: Verify placeholder check & unit tests if inventory changed
+        run: |
+          if git diff --quiet -- data/sponsor-slots.json; then
+            echo "No changes to data/sponsor-slots.json."
+            exit 0
+          fi
+          node scripts/check-visitor-placeholders.mjs
+          npm run test:run
+
+      - name: Publish sponsor inventory update PR (or fast-forward main)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SLOT_SLUG: ${{ github.event.client_payload.slotId || 'sweep' }}
+        run: |
+          if git diff --quiet -- data/sponsor-slots.json; then
+            exit 0
+          fi
+          SAFE_SLUG="$(printf '%s' "$SLOT_SLUG" | tr -cd 'a-zA-Z0-9_-')"
+          BRANCH="bot/sponsor-${SAFE_SLUG:-sweep}"
+          bash scripts/open-data-pr.sh \
+            "$BRANCH" \
+            "chore(sponsors): automated sponsor fulfillment (${SAFE_SLUG:-sweep})" \
+            "Automated sponsorship slot reservation, creative onboarding, or expiry sweep triggered by Stripe/onboarding workflow." \
+            data/sponsor-slots.json

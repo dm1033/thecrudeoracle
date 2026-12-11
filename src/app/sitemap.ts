@@ -20,6 +20,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/watchlist", priority: 0.8, changeFrequency: "weekly" },
   { path: "/company-intelligence", priority: 0.8, changeFrequency: "weekly" },
   { path: "/tools", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/developers", priority: 0.8, changeFrequency: "weekly" },
   { path: "/tools/balance-engine", priority: 0.8, changeFrequency: "daily" },
   { path: "/tools/flow-map", priority: 0.5, changeFrequency: "monthly" },
   { path: "/tools/curve-monitor", priority: 0.8, changeFrequency: "daily" },

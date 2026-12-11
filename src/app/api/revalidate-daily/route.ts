@@ -21,14 +21,34 @@ export async function GET(request: Request) {
   revalidateTag("eia-spot");
   revalidateTag("eia-brent-wti");
   revalidateTag("eia-weekly");
-  revalidatePath("/daily");
+  const paths = [
+    "/",
+    "/daily",
+    "/daily-briefing",
+    "/crude-oil-prices",
+    "/eia-weekly",
+    "/tools/positioning",
+    "/tools/global-inventories",
+    "/tools/curve-monitor",
+    "/tools/balance-engine",
+    "/tools/ukcs-fiscal",
+    "/north-sea",
+    "/chartbook",
+    "/calendar",
+    "/watchlist",
+    "/company-intelligence",
+    "/developers",
+    "/advertise",
+    "/media-kit",
+    "/feed.xml",
+    "/sitemap.xml",
+  ];
+  for (const p of paths) {
+    revalidatePath(p);
+  }
   revalidatePath("/daily/[date]", "page");
-  revalidatePath("/eia-weekly");
-  revalidatePath("/");
-  revalidatePath("/feed.xml");
-  revalidatePath("/sitemap.xml");
   return Response.json({
     ok: true,
-    revalidated: ["/", "/daily", "/daily/[date]", "/eia-weekly", "/feed.xml", "/sitemap.xml"],
+    revalidated: [...paths, "/daily/[date]"],
   });
 }

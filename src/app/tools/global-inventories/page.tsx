@@ -3,6 +3,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import PresentedBy from "@/components/PresentedBy";
 import JsonLd from "@/components/JsonLd";
 import ChartExportBar from "@/components/charts/ChartExportBar";
 import { getEiaWeekly } from "@/lib/eia-weekly";
@@ -238,6 +239,7 @@ export default async function GlobalInventoriesPage() {
           </div>
         </section>
 
+        <PresentedBy location="global_inventories_sponsor" enquireHref="/advertise#eia-wednesday-takeover" />
         <DisclaimerBlock />
       </div>
     </>

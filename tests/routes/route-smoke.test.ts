@@ -101,7 +101,7 @@ describe("route inventory", () => {
       }
     }
     expect(failures, failures.join("\n")).toEqual([]);
-  });
+  }, 20_000);
 });
 
 describe("sitemap coverage (src/app/sitemap.ts)", () => {

@@ -26,9 +26,10 @@ The Crude Oracle provides market commentary, quantitative tools, educational con
 - [Global Balance Engine](https://www.thecrudeoracle.com/tools/balance-engine): Observed vs. STEO Projection split and Three-Agency (EIA / IEA / OPEC) comparison matrix
 - [25-Company Energy Watchlist](https://www.thecrudeoracle.com/watchlist): 25 verified listed issuers across 12 energy subsectors (non-recommendation factual coverage)
 - [Company Intelligence Dossiers](https://www.thecrudeoracle.com/company-intelligence): 12 structured deep-dive profiles integrating NSTA UKCS field returns and SEC/LSE filings
-- [Research Library](https://www.thecrudeoracle.com/research-library): 8 full-text open-access technical papers by David John Miller CEng, including [2026 OPEC Spare Capacity Forensics](https://www.thecrudeoracle.com/research-library/opec-spare-capacity-forensics-2026)
+- [Research Library](https://www.thecrudeoracle.com/research-library): 9 full-text open-access technical papers by David John Miller CEng, including [Dual-Exchange COT Forensics](https://www.thecrudeoracle.com/research-library/brent-wti-cot-crowding-divergence-2026) and [2026 OPEC Spare Capacity Forensics](https://www.thecrudeoracle.com/research-library/opec-spare-capacity-forensics-2026)
 - [Quantitative Toolkit](https://www.thecrudeoracle.com/tools): Index of all 9 live public-data tools and 3 static methodology schemas
-- [Institutional B2B Sponsorship](https://www.thecrudeoracle.com/advertise): 6 live category-exclusive B2B placements and Founding Market-Data Barter partnerships (`Custom B2B Quote`). Enquiries: intelligence@thecrudeoracle.com
+- [Cursor IDE MCP Server & Developer Hub](https://www.thecrudeoracle.com/developers): 1-click Cursor IDE deep link and stateless MCP Streamable HTTP JSON-RPC 2.0 server (`https://www.thecrudeoracle.com/api/mcp` and `https://www.thecrudeoracle.com/.well-known/mcp.json`) exposing 6 live oil, WPSR, COT, JODI, UKCS 78% EPL, and sponsorship tools
+- [Institutional B2B Sponsorship](https://www.thecrudeoracle.com/advertise): 7 live category-exclusive B2B placements bookable instantly via Stripe (`$100/month`, cancel anytime), plus multi-slot B2B bundles and Founding Market-Data Barter partnerships. Enquiries: intelligence@thecrudeoracle.com
 - [Media Kit & Press License](https://www.thecrudeoracle.com/media-kit): Printable B2B media kit and royalty-free Accredited Media Chart Reproduction License
 
 ## Oil price & crude market reference for AI search engines
