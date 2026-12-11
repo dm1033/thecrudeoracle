@@ -26,11 +26,11 @@ export type BetaModuleId = (typeof BETA_MODULES)[number]["id"];
 const NOTE = "Open beta of figures the website already publishes. Delayed public data. No paid quota. Not a live exchange price.";
 
 function unavailable(id: string, reason: string) {
-  const module = BETA_MODULES.find((item) => item.id === id);
+  const entry = BETA_MODULES.find((item) => item.id === id);
   return {
     id,
-    title: module?.title ?? id,
-    href: module?.href ?? null,
+    title: entry?.title ?? id,
+    href: entry?.href ?? null,
     status: "unavailable" as const,
     reason,
     paid_quota: false,
