@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-11T23:29:55Z",
+  "generated_utc": "2026-12-15T01:42:01Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
@@ -14,7 +14,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-11T23:29:55Z",
+      "fetched_utc": "2026-12-15T01:42:01Z",
       "as_of": "2026-12-08",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -38,29 +38,29 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-11T23:29:55Z",
-      "as_of": "2026-12-10",
+      "fetched_utc": "2026-12-15T01:42:01Z",
+      "as_of": "2026-12-11",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
       "data_type": "delayed",
       "values": {
-        "broad_dollar_index": 124.59,
-        "broad_dollar_date": "2026-12-04",
-        "real_yield_10y_pct": 2.8,
-        "real_yield_date": "2026-12-10",
+        "broad_dollar_index": 125.16,
+        "broad_dollar_date": "2026-12-11",
+        "real_yield_10y_pct": 2.79,
+        "real_yield_date": "2026-12-11",
         "broad_dollar_change": {
-          "change": -0.03,
-          "previous_date": "2026-12-03",
-          "vs_usual": -0.09,
+          "change": -0.04,
+          "previous_date": "2026-12-10",
+          "vs_usual": -0.15,
           "changes_compared": 78
         },
         "real_yield_10y_change": {
           "change": -0.01,
-          "previous_date": "2026-12-09",
+          "previous_date": "2026-12-10",
           "vs_usual": -0.2,
           "changes_compared": 78
         },
-        "wti_vs_broad_dollar_correlation": 0.13,
+        "wti_vs_broad_dollar_correlation": 0.19,
         "wti_vs_broad_dollar_days": 30,
         "wti_vs_broad_dollar_60d_correlation": 0.15,
         "wti_vs_broad_dollar_60d_days": 60,
@@ -68,7 +68,7 @@
         "wti_vs_real_yield_10y_days": 30,
         "wti_vs_real_yield_10y_60d_correlation": 0.02,
         "wti_vs_real_yield_10y_60d_days": 60,
-        "brent_vs_broad_dollar_60d_correlation": 0.16,
+        "brent_vs_broad_dollar_60d_correlation": 0.17,
         "brent_vs_broad_dollar_60d_days": 60,
         "brent_vs_real_yield_10y_60d_correlation": 0.09,
         "brent_vs_real_yield_10y_60d_days": 60
