@@ -9,7 +9,6 @@ import JsonLd from "@/components/JsonLd";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { newsletterFormReady } from "@/lib/newsletter";
 import BottomLineCard from "@/components/BottomLineCard";
-import PresentedBy from "@/components/PresentedBy";
 import { BrentWtiChart } from "@/components/charts/Charts";
 import { SITE } from "@/lib/site";
 import { getPublishedPrices } from "@/lib/published-prices";
@@ -238,7 +237,6 @@ export default async function DailyBriefingPage() {
           </div>
         </article>
 
-        <PresentedBy location="daily_briefing_sponsor" enquireHref="/advertise#morning-brief-presenting" />
         <GooglePreferredSource location="daily_briefing" />
         <NewsletterSignup configured={newsletterFormReady()} location="daily_briefing" />
 

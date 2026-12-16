@@ -2,153 +2,164 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
-import { AdvertiseCtaLink, TrackOnMount } from "@/components/analytics-events";
-import SlotBooking from "@/components/SlotBooking";
+import { AdvertiseCtaLink, SponsoredLink, TrackOnMount } from "@/components/analytics-events";
 import SponsorEnquiryForm from "@/components/SponsorEnquiryForm";
 import JsonLd from "@/components/JsonLd";
 import {
-  PRIORITY_SPONSOR_CATEGORIES,
-  RATE_PACKAGES,
-  sponsorOffersJsonLd,
-} from "@/lib/rate-card";
+  SPONSOR_OFFER,
+  formatSponsorDay,
+  sponsorBooking,
+  sponsorOfferJsonLd,
+  sponsorState,
+  type SponsorBooking,
+  type SponsorState,
+} from "@/lib/sponsor-slots";
 import { SITE } from "@/lib/site";
-import { SPONSOR_SLOTS } from "@/lib/sponsor-slots";
+
+export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Institutional B2B Sponsorship",
-  "Institutional B2B sponsorship and data-barter partnerships on The Crude Oracle: category-exclusive placements across daily crude briefings, EIA Wednesday forensics, CFTC/ICE positioning, and UKCS intelligence.",
+  "Advertise",
+  "One sponsorship on The Crude Oracle: $100 a month, shown as Presented by on the homepage, crude oil prices, EIA weekly stocks, and positioning.",
   "/advertise",
 );
 
-const MAILTO = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("Institutional B2B Sponsorship Enquiry")}`;
+const PAGES = [
+  { href: "/", label: "Homepage" },
+  { href: "/crude-oil-prices", label: "Crude oil prices" },
+  { href: "/eia-weekly", label: "EIA weekly stocks" },
+  { href: "/tools/positioning", label: "Positioning" },
+] as const;
 
 export default function AdvertisePage() {
+  const state = sponsorState();
+  const booking = sponsorBooking();
   return (
     <>
       <TrackOnMount name="advertise_view" />
-      <JsonLd data={sponsorOffersJsonLd()} />
+      <JsonLd data={sponsorOfferJsonLd()} />
       <PageHeader
-        eyebrow="Institutional B2B Partnerships"
-        title="Sponsor The Crude Oracle"
-        intro="Category-exclusive B2B brand placements and Founding Market-Data Barter partnerships reaching physical & paper crude desks, macro pods, UKCS corporate advisers, and energy researchers."
+        eyebrow="Sponsorship"
+        title="Advertise"
+        intro="One placement. $100 a month. Your name, link and a short line appear as Presented by. The prices and the notes are written without the sponsor."
       />
-      <div className="container-site space-y-12 py-10">
-        <div className="prose-dark max-w-3xl">
-          <p>
-            Institutional partnership & rate-card enquiries:{" "}
-            <AdvertiseCtaLink href={MAILTO} location="advertise_intro">
-              {SITE.contactEmail}
-            </AdvertiseCtaLink>
-            . Every placement listed below is live on the platform today—no unbuilt or speculative inventory is offered. Print our executive one-sheet on the{" "}
-            <Link href="/media-kit">Institutional Media Kit</Link>.
-          </p>
-        </div>
-
-        {/* Priority Enterprise B2B Categories */}
-        <section aria-labelledby="categories-h">
-          <h2 id="categories-h" className="h2">
-            Priority Enterprise B2B Partner Categories
+      <div className="container-site max-w-3xl space-y-10 py-10">
+        <section aria-labelledby="offer-h">
+          <h2 id="offer-h" className="h2">
+            The placement
           </h2>
-          <p className="mt-2 max-w-3xl text-sm text-steel-400">
-            We partner exclusively with institutional B2B data, technology, execution, and advisory firms whose workflows align with professional energy analysts. Retail CFDs, unverified crypto tokens, and tip-sheet promotions are declined.
+          <p className="mt-3 font-mono text-xl text-brass">{SPONSOR_OFFER.price}</p>
+          <p className="mt-3 text-sm leading-relaxed text-steel-300">
+            It runs for a calendar month. You can cancel by emailing {SITE.contactEmail}; the placement continues
+            to the end of the month already paid for. The terms of use set that out.
           </p>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-ink-700">
-            <table className="table-dark min-w-[720px]">
-              <thead>
-                <tr>
-                  <th scope="col">Enterprise Partner Vertical</th>
-                  <th scope="col">Institutional Workflow Alignment</th>
-                  <th scope="col">Recommended Placements</th>
-                </tr>
-              </thead>
-              <tbody>
-                {PRIORITY_SPONSOR_CATEGORIES.map((row) => (
-                  <tr key={row.category}>
-                    <th scope="row" className="font-semibold text-white">
-                      {row.category}
-                    </th>
-                    <td className="text-steel-300">{row.fit}</td>
-                    <td className="text-gold-400">{row.recommendedPlacements}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <p className="mt-4 text-sm leading-relaxed text-steel-300">It is on these pages:</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-steel-200">
+            {PAGES.map((page) => (
+              <li key={page.href}>
+                <Link href={page.href} className="text-gold-400 underline">
+                  {page.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* Founding Partner Packages (incl. Data API Barter) */}
-        <section aria-labelledby="packages-h">
-          <h2 id="packages-h" className="h2">
-            Founding Partner & Market-Data Barter Mandates
+        <section aria-labelledby="book-h" className="card border-brass/40">
+          <h2 id="book-h" className="h2">
+            Book it
           </h2>
-          <p className="mt-2 max-w-3xl text-sm text-steel-400">
-            Structured quarterly and annual multi-touch mandates, including Phase 1 Founding Data Barter for licensed exchange curve, physical PRA, or AIS maritime feed providers.
-          </p>
-          <div className="mt-4 grid gap-4 lg:grid-cols-3">
-            {RATE_PACKAGES.map((pack) => (
-              <article key={pack.name} className="card flex flex-col border-brass/40">
-                <h3 className="text-base font-semibold text-white">{pack.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-steel-400">
-                  {pack.includes}
-                </p>
-                <p className="mt-4 font-mono text-xs font-semibold uppercase tracking-wider text-gold-400">
-                  {pack.price}
-                </p>
-              </article>
-            ))}
+          <PlacementStatus state={state} />
+          <div className="mt-5">
+            <BookLink booking={booking} />
           </div>
-        </section>
-
-        {/* 6 Live Institutional Placements */}
-        <section aria-labelledby="slots-h">
-          <h2 id="slots-h" className="h2">
-            Live Institutional Placements (6 Category-Exclusive Slots)
-          </h2>
-          <p className="mt-2 max-w-3xl text-sm text-steel-400">
-            All six placements are live in production with dedicated sponsor containers and strict editorial separation. Request our quarterly B2B rate card or propose a custom mandate using the form below.
-          </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {SPONSOR_SLOTS.map((slot) => (
-              <article key={slot.id} id={slot.id} className="card scroll-mt-32 flex flex-col border-brass/40">
-                <p className="eyebrow">Sponsored · B2B Placement</p>
-                <h3 className="mt-2 text-lg font-bold text-white">{slot.name}</h3>
-                <p className="mt-1 font-mono text-xs text-brass">{slot.price}</p>
-                <p className="mt-2 flex-1 text-xs leading-relaxed text-steel-400">{slot.description}</p>
-                <p className="mt-2 font-mono text-[11px] text-steel-500">Surface: {slot.placement}</p>
-                <div className="mt-4">
-                  <SlotBooking slot={slot} />
-                </div>
-              </article>
-            ))}
-          </div>
+          <BookingNote booking={booking} />
         </section>
 
         <div id="enquire" className="scroll-mt-24">
-          <SponsorEnquiryForm slots={SPONSOR_SLOTS} source="advertise" />
+          <SponsorEnquiryForm source="advertise" />
         </div>
 
-        <div className="prose-dark max-w-3xl">
-          <h2>Compliance, FCA Financial Promotions & Editorial Firewall</h2>
+        <section className="prose-dark" aria-labelledby="firewall-h">
+          <h2 id="firewall-h">Label and independence</h2>
           <p>
-            Every sponsored placement is explicitly labelled <strong>Sponsored</strong> and{" "}
-            <strong>Advertisement</strong>, or &ldquo;Presented by [Partner]&rdquo;, using{" "}
-            <code>rel=&quot;sponsored&quot;</code>. Sponsors never preview, edit, or influence data series,
-            quantitative models, company dossiers, or research notes before publication—governed by our{" "}
-            <Link href="/editorial-policy">Editorial Policy</Link>.
+            The strip is labelled Advertisement. The sponsor link uses <code>rel=&quot;sponsored&quot;</code>. A
+            sponsor does not see or change the data or the writing before publication. That split is in the{" "}
+            <Link href="/editorial-policy">editorial policy</Link>. This is not financial advice.
           </p>
-          <p>
-            Under UK Financial Services and Markets Act (FSMA) rules, any advertisement constituting a
-            financial promotion directed at UK persons must be issued or approved by an FCA-authorised
-            firm or qualify under an applicable FPO institutional/investment-professional exemption prior
-            to going live.
-          </p>
-          <p>
-            <AdvertiseCtaLink href={MAILTO} location="advertise_footer">
-              Contact Institutional Partnerships ({SITE.contactEmail})
-            </AdvertiseCtaLink>
-          </p>
-        </div>
+        </section>
       </div>
     </>
   );
+}
+
+function PlacementStatus({ state }: { state: SponsorState }) {
+  switch (state.status) {
+    case "available":
+      return <p className="mt-3 text-sm leading-relaxed text-steel-300">This placement is available.</p>;
+    case "active":
+      return (
+        <p className="mt-3 text-sm leading-relaxed text-steel-300">
+          Presented by{" "}
+          <SponsoredLink href={state.href} className="font-semibold text-white underline">
+            {state.name}
+          </SponsoredLink>
+          {state.tagline ? <> — {state.tagline}</> : null} through {formatSponsorDay(state.endsAt)}.
+        </p>
+      );
+    default: {
+      const _exhaustive: never = state;
+      return _exhaustive;
+    }
+  }
+}
+
+function BookLink({ booking }: { booking: SponsorBooking }) {
+  switch (booking.kind) {
+    case "checkout":
+      return (
+        <AdvertiseCtaLink
+          href={booking.href}
+          location="advertise_book"
+          className="btn-primary"
+          rel="noopener noreferrer"
+        >
+          Book this placement
+        </AdvertiseCtaLink>
+      );
+    case "contact":
+      return (
+        <AdvertiseCtaLink href={booking.href} location="advertise_book" className="btn-primary">
+          {booking.reason === "booked" ? "Ask about the next month" : "Contact us to book"}
+        </AdvertiseCtaLink>
+      );
+    default: {
+      const _exhaustive: never = booking;
+      return _exhaustive;
+    }
+  }
+}
+
+function BookingNote({ booking }: { booking: SponsorBooking }) {
+  switch (booking.kind) {
+    case "checkout":
+      return (
+        <p className="mt-3 max-w-xl text-xs leading-relaxed text-steel-500">
+          Payment is {SPONSOR_OFFER.price} on Stripe. Send the name, link and line in the form as well, so the
+          placement can be set for the month you paid.
+        </p>
+      );
+    case "contact":
+      return (
+        <p className="mt-3 max-w-xl text-xs leading-relaxed text-steel-500">
+          {booking.reason === "booked"
+            ? "This month is taken. Use the contact page, or the form below, to ask about the next one."
+            : `Use the contact page, or the form below. The price is ${SPONSOR_OFFER.price}.`}
+        </p>
+      );
+    default: {
+      const _exhaustive: never = booking;
+      return _exhaustive;
+    }
+  }
 }

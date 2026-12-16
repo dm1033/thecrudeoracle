@@ -18,7 +18,7 @@ export const SITE = {
 // The Crude Oracle is free — the paid subscription has been retired and the
 // Stripe payment integration (webhook, billing portal, subscription link) removed.
 export const FREE_ANNOUNCEMENT =
-  "The Crude Oracle is 100% open-access. Live multi-agency dashboards, 9 quantitative tools, the 25-company equity watchlist, 12 company dossiers, and the Monthly Oil Chartbook are free — no paywall and no card required.";
+  "The Crude Oracle is 100% open-access. Delayed public multi-agency data, 9 quantitative tools, the 25-company equity watchlist, 12 company dossiers, and the Monthly Oil Chartbook are free — no paywall and no card required.";
 
 export const FINANCIAL_DISCLAIMER_SHORT =
   "The Crude Oracle provides market commentary, educational content and investment research for information purposes only. It is not financial advice, investment advice, tax advice or a recommendation to buy, sell or hold any security, commodity, derivative, fund or financial product. Users must conduct their own research and consult a regulated financial adviser where appropriate. Trading and investing involve risk, including loss of capital.";

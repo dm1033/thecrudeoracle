@@ -12,7 +12,7 @@ import { newsletterFormReady } from "@/lib/newsletter";
 
 export const metadata: Metadata = pageMeta(
   "Free Access — The Crude Oracle is now 100% free",
-  "The Crude Oracle is 100% open-access: live EIA, CFTC/ICE, JODI and NSTA dashboards, 9 quantitative tools, 25 watchlist companies, 12 dossiers & Oil Chartbook.",
+  "The Crude Oracle is 100% open-access: delayed public EIA, CFTC/ICE, JODI and NSTA data, 9 quantitative tools, 25 watchlist companies, 12 dossiers and the Oil Chartbook.",
   "/subscribe"
 );
 
@@ -21,19 +21,19 @@ const INCLUDED = [
   ["Daily 11-part briefing", "/daily-briefing", "Automated multi-agency morning note synthesized from EIA, CFTC/ICE, JODI-Oil, GIE AGSI+ and UK NSTA feeds."],
   ["25-company watchlist", "/watchlist", "25 verified listed issuers across 12 energy subsectors linked to LSE RNS, SEC EDGAR, Oslo Børs and NSTA field returns."],
   ["12 company dossiers", "/company-intelligence", "Structured institutional profiles on Harbour, Ithaca, Serica, EnQuest, BP, Shell, TotalEnergies, Equinor, ExxonMobil, Cheniere, Frontline and SLB."],
-  ["9 live analytical tools", "/tools", "Global Balance Engine, Curve & Cracks, Dual CFTC+ICE COT, Global 4-Hub Inventories, 78% EPL UKCS Fiscal Calculator, and Event Study."],
+  ["9 analytical tools", "/tools", "Global Balance Engine, Curve & Cracks, Dual CFTC+ICE COT, Global 4-Hub Inventories, 78% EPL UKCS Fiscal Calculator, and Event Study."],
   ["Monthly Oil Chartbook", "/chartbook", "Printable PDF & media-ready chartbook with one-click CSV and watermarked PNG exports."],
   ...(PAPER_FUND_PUBLISHED
-    ? [["$100,000,000 paper fund", "/portfolio", "The live paper fund: every open line, the closed trade, and the profit on each. Virtual capital."] as const]
+    ? [["$100,000,000 paper fund", "/portfolio", "The published paper fund: every open line, the closed trade, and the profit on each. Virtual capital."] as const]
     : []),
   ["Research library", "/research-library", "9 full-text open-access technical papers by David John Miller CEng, including Dual-Exchange COT & 2026 OPEC Spare Capacity Forensics."],
-  ["North Sea & UK security", "/north-sea", "Live NSTA PPRS field, operator and basin production data paired with UK import-dependency analysis."],
+  ["North Sea & UK security", "/north-sea", "NSTA PPRS field, operator and basin production data paired with UK import-dependency analysis."],
 ] as const;
 
 const FAQ_ITEMS = [
   {
     q: "Is every tool, chart export, and research paper genuinely free?",
-    a: "Yes. The former £299.99/month paywall has been permanently retired. All 9 live quantitative tools, CSV/PNG exports, the 25-company watchlist, 12 company dossiers, and the Monthly Global & UKCS Oil Chartbook are open to everyone without a card or login.",
+    a: "Yes. The former £299.99/month paywall has been permanently retired. All 9 quantitative tools, CSV/PNG exports, the 25-company watchlist, 12 company dossiers, and the Monthly Global & UKCS Oil Chartbook are open to everyone without a card or login.",
   },
   {
     q: "Can journalists and analysts reproduce charts from The Crude Oracle?",
@@ -45,7 +45,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How is the platform funded without reader paywalls?",
-    a: "The Crude Oracle is funded through category-exclusive institutional B2B sponsorships and Founding Market-Data Barter partnerships (/advertise). Sponsors never preview or influence data or editorial research prior to publication.",
+    a: "The Crude Oracle is free to read. It is funded by one sponsorship placement at $100/month (/advertise). A sponsor does not preview or change the data or the research before publication.",
   },
 ];
 

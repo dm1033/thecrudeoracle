@@ -15,7 +15,6 @@ import SavePdfButton from "@/components/SavePdfButton";
 import { BrentWtiChart } from "@/components/charts/Charts";
 import DualCotChart from "@/components/charts/DualCotChart";
 import NstaProductionChart from "@/components/charts/NstaProductionChart";
-import PresentedBy from "@/components/PresentedBy";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 
@@ -250,10 +249,6 @@ export default async function MonthlyChartbookPage() {
           />
         </section>
 
-        <PresentedBy
-          location="chartbook_sponsor"
-          enquireHref="/advertise#monthly-chartbook-cobrand"
-        />
         <NewsletterSignup configured={newsletterFormReady()} location="chartbook" />
         <DisclaimerBlock />
       </div>

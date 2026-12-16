@@ -25,17 +25,20 @@ Target domain: **www.thecrudeoracle.com**.
 
 ---
 
-## 3. Payments — RETIRED
+## 3. Payments
 
-The Crude Oracle's paid subscription has been retired; the site is now 100%
-free. The Stripe payment integration that used to live here (Payment Link,
-Checkout, the `/api/stripe-webhook` and `/api/billing-portal` routes, the
-`stripe` npm dependency, and all `STRIPE_*` environment variables) has been
-removed from the codebase entirely — there is nothing to configure and no
-payment-related attack surface left running. This section is kept only so the
-deployment history is not silently erased; do not re-add these steps unless a
-paid tier is reintroduced, and if it is, re-review the removed routes in git
-history rather than restoring them verbatim.
+The paid reader subscription is retired. The old Checkout route,
+`/api/stripe-webhook`, `/api/billing-portal`, the `stripe` package, and
+`STRIPE_*` secrets are gone. Do not restore them.
+
+Sponsorship is separate. The only price is $100/month for one placement. Set
+`NEXT_PUBLIC_SPONSOR_CHECKOUT_URL` to a Stripe Payment Link and redeploy if
+the advertise page should open checkout. Leave it unset and the booking button
+links to `/contact`. Do not commit the Payment Link. There is no sponsorship
+webhook. After a month is paid, set `sponsor` in `data/sponsor-slots.json`
+(`name`, `href`, `tagline`, `startsAt`, `endsAt`). `endsAt` is the last day
+the name is shown. The next UTC day the slot is available again. Enquiry
+delivery uses `SPONSOR_ENQUIRY_ACCESS_KEY` when that is set (see `.env.example`).
 
 ---
 

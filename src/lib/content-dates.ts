@@ -53,7 +53,7 @@ const tools = latest(flows, news, cotAt, jodiAt, nstaAt, hypothesisAt, monitorAt
 /**
  * Content timestamps for sitemap lastmod. Uses real fetched timestamps from
  * scheduled public-agency feeds so Googlebot sees accurate freshness on /,
- * /crude-oil-prices, /north-sea, and all 9 live /tools/* routes.
+ * /crude-oil-prices, /north-sea, and all 9 /tools/* routes.
  */
 export const ROUTE_LASTMOD: Record<string, string> = {
   "/": latest(prices, charts, fund, monitorAt ?? undefined)!,
@@ -86,8 +86,8 @@ export const ROUTE_LASTMOD: Record<string, string> = {
   "/chartbook": latest(notes, cotAt, jodiAt, nstaAt, monitorAt ?? undefined)!,
   "/about": "2026-12-11T00:00:00Z",
   "/beta": "2026-12-11T00:00:00Z",
-  "/advertise": "2026-11-29T00:00:00Z",
-  "/media-kit": "2026-11-29T00:00:00Z",
+  "/advertise": "2026-12-16T00:00:00Z",
+  "/media-kit": "2026-12-16T00:00:00Z",
   "/corrections": "2026-10-29T00:00:00Z",
   "/calendar": "2026-11-15T00:00:00Z",
 };
