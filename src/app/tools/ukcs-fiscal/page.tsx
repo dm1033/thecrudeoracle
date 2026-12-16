@@ -8,7 +8,6 @@ import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
 import UkcsFiscalCalculator from "@/components/tools/UkcsFiscalCalculator";
 import SubscribeCTA from "@/components/SubscribeCTA";
-import PresentedBy from "@/components/PresentedBy";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 
 export const revalidate = 7200;
@@ -85,7 +84,6 @@ export default async function UkcsFiscalToolPage() {
           </ul>
         </section>
 
-        <PresentedBy location="ukcs_fiscal_sponsor" enquireHref="/advertise#ukcs-basin-partner" />
         <SubscribeCTA
           heading="UKCS Fiscal & NSTA Production Briefings"
           body="Receive monthly NSTA PPRS field updates, UKCS M&A notes and daily global crude benchmarks — 100% free."

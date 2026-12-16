@@ -492,7 +492,7 @@ export default async function HomePage() {
       </section>
 
       <div className="container-site space-y-10 pb-16">
-        <PresentedBy location="home_sponsor" enquireHref="/advertise#price-board" />
+        <PresentedBy location="home_sponsor" />
         <GooglePreferredSource location="home" />
         <FAQ items={faq} />
         <DisclaimerBlock />

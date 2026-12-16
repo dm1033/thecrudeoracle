@@ -3,14 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { AUDIENCE_METRICS, filledAudienceMetrics } from "@/lib/audience";
 import { EIA_SERIES, isThousandBarrelUnits, type EiaSeriesDef } from "@/lib/eia";
-import {
-  PRIORITY_SPONSOR_CATEGORIES,
-  RATE_PACKAGES,
-  RATE_SLOTS,
-  sponsorOffersJsonLd,
-  sponsorSlotOffer,
-} from "@/lib/rate-card";
-import { SPONSOR_SLOTS } from "@/lib/sponsor-slots";
+import { SPONSOR_OFFER, sponsorOfferJsonLd } from "@/lib/sponsor-slots";
 import { SITE } from "@/lib/site";
 
 describe("EIA series mapping", () => {
@@ -59,60 +52,62 @@ describe("audience metrics", () => {
   });
 });
 
-describe("institutional B2B rate card", () => {
-  it("publishes 6 live category-exclusive institutional placements with zero unbuilt slots", () => {
-    expect(SPONSOR_SLOTS).toHaveLength(6);
-    expect(SPONSOR_SLOTS.every((s) => s.available)).toBe(true);
-    expect(RATE_SLOTS.every((slot) => slot.price === "Custom B2B Quote")).toBe(true);
-    expect(SPONSOR_SLOTS.some((s) => s.id === "eia-wednesday-takeover")).toBe(true);
-    expect(SPONSOR_SLOTS.some((s) => s.id === "ukcs-basin-partner")).toBe(true);
-    expect(SPONSOR_SLOTS.some((s) => s.id === "monthly-chartbook-cobrand")).toBe(true);
+describe("sponsorship offer", () => {
+  it("publishes one $100 offer and no second price", () => {
+    expect(sponsorOfferJsonLd()).toMatchObject({
+      "@type": "Offer",
+      url: `${SITE.url}/advertise`,
+      price: "100.00",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    });
+    expect(SPONSOR_OFFER.price).toBe("$100/month");
   });
 
-  it("defines 3 Founding Partner tiers (including Market-Data API Barter) and 4 Priority Enterprise Categories", () => {
-    expect(RATE_PACKAGES).toHaveLength(3);
-    expect(RATE_PACKAGES[0].name).toContain("Barter");
-    expect(PRIORITY_SPONSOR_CATEGORIES).toHaveLength(4);
-    for (const pack of RATE_PACKAGES) {
-      for (const slotId of pack.slotIds) {
-        expect(SPONSOR_SLOTS.some((s) => s.id === slotId)).toBe(true);
-      }
+  it("keeps the placement on four pages and off the chrome", () => {
+    const shown = [
+      "src/app/page.tsx",
+      "src/app/crude-oil-prices/page.tsx",
+      "src/app/eia-weekly/page.tsx",
+      "src/app/tools/positioning/page.tsx",
+    ];
+    const hidden = [
+      "src/app/calendar/page.tsx",
+      "src/app/chartbook/page.tsx",
+      "src/app/daily-briefing/page.tsx",
+      "src/app/north-sea/page.tsx",
+      "src/app/tools/ukcs-fiscal/page.tsx",
+      "src/components/DailyNoteView.tsx",
+      "src/components/Footer.tsx",
+      "src/components/shell/TerminalChrome.tsx",
+    ];
+    for (const file of shown) {
+      expect(readFileSync(resolve(process.cwd(), file), "utf8"), file).toContain("PresentedBy");
+    }
+    for (const file of hidden) {
+      expect(readFileSync(resolve(process.cwd(), file), "utf8"), file).not.toContain("PresentedBy");
     }
   });
 
-  it("publishes valid B2B schema.org Offer JSON-LD for every live placement", () => {
-    const graph = sponsorOffersJsonLd()["@graph"];
-    expect(graph).toHaveLength(SPONSOR_SLOTS.length);
-    for (const slot of SPONSOR_SLOTS) {
-      expect(sponsorSlotOffer(slot)).toMatchObject({
-        "@type": "Offer",
-        name: slot.name,
-        url: `${SITE.url}/advertise#${slot.id}`,
-        priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
-        eligibleCustomerType: "https://schema.org/Business",
-      });
-    }
-  });
-
-  it("removes legacy $100/month and unbuilt 'once they exist' copy from public rate pages", () => {
+  it("states $100/month and does not sell bundles, barter, or call the data live", () => {
     const files = [
-      "data/sponsor-slots.json",
-      "public/llms.txt",
       "src/app/advertise/page.tsx",
       "src/app/media-kit/page.tsx",
-      "src/app/subscribe/page.tsx",
       "src/components/PresentedBy.tsx",
-      "src/lib/rate-card.ts",
+      "src/lib/sponsor-slots.ts",
     ];
     for (const file of files) {
       const text = readFileSync(resolve(process.cwd(), file), "utf8");
-      expect(text, file).not.toMatch(/\$100\s*\/?\s*(per\s+)?month/i);
-      expect(text, file).not.toMatch(/once they exist/i);
+      expect(text, file).not.toMatch(/Custom B2B Quote|Barter|once they exist|indicative rate/i);
       expect(text, file).not.toMatch(/\$[0-9,]+\s*\/\s*week/i);
-      expect(text, file).not.toMatch(/indicative rate/i);
+      expect(text, file).not.toMatch(/\breal-?time\b/i);
+      expect(text, file).not.toMatch(/\blive\b/i);
     }
+    const slots = readFileSync(resolve(process.cwd(), "src/lib/sponsor-slots.ts"), "utf8");
+    expect(slots).toContain('SPONSOR_CONTACT_PATH = "/contact"');
     const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toContain("Custom B2B Quote");
+    const sponsorLine = llms.split("\n").find((line) => line.includes("/advertise"));
+    expect(sponsorLine).toContain("$100/month");
+    expect(sponsorLine).not.toMatch(/Custom B2B Quote|Barter|\blive\b|real-time/i);
   });
 });

@@ -303,13 +303,7 @@ export default async function CurveMonitorPage() {
                     {feed.futuresLastDate
                       ? `EIA's public NYMEX futures series was last updated for ${formatLongDate(feed.futuresLastDate)}.`
                       : "EIA's public NYMEX futures series could not be read."}{" "}
-                    The platform&apos;s forward-curve engine supports NYMEX WTI/RBOB/ULSD/Henry Hub and ICE Brent/Gasoil
-                    M1–M12 strips via Barchart OnDemand or Databento once public-display redistribution is active. Market-data
-                    vendors interested in a founding data-partnership co-brand can enquire via{" "}
-                    <Link href="/advertise" className="text-gold-400 underline hover:text-gold-300">
-                      Advertise / Data Partnerships
-                    </Link>
-                    .
+                    Unlicensed exchange forward strips are not shown. This page uses EIA&apos;s public NYMEX futures series only.
                   </p>
                 </div>
               )}

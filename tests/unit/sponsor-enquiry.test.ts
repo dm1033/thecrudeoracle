@@ -12,9 +12,9 @@ const sample = {
   name: "Ada Lovelace",
   email: "ada@example.com",
   organisation: "Analytical Engines",
-  slotId: "price-board",
+  slotId: "site-sponsor",
   months: "3",
-  message: "We would like the homepage price board.",
+  message: "We would like the placement.",
 };
 
 describe("sponsor enquiry", () => {
@@ -29,9 +29,10 @@ describe("sponsor enquiry", () => {
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
     const href = decodeURIComponent(sponsorEnquiryMailto(parsed.value, "intelligence@thecrudeoracle.com"));
-    expect(href).toContain("Sponsorship enquiry: Homepage & Benchmark Price Board Partner");
-    expect(href).toContain("price-board");
-    expect(href).toContain("Homepage price board");
+    expect(href).toContain("Sponsorship enquiry: Site sponsorship");
+    expect(href).toContain("site-sponsor");
+    expect(href).toContain("$100/month");
+    expect(href).toContain("Homepage, crude oil prices");
   });
 
   it("ignores a placeholder access key and posts when a real one is set", async () => {
@@ -50,7 +51,7 @@ describe("sponsor enquiry", () => {
     });
     expect(sent).toEqual({ delivery: "sent" });
     expect(posted.body?.access_key).toBe("test-key");
-    expect(posted.body?.slot).toContain("price-board");
+    expect(posted.body?.slot).toContain("site-sponsor");
 
     const failed = await deliverSponsorEnquiry(parsed.value, { SPONSOR_ENQUIRY_ACCESS_KEY: "test-key" }, "intelligence@thecrudeoracle.com", async () => {
       return new Response(JSON.stringify({ success: false }), { status: 200 });
@@ -66,7 +67,9 @@ describe("editor line and homepage heading", () => {
     expect(about).not.toMatch(/MSc|PMI-CP|PRINCE2|MICE/);
     const home = readFileSync(resolve(process.cwd(), "src/app/page.tsx"), "utf8");
     expect(home).toContain("<h1");
-    expect(readFileSync(resolve(process.cwd(), "src/components/PresentedBy.tsx"), "utf8")).toContain("Sponsor this");
-    expect(readFileSync(resolve(process.cwd(), "src/components/PresentedBy.tsx"), "utf8")).not.toContain("Your brand here");
+    const presented = readFileSync(resolve(process.cwd(), "src/components/PresentedBy.tsx"), "utf8");
+    expect(presented).toContain("Presented by");
+    expect(presented).toContain("Advertisement");
+    expect(presented).not.toContain("Your brand here");
   });
 });

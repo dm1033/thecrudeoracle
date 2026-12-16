@@ -14,6 +14,7 @@ import { formatPriceDate, priceFigureShown } from "@/lib/price-stamp";
 import { getPublishedPrices } from "@/lib/published-prices";
 import { SITE } from "@/lib/site";
 import { BrentWtiChart } from "@/components/charts/Charts";
+import PresentedBy from "@/components/PresentedBy";
 import UnlicensedMarks from "@/components/UnlicensedMarks";
 
 export const metadata: Metadata = pageMeta(
@@ -323,6 +324,7 @@ export default async function CrudeOilPricesPage() {
         <GooglePreferredSource location="crude_oil_prices" />
         <FAQ items={FAQ_ITEMS} />
         <SubscribeCTA />
+        <PresentedBy location="crude_prices_sponsor" />
         <DisclaimerBlock />
       </div>
     </>

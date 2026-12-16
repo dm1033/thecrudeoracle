@@ -4,40 +4,31 @@ import PageHeader from "@/components/PageHeader";
 import AudienceMetrics from "@/components/AudienceMetrics";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SavePdfButton from "@/components/SavePdfButton";
-import SlotBooking from "@/components/SlotBooking";
-import SponsorEnquiryForm from "@/components/SponsorEnquiryForm";
-import JsonLd from "@/components/JsonLd";
-import {
-  PRIORITY_SPONSOR_CATEGORIES,
-  RATE_PACKAGES,
-  sponsorOffersJsonLd,
-} from "@/lib/rate-card";
-import { SPONSOR_SLOTS } from "@/lib/sponsor-slots";
+import { SPONSOR_OFFER } from "@/lib/sponsor-slots";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "Media kit & press license",
-  "Institutional B2B sponsorship media kit and accredited journalist chart-reproduction license for The Crude Oracle.",
+  "Chart reproduction license and the $100/month sponsorship for The Crude Oracle.",
   "/media-kit",
 );
 
-const MAILTO = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("Institutional Media Kit & Partnership Enquiry")}`;
+const MAILTO = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("Media kit enquiry")}`;
 
 export default function MediaKitPage() {
   return (
     <>
       <div className="media-kit-screen">
         <PageHeader
-          eyebrow="Institutional Partnerships & Press"
-          title="Media Kit & Chart Reproduction License"
-          intro="Platform architecture, official multi-agency publication cadence, accredited media chart licensing, and B2B sponsorship inventory."
+          eyebrow="Press"
+          title="Media kit and chart license"
+          intro="What the site publishes, the chart reproduction license, and the sponsorship."
         />
-        <JsonLd data={sponsorOffersJsonLd()} />
         <div className="container-site space-y-10 py-10">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl text-sm text-steel-400">
-              Use <strong className="text-white">Save one-page PDF</strong> to print a clean executive briefing sheet with our data architecture, live B2B placements, Founding Partner mandates, and press contact details.
+              Use <strong className="text-white">Save one-page PDF</strong> for a one-page sheet: the public data, the chart license, and the sponsorship.
             </p>
             <SavePdfButton />
           </div>
@@ -45,7 +36,7 @@ export default function MediaKitPage() {
           <section className="prose-dark max-w-3xl" aria-labelledby="what-h">
             <h2 id="what-h">Platform Scope & Official Multi-Agency Cadence</h2>
             <p>
-              {SITE.name} is an open-access institutional crude oil, natural gas, positioning, and UK Continental Shelf (UKCS) intelligence platform founded by Chartered Engineer{" "}
+              {SITE.name} is an open-access crude oil, natural gas, positioning, and UK Continental Shelf (UKCS) research site founded by{" "}
               <Link href="/about">David John Miller CEng</Link>.
             </p>
             <p>
@@ -103,57 +94,22 @@ export default function MediaKitPage() {
 
           <section aria-labelledby="inventory-h">
             <h2 id="inventory-h" className="h2">
-              Institutional B2B Inventory & Founding Mandates
+              Sponsorship
             </h2>
-            <p className="mt-2 max-w-3xl text-sm text-steel-400">
-              Synchronised with our <Link href="/advertise" className="text-gold-400 underline">/advertise</Link> specification. All six placements are live on the platform today and offered on custom quarterly B2B mandates or Founding Market-Data API Barter terms.
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
+              One placement at {SPONSOR_OFFER.price}, labelled Presented by, on the {SPONSOR_OFFER.placement.toLowerCase()}.
+              Booking is on the{" "}
+              <Link href="/advertise" className="text-gold-400 underline">
+                advertise page
+              </Link>
+              .
             </p>
-            <div className="mt-4 overflow-x-auto rounded-lg border border-ink-700">
-              <table className="table-dark min-w-[760px]">
-                <caption className="sr-only">Live Institutional B2B Sponsorship Placements</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Placement</th>
-                    <th scope="col">Live Surface</th>
-                    <th scope="col">Commercial Basis</th>
-                    <th scope="col" className="no-print">Enquire</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SPONSOR_SLOTS.map((slot) => (
-                    <tr key={slot.id} id={slot.id}>
-                      <th scope="row" className="font-medium text-steel-200">
-                        {slot.name}
-                      </th>
-                      <td>{slot.placement}</td>
-                      <td className="whitespace-nowrap font-mono text-xs text-brass">{slot.price}</td>
-                      <td className="no-print">
-                        <SlotBooking slot={slot} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="mt-6 grid gap-4 lg:grid-cols-3">
-              {RATE_PACKAGES.map((pack) => (
-                <article key={pack.name} className="card border-brass/40">
-                  <h3 className="text-base font-semibold text-white">{pack.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-steel-400">{pack.includes}</p>
-                  <p className="mt-4 font-mono text-xs font-semibold uppercase text-gold-400">{pack.price}</p>
-                </article>
-              ))}
-            </div>
           </section>
 
-          <SponsorEnquiryForm slots={SPONSOR_SLOTS} source="media-kit" />
-
           <section className="prose-dark max-w-3xl" aria-labelledby="contact-h">
-            <h2 id="contact-h">Editorial & Commercial Contact</h2>
+            <h2 id="contact-h">Contact</h2>
             <p>
-              Institutional partnerships, data-barter proposals, and press inquiries:{" "}
-              <a href={MAILTO}>{SITE.contactEmail}</a>.
+              Press and sponsorship: <a href={MAILTO}>{SITE.contactEmail}</a>.
             </p>
           </section>
 
@@ -164,59 +120,26 @@ export default function MediaKitPage() {
       {/* Printable One-Page Executive Media Kit */}
       <article className="media-kit-one-page">
         <p style={{ letterSpacing: "0.12em", textTransform: "uppercase", fontSize: "9pt" }}>
-          {SITE.name} · Institutional Media Kit & Press License
+          {SITE.name} · Media kit
         </p>
-        <h1>Institutional B2B Sponsorship & Data Architecture</h1>
+        <h1>Media kit</h1>
         <p>
-          Open-access quantitative oil, gas, positioning, global inventory, and UKCS basin intelligence ({SITE.url}). Founded by David John Miller CEng. Strictly non-recommendation research.
-        </p>
-
-        <h2>Live Multi-Agency Coverage</h2>
-        <p>
-          US EIA WPSR/SPR/STEO (Wednesdays & monthly), Dual CFTC & ICE Futures Europe COT across 7 benchmarks (Fridays), JODI-Oil 11-economy stocks & demand (monthly), UK NSTA PPRS field production & 78% EPL fiscal calculator, and 25 verified listed energy issuers.
+          Open-access oil, gas, positioning, inventory and UKCS research ({SITE.url}). David John Miller CEng. Not a recommendation.
         </p>
 
-        <h2>6 Live Category-Exclusive B2B Placements</h2>
-        <table>
-          <thead>
-            <tr>
-              <th align="left">Placement</th>
-              <th align="left">Surface</th>
-              <th align="left">Basis</th>
-            </tr>
-          </thead>
-          <tbody>
-            {SPONSOR_SLOTS.map((slot) => (
-              <tr key={slot.id}>
-                <td>{slot.name}</td>
-                <td>{slot.placement}</td>
-                <td>{slot.price}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <h2>Founding Partner & API Barter Mandates</h2>
-        <ul>
-          {RATE_PACKAGES.map((pack) => (
-            <li key={pack.name}>
-              <strong>{pack.name}</strong> ({pack.price}) — {pack.includes}
-            </li>
-          ))}
-        </ul>
-
-        <h2>Priority Enterprise B2B Verticals</h2>
-        <ul>
-          {PRIORITY_SPONSOR_CATEGORIES.map((c) => (
-            <li key={c.category}>
-              <strong>{c.category}:</strong> {c.fit}
-            </li>
-          ))}
-        </ul>
-
-        <h2>Editorial Independence & Contact</h2>
+        <h2>Public data</h2>
         <p>
-          All placements carry Sponsored / Advertisement disclosure and rel=&quot;sponsored&quot;. Partners never preview or influence data or research prior to publication. Contact: {SITE.contactEmail} · {SITE.url}/advertise
+          US EIA WPSR/SPR/STEO (Wednesdays and monthly), CFTC and ICE Futures Europe COT across 7 benchmarks (Fridays), JODI-Oil stocks and demand (monthly), UK NSTA field production and the EPL fiscal calculator, and 25 listed energy issuers. Figures are delayed public data.
+        </p>
+
+        <h2>Sponsorship</h2>
+        <p>
+          One Presented by placement at {SPONSOR_OFFER.price} on the {SPONSOR_OFFER.placement.toLowerCase()}. {SITE.url}/advertise
+        </p>
+
+        <h2>Editorial independence</h2>
+        <p>
+          The placement is labelled Advertisement and the link uses rel=&quot;sponsored&quot;. A sponsor does not preview or change data or research before publication. Contact: {SITE.contactEmail}
         </p>
       </article>
     </>

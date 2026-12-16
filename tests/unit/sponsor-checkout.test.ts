@@ -1,74 +1,120 @@
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { adsText } from "@/lib/advertising";
 import {
-  SPONSOR_SLOTS,
-  sharedSponsorPrice,
-  slotArtworkMailto,
-  slotCheckout,
-  slotCheckoutNote,
-  slotClientReferenceId,
+  SPONSOR_CONTACT_PATH,
+  SPONSOR_OFFER,
+  sponsorBooking,
+  sponsorState,
+  type SponsorCreative,
 } from "@/lib/sponsor-slots";
 
-const EMAIL = "intelligence@thecrudeoracle.com";
+const creative: SponsorCreative = {
+  name: "Northwind Data",
+  href: "https://example.com/northwind",
+  tagline: "Inventory models",
+  startsAt: "2026-12-01",
+  endsAt: "2026-12-31",
+};
 
-describe("sponsor slot checkout", () => {
-  it("routes custom B2B placements to institutional enquiry mailto when stripePaymentLink is empty", () => {
-    const published = SPONSOR_SLOTS.find((item) => item.id === "price-board");
-    expect(published).toBeDefined();
-    expect(published?.price).toBe("Custom B2B Quote");
-    expect(published?.period).toBe("quarter");
-    const checkout = slotCheckout(published!, EMAIL);
-    expect(checkout.external).toBe(false);
-    expect(checkout.href.startsWith(`mailto:${EMAIL}?subject=`)).toBe(true);
-    expect(decodeURIComponent(checkout.href)).toContain(
-      "Sponsorship enquiry: Homepage & Benchmark Price Board Partner",
-    );
-  });
-
-  it("uses a Stripe Payment Link when one is configured, and records the slot id", () => {
-    const slot = { ...SPONSOR_SLOTS[0], stripePaymentLink: "https://buy.stripe.com/test_example" };
-    expect(slotCheckout(slot, EMAIL)).toEqual({
-      href: "https://buy.stripe.com/test_example?client_reference_id=price-board",
-      external: true,
-    });
-    expect(slotCheckout({ ...slot, stripePaymentLink: "  " }, EMAIL).external).toBe(false);
-    expect(slotCheckout({ ...slot, available: false }, EMAIL).external).toBe(false);
-    expect(slotCheckoutNote(slot)).toContain(slot.name);
-  });
-
-  it("publishes uniform Custom B2B Quote commercial basis across all 6 live placements", () => {
-    expect(sharedSponsorPrice()).toBe("Custom B2B Quote");
-    for (const slot of SPONSOR_SLOTS) {
-      expect(slot.price).toBe("Custom B2B Quote");
-      expect(slot.period).toBe("quarter");
-      expect(slot.available).toBe(true);
-    }
-  });
-
-  it("keeps only characters Stripe will store on client_reference_id", () => {
-    expect(slotClientReferenceId("price-board")).toBe("price-board");
-    expect(slotClientReferenceId("North Sea / UK energy!!")).toBe("North-Sea-UK-energy");
-    expect(slotClientReferenceId("///")).toBeNull();
-    expect(slotClientReferenceId(`ok_${"a".repeat(250)}`)).toHaveLength(200);
-
-    const messy = {
-      ...SPONSOR_SLOTS[0],
-      id: "North Sea / UK energy!!",
-      stripePaymentLink: "https://buy.stripe.com/test_example?prefilled_email=a%40b.co",
+describe("sponsor window", () => {
+  it("publishes one empty slot at $100/month", () => {
+    expect(SPONSOR_OFFER.price).toBe("$100/month");
+    expect(SPONSOR_OFFER.priceUsd).toBe(100);
+    expect(SPONSOR_OFFER.id).toBe("site-sponsor");
+    expect(sponsorState().status).toBe("available");
+    const file = JSON.parse(readFileSync(resolve(process.cwd(), "data/sponsor-slots.json"), "utf8")) as {
+      sponsor: unknown;
     };
-    const url = new URL(slotCheckout(messy, EMAIL).href);
-    expect(url.searchParams.get("client_reference_id")).toBe("North-Sea-UK-energy");
-    expect(url.searchParams.get("prefilled_email")).toBe("a@b.co");
-    expect(slotCheckout({ ...messy, id: "???" }, EMAIL).href).toBe(
-      "https://buy.stripe.com/test_example?prefilled_email=a%40b.co",
-    );
+    expect(file.sponsor).toBeNull();
   });
 
-  it("prefills the artwork email with the institutional placement name", () => {
-    const slot = SPONSOR_SLOTS.find((item) => item.id === "morning-brief-presenting")!;
-    const href = decodeURIComponent(slotArtworkMailto(slot, EMAIL));
-    expect(href).toContain("Sponsor artwork and details: Morning Desk Note Presenting Partner");
-    expect(href).toContain("morning-brief-presenting");
+  it("shows the sponsor only inside the start and end dates, inclusive", () => {
+    expect(sponsorState(new Date("2026-11-30T23:59:59.000Z"), creative).status).toBe("available");
+    const first = sponsorState(new Date("2026-12-01T00:00:00.000Z"), creative);
+    expect(first).toMatchObject({ status: "active", name: "Northwind Data", endsAt: "2026-12-31" });
+    expect(sponsorState(new Date("2026-12-31T23:59:59.000Z"), creative).status).toBe("active");
+    expect(sponsorState(new Date("2027-01-01T00:00:00.000Z"), creative).status).toBe("available");
+  });
+
+  it("returns to available when the record cannot be shown", () => {
+    expect(sponsorState(new Date("2026-12-15T00:00:00.000Z"), null).status).toBe("available");
+    expect(
+      sponsorState(new Date("2026-12-15T00:00:00.000Z"), { ...creative, name: "  " }).status,
+    ).toBe("available");
+    expect(
+      sponsorState(new Date("2026-12-15T00:00:00.000Z"), { ...creative, href: "http://example.com" }).status,
+    ).toBe("available");
+    expect(
+      sponsorState(new Date("2026-12-15T00:00:00.000Z"), { ...creative, endsAt: "2026-02-31" }).status,
+    ).toBe("available");
+    expect(
+      sponsorState(new Date("2026-12-15T00:00:00.000Z"), { ...creative, endsAt: "2026-11-01" }).status,
+    ).toBe("available");
+    expect(
+      sponsorState(new Date("2026-12-15T00:00:00.000Z"), { ...creative, endsAt: "" }).status,
+    ).toBe("available");
+  });
+});
+
+describe("sponsor checkout", () => {
+  it("uses an https Payment Link and records the slot id", () => {
+    expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z"), "https://pay.example/slot")).toEqual({
+      kind: "checkout",
+      href: "https://pay.example/slot?client_reference_id=site-sponsor",
+    });
+    const kept = sponsorBooking(
+      new Date("2026-06-01T00:00:00.000Z"),
+      "https://pay.example/slot?prefilled_email=a%40b.co",
+    );
+    expect(kept.kind).toBe("checkout");
+    if (kept.kind !== "checkout") return;
+    const url = new URL(kept.href);
+    expect(url.searchParams.get("client_reference_id")).toBe("site-sponsor");
+    expect(url.searchParams.get("prefilled_email")).toBe("a@b.co");
+  });
+
+  it("falls back to the contact page when checkout is unset, invalid, or the month is booked", () => {
+    expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z"), "")).toEqual({
+      kind: "contact",
+      href: SPONSOR_CONTACT_PATH,
+      reason: "unset",
+    });
+    expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z"), "  ")).toMatchObject({
+      kind: "contact",
+      reason: "unset",
+    });
+    expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z"), "http://pay.example/slot").kind).toBe("contact");
+    expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z"), "javascript:alert(1)").kind).toBe("contact");
+    expect(
+      sponsorBooking(new Date("2026-12-15T00:00:00.000Z"), "https://pay.example/slot", creative),
+    ).toEqual({ kind: "contact", href: SPONSOR_CONTACT_PATH, reason: "booked" });
+  });
+
+  it("reads NEXT_PUBLIC_SPONSOR_CHECKOUT_URL and does not bake a Payment Link into the repo", () => {
+    const previous = process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
+    try {
+      delete process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
+      expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z")).kind).toBe("contact");
+      process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL = "https://pay.example/from-env";
+      expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z")).kind).toBe("checkout");
+    } finally {
+      if (previous === undefined) delete process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
+      else process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL = previous;
+    }
+
+    const banned = ["buy.stripe.com", "aFa3cw3vb0LY2lfaFOgYU0b"];
+    const roots = ["src", "data", "public", ".github"].map((dir) => resolve(process.cwd(), dir));
+    const files = [...roots.flatMap((root) => walk(root)), resolve(process.cwd(), ".env.example")];
+    const textFile = /\.(tsx?|jsx?|mjs|cjs|json|txt|md|css|html|yml|yaml|toml|svg)$/;
+    for (const file of files) {
+      if (!textFile.test(file) && !file.endsWith(".env.example")) continue;
+      const text = readFileSync(file, "utf8");
+      for (const token of banned) {
+        expect(text, file).not.toContain(token);
+      }
+    }
   });
 });
 
@@ -78,22 +124,24 @@ describe("advertising gate", () => {
     expect(adsText({ adsensePublisherId: "pub-1", advertisingConsent: false })).toBeNull();
     expect(adsText({ adsensePublisherId: "", advertisingConsent: true })).toBeNull();
     expect(adsText({ adsensePublisherId: "pub-1", advertisingConsent: true })).toBe(
-      "google.com, pub-1, DIRECT, f08c47fec0942fa0\n"
+      "google.com, pub-1, DIRECT, f08c47fec0942fa0\n",
     );
   });
 });
 
-describe("sponsor slots on sale", () => {
-  it("exposes all 6 live institutional placements", async () => {
-    const { SPONSOR_SLOTS: liveSlots } = await import("@/lib/sponsor-slots");
-    const open = liveSlots.filter((slot) => slot.available).map((slot) => slot.id).sort();
-    expect(open).toEqual([
-      "eia-wednesday-takeover",
-      "monthly-chartbook-cobrand",
-      "morning-brief-presenting",
-      "positioning-friday-partner",
-      "price-board",
-      "ukcs-basin-partner",
-    ]);
-  });
-});
+function walk(dir: string): string[] {
+  let entries: string[];
+  try {
+    entries = readdirSync(dir);
+  } catch {
+    return [];
+  }
+  const files: string[] = [];
+  for (const entry of entries) {
+    const path = join(dir, entry);
+    const info = statSync(path);
+    if (info.isDirectory()) files.push(...walk(path));
+    else files.push(path);
+  }
+  return files;
+}

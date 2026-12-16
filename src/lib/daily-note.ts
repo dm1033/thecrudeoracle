@@ -275,6 +275,3 @@ export function buildDailyNote(input: {
   };
   return { ...draft, summary: writeSummary(draft) };
 }
-
-/** No sponsor is booked. The slot stays empty until a placement is agreed. */
-export const DAILY_NOTE_SPONSOR: { name: string; href: string } | null = null;

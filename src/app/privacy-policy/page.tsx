@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
             </li>
             <li>
               <strong>Sponsorship enquiries:</strong> the name, email, organisation, slot, period and message you
-              send from the advertise or media-kit form. When a form service is configured, that service receives
+              send from the advertise page. When a form service is configured, that service receives
               the same fields and delivers them to the desk. When it is not, the form opens an email to{" "}
               {SITE.contactEmail}. The email link stays on the page either way.
             </li>

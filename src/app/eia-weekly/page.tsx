@@ -393,7 +393,7 @@ export default async function EiaWeeklyPage() {
           body="Receive weekly US commercial + SPR stock deltas, adjustment-factor diagnostics, and daily Brent/WTI prints free on trading days."
         />
         <FAQ items={WPSR_FAQ} />
-        <PresentedBy location="eia_weekly_sponsor" enquireHref="/advertise#eia-wednesday-takeover" />
+        <PresentedBy location="eia_weekly_sponsor" />
         <GooglePreferredSource location="eia_weekly" />
         <p className="text-sm font-medium text-steel-200">Not financial advice.</p>
         <DisclaimerBlock />

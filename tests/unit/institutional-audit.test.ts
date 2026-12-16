@@ -18,12 +18,12 @@ describe("live vintage copy", () => {
 
   it("uses the positioning file's WTI z-score and report date", () => {
     const copy = positioningModuleCopy(positioning);
-    expect(wti?.zscore_52w).toBe(-1.74);
-    expect(wti?.report_date).toBe("2026-12-01");
-    expect(copy.body).toContain("-1.74σ");
-    expect(copy.body).toContain("2026-12-01");
+    expect(wti?.zscore_52w).toBe(-2.28);
+    expect(wti?.report_date).toBe("2026-12-08");
+    expect(copy.body).toContain("-2.28σ");
+    expect(copy.body).toContain("2026-12-08");
     expect(copy.body).not.toContain("-1.37");
-    expect(copy.eyebrow).toContain("2026-12-01");
+    expect(copy.eyebrow).toContain("2026-12-08");
   });
 
   it("uses the NSTA file's September vintage, not the August card", () => {

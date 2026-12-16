@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
-import PresentedBy from "@/components/PresentedBy";
 import { calendarReleases } from "@/lib/release-calendar";
 import { pageMeta } from "@/lib/seo";
 
@@ -100,7 +99,6 @@ export default function CalendarPage() {
           .
         </p>
 
-        <PresentedBy location="release_calendar_sponsor" enquireHref="/advertise#positioning-friday-partner" />
         <p className="text-sm font-medium text-steel-200">Not financial advice.</p>
         <DisclaimerBlock />
       </div>

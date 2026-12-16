@@ -367,7 +367,7 @@ export default function PositioningPage() {
           </div>
         </div>
 
-        <PresentedBy location="positioning_sponsor" enquireHref="/advertise#positioning-friday-partner" />
+        <PresentedBy location="positioning_sponsor" />
         <SubscribeCTA
           heading="Friday COT Crowding & Monday Morning Oil Brief"
           body="Receive weekly CFTC + ICE Managed-Money crowding Z-scores alongside official EIA spot and stock updates — 100% free."

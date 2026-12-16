@@ -4,10 +4,8 @@ import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import BeehiivSignup from "@/components/BeehiivSignup";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
-import PresentedBy from "@/components/PresentedBy";
 import { EIA_SERIES } from "@/lib/eia";
 import {
-  DAILY_NOTE_SPONSOR,
   EIA_SPOT_CADENCE,
   formatLongDate,
   missingPrintExplanation,
@@ -132,7 +130,6 @@ function SeriesRow({ series }: { series: DailyNoteSeries }) {
 function SponsorAndNewsletter() {
   return (
     <>
-      <PresentedBy sponsor={DAILY_NOTE_SPONSOR} location="daily_sponsor_slot" enquireHref="/advertise#morning-brief-presenting" />
       <GooglePreferredSource location="daily_note" />
       <BeehiivSignup location="daily_note" />
     </>

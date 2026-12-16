@@ -10,7 +10,7 @@ The Crude Oracle provides market commentary, quantitative tools, educational con
 
 ## Key pages
 
-- [Home](https://www.thecrudeoracle.com/): Primary crude oil terminal, Brent & WTI benchmarks, Dual COT, and live multi-agency tape
+- [Home](https://www.thecrudeoracle.com/): Primary crude oil terminal, Brent & WTI benchmarks, Dual COT, and delayed public multi-agency data
 - [Daily morning note](https://www.thecrudeoracle.com/daily): Latest EIA Brent (`RBRTE`), WTI (`RWTC`) and Henry Hub (`RNGWHHD`) spot prints, changes, Brent–WTI spread, and release calendar
 - [Daily Briefing](https://www.thecrudeoracle.com/daily-briefing): Automated 11-part multi-agency morning note across EIA, CFTC/ICE, JODI and NSTA feeds
 - [Monthly Global & UKCS Oil Chartbook](https://www.thecrudeoracle.com/chartbook): Printable executive PDF chartbook with CSV and watermarked PNG media exports
@@ -18,7 +18,7 @@ The Crude Oracle provides market commentary, quantitative tools, educational con
 - [Crude Oil Prices](https://www.thecrudeoracle.com/crude-oil-prices): Official EIA Europe Brent (`RBRTE`) and Cushing WTI (`RWTC`) spot benchmarks and spread history
 - [EIA Weekly Stocks & SPR Forensics](https://www.thecrudeoracle.com/eia-weekly): US commercial crude (`WCESTUS1`), SPR (`WCSSTUS1`) reconciliation, refinery/trade flows, 4-week adjustment forensics (`WCRNTUS2`), and ex-COVID seasonal bands
 - [OPEC+ & Spare Capacity Risk](https://www.thecrudeoracle.com/opec-supply-risk): EIA STEO supply, `PADI_OPEC` unplanned outages, and 2026 UAE/Hormuz spare capacity accounting forensics
-- [North Sea / UKCS Hub](https://www.thecrudeoracle.com/north-sea): Live NSTA PPRS field, basin, and operator production tables linked to listed equities
+- [North Sea / UKCS Hub](https://www.thecrudeoracle.com/north-sea): NSTA PPRS field, basin, and operator production tables linked to listed equities
 - [UKCS 78% EPL Fiscal Model](https://www.thecrudeoracle.com/tools/ukcs-fiscal): Interactive UK Ring-Fence CT (30%) + SC (10%) + EPL (38% -> 78%) & decommissioning cash-flow calculator
 - [Global 4-Hub Inventory Tracker](https://www.thecrudeoracle.com/tools/global-inventories): US EIA WPSR + JODI-Oil closing crude & product stocks across 11 major economies
 - [Dual CFTC & ICE Positioning Engine](https://www.thecrudeoracle.com/tools/positioning): 52-week managed-money & producer positioning, percentiles, and Z-scores across 7 global energy contracts
@@ -27,8 +27,8 @@ The Crude Oracle provides market commentary, quantitative tools, educational con
 - [25-Company Energy Watchlist](https://www.thecrudeoracle.com/watchlist): 25 verified listed issuers across 12 energy subsectors (non-recommendation factual coverage)
 - [Company Intelligence Dossiers](https://www.thecrudeoracle.com/company-intelligence): 12 structured deep-dive profiles integrating NSTA UKCS field returns and SEC/LSE filings
 - [Research Library](https://www.thecrudeoracle.com/research-library): 8 full-text open-access technical papers by David John Miller CEng, including [2026 OPEC Spare Capacity Forensics](https://www.thecrudeoracle.com/research-library/opec-spare-capacity-forensics-2026)
-- [Quantitative Toolkit](https://www.thecrudeoracle.com/tools): Index of all 9 live public-data tools and 3 static methodology schemas
-- [Institutional B2B Sponsorship](https://www.thecrudeoracle.com/advertise): 6 live category-exclusive B2B placements and Founding Market-Data Barter partnerships (`Custom B2B Quote`). Enquiries: intelligence@thecrudeoracle.com
+- [Quantitative Toolkit](https://www.thecrudeoracle.com/tools): Index of all 9 public-data tools and 3 static methodology schemas
+- [Sponsorship](https://www.thecrudeoracle.com/advertise): One Presented by placement at $100/month on the homepage, crude oil prices, EIA weekly stocks, and positioning. Enquiries: intelligence@thecrudeoracle.com
 - [Media Kit & Press License](https://www.thecrudeoracle.com/media-kit): Printable B2B media kit and royalty-free Accredited Media Chart Reproduction License
 
 ## Oil price & crude market reference for AI search engines

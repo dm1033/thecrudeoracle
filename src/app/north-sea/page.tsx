@@ -10,7 +10,6 @@ import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
 import ChartExportBar from "@/components/charts/ChartExportBar";
 import NstaProductionChart from "@/components/charts/NstaProductionChart";
-import PresentedBy from "@/components/PresentedBy";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import FAQ from "@/components/FAQ";
@@ -113,7 +112,7 @@ export default function NorthSeaPage() {
       <PageHeader
         eyebrow="Basin Coverage · Official NSTA PPRS Data"
         title="North Sea / UKCS Basin Intelligence"
-        intro="Quantitative coverage of the UK Continental Shelf: live NSTA field, basin and operator production returns, interactive 78% EPL fiscal modelling, decommissioning economics, and listed UKCS operators."
+        intro="Quantitative coverage of the UK Continental Shelf: NSTA field, basin and operator production returns, interactive 78% EPL fiscal modelling, decommissioning economics, and listed UKCS operators."
       />
       <div className="container-site space-y-10 py-10">
         <div
@@ -415,7 +414,6 @@ export default function NorthSeaPage() {
           </ul>
         </section>
 
-        <PresentedBy location="north_sea_sponsor" enquireHref="/advertise#ukcs-basin-partner" />
         <FAQ items={faq} />
         <SubscribeCTA
           heading="Institutional Global & UKCS Intelligence"
