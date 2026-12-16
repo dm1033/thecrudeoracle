@@ -75,6 +75,31 @@ describe("buildSteoFeed", () => {
     expect(feed?.balance?.unit).toBe("million barrels per day");
   });
 
+  it("keeps a sub-1 OPEC spare-capacity print in million barrels per day", () => {
+    const spareSeries = parseSteoResponse({
+      response: {
+        data: [
+          row("COPS_OPEC", "2025-11", 3.08, {
+            seriesDescription: "OPEC Total Spare Crude Oil Production Capacity",
+          }),
+          row("COPS_OPEC", "2026-11", 0.01, {
+            seriesDescription: "OPEC Total Spare Crude Oil Production Capacity",
+          }),
+          row("COPS_OPEC", "2027-02", 0.01, {
+            seriesDescription: "OPEC Total Spare Crude Oil Production Capacity",
+          }),
+        ],
+      },
+    });
+    const spareFeed = buildSteoFeed(spareSeries, "2026-12", "2026-12-07T00:00:00Z");
+    const spare = spareFeed?.rows.find((r) => r.id === "COPS_OPEC");
+    expect(spare?.unit).toBe("million barrels per day");
+    expect(spare?.latest).toEqual({ period: "2026-11", value: 0.01 });
+    expect(spare?.yearAgo).toEqual({ period: "2025-11", value: 3.08 });
+    expect(spare?.forecast).toEqual({ period: "2027-02", value: 0.01 });
+    expect(spare?.changeOnYear).toBeCloseTo(-3.07, 6);
+  });
+
   it("leaves year-ago, change and forecast empty when EIA has not published them", () => {
     const us = feed?.rows.find((r) => r.id === "COPRPUS");
     expect(us).toMatchObject({ yearAgo: null, changeOnYear: null, forecast: null });

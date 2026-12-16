@@ -168,6 +168,7 @@ describe("EIA spot fallback", () => {
     expect(feed.eiaUpdated).toBe(`${period}T00:00:00Z`);
     expect(feed.prices.find((price) => price.ticker === "BRN")?.price).toBe(81.25);
     expect(feed.prices.find((price) => price.ticker === "WTI")?.price).toBe(76.5);
+    expect(feed.prices.find((price) => price.ticker === "HH")?.price).toBe(3.12);
     expect(logged(vi.mocked(console.error))).not.toMatch(/fallback/);
     const health = await checkEiaHealth();
     expect(health).toEqual({ configured: true, ok: true, reason: null, latestPeriod: period });

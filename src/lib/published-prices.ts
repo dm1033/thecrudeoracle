@@ -18,7 +18,9 @@ import {
   type EiaObservation,
 } from "@/lib/eia";
 import { marketPrices, type MarketPrice } from "@/lib/data";
-import { isPlaceholderPrice } from "@/lib/price-stamp";
+import { getDailyFeed } from "@/lib/daily-feed";
+import { seriesWindow, sortPoints, type PricePoint } from "@/lib/daily-note";
+import { isPlaceholderPrice, priceAgeDays, priceFigureShown } from "@/lib/price-stamp";
 import type { TapePrint } from "@/lib/desk-tape";
 
 /** In-process copy of the shared snapshot. Fresh reads do not touch the network. */
@@ -312,13 +314,84 @@ class EiaProbeError extends Error {
   }
 }
 
+/**
+ * Copy a Henry Hub print the daily note already loaded onto the price board.
+ * The tape, the gas card and thermal parity all read this board. When the
+ * RNGWHHD overlay misses, the board keeps the July desk mark and the tape
+ * hides it. The daily-note history is a separate EIA read of the same series.
+ * This does not invent a price: it uses that history, with the same bounds
+ * the overlay uses, and only when the board's own Henry Hub row is not
+ * showable. A board that already has a showable print is returned unchanged.
+ */
+export function mergeHenryHubPrint(
+  board: PublishedPrices,
+  points: readonly PricePoint[] | null | undefined,
+  now = Date.now()
+): PublishedPrices {
+  const current = board.prices.find((price) => price.ticker === "HH");
+  if (!current || priceFigureShown(current, now)) return board;
+  if (!points?.length) return board;
+
+  const window = seriesWindow(points, "9999-12-31");
+  if (!window) return board;
+  const asOf = `${window.latest.date}T00:00:00Z`;
+  const age = priceAgeDays(asOf, now);
+  if (age == null || age < -1 || age > MAX_AGE_DAYS) return board;
+  const value = round2(window.latest.value);
+  if (!inRange(value, HENRY_HUB_BOUNDS)) return board;
+  if (
+    !inRange(window.day.percent, PCT_BOUNDS) ||
+    !inRange(window.week.percent, PCT_BOUNDS) ||
+    !inRange(window.month.percent, PCT_BOUNDS)
+  ) {
+    return board;
+  }
+
+  const daily = window.day.percent ?? current.daily_change;
+  const next: MarketPrice = {
+    ...current,
+    price: value,
+    daily_change: daily,
+    weekly_change: window.week.percent ?? current.weekly_change,
+    monthly_change: window.month.percent ?? current.monthly_change,
+    trend: window.day.percent == null ? current.trend : daily > 0 ? "up" : daily < 0 ? "down" : "flat",
+    source: `EIA Open Data API — ${EIA_SERIES.HENRY_HUB_SPOT.description}`,
+    source_url: EIA_SERIES.HENRY_HUB_SPOT.sourcePageUrl,
+    last_updated: asOf,
+    data_type: "delayed",
+  };
+  const prices = board.prices.map((price) => (price.ticker === "HH" ? next : price));
+  const manual = prices.filter((price) => price.data_type !== "delayed");
+  return {
+    ...board,
+    prices,
+    manualUpdated: newestIso(manual.length ? manual : marketPrices),
+    henryHubHistory: sortPoints(points.filter((point) => point.date <= window.latest.date)).map((point) => ({
+      date: point.date,
+      value: point.value,
+    })),
+  };
+}
+
+/**
+ * Fill Henry Hub from the daily-note history when the overlay did not land.
+ * Skipped when the overlay already produced a showable print, so a successful
+ * probe stays at three EIA calls. Not called when the whole probe throws.
+ */
+async function withHenryHub(board: PublishedPrices): Promise<PublishedPrices> {
+  const hub = board.prices.find((price) => price.ticker === "HH");
+  if (hub && priceFigureShown(hub)) return board;
+  const daily = await getDailyFeed();
+  return mergeHenryHubPrint(board, daily?.history.henryHub);
+}
+
 /** Fresh Brent and WTI read. Throws on failure so a bad payload is not cached. */
 async function loadFreshPrices(): Promise<PublishedPrices> {
   const probe = await probeSpots();
   if (!probe.value) {
     throw new EiaProbeError(probe.reason ?? "EIA spot overlay unavailable", probe.latestPeriod);
   }
-  return probe.value;
+  return withHenryHub(probe.value);
 }
 
 /**
@@ -326,7 +399,8 @@ async function loadFreshPrices(): Promise<PublishedPrices> {
  * A stale hit returns the last good snapshot and refreshes in the background.
  * Failures throw, which leaves the previous cache entry in place.
  */
-const loadCachedPrices = unstable_cache(loadFreshPrices, ["eia-brent-wti-hh-v2"], {
+// v3 drops a v2 snapshot that could keep Brent and WTI while Henry Hub stayed the July desk mark.
+const loadCachedPrices = unstable_cache(loadFreshPrices, ["eia-brent-wti-hh-v3"], {
   revalidate: EIA_DATA_REVALIDATE_SECONDS,
   tags: ["eia-brent-wti"],
 });
