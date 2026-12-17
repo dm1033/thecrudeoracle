@@ -31,6 +31,41 @@ const PAGES = [
   { href: "/tools/positioning", label: "Positioning" },
 ] as const;
 
+const TIERS = [
+  {
+    name: "Tier 1",
+    title: "Module / Briefing Sponsor",
+    term: "4-week pilot",
+    points: [
+      "1 core module plus weekly EIA recaps",
+      "Clearly labeled Partner placement",
+      "UTM link",
+      "Monthly readout",
+    ],
+  },
+  {
+    name: "Tier 2",
+    title: "Multi-Module Partner",
+    term: "Quarterly",
+    points: [
+      "2 core modules plus weekly recaps",
+      "Priority slot",
+      "1 sponsored market note",
+      "Mid-quarter and end-of-quarter readouts",
+    ],
+  },
+  {
+    name: "Tier 3",
+    title: "Founding / Category-Exclusive",
+    term: "6–12 months",
+    points: [
+      "Category exclusivity across core modules and recaps",
+      "Custom chart or methodology callout",
+      "Right of first refusal on renewal",
+    ],
+  },
+] as const;
+
 export default function AdvertisePage() {
   const state = sponsorState();
   const booking = sponsorBooking();
@@ -44,6 +79,34 @@ export default function AdvertisePage() {
         intro="One placement. $100 a month. Your name, link and a short line appear as Presented by. The prices and the notes are written without the sponsor."
       />
       <div className="container-site max-w-3xl space-y-10 py-10">
+        <section aria-labelledby="tiers-h">
+          <h2 id="tiers-h" className="h2">
+            Sponsorship tiers
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-steel-300">
+            Three ways to sponsor a module or the weekly EIA recap. Ask about a tier in the form below. These
+            tiers sit alongside the monthly placement further down the page.
+          </p>
+          <div className="mt-5 grid gap-4 lg:grid-cols-3">
+            {TIERS.map((tier) => (
+              <article key={tier.title} className="card flex flex-col">
+                <p className="eyebrow">{tier.name}</p>
+                <h3 className="mt-2 text-base font-semibold text-white">{tier.title}</h3>
+                <p className="mt-1 font-mono text-xs text-brass">{tier.term}</p>
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-steel-300">
+                  {tier.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-steel-300">
+            On these tiers, every sponsored placement is labeled Sponsored or Partner so editorial independence stays
+            clear. A sponsor does not see or change the data or the writing before publication.
+          </p>
+        </section>
+
         <section aria-labelledby="offer-h">
           <h2 id="offer-h" className="h2">
             The placement

@@ -64,6 +64,16 @@ describe("sitemap lastmod", () => {
     expect(entries.some((entry) => entry.url === `${SITE.url}/daily-briefing`)).toBe(true);
     const briefing = entries.find((entry) => entry.url === `${SITE.url}/daily-briefing`);
     expect(briefing?.lastModified).toEqual(new Date("2026-07-15T07:00:00Z"));
+    for (const path of [
+      "/brent-wti-spread",
+      "/eia-weekly-petroleum-status",
+      "/cftc-cot-crude-oil",
+      "/jodi-oil-global-supply-demand",
+    ]) {
+      expect(entries.some((entry) => entry.url === `${SITE.url}${path}`), path).toBe(true);
+    }
+    expect(entries.some((entry) => entry.url.includes("?"))).toBe(false);
+    expect(entries.some((entry) => /[?&](?:series|exclude|filter|range)=/.test(entry.url))).toBe(false);
     expect(entries.some((entry) => entry.url.includes("/premium-dashboard"))).toBe(false);
     expect(entries.some((entry) => entry.url.endsWith("/login"))).toBe(false);
     expect(entries.some((entry) => entry.url.includes("/subscription-terms"))).toBe(false);
