@@ -8,10 +8,16 @@ import { SITE } from "@/lib/site";
 /** Same window as the daily note. Dated note URLs refresh with that read. */
 export const revalidate = 7200;
 
+const REFRESH_WITH_TODAY = new Set(["/daily", "/eia-weekly", "/eia-weekly-petroleum-status"]);
+
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"] }[] = [
   { path: "/", priority: 1.0, changeFrequency: "daily" },
   { path: "/daily", priority: 0.9, changeFrequency: "daily" },
   { path: "/eia-weekly", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/eia-weekly-petroleum-status", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/brent-wti-spread", priority: 0.9, changeFrequency: "daily" },
+  { path: "/cftc-cot-crude-oil", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/jodi-oil-global-supply-demand", priority: 0.8, changeFrequency: "monthly" },
   { path: "/chartbook", priority: 0.9, changeFrequency: "monthly" },
   { path: "/calendar", priority: 0.6, changeFrequency: "weekly" },
   { path: "/dashboard", priority: 0.9, changeFrequency: "daily" },
@@ -60,7 +66,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
 export function sitemapEntries(noteDates: readonly string[]): MetadataRoute.Sitemap {
   const today = new Date().toISOString().slice(0, 10);
   const entries: MetadataRoute.Sitemap = ROUTES.map((route) => {
-    const stamp = route.path === "/daily" || route.path === "/eia-weekly" ? `${today}T00:00:00Z` : ROUTE_LASTMOD[route.path];
+    const stamp = REFRESH_WITH_TODAY.has(route.path) ? `${today}T00:00:00Z` : ROUTE_LASTMOD[route.path];
     return {
       url: `${SITE.url}${route.path === "/" ? "" : route.path}`,
       ...(stamp ? { lastModified: new Date(stamp) } : {}),

@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Metadata } from "next";
 import { documentTitle } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 /**
  * Route smoke test.
@@ -63,6 +64,32 @@ async function renderedTitle(mod: Record<string, unknown>, route: string): Promi
 // Routes that are deliberately excluded from sitemap.ts: private/auth-gated
 // surfaces and pure post-checkout redirect targets that should never be
 // indexed or crawled. Anything NOT in this list must appear in the sitemap.
+/** Exact document titles required for the four module routes. The EIA title is 62 characters. */
+const MODULE_META: Record<string, { title: string; description: string }> = {
+  "/brent-wti-spread": {
+    title: "Brent-WTI Spread: Live Chart & Data | The Crude Oracle",
+    description:
+      "Track the live Brent-WTI crude oil spread with historical charts, arbitrage context, and daily spot pricing. Free, open-access data for energy desks.",
+  },
+  "/eia-weekly-petroleum-status": {
+    title: "EIA Weekly Crude Oil Inventories: Live Data | The Crude Oracle",
+    description:
+      "Monitor weekly US crude oil inventories, Cushing stocks, and refinery utilization from the EIA Petroleum Status Report. Free, live interactive charts.",
+  },
+  "/cftc-cot-crude-oil": {
+    title: "CFTC COT Crude Oil Positioning Chart | The Crude Oracle",
+    description:
+      "Analyze weekly CFTC Commitments of Traders data for WTI crude oil. Track managed money net long/short positioning with free, open-access charts.",
+  },
+  "/jodi-oil-global-supply-demand": {
+    title: "JODI-Oil Global Supply & Demand Data | The Crude Oracle",
+    description:
+      "Explore global crude oil production, refinery intake, and stock changes from JODI-Oil. Free, institutional-grade energy macro data and charts.",
+  },
+};
+
+const TITLES_OVER_60 = new Set([MODULE_META["/eia-weekly-petroleum-status"].title]);
+
 const EXCLUDED_FROM_SITEMAP = new Set([
   "/admin",
   "/account",
@@ -94,8 +121,19 @@ describe("route inventory", () => {
           failures.push(`${route}: default export is not a function (got ${typeof Component})`);
         }
         const title = await renderedTitle(record as Record<string, unknown>, route);
+        const spec = MODULE_META[route];
+        if (spec) {
+          const meta = (record as { metadata?: Metadata }).metadata;
+          if (title !== spec.title) failures.push(`${route}: title ${JSON.stringify(title)}`);
+          if (meta?.description !== spec.description) failures.push(`${route}: description mismatch`);
+          if (meta?.alternates?.canonical !== `${SITE.url}${route}`) {
+            failures.push(`${route}: canonical ${String(meta?.alternates?.canonical)}`);
+          }
+        }
         if (!title) failures.push(`${route}: missing document title`);
-        else if (title.length > 60) failures.push(`${route}: title is ${title.length} characters (${title})`);
+        else if (title.length > 60 && !TITLES_OVER_60.has(title)) {
+          failures.push(`${route}: title is ${title.length} characters (${title})`);
+        }
       } catch (err) {
         failures.push(`${route}: threw on import — ${(err as Error).message}`);
       }
