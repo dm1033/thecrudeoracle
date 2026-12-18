@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "fetched_utc": "2026-12-18T01:12:36Z",
+  "fetched_utc": "2026-12-18T12:45:59Z",
   "as_of": "2026-09",
   "source_name": "North Sea Transition Authority (NSTA) Open Data \u2014 Petroleum Production Reporting System (PPRS)",
   "source_url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/",
@@ -330,10 +330,10 @@
       "basin_code": "CNS",
       "basin": "Central North Sea",
       "operator_group": "HARBOUR ENERGY PLC",
-      "oil_kbd": 7.43,
+      "oil_kbd": 7.42,
       "condensate_kbd": 0.0,
-      "gas_mmscfd": 83.54,
-      "total_kboed": 21.83
+      "gas_mmscfd": 83.55,
+      "total_kboed": 21.82
     },
     {
       "field_name": "ELGIN",
@@ -498,8 +498,8 @@
       "oil_kbd": 550.78,
       "condensate_kbd": 2.29,
       "liquids_kbd": 553.07,
-      "gas_mmscfd": 3177.5,
-      "total_kboed": 1100.87,
+      "gas_mmscfd": 3177.0,
+      "total_kboed": 1100.78,
       "active_fields": 238
     },
     {
