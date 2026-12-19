@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "fetched_utc": "2026-12-19T01:01:50Z",
+  "fetched_utc": "2026-12-19T12:08:25Z",
   "as_of": "2026-09",
   "source_name": "North Sea Transition Authority (NSTA) Open Data \u2014 Petroleum Production Reporting System (PPRS)",
   "source_url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/",
@@ -10,10 +10,10 @@
     "oil_kbd": 515.07,
     "condensate_kbd": 1.43,
     "liquids_kbd": 516.49,
-    "gas_mmscfd": 2548.06,
-    "total_kboed": 955.78,
+    "gas_mmscfd": 2548.04,
+    "total_kboed": 955.77,
     "active_fields": 173,
-    "yoy_total_kboed_change": 13.65,
+    "yoy_total_kboed_change": 13.64,
     "yoy_total_pct_change": 1.45
   },
   "basins": [
@@ -46,7 +46,7 @@
       "basin": "Southern North Sea",
       "field_count": 46,
       "oil_kbd": 0.0,
-      "gas_mmscfd": 486.37,
+      "gas_mmscfd": 486.35,
       "total_kboed": 85.04
     },
     {
@@ -96,7 +96,7 @@
       "field_count": 3,
       "oil_kbd": 31.88,
       "condensate_kbd": 0.15,
-      "gas_mmscfd": 129.71,
+      "gas_mmscfd": 129.69,
       "total_kboed": 54.39
     },
     {
@@ -382,8 +382,8 @@
       "operator_group": "ITHACA ENERGY",
       "oil_kbd": 0.0,
       "condensate_kbd": 0.15,
-      "gas_mmscfd": 79.98,
-      "total_kboed": 13.94
+      "gas_mmscfd": 79.96,
+      "total_kboed": 13.93
     },
     {
       "field_name": "ERSKINE",
@@ -507,8 +507,8 @@
       "oil_kbd": 573.0,
       "condensate_kbd": 2.19,
       "liquids_kbd": 575.19,
-      "gas_mmscfd": 3182.83,
-      "total_kboed": 1123.91,
+      "gas_mmscfd": 3182.87,
+      "total_kboed": 1123.92,
       "active_fields": 231
     },
     {
@@ -516,26 +516,26 @@
       "oil_kbd": 569.27,
       "condensate_kbd": 2.88,
       "liquids_kbd": 572.14,
-      "gas_mmscfd": 3209.15,
+      "gas_mmscfd": 3209.16,
       "total_kboed": 1125.4,
       "active_fields": 236
     },
     {
       "period": "2026-04",
       "oil_kbd": 550.54,
-      "condensate_kbd": 2.87,
-      "liquids_kbd": 553.41,
-      "gas_mmscfd": 3069.66,
-      "total_kboed": 1082.62,
+      "condensate_kbd": 2.81,
+      "liquids_kbd": 553.35,
+      "gas_mmscfd": 3050.29,
+      "total_kboed": 1079.22,
       "active_fields": 227
     },
     {
       "period": "2026-05",
       "oil_kbd": 483.51,
       "condensate_kbd": 2.18,
-      "liquids_kbd": 485.68,
-      "gas_mmscfd": 2807.4,
-      "total_kboed": 969.68,
+      "liquids_kbd": 485.69,
+      "gas_mmscfd": 2807.48,
+      "total_kboed": 969.7,
       "active_fields": 219
     },
     {
@@ -543,7 +543,7 @@
       "oil_kbd": 489.19,
       "condensate_kbd": 2.17,
       "liquids_kbd": 491.36,
-      "gas_mmscfd": 2916.64,
+      "gas_mmscfd": 2916.65,
       "total_kboed": 994.19,
       "active_fields": 208
     },
@@ -552,7 +552,7 @@
       "oil_kbd": 467.22,
       "condensate_kbd": 2.06,
       "liquids_kbd": 469.28,
-      "gas_mmscfd": 2806.17,
+      "gas_mmscfd": 2806.19,
       "total_kboed": 953.06,
       "active_fields": 213
     },
@@ -561,8 +561,8 @@
       "oil_kbd": 399.89,
       "condensate_kbd": 2.13,
       "liquids_kbd": 402.01,
-      "gas_mmscfd": 2473.08,
-      "total_kboed": 828.37,
+      "gas_mmscfd": 2473.1,
+      "total_kboed": 828.38,
       "active_fields": 203
     },
     {
@@ -570,8 +570,8 @@
       "oil_kbd": 515.07,
       "condensate_kbd": 1.43,
       "liquids_kbd": 516.49,
-      "gas_mmscfd": 2548.06,
-      "total_kboed": 955.78,
+      "gas_mmscfd": 2548.04,
+      "total_kboed": 955.77,
       "active_fields": 173
     }
   ]
