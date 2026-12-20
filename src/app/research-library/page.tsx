@@ -15,7 +15,7 @@ export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
   "Research Library — Oil & Gas Deep Dives",
-  "Open-access institutional energy research by David John Miller CEng: Dual COT crowding forensics, 2026 OPEC spare capacity, UKCS 78% EPL, LNG & tanker ton-miles.",
+  "Open-access energy research: Dual COT crowding, OPEC spare capacity, UKCS 78% EPL, LNG and tanker ton-miles.",
   "/research-library"
 );
 

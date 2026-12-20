@@ -4,11 +4,12 @@ export type NewsletterConfig =
   | { provider: "unconfigured" };
 
 /**
- * Branded newsletter subscription portal (custom subdomain CNAME for The Daily Bottom Line).
- * Overridable via NEXT_PUBLIC_NEWSLETTER_URL in deployment environments.
+ * Public Beehiiv subscribe page for The Daily Bottom Line.
+ * Default is the live Beehiiv host. Override with NEXT_PUBLIC_NEWSLETTER_URL
+ * if a custom domain such as briefing.thecrudeoracle.com is set up later.
  */
 export const BRANDED_NEWSLETTER_URL =
-  process.env.NEXT_PUBLIC_NEWSLETTER_URL?.trim() || "https://briefing.thecrudeoracle.com/subscribe";
+  process.env.NEXT_PUBLIC_NEWSLETTER_URL?.trim() || "https://thes-newsletter-dc1bd0.beehiiv.com/subscribe";
 
 /** Kept as an alias so existing components and tests continue to import cleanly. */
 export const BEEHIIV_PUBLIC_URL = BRANDED_NEWSLETTER_URL;

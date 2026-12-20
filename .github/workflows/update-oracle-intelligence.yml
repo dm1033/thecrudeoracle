@@ -38,8 +38,10 @@ jobs:
       - name: Fetch public data
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          EIA_API: ${{ secrets.EIA_API }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           AGSI_API_KEY: ${{ secrets.AGSI_API_KEY }}
+          ALSI_API_KEY: ${{ secrets.ALSI_API_KEY }}
         run: |
           python3 scripts/build_oracle_intelligence.py
           python3 scripts/fetch_global_public_data.py

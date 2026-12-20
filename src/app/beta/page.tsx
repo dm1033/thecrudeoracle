@@ -5,7 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 
 export const metadata: Metadata = pageMeta(
-  "Beta read API",
+  "Beta read API for public oil modules",
   "Token-authenticated read API for the nine live public modules. No paid quota. Alert delivery is not live.",
   "/beta"
 );

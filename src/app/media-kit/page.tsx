@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Media kit & press license",
+  "Media kit and chart reproduction license",
   "Chart reproduction license and the $100/month sponsorship for The Crude Oracle.",
   "/media-kit",
 );
@@ -122,7 +122,9 @@ export default function MediaKitPage() {
         <p style={{ letterSpacing: "0.12em", textTransform: "uppercase", fontSize: "9pt" }}>
           {SITE.name} · Media kit
         </p>
-        <h1>Media kit</h1>
+        <p className="media-kit-print-title" style={{ fontSize: "16pt", fontWeight: 700, margin: "8pt 0" }}>
+          Media kit
+        </p>
         <p>
           Open-access oil, gas, positioning, inventory and UKCS research ({SITE.url}). David John Miller CEng. Not a recommendation.
         </p>

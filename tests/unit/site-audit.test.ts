@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import sitemap, { sitemapEntries } from "@/app/sitemap";
-import { beehiivReady, isValidEmail, newsletterConfig, newsletterFormReady, subscribeEmail } from "@/lib/newsletter";
+import {
+  BEEHIIV_PUBLIC_URL,
+  BRANDED_NEWSLETTER_URL,
+  beehiivReady,
+  isValidEmail,
+  newsletterConfig,
+  newsletterFormReady,
+  subscribeEmail,
+} from "@/lib/newsletter";
 import { getPublishedPrices, resetPublishedPricesCache } from "@/lib/published-prices";
 import { FEED_URL, googleSiteVerification, pageMeta, pageTitle } from "@/lib/seo";
 import { ROUTE_LASTMOD } from "@/lib/content-dates";
@@ -63,7 +71,7 @@ describe("sitemap lastmod", () => {
     expect(entries.some((entry) => entry.url === `${SITE.url}/corrections`)).toBe(true);
     expect(entries.some((entry) => entry.url === `${SITE.url}/daily-briefing`)).toBe(true);
     const briefing = entries.find((entry) => entry.url === `${SITE.url}/daily-briefing`);
-    expect(briefing?.lastModified).toEqual(new Date("2026-07-15T07:00:00Z"));
+    expect(briefing?.lastModified).toEqual(new Date(ROUTE_LASTMOD["/daily-briefing"]));
     for (const path of [
       "/brent-wti-spread",
       "/eia-weekly-petroleum-status",
@@ -107,7 +115,7 @@ describe("sitemap notes and briefings", () => {
     expect(entries.some((entry) => entry.url.includes("2026-02-31"))).toBe(false);
     expect(entries.find((entry) => entry.url === `${SITE.url}/daily`)?.lastModified).toBeInstanceOf(Date);
     expect(entries.find((entry) => entry.url === `${SITE.url}/daily-briefing`)?.lastModified).toEqual(
-      new Date("2026-07-15T07:00:00Z"),
+      new Date(ROUTE_LASTMOD["/daily-briefing"]),
     );
     expect(entries.find((entry) => entry.url === SITE.url)?.url).toBe(SITE.url);
   });
@@ -149,6 +157,14 @@ describe("newsletter config", () => {
   it("accepts a normal email and rejects an empty one", () => {
     expect(isValidEmail("reader@example.com")).toBe(true);
     expect(isValidEmail("not-an-email")).toBe(false);
+  });
+
+  it("defaults the public subscribe page to the live Beehiiv host", () => {
+    expect(BRANDED_NEWSLETTER_URL).toBe(
+      process.env.NEXT_PUBLIC_NEWSLETTER_URL?.trim() || "https://thes-newsletter-dc1bd0.beehiiv.com/subscribe",
+    );
+    expect(BEEHIIV_PUBLIC_URL).toBe(BRANDED_NEWSLETTER_URL);
+    expect(BRANDED_NEWSLETTER_URL).not.toContain("briefing.thecrudeoracle.com");
   });
 });
 

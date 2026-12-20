@@ -15,7 +15,7 @@ import { getLicensedFuturesFeed } from "@/lib/futures-provider";
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Oil curve, spreads and cracks",
+  "Oil curve, Brent-WTI spreads and cracks",
   "Brent and WTI spot differentials, NY Harbor gasoline, diesel and 3-2-1 refining cracks, forward curve structure and physical-to-paper basis linkage.",
   "/tools/curve-monitor"
 );
@@ -313,7 +313,7 @@ export default async function CurveMonitorPage() {
           <section className="max-w-3xl rounded-lg border border-ink-700 bg-ink-900 p-5 text-sm leading-relaxed text-steel-300">
             <p className="text-lg font-semibold text-white">Interactive Crack &amp; Spread Calculator Ready</p>
             <p className="mt-2 text-steel-400">
-              Live EIA spot spreads load automatically when <code>EIA_API_KEY</code> is configured. You can test custom
+              EIA spot figures temporarily unavailable. You can test custom
               Brent, WTI, RBOB gasoline and ULSD diesel inputs directly in the interactive refining margin calculator
               below.
             </p>

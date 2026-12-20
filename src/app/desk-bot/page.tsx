@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
   "Desk Bot: oil & gas market intelligence",
-  "Ask about oil and gas market data: EIA prices, stocks and world balance, CFTC positioning and supply-route news coverage. Every figure is sourced and dated. No trading signals. Not financial advice.",
+  "Ask about EIA prices, stocks, world balance, CFTC positioning and supply-route news. Every figure is sourced and dated. Not financial advice.",
   "/desk-bot"
 );
 

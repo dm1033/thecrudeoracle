@@ -4,8 +4,8 @@ import PageHeader from "@/components/PageHeader";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Financial Disclaimer",
-  "The Crude Oracle financial disclaimer: market commentary and research for information purposes only — not financial advice or investment recommendations. Capital at risk.",
+  "Financial disclaimer and risk notice",
+  "Market commentary and research for information only. Not financial advice or investment recommendations. Capital at risk.",
   "/financial-disclaimer"
 );
 

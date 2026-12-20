@@ -6,8 +6,8 @@ import PaperBookDashboard from "@/components/PaperBookDashboard";
 import dashboard from "../../../paper-book/report/dashboard.json";
 
 export const metadata: Metadata = pageMeta(
-  "AI crude desk paper book",
-  "A forward-only, simulated crude oil book run by AI analyst agents with a deterministic risk check, a no-AI baseline and a public, timestamped decision log. Paper trading only. Not investment advice.",
+  "AI crude desk paper book and decision log",
+  "A forward-only simulated crude book with a deterministic risk check, a no-AI baseline and a public timestamped decision log. Paper trading only.",
   "/paper-book"
 );
 

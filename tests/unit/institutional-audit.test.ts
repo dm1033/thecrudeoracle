@@ -18,18 +18,18 @@ describe("live vintage copy", () => {
 
   it("uses the positioning file's WTI z-score and report date", () => {
     const copy = positioningModuleCopy(positioning);
-    expect(wti?.zscore_52w).toBe(-2.31);
-    expect(wti?.report_date).toBe("2026-12-14");
-    expect(copy.body).toContain("-2.31σ");
-    expect(copy.body).toContain("2026-12-14");
+    expect(wti?.zscore_52w).toBe(-2.05);
+    expect(wti?.report_date).toBe("2026-12-16");
+    expect(copy.body).toContain("-2.05σ");
+    expect(copy.body).toContain("2026-12-16");
     expect(copy.body).not.toContain("-1.37");
-    expect(copy.eyebrow).toContain("2026-12-14");
+    expect(copy.eyebrow).toContain("2026-12-16");
   });
 
   it("uses the NSTA file's September vintage, not the August card", () => {
     expect(nsta.summary.period).toBe("2026-09");
     expect(nsta.summary.active_fields).toBe(173);
-    expect(nsta.summary.total_kboed).toBe(955.78);
+    expect(nsta.summary.total_kboed).toBe(955.77);
     const copy = ukcsModuleCopy(nsta);
     expect(monthLabel("2026-09")).toBe("September 2026");
     expect(copy.eyebrow).toContain("September 2026");

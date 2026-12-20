@@ -8,8 +8,8 @@ import { pageMeta } from "@/lib/seo";
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Oil market release calendar",
-  "Upcoming EIA Weekly Petroleum Status Report, CFTC Commitments of Traders and Baker Hughes rig-count release times. The EIA Short-Term Energy Outlook is monthly. Delayed public schedules. Not financial advice.",
+  "Oil market EIA and CFTC release calendar",
+  "Upcoming EIA Weekly Petroleum Status Report, CFTC COT and Baker Hughes rig-count times. STEO is monthly. Delayed public schedules.",
   "/calendar",
 );
 

@@ -5,7 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Terms of Use",
+  "Terms of use for The Crude Oracle",
   "Terms of use for The Crude Oracle: licence, acceptable use, intellectual property, sponsorship payments and limitation of liability.",
   "/terms-of-use"
 );

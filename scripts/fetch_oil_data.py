@@ -19,7 +19,7 @@ import requests
 
 # The workflow passes an empty string when the secret is unset, so treat
 # empty and missing the same way.
-EIA_API_KEY = (os.environ.get("EIA_API_KEY") or "").strip()
+EIA_API_KEY = (os.environ.get("EIA_API_KEY") or os.environ.get("EIA_API") or "").strip()
 OUTPUT_PATH = "data/market_snapshot.json"
 
 # U.S. ending stocks of crude oil EXCLUDING the Strategic Petroleum Reserve:
@@ -49,7 +49,15 @@ def fetch_eia_crude_stocks():
         "start": (date.today() - timedelta(days=6 * 366)).isoformat(),
         "length": 400,
     }
-    resp = requests.get(url, params=params, timeout=20)
+    resp = requests.get(
+        url,
+        params=params,
+        timeout=20,
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "TheCrudeOracle/1.0 (+https://www.thecrudeoracle.com; EIA Open Data)",
+        },
+    )
     resp.raise_for_status()
     raw_rows = resp.json().get("response", {}).get("data", [])
 
@@ -80,7 +88,15 @@ def fetch_cftc_wti_managed_money():
         "$order": "report_date_as_yyyy_mm_dd DESC",
         "$limit": 12,
     }
-    resp = requests.get(url, params=params, timeout=20)
+    resp = requests.get(
+        url,
+        params=params,
+        timeout=20,
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "TheCrudeOracle/1.0 (+https://www.thecrudeoracle.com; CFTC public reporting)",
+        },
+    )
     resp.raise_for_status()
     raw_rows = resp.json()
     if not isinstance(raw_rows, list):

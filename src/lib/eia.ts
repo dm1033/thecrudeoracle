@@ -68,6 +68,24 @@ export class EiaValidationError extends Error {
 export const EIA_API_BASE = "https://api.eia.gov/v2";
 
 /**
+ * EIA's Akamai edge (`api-a.eia.gov`) has returned an HTML 403 "Access Denied"
+ * to requests that omit a browser-like User-Agent. JSON API-key errors still
+ * come back as JSON. Identify the client on every EIA call.
+ */
+export const EIA_USER_AGENT = "TheCrudeOracle/1.0 (+https://www.thecrudeoracle.com; EIA Open Data)";
+
+export const EIA_REQUEST_HEADERS = {
+  Accept: "application/json",
+  "User-Agent": EIA_USER_AGENT,
+} as const;
+
+/** Akamai HTML 403s are retried. A JSON API_KEY_* 403 is a real key problem. */
+export function isEiaEdgeBlock(status: number, bodyText: string): boolean {
+  if (status !== 403) return false;
+  return /Access Denied|edgesuite\.net|Akamai/i.test(bodyText) && !/"code"\s*:\s*"API_KEY_/i.test(bodyText);
+}
+
+/**
  * Successful spot responses are reused for two hours (inside the 1–3h window).
  * A slow EIA call must not be required on every homepage render.
  */
@@ -507,7 +525,7 @@ function directGet(url: string, timeoutMs: number, signal: AbortSignal): Promise
       if (err) reject(err);
       else resolve(response as Response);
     };
-    const req = https.get(url, { headers: { Accept: "application/json" } }, (res) => {
+    const req = https.get(url, { headers: { ...EIA_REQUEST_HEADERS } }, (res) => {
       const chunks: Buffer[] = [];
       res.on("data", (chunk: Buffer) => chunks.push(chunk));
       res.on("error", (err) => finish(err));
@@ -546,7 +564,7 @@ async function attemptFetchOnce(url: string, timeoutMs: number, cache?: "no-stor
       ? await directGet(url, timeoutMs, controller.signal)
       : await fetch(url, {
           signal: controller.signal,
-          headers: { Accept: "application/json" },
+          headers: { ...EIA_REQUEST_HEADERS },
           // The shared snapshot uses `no-store` and caches the combined read.
           // Other callers keep a two-hour per-URL cache so a page render does not
           // wait on EIA when that URL was just read. Vitest stubs global fetch.
@@ -569,7 +587,7 @@ async function attemptFetchOnce(url: string, timeoutMs: number, cache?: "no-stor
     }
 
     const bodyText = await res.text().catch(() => "");
-    const transient = res.status === 429 || res.status >= 500;
+    const transient = res.status === 429 || res.status >= 500 || isEiaEdgeBlock(res.status, bodyText);
     throw new ClassifiedFetchError(
       redactApiKey(`EIA API responded ${res.status} ${res.statusText} for ${url}: ${bodyText.slice(0, 500)}`),
       transient
@@ -594,14 +612,15 @@ async function attemptFetchOnce(url: string, timeoutMs: number, cache?: "no-stor
 /**
  * Fetches a URL with a hard timeout and bounded exponential-backoff retry.
  * Retries only on transient failures: network errors, timeouts, HTTP 429,
- * and HTTP 5xx. Non-transient errors (4xx other than 429 — e.g. a bad api_key
- * or an unknown series id) fail immediately without burning retry budget.
+ * HTTP 5xx, and an Akamai HTML 403 from EIA's edge. Non-transient errors
+ * (JSON API_KEY_* 403s, a bad series id) fail immediately without burning
+ * retry budget.
  * Exported mainly so tests can monkey-patch globalThis.fetch and exercise
  * this path without a real network.
  */
 export async function fetchWithRetry(url: string, opts: FetchRetryOptions = {}): Promise<unknown> {
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-  const maxRetries = opts.maxRetries ?? DEFAULT_MAX_RETRIES;
+  let maxRetries = opts.maxRetries ?? DEFAULT_MAX_RETRIES;
   const baseDelayMs = opts.retryBaseDelayMs ?? DEFAULT_RETRY_BASE_DELAY_MS;
 
   let lastError: EiaFetchError | null = null;
@@ -616,6 +635,11 @@ export async function fetchWithRetry(url: string, opts: FetchRetryOptions = {}):
       }
       const transient = err instanceof ClassifiedFetchError ? err.transient : true;
       const fetchErr = err instanceof EiaFetchError ? err : new EiaFetchError(err instanceof Error ? err.message : String(err));
+      // Render path stays at zero retries for timeouts. An Akamai HTML 403 is
+      // worth one extra attempt: the same key succeeds from other networks.
+      if (transient && /Access Denied|edgesuite\.net/i.test(fetchErr.message) && maxRetries < 1) {
+        maxRetries = 1;
+      }
       if (!transient || attempt === maxRetries) {
         const kind = /responded \d+/.test(fetchErr.message) ? "non-200" : "fetch error";
         logEiaFallback(kind, fetchErr.message);

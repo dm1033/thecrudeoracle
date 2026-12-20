@@ -4,8 +4,8 @@ import PageHeader from "@/components/PageHeader";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Privacy Policy",
-  "How The Crude Oracle collects, uses and protects personal data: newsletter sign-ups, enquiries, sponsorship payments processed by Stripe and anonymous analytics.",
+  "Privacy policy and personal data use",
+  "How The Crude Oracle collects, uses and protects personal data from newsletter sign-ups, enquiries and anonymous analytics.",
   "/privacy-policy"
 );
 

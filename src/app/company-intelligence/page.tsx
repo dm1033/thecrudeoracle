@@ -12,8 +12,8 @@ import { DataTypeBadge } from "@/components/DataMeta";
 import { isSampleInstrument } from "@/lib/sample-marks";
 
 export const metadata: Metadata = pageMeta(
-  "Oil and gas company notes",
-  "Structured institutional company dossiers on 12 listed oil, gas, LNG, tanker and oilfield-service leaders—integrating NSTA UKCS field production, reserves, balance sheets and official filings.",
+  "Oil and gas company intelligence notes",
+  "Company dossiers on 12 listed oil, gas, LNG, tanker and oilfield-service names, with NSTA UKCS production, reserves and filings.",
   "/company-intelligence"
 );
 

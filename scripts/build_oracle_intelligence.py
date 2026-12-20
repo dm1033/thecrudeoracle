@@ -40,19 +40,21 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-EIA_API_KEY = (os.environ.get("EIA_API_KEY") or "").strip()
+EIA_API_KEY = (os.environ.get("EIA_API_KEY") or os.environ.get("EIA_API") or "").strip()
 FRED_API_KEY = (os.environ.get("FRED_API_KEY") or "").strip()
-AGSI_API_KEY = (os.environ.get("AGSI_API_KEY") or "").strip()
+AGSI_API_KEY = (os.environ.get("AGSI_API_KEY") or os.environ.get("ALSI_API_KEY") or "").strip()
 OUTPUT_PATH = os.environ.get("ORACLE_OUTPUT_PATH") or "public/data/oracle_intelligence.json"
 
 SCHEMA_VERSION = "3.0.0"
-USER_AGENT = "public-data-monitor/3.0"
+USER_AGENT = "TheCrudeOracle/1.0 (+https://www.thecrudeoracle.com; public-data-monitor)"
 CFTC_WTI_CONTRACT = "067651"  # NYMEX WTI Physical
 GDELT_TERMS = ["Strait of Hormuz", "Bab el-Mandeb", "Red Sea tanker", "OPEC quota", "Suez Canal", "Libya oilfield"]
 GDELT_QUERY = "(" + " OR ".join(f'"{term}"' for term in GDELT_TERMS) + ") sourcelang:english"
 GDELT_BASE = "https://api.gdeltproject.org/api/v2/doc/doc"
-GDELT_TERM_MAX_AGE_HOURS = 72  # A per-term figure older than this is dropped rather than carried forward.
-GDELT_GAP_SECONDS = 30  # GDELT asks for one request every five seconds; shared runners need a wider gap.
+GDELT_TERM_MAX_AGE_HOURS = 168  # Keep a per-term figure for a week so a 429 does not blank the card.
+GDELT_GAP_SECONDS = 12  # GDELT asks for about five seconds between calls; shared runners use a wider gap.
+GDELT_MIN_TIMELINE_POINTS = 24
+GDELT_MIN_TERM_POINTS = 8  # Sparse phrases such as Libya oilfield often print fewer than 24 points.
 
 
 HEADLINE_TERMS = re.compile(
@@ -82,16 +84,25 @@ def fetch_json(url, params=None, headers=None, timeout=25):
     """GET a JSON document. Raises NotLoaded with a message that never includes the URL (it may carry a key)."""
     if params:
         url = f"{url}?{urllib.parse.urlencode(params)}"
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json", **(headers or {})},
+    )
     host = urllib.parse.urlsplit(url).netloc
-    for attempt in range(4):
+    for attempt in range(5):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            # Rate limited or briefly unavailable: wait and try again, a few times.
-            if exc.code in (429, 502, 503) and attempt < 3:
-                time.sleep(15 * (attempt + 1))
+            body = ""
+            try:
+                body = exc.read().decode("utf-8", errors="replace")
+            except Exception:
+                body = ""
+            edge_block = exc.code == 403 and ("Access Denied" in body or "edgesuite.net" in body)
+            # Rate limited, briefly unavailable, or blocked at the CDN edge.
+            if (exc.code in (429, 502, 503) or edge_block) and attempt < 4:
+                time.sleep(15 * (attempt + 1) if exc.code != 429 else 20 * (attempt + 1))
                 continue
             raise NotLoaded(f"{host} answered HTTP {exc.code}") from None
         except (urllib.error.URLError, TimeoutError, OSError):
@@ -534,24 +545,33 @@ def gdelt_time(text):
     return datetime.datetime.strptime(text, "%Y%m%dT%H%M%SZ").replace(tzinfo=datetime.timezone.utc)
 
 
-def gdelt_timeline(query):
+def gdelt_timeline(query, minimum_points=GDELT_MIN_TIMELINE_POINTS):
     """Coverage share over the last seven days for one query: sorted (time, percent of all coverage) points."""
-    timeline = fetch_json(GDELT_BASE, {"query": query, "mode": "timelinevol", "timespan": "7d", "format": "json"})
-    series = timeline.get("timeline") if isinstance(timeline, dict) else None
-    points = []
-    if isinstance(series, list) and series and isinstance(series[0], dict):
-        for point in series[0].get("data") or []:
-            value = number(point.get("value")) if isinstance(point, dict) else None
-            try:
-                when = gdelt_time(point["date"])
-            except (KeyError, TypeError, ValueError):
-                continue
-            if value is not None and value >= 0:
-                points.append((when, value))
-    if len(points) < 24:
-        raise NotLoaded("GDELT returned too few timeline points")
-    points.sort()
-    return points
+    last_error = None
+    for attempt in range(3):
+        try:
+            timeline = fetch_json(GDELT_BASE, {"query": query, "mode": "timelinevol", "timespan": "7d", "format": "json"})
+        except NotLoaded as exc:
+            last_error = exc
+            time.sleep(GDELT_GAP_SECONDS)
+            continue
+        series = timeline.get("timeline") if isinstance(timeline, dict) else None
+        points = []
+        if isinstance(series, list) and series and isinstance(series[0], dict):
+            for point in series[0].get("data") or []:
+                value = number(point.get("value")) if isinstance(point, dict) else None
+                try:
+                    when = gdelt_time(point["date"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if value is not None and value >= 0:
+                    points.append((when, value))
+        if len(points) >= minimum_points:
+            points.sort()
+            return points
+        last_error = NotLoaded("GDELT returned too few timeline points")
+        time.sleep(GDELT_GAP_SECONDS)
+    raise last_error or NotLoaded("GDELT returned too few timeline points")
 
 
 def coverage_summary(points):
@@ -685,7 +705,9 @@ def build_news(previous_module=None):
     for term in GDELT_TERMS:
         time.sleep(GDELT_GAP_SECONDS)
         try:
-            term_summary = coverage_summary(gdelt_timeline(f'"{term}" sourcelang:english'))
+            term_summary = coverage_summary(
+                gdelt_timeline(f'"{term}" sourcelang:english', minimum_points=GDELT_MIN_TERM_POINTS)
+            )
         except NotLoaded as exc:
             warn(f"news: per-term coverage missed '{term}' ({exc})")
             if term not in terms:
@@ -715,7 +737,13 @@ def build_gas_storage():
     if not AGSI_API_KEY:
         warn("AGSI_API_KEY is not set")
         raise NotLoaded("EU gas storage is unavailable")
-    payload = fetch_json("https://agsi.gie.eu/api", {"type": "eu", "size": 5}, headers={"x-key": AGSI_API_KEY})
+    payload = fetch_json(
+        "https://agsi.gie.eu/api",
+        {"type": "eu", "size": 5},
+        headers={"x-key": AGSI_API_KEY, "Accept": "application/json"},
+    )
+    if isinstance(payload, dict) and payload.get("error"):
+        raise NotLoaded("EU gas storage is unavailable")
     rows = payload.get("data") if isinstance(payload, dict) else None
     best = None
     for row in rows if isinstance(rows, list) else []:

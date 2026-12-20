@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Corrections policy",
+  "Corrections policy for published figures",
   "How to report an error on The Crude Oracle, what gets corrected, and how an EIA revision differs from a correction of our own. Not financial advice.",
   "/corrections"
 );

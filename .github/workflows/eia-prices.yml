@@ -25,10 +25,14 @@ jobs:
       - name: Pull Brent and WTI
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          EIA_API: ${{ secrets.EIA_API }}
         run: |
-          if [ -z "$EIA_API_KEY" ]; then
+          if [ -z "$EIA_API_KEY" ] && [ -z "$EIA_API" ]; then
             echo "EIA_API_KEY secret is not set. Leaving the published JSON marks unchanged."
             exit 0
+          fi
+          if [ -z "$EIA_API_KEY" ]; then
+            export EIA_API_KEY="$EIA_API"
           fi
           node scripts/update-eia-data.mjs
       # Actions cannot open pull requests in this repo. open-data-pr.sh publishes to main when that happens.

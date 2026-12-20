@@ -11,12 +11,13 @@ import { PAPER_FUND_PUBLISHED } from "@/lib/sample-marks";
 
 export const metadata: Metadata = pageMeta(
   PAPER_FUND_PUBLISHED
-    ? "Paper fund positions and risk"
-    : "Paper fund dashboard",
+    ? "Paper fund positions, journal and risk"
+    : "Archived July 2026 paper fund dashboard",
   PAPER_FUND_PUBLISHED
     ? "The live dashboard for The Crude Oracle $100,000,000 paper fund: every open line with its profit, the closed trade, full journal, exposure, drawdown ladder, benchmarks and the daily trading brief. Virtual capital."
     : "Archived July 2026 methodology sandbox. Sample tickers are withheld. TTF and NBP prices are not shown. Virtual capital only. Not financial advice.",
-  "/portfolio/dashboard"
+  "/portfolio/dashboard",
+  PAPER_FUND_PUBLISHED ? undefined : { noIndex: true }
 );
 
 const { account, rules, allocation, positions, closed_trades, trade_log, exposure, contributors, detractors, benchmarks, daily_brief, next_events, meta } = portfolioData;

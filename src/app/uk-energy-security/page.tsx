@@ -11,13 +11,13 @@ import SubscribeCTA from "@/components/SubscribeCTA";
 import FAQ from "@/components/FAQ";
 
 export const metadata: Metadata = pageMeta(
-  "UK energy security analysis",
-  "Quantitative UK energy security analysis: NSTA UKCS domestic production decline, JODI UK refinery & stock balance, LNG import dependency, and 78% EPL fiscal risk.",
+  "UK energy security and UKCS production",
+  "NSTA UKCS production decline, JODI UK refinery and stock balance, LNG import dependency, and 78% EPL fiscal risk.",
   "/uk-energy-security"
 );
 
 const SOURCES = [
-  { name: "North Sea Transition Authority (NSTA PPRS)", url: "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/" },
+  { name: "North Sea Transition Authority (NSTA PPRS)", url: "https://www.nstauthority.co.uk/data-and-insights/data/themes/production/" },
   { name: "UK DESNZ (Energy Trends & DUKES)", url: "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero" },
   { name: "JODI-Oil World Database (UK Balance)", url: "https://www.jodidata.org/oil/" },
   { name: "National Energy System Operator (NESO)", url: "https://www.neso.energy/" },

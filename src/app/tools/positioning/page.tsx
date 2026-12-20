@@ -10,7 +10,10 @@ import DualCotChart from "@/components/charts/DualCotChart";
 import { CftcManagedMoneySnapshot } from "@/components/MarketSnapshot";
 import { formatLongDate } from "@/lib/daily-note";
 import {
+  crowdingSpreadAllowed,
   getGlobalPositioningFeed,
+  iceContractIsStale,
+  nymexCotDate,
   regimeLabel,
   type CrowdingRegime,
   type GlobalCotContract,
@@ -44,7 +47,13 @@ function signedDec(val: number | null, digits = 2): string {
   return `${prefix}${val.toFixed(digits)}`;
 }
 
-function CrowdingDiagnosticCard({ contract }: { contract: GlobalCotContract }) {
+function CrowdingDiagnosticCard({
+  contract,
+  stale,
+}: {
+  contract: GlobalCotContract;
+  stale: boolean;
+}) {
   const z = contract.zscore_52w ?? 0;
   const setupNote =
     z >= 1.5
@@ -64,6 +73,7 @@ function CrowdingDiagnosticCard({ contract }: { contract: GlobalCotContract }) {
           <h3 className="text-base font-semibold text-white">{contract.instrument}</h3>
           <p className="font-mono text-[11px] text-steel-500">
             {contract.exchange} · As of {formatLongDate(contract.report_date)}
+            {stale ? " · Stale ICE cycle" : ""}
           </p>
         </div>
         <span className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${REGIME_BADGE[contract.crowding_regime]}`}>
@@ -124,10 +134,13 @@ export default function PositioningPage() {
   const largestFlow = [...contracts].sort(
     (a, b) => Math.abs(b.net_change ?? 0) - Math.abs(a.net_change ?? 0)
   )[0];
+  const nymexDate = nymexCotDate(feed);
+  const spreadOk = crowdingSpreadAllowed(brent?.report_date, wti?.report_date);
   const zSpread =
-    brent?.zscore_52w != null && wti?.zscore_52w != null
+    spreadOk && brent?.zscore_52w != null && wti?.zscore_52w != null
       ? brent.zscore_52w - wti.zscore_52w
       : null;
+  const iceStale = Boolean(brent && iceContractIsStale(brent, nymexDate));
 
   const csvColumns = [
     { key: "instrument", label: "Instrument" },
@@ -193,6 +206,7 @@ export default function PositioningPage() {
               </div>
               <div className="mt-1 font-mono text-[11px] text-steel-400">
                 {signedDec(brent.zscore_52w)}σ · {brent.percentile_52w.toFixed(1)}%ile ({regimeLabel(brent.crowding_regime)})
+                {iceStale ? ` · Stale ICE report ${brent.report_date}` : ` · Report ${brent.report_date}`}
               </div>
             </div>
           )}
@@ -219,7 +233,9 @@ export default function PositioningPage() {
                 {zSpread != null ? `${signedDec(zSpread)}σ` : "—"}
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-steel-400">
-                ICE Brent Z minus NYMEX WTI Z ({brent ? signedDec(brent.zscore_52w) : "—"} vs {wti ? signedDec(wti.zscore_52w) : "—"}).
+                {spreadOk
+                  ? `ICE Brent Z minus NYMEX WTI Z (${brent ? signedDec(brent.zscore_52w) : "—"} vs ${wti ? signedDec(wti.zscore_52w) : "—"}).`
+                  : `ICE Brent (${brent?.report_date ?? "—"}) and NYMEX WTI (${wti?.report_date ?? "—"}) are not the same COT cycle, so the crowding spread is withheld.`}
               </p>
             </div>
             <Link
@@ -281,7 +297,12 @@ export default function PositioningPage() {
                         {c.exchange}
                       </span>
                     </th>
-                    <td className="whitespace-nowrap font-mono text-xs">{c.report_date}</td>
+                    <td className="whitespace-nowrap font-mono text-xs">
+                      {c.report_date}
+                      {iceContractIsStale(c, nymexDate) ? (
+                        <span className="mt-0.5 block text-[10px] uppercase tracking-wide text-risk">Stale ICE</span>
+                      ) : null}
+                    </td>
                     <td className="num whitespace-nowrap text-right font-semibold text-white">
                       {signedInt(c.managed_money_net)}
                     </td>
@@ -335,7 +356,7 @@ export default function PositioningPage() {
           </p>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             {contracts.slice(0, 6).map((c) => (
-              <CrowdingDiagnosticCard key={c.id} contract={c} />
+              <CrowdingDiagnosticCard key={c.id} contract={c} stale={iceContractIsStale(c, nymexDate)} />
             ))}
           </div>
         </section>

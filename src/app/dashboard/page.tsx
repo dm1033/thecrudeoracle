@@ -23,7 +23,7 @@ import { getHistoricalSpotSeries } from "@/lib/historical-feed";
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Daily oil market dashboard",
+  "Daily oil market dashboard and spot board",
   "Free daily crude oil market snapshot: Brent, WTI and Henry Hub from the EIA daily spot, with sources, trade dates and update times.",
   "/dashboard",
   {

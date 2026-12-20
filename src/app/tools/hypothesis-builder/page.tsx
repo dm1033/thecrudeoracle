@@ -8,9 +8,10 @@ import ArchiveNotice from "@/components/ArchiveNotice";
 import PremiumGate from "@/components/PremiumGate";
 
 export const metadata: Metadata = pageMeta(
-  "Falsifiable trade hypotheses",
-  "Archive of July 2026 sample research hypotheses, each with evidence and explicit invalidation conditions. Not current and not updated. Never buy or sell signals. Not financial advice.",
-  "/tools/hypothesis-builder"
+  "Hypothesis builder July 2026 archive",
+  "July 2026 archive of research hypotheses, each with evidence and explicit invalidation conditions. Not current. Never buy or sell signals.",
+  "/tools/hypothesis-builder",
+  { noIndex: true }
 );
 
 interface Evidence {

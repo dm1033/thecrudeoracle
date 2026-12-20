@@ -392,7 +392,7 @@ export default function NorthSeaPage() {
           <h2 className="h3">Primary Official UKCS Data & Regulatory Sources</h2>
           <ul className="mt-3 space-y-1.5 text-sm">
             <li>
-              <a href="https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/" target="_blank" rel="noopener noreferrer" className="text-gold-400 underline decoration-gold-600/40 hover:text-gold-300">
+              <a href="https://www.nstauthority.co.uk/data-and-insights/data/themes/production/" target="_blank" rel="noopener noreferrer" className="text-gold-400 underline decoration-gold-600/40 hover:text-gold-300">
                 North Sea Transition Authority (NSTA) — Open Data PPRS field production, licensing & reserves
               </a>
             </li>
@@ -402,7 +402,7 @@ export default function NorthSeaPage() {
               </a>
             </li>
             <li>
-              <a href="https://www.gov.uk/government/publications/changes-to-the-energy-profits-levy" target="_blank" rel="noopener noreferrer" className="text-gold-400 underline decoration-gold-600/40 hover:text-gold-300">
+              <a href="https://www.gov.uk/government/publications/energy-profits-levy-reforms-2024" target="_blank" rel="noopener noreferrer" className="text-gold-400 underline decoration-gold-600/40 hover:text-gold-300">
                 HM Treasury / HMRC — Energy Profits Levy & Ring-Fence Corporation Tax statutory guidance
               </a>
             </li>

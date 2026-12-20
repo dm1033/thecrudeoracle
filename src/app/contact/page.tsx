@@ -6,7 +6,7 @@ import ContactForm from "./ContactForm";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Contact — The Crude Oracle",
+  "Contact The Crude Oracle research desk",
   "Contact The Crude Oracle with questions about the data, coverage requests or general feedback. The site is 100% free — no subscription or account is required.",
   "/contact"
 );

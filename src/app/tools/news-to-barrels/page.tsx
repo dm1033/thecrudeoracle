@@ -8,9 +8,10 @@ import ArchiveNotice from "@/components/ArchiveNotice";
 import PremiumGate from "@/components/PremiumGate";
 
 export const metadata: Metadata = pageMeta(
-  "News-to-barrels event impact",
-  "Archive of July 2026 sample events showing how a headline is sized in barrels: affected capacity, the impact chain and a confidence grade. Not current and not updated. Not financial advice.",
-  "/tools/news-to-barrels"
+  "News-to-barrels July 2026 archive",
+  "July 2026 archive of how a headline is sized in barrels: affected capacity, the impact chain and a confidence grade. Not current. Not financial advice.",
+  "/tools/news-to-barrels",
+  { noIndex: true }
 );
 
 interface EventImpact {

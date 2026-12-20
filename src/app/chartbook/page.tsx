@@ -7,7 +7,12 @@ import { priceFigureShown } from "@/lib/price-stamp";
 import { newsletterFormReady } from "@/lib/newsletter";
 import { getEiaWeekly } from "@/lib/eia-weekly";
 import { getSteoFeed } from "@/lib/steo";
-import { getGlobalPositioningFeed, regimeLabel } from "@/lib/cot-positioning";
+import {
+  getGlobalPositioningFeed,
+  iceContractIsStale,
+  nymexCotDate,
+  regimeLabel,
+} from "@/lib/cot-positioning";
 import { getGlobalInventoriesFeed } from "@/lib/global-inventories";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
@@ -49,6 +54,7 @@ export default async function MonthlyChartbookPage() {
   );
   const spread = sameDay && brent && wti ? brent.price - wti.price : null;
   const editionMonth = positioning.as_of.slice(0, 7);
+  const nymexDate = nymexCotDate(positioning);
 
   return (
     <>
@@ -89,19 +95,19 @@ export default async function MonthlyChartbookPage() {
             <div className="card">
               <div className="font-mono text-[10px] uppercase text-steel-500">Europe Brent Spot (RBRTE)</div>
               <div className="mt-1 font-mono text-2xl font-bold text-white">
-                {brent ? `$${brent.price.toFixed(2)}/bbl` : "—"}
+                {brentShown && brent ? `$${brent.price.toFixed(2)}/bbl` : "—"}
               </div>
               <div className="mt-0.5 font-mono text-xs text-steel-400">
-                As of {brent?.last_updated.slice(0, 10) ?? "—"}
+                {brentShown && brent ? `As of ${brent.last_updated.slice(0, 10)}` : "EIA Brent spot unavailable"}
               </div>
             </div>
             <div className="card">
               <div className="font-mono text-[10px] uppercase text-steel-500">Cushing WTI Spot (RWTC)</div>
               <div className="mt-1 font-mono text-2xl font-bold text-white">
-                {wti ? `$${wti.price.toFixed(2)}/bbl` : "—"}
+                {wtiShown && wti ? `$${wti.price.toFixed(2)}/bbl` : "—"}
               </div>
               <div className="mt-0.5 font-mono text-xs text-steel-400">
-                As of {wti?.last_updated.slice(0, 10) ?? "—"}
+                {wtiShown && wti ? `As of ${wti.last_updated.slice(0, 10)}` : "EIA WTI spot unavailable"}
               </div>
             </div>
             <div className="card">
@@ -134,6 +140,7 @@ export default async function MonthlyChartbookPage() {
                 <tr className="border-b border-border-hairline font-mono text-[10px] uppercase text-steel-500">
                   <th className="py-2 pr-3">Contract</th>
                   <th className="py-2 px-3">Exchange</th>
+                  <th className="py-2 px-3">Report</th>
                   <th className="py-2 px-3 text-right">MM Net</th>
                   <th className="py-2 px-3 text-right">WoW Change</th>
                   <th className="py-2 px-3 text-right">52w Pct</th>
@@ -146,6 +153,10 @@ export default async function MonthlyChartbookPage() {
                   <tr key={c.id}>
                     <td className="py-2 pr-3 font-sans font-semibold text-white">{c.instrument}</td>
                     <td className="py-2 px-3 font-sans text-steel-400">{c.exchange}</td>
+                    <td className="py-2 px-3 font-sans text-steel-400">
+                      {c.report_date}
+                      {iceContractIsStale(c, nymexDate) ? " · stale ICE" : ""}
+                    </td>
                     <td className="py-2 px-3 text-right text-white">{c.managed_money_net.toLocaleString("en-GB")}</td>
                     <td className={`py-2 px-3 text-right ${(c.net_change ?? 0) >= 0 ? "text-bull" : "text-bear"}`}>
                       {c.net_change != null ? `${c.net_change >= 0 ? "+" : ""}${c.net_change.toLocaleString("en-GB")}` : "—"}

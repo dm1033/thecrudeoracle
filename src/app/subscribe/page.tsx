@@ -12,7 +12,7 @@ import { newsletterFormReady } from "@/lib/newsletter";
 
 export const metadata: Metadata = pageMeta(
   "Free Access — The Crude Oracle is now 100% free",
-  "The Crude Oracle is 100% open-access: delayed public EIA, CFTC/ICE, JODI and NSTA data, 9 quantitative tools, 25 watchlist companies, 12 dossiers and the Oil Chartbook.",
+  "Open-access EIA, CFTC/ICE, JODI and NSTA data, 9 tools, 25 watchlist companies, 12 dossiers and the Oil Chartbook.",
   "/subscribe"
 );
 
