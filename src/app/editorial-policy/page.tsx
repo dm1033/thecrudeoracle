@@ -5,8 +5,8 @@ import PageHeader from "@/components/PageHeader";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Editorial Policy",
-  "The Crude Oracle editorial policy: sponsors never see or influence content before publication, sponsored content is labelled, conflicts are disclosed, and nothing on the site is investment advice.",
+  "Editorial policy and sponsor independence",
+  "Sponsors never see or influence content before publication. Sponsored content is labelled, conflicts are disclosed, and nothing here is investment advice.",
   "/editorial-policy"
 );
 

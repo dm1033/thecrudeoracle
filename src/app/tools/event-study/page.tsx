@@ -11,8 +11,8 @@ import { getEventStudy, type HorizonStats, type StudyEvent, type StudyGroup } fr
 export const revalidate = 21600;
 
 export const metadata: Metadata = pageMeta(
-  "Stock report event study",
-  "How WTI and the Brent-WTI spread moved in the days after the largest weekly builds and draws in US crude stocks, from about five years of EIA data. A description of the past, not a forecast.",
+  "EIA crude stock report event study",
+  "How WTI and the Brent-WTI spread moved after the largest weekly US crude stock builds and draws, from about five years of EIA data.",
   "/tools/event-study"
 );
 

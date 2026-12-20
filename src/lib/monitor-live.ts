@@ -237,22 +237,73 @@ async function livePrices(fetchedUtc: string): Promise<MonitorModule | null> {
   };
 }
 
+function gieKey(): string | null {
+  const key = (process.env.AGSI_API_KEY || process.env.ALSI_API_KEY || "").trim();
+  return key || null;
+}
+
+async function liveGasStorage(fetchedUtc: string): Promise<MonitorModule | null> {
+  const key = gieKey();
+  if (!key) return null;
+  const response = await fetch("https://agsi.gie.eu/api?type=eu&size=5", {
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "TheCrudeOracle/1.0 (+https://www.thecrudeoracle.com; GIE AGSI+)",
+      "x-key": key,
+    },
+    next: { revalidate: 7200 },
+    signal: AbortSignal.timeout(8_000),
+  });
+  if (!response.ok) throw new Error(`GIE AGSI+ answered HTTP ${response.status}`);
+  const payload: unknown = await response.json();
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
+  const record = payload as { error?: unknown; data?: unknown };
+  if (record.error) return null;
+  if (!Array.isArray(record.data)) return null;
+  let best: { day: string; full: number; trend: number | null } | null = null;
+  for (const row of record.data) {
+    if (!row || typeof row !== "object") continue;
+    const item = row as { gasDayStart?: unknown; full?: unknown; trend?: unknown };
+    const day = typeof item.gasDayStart === "string" ? item.gasDayStart.slice(0, 10) : "";
+    const full = typeof item.full === "number" ? item.full : Number(item.full);
+    const trendRaw = item.trend == null ? null : typeof item.trend === "number" ? item.trend : Number(item.trend);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(full) || full < 0 || full > 100) continue;
+    if (!best || day > best.day) {
+      best = { day, full, trend: trendRaw != null && Number.isFinite(trendRaw) ? trendRaw : null };
+    }
+  }
+  if (!best) return null;
+  const values: Record<string, unknown> = { eu_storage_pct_full: Math.round(best.full * 100) / 100 };
+  if (best.trend != null) values.daily_change_pct_points = Math.round(best.trend * 100) / 100;
+  return {
+    status: "ok",
+    asOf: best.day,
+    fetchedUtc,
+    sourceName: "Gas Infrastructure Europe, AGSI+",
+    sourceUrl: "https://agsi.gie.eu/",
+    values,
+  };
+}
+
 /**
  * The feed the page renders. Prices fill in when the scheduled file has none.
  * Stocks prefer the live weekly read whenever it is as new as the file, so a
- * stuck snapshot cannot hide a Wednesday print.
+ * stuck snapshot cannot hide a Wednesday print. EU gas storage fills in from
+ * GIE AGSI+ when the scheduled file has none and a GIE key is set.
  */
 export async function getMonitorFeedWithLiveEia(): Promise<MonitorFeed> {
   const feed = getMonitorFeed();
-  if (!readEiaApiKey()) return feed;
   const fetchedUtc = new Date().toISOString();
-  const [prices, inventories] = await Promise.all([
-    feed.prices.status === "ok" ? null : optional("prices", () => livePrices(fetchedUtc)),
-    optional("inventories", () => inventoriesFromWeekly(fetchedUtc)),
+  const eiaReady = Boolean(readEiaApiKey());
+  const [prices, inventories, gas] = await Promise.all([
+    eiaReady && feed.prices.status !== "ok" ? optional("prices", () => livePrices(fetchedUtc)) : null,
+    eiaReady ? optional("inventories", () => inventoriesFromWeekly(fetchedUtc)) : undefined,
+    feed.gas_storage.status === "ok" ? null : optional("gas_storage", () => liveGasStorage(fetchedUtc)),
   ]);
   return {
     ...feed,
     prices: prices ?? feed.prices,
     inventories: preferNewer(inventories, feed.inventories),
+    gas_storage: gas ?? feed.gas_storage,
   };
 }

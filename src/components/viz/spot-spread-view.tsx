@@ -75,7 +75,7 @@ export default function SpotSpreadView({
   if (!data || data.brent.length + data.wti.length < 2) {
     return (
       <p className="p-4 text-sm text-ink-secondary">
-        EIA daily history is not loaded. No stand-in series is drawn. A keyless build leaves this panel empty on purpose.
+        EIA daily history is not loaded. No stand-in series is drawn. EIA spot figures temporarily unavailable.
       </p>
     );
   }

@@ -10,11 +10,12 @@ import { PAPER_FUND_PUBLISHED } from "@/lib/sample-marks";
 import FundUnpublished from "@/components/FundUnpublished";
 
 export const metadata: Metadata = pageMeta(
-  PAPER_FUND_PUBLISHED ? "The Crude Oracle $100,000,000 Paper Fund" : "Paper fund",
+  PAPER_FUND_PUBLISHED ? "The Crude Oracle $100,000,000 Paper Fund" : "Archived July 2026 paper fund sandbox",
   PAPER_FUND_PUBLISHED
     ? "The live published paper fund: every open line, the closed trade, and the profit on each. Virtual capital only. Last published desk marks. Not financial advice."
     : "Archived July 2026 methodology sandbox. Sample tickers are withheld. TTF and NBP prices are not shown. Virtual capital only. Not financial advice.",
-  "/portfolio"
+  "/portfolio",
+  PAPER_FUND_PUBLISHED ? undefined : { noIndex: true }
 );
 
 const account = portfolioData.account;

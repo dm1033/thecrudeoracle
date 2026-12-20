@@ -12,7 +12,7 @@ import { isSampleInstrument } from "@/lib/sample-marks";
 
 export const metadata: Metadata = pageMeta(
   "Investment Watchlist — Oil & Gas Equities",
-  "25 monitored oil and gas equities across 12 subsectors: UKCS / North Sea operators, supermajors, Permian E&Ps, LNG, midstream, oilfield services, drillers, tankers and refiners.",
+  "25 oil and gas equities across 12 subsectors: UKCS operators, supermajors, Permian E&Ps, LNG, midstream, services, drillers, tankers and refiners.",
   "/watchlist"
 );
 

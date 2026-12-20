@@ -30,6 +30,7 @@ jobs:
       - name: Fetch EIA & CFTC datasets
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          EIA_API: ${{ secrets.EIA_API }}
         run: python scripts/fetch_oil_data.py
 
       # Actions cannot open pull requests in this repo. open-data-pr.sh publishes to main when that happens.

@@ -10,8 +10,8 @@ import { getMonitorFeed, headlineNote, headlines, newsTermStatuses, newsTimeline
 import { visitorModuleReason } from "@/components/PublicDataMonitor";
 
 export const metadata: Metadata = pageMeta(
-  "Oil supply-route news monitor",
-  "How much of the world's online news mentions Hormuz, the Red Sea, Suez, OPEC quotas and Libyan oilfields, against the last seven days. A count of coverage from the GDELT Project, not a risk rating.",
+  "Oil supply-route news coverage monitor",
+  "Share of online news mentioning Hormuz, the Red Sea, Suez, OPEC quotas and Libyan oilfields versus the last seven days. GDELT coverage, not a risk rating.",
   "/tools/supply-news"
 );
 

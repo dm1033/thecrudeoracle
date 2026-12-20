@@ -1,4 +1,4 @@
-import type { GlobalPositioningFeed } from "@/lib/cot-positioning";
+import { crowdingSpreadAllowed, type GlobalPositioningFeed } from "@/lib/cot-positioning";
 import type { NstaUkcsFeed } from "@/lib/nsta-ukcs";
 
 /** One label for an NSTA `YYYY-MM` vintage. */
@@ -26,9 +26,12 @@ export function positioningModuleCopy(feed: GlobalPositioningFeed): { eyebrow: s
   const brent = feed.contracts.find((contract) => contract.id === "ice-brent");
   const wtiDate = wti?.report_date ?? feed.as_of;
   const brentDate = brent?.report_date ?? feed.as_of;
+  const sameCycle = crowdingSpreadAllowed(brent?.report_date, wti?.report_date);
   return {
     eyebrow: `NYMEX WTI COT · report ${wtiDate}`,
-    body: `Same 52-week managed-money Z-score as the tape: NYMEX WTI ${signedSigma(wti?.zscore_52w)} (contract 067651, report ${wtiDate}). ICE Brent ${signedSigma(brent?.zscore_52w)} (report ${brentDate}).`,
+    body: sameCycle
+      ? `Same 52-week managed-money Z-score as the tape: NYMEX WTI ${signedSigma(wti?.zscore_52w)} (contract 067651, report ${wtiDate}). ICE Brent ${signedSigma(brent?.zscore_52w)} (report ${brentDate}).`
+      : `Same 52-week managed-money Z-score as the tape: NYMEX WTI ${signedSigma(wti?.zscore_52w)} (contract 067651, report ${wtiDate}). ICE Brent ${signedSigma(brent?.zscore_52w)} (report ${brentDate}) is from an earlier ICE cycle, so the Brent–WTI crowding spread is withheld.`,
   };
 }
 

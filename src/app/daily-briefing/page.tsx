@@ -14,15 +14,21 @@ import { SITE } from "@/lib/site";
 import { getPublishedPrices } from "@/lib/published-prices";
 import { getEiaWeekly } from "@/lib/eia-weekly";
 import { getSteoFeed } from "@/lib/steo";
-import { getGlobalPositioningFeed, regimeLabel } from "@/lib/cot-positioning";
+import {
+  crowdingSpreadAllowed,
+  getGlobalPositioningFeed,
+  iceRowIsStale,
+  regimeLabel,
+} from "@/lib/cot-positioning";
 import { getGlobalInventoriesFeed } from "@/lib/global-inventories";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
-import { getMonitorFeed, num } from "@/lib/oracle-intelligence";
+import { num } from "@/lib/oracle-intelligence";
+import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
 
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Daily crude market briefing",
+  "Daily crude oil and gas market briefing",
   "Automated 11-part institutional crude oil and gas morning briefing from EIA spot/WPSR/STEO, CFTC & ICE COT, JODI global stocks, and UK NSTA feeds.",
   "/daily-briefing"
 );
@@ -73,7 +79,7 @@ export default async function DailyBriefingPage() {
   const positioning = getGlobalPositioningFeed();
   const jodi = getGlobalInventoriesFeed();
   const nsta = getNstaUkcsFeed();
-  const monitor = getMonitorFeed();
+  const monitor = await getMonitorFeedWithLiveEia();
 
   const brent = feed.prices.find((p) => p.ticker === "BRN");
   const wti = feed.prices.find((p) => p.ticker === "WTI");
@@ -101,7 +107,7 @@ export default async function DailyBriefingPage() {
       body:
         brent && wti && feed.eia
           ? `EIA Spot Europe Brent (RBRTE) printed $${brent.price.toFixed(2)}/bbl (${brent.daily_change >= 0 ? "+" : ""}${brent.daily_change.toFixed(2)}%) and Cushing WTI (RWTC) printed $${wti.price.toFixed(2)}/bbl (${wti.daily_change >= 0 ? "+" : ""}${wti.daily_change.toFixed(2)}%) as of ${liveDate}. The transatlantic Brent–WTI spread stands at $${(spread ?? 0).toFixed(2)}/bbl.`
-          : `EIA API key not active in this build; latest scheduled public monitor and positioning feeds remain active (${positioning.as_of}). Visit /crude-oil-prices for benchmark series verification.`,
+          : `EIA spot figures temporarily unavailable. Latest scheduled public monitor and positioning feeds remain active (${positioning.as_of}). Visit /crude-oil-prices for benchmark series.`,
     },
     {
       label: "2 · Natural Gas & EU Storage Signal",
@@ -153,8 +159,18 @@ export default async function DailyBriefingPage() {
       label: "7 · Dual CFTC & ICE Speculative Positioning",
       body:
         wtiCot && brentCot
-          ? `NYMEX WTI managed-money net, report ${wtiCot.report_date}, sits at ${wtiCot.managed_money_net.toLocaleString("en-GB")} contracts (${wtiCot.percentile_52w.toFixed(0)}th 52w percentile, Z=${wtiCot.zscore_52w?.toFixed(2) ?? "0.00"}, ${regimeLabel(wtiCot.crowding_regime)}). ICE Brent, report ${brentCot.report_date}, sits at ${brentCot.managed_money_net.toLocaleString("en-GB")} contracts (${brentCot.percentile_52w.toFixed(0)}th 52w percentile, Z=${brentCot.zscore_52w?.toFixed(2) ?? "0.00"}).${
-              gasoilCot ? ` ICE Gasoil, report ${gasoilCot.report_date}, net sits at ${gasoilCot.managed_money_net.toLocaleString("en-GB")} contracts.` : ""
+          ? `NYMEX WTI managed-money net, report ${wtiCot.report_date}, sits at ${wtiCot.managed_money_net.toLocaleString("en-GB")} contracts (${wtiCot.percentile_52w.toFixed(0)}th 52w percentile, Z=${wtiCot.zscore_52w?.toFixed(2) ?? "0.00"}, ${regimeLabel(wtiCot.crowding_regime)}). ICE Brent, report ${brentCot.report_date}${
+              iceRowIsStale(brentCot.report_date, wtiCot.report_date) ? " (stale ICE cycle)" : ""
+            }, sits at ${brentCot.managed_money_net.toLocaleString("en-GB")} contracts (${brentCot.percentile_52w.toFixed(0)}th 52w percentile, Z=${brentCot.zscore_52w?.toFixed(2) ?? "0.00"}).${
+              crowdingSpreadAllowed(brentCot.report_date, wtiCot.report_date)
+                ? ""
+                : " The Brent–WTI crowding spread is withheld because the ICE and NYMEX report dates diverge."
+            }${
+              gasoilCot
+                ? ` ICE Gasoil, report ${gasoilCot.report_date}${
+                    iceRowIsStale(gasoilCot.report_date, wtiCot.report_date) ? " (stale ICE cycle)" : ""
+                  }, net sits at ${gasoilCot.managed_money_net.toLocaleString("en-GB")} contracts.`
+                : ""
             }`
           : "52-week CFTC and ICE Futures Europe COT positioning is published on /tools/positioning.",
     },

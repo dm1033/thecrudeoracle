@@ -4,8 +4,8 @@ import PageHeader from "@/components/PageHeader";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Data Disclaimer",
-  "The Crude Oracle data disclaimer: data sources may be public, licensed, delayed, manual or indicative. Verify before trading. No liability for errors or omissions.",
+  "Data disclaimer for published oil figures",
+  "Data sources may be public, licensed, delayed, manual or indicative. Verify before trading. No liability for errors or omissions.",
   "/data-disclaimer"
 );
 

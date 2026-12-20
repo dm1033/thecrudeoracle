@@ -15,7 +15,7 @@ import { formatLongDate } from "@/lib/daily-note";
 import { getEiaSeasonalSuite, type SeasonalSuite } from "@/lib/eia-seasonal";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
 import { newsletterFormReady } from "@/lib/newsletter";
-import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
+import { crowdingSpreadAllowed, getGlobalPositioningFeed } from "@/lib/cot-positioning";
 import { monthLabel, positioningModuleCopy, ukcsModuleCopy } from "@/lib/desk-vintage";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { pageMeta } from "@/lib/seo";
@@ -26,7 +26,7 @@ export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
   "Brent & WTI Oil Prices & EIA Data | The Crude Oracle",
-  "Institutional crude oil intelligence: EIA Brent & WTI spot prices, WPSR & SPR stock forensics, Dual CFTC/ICE COT Z-scores, JODI global stocks, and UKCS 78% EPL models.",
+  "EIA Brent and WTI spot prices, WPSR and SPR stocks, Dual CFTC/ICE COT Z-scores, JODI stocks, and UKCS 78% EPL models.",
   "/",
   {
     dynamicImage: true,
@@ -285,14 +285,16 @@ export default async function HomePage() {
 
           <Link href="/tools/positioning" className="card card-hover block p-3.5">
             <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
-              WTI vs ICE Brent COT ({positioning.as_of})
+              WTI vs ICE Brent COT ({wtiCot?.report_date ?? positioning.as_of})
             </span>
             <span className="num mt-1 block text-lg font-bold text-ink-primary">
               {wtiCot?.zscore_52w != null ? `${wtiCot.zscore_52w.toFixed(2)}σ` : "—"} vs{" "}
               {brentCot?.zscore_52w != null ? `${brentCot.zscore_52w.toFixed(2)}σ` : "—"}
             </span>
             <span className="mt-0.5 block font-mono text-[11px] text-brass">
-              WTI {wtiCot?.managed_money_net.toLocaleString("en-GB")} · Brent {brentCot?.managed_money_net.toLocaleString("en-GB")} net →
+              {crowdingSpreadAllowed(brentCot?.report_date, wtiCot?.report_date)
+                ? `WTI ${wtiCot?.managed_money_net.toLocaleString("en-GB")} · Brent ${brentCot?.managed_money_net.toLocaleString("en-GB")} net →`
+                : `ICE Brent report ${brentCot?.report_date ?? "—"} is a stale ICE cycle vs NYMEX ${wtiCot?.report_date ?? "—"} →`}
             </span>
           </Link>
 

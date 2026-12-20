@@ -243,10 +243,10 @@ export default async function BalanceEnginePage() {
           </>
         ) : (
           <section className="max-w-3xl rounded-lg border border-ink-700 bg-ink-900 p-5 text-sm leading-relaxed text-steel-300">
-            <p className="text-lg font-semibold text-white">Automated EIA STEO API feed: awaiting key</p>
+            <p className="text-lg font-semibold text-white">EIA STEO figures temporarily unavailable</p>
             <p className="mt-2 text-steel-400">
-              Live EIA Short-Term Energy Outlook series load automatically when <code>EIA_API_KEY</code> is configured.
-              No synthetic or sample balance numbers are substituted. For live keyless national production, refinery
+              Live EIA Short-Term Energy Outlook series are not loaded on this read. No synthetic or sample balance
+              numbers are substituted. For national production, refinery
               intake and closing stocks across 11 major economies today, open the{" "}
               <Link href="/tools/global-inventories" className="text-gold-400 underline hover:text-gold-300">
                 JODI 4-Hub Global Inventory Tracker

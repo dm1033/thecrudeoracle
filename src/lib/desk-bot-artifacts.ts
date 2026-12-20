@@ -248,7 +248,7 @@ function eiaSummary(ctx: DeskCommandContext): DeskCommandResult {
   return {
     command: "/eia-summary",
     trace: [
-      { step: "Open the weekly stocks page", detail: "Seasonal bands load only when EIA_API_KEY is set.", status: "ok", ms: 1 },
+      { step: "Open the weekly stocks page", detail: "Seasonal bands load only when a current EIA weekly print is available.", status: "ok", ms: 1 },
       { step: "Do not invent a stock figure", detail: "The artifact lists the spot board only.", status: "ok", ms: 1 },
     ],
     citations: ctx.prices.slice(0, 4).map((item) => ({

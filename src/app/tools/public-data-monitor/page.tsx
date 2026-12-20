@@ -11,8 +11,8 @@ import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Public data monitor",
-  "Oil market figures from free public sources on one screen: EIA spot prices and stocks, CFTC futures positioning, the Federal Reserve dollar index and real yields, EU gas storage and news volume. Delayed data. Not financial advice.",
+  "Public oil market data monitor",
+  "EIA spot prices and stocks, CFTC positioning, the Fed dollar index and real yields, EU gas storage and news volume. Delayed data.",
   "/tools/public-data-monitor"
 );
 

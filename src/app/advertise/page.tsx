@@ -19,7 +19,7 @@ import { SITE } from "@/lib/site";
 export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
-  "Advertise",
+  "Advertise and sponsor The Crude Oracle",
   "One sponsorship on The Crude Oracle: $100 a month, shown as Presented by on the homepage, crude oil prices, EIA weekly stocks, and positioning.",
   "/advertise",
 );

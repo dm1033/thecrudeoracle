@@ -51,8 +51,8 @@ const SOURCE_NOTES = [
 ] as const;
 
 export const metadata: Metadata = pageMeta(
-  "About — The Crude Oracle",
-  "The Crude Oracle is a professional oil and gas intelligence platform: daily crude, gas and energy-security intelligence for investors, traders and energy professionals — clear, concise and source-backed.",
+  "About The Crude Oracle oil intelligence",
+  "Daily crude, gas and energy-security intelligence for investors, traders and energy professionals. Clear, concise and source-backed.",
   "/about"
 );
 

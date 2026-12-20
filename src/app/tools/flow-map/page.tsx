@@ -9,14 +9,17 @@ import ArchiveNotice from "@/components/ArchiveNotice";
 import PremiumGate from "@/components/PremiumGate";
 import { formatUpdated } from "@/lib/data";
 import { loadWatchedVessel } from "@/lib/tankermap-feed";
-import VesselWatch from "@/components/VesselWatch";
+import VesselWatchFromQuery from "@/components/VesselWatchFromQuery";
 import SeaborneTerminalMap from "@/components/viz/SeaborneTerminalMap";
 import AisDwellPanel from "@/components/AisDwellPanel";
 
+export const revalidate = 7200;
+
 export const metadata: Metadata = pageMeta(
-  "Physical tanker flow map",
+  "Physical tanker flow map archive",
   "July 2026 archive, not current. Sample tanker-flow tables. Not updated. The map reads delayed TankerMap positions for hulls underway at 1 knot or more.",
-  "/tools/flow-map"
+  "/tools/flow-map",
+  { noIndex: true }
 );
 
 interface AnomalyFactor {
@@ -133,7 +136,7 @@ function FlowContent({ watch }: { watch: Awaited<ReturnType<typeof loadWatchedVe
         </p>
       </div>
 
-      <VesselWatch view={watch} />
+      <VesselWatchFromQuery initial={watch} />
 
       <section aria-labelledby="radar-h">
         <h2 id="radar-h" className="h2">
@@ -174,13 +177,8 @@ function FlowContent({ watch }: { watch: Awaited<ReturnType<typeof loadWatchedVe
   );
 }
 
-export default async function FlowMapPage({
-  searchParams,
-}: {
-  searchParams?: { vessel?: string | string[] };
-}) {
-  const raw = Array.isArray(searchParams?.vessel) ? searchParams.vessel[0] : searchParams?.vessel;
-  const watch = await loadWatchedVessel(raw);
+export default async function FlowMapPage() {
+  const watch = await loadWatchedVessel(undefined);
 
   return (
     <>

@@ -14,7 +14,7 @@ export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
   "What changed in the oil market data",
-  "The latest move in oil prices, US crude stocks, futures positioning, the dollar and real yields, ranked by how unusual each is against its own history. Delayed public data. Not financial advice.",
+  "Latest moves in oil prices, US crude stocks, COT positioning, the dollar and real yields, ranked against each series' own history.",
   "/tools/what-changed"
 );
 

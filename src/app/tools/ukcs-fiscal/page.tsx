@@ -3,6 +3,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { getPublishedPrices } from "@/lib/published-prices";
+import { priceFigureShown } from "@/lib/price-stamp";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
@@ -21,7 +22,8 @@ export const metadata: Metadata = pageMeta(
 export default async function UkcsFiscalToolPage() {
   const [feed, nsta] = await Promise.all([getPublishedPrices(), Promise.resolve(getNstaUkcsFeed())]);
   const brentRow = feed.prices.find((p) => p.asset.toLowerCase().includes("brent"));
-  const brentSpot = brentRow && brentRow.price > 0 ? brentRow.price : 72;
+  const liveBrent = Boolean(brentRow && priceFigureShown(brentRow) && brentRow.price > 0);
+  const brentSpot = liveBrent && brentRow ? brentRow.price : 72;
 
   const softwareLd = {
     "@context": "https://schema.org",
@@ -51,8 +53,10 @@ export default async function UkcsFiscalToolPage() {
             <span className="font-mono uppercase text-brass">Basin Context:</span> NSTA PPRS{" "}
             <strong className="text-white">{nsta.summary.period}</strong> UKCS production{" "}
             <strong className="font-mono text-white">{nsta.summary.total_kboed.toFixed(1)} kboe/d</strong>{" "}
-            across {nsta.summary.active_fields} reporting fields ({nsta.summary.yoy_total_pct_change}% YoY) · Live EIA Brent reference{" "}
-            <strong className="font-mono text-white">${brentSpot.toFixed(2)}/bbl</strong>.
+            across {nsta.summary.active_fields} reporting fields ({nsta.summary.yoy_total_pct_change}% YoY) ·{" "}
+            {liveBrent ? "EIA Brent reference" : "Scenario Brent default"}{" "}
+            <strong className="font-mono text-white">${brentSpot.toFixed(2)}/bbl</strong>
+            {liveBrent && brentRow ? ` as of ${brentRow.last_updated.slice(0, 10)}` : ""}.
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/north-sea" className="font-mono text-gold-400 underline">

@@ -35,7 +35,10 @@ def now_utc() -> str:
 
 
 def fetch_text(url: str, timeout: int = 30) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept": "text/csv,application/json,text/plain,*/*"},
+    )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8-sig", errors="replace")
 
@@ -178,7 +181,7 @@ ICE_CONTRACTS = [
         "benchmark_group": "Crude Oil",
         "exchange": "ICE Futures Europe",
         "source_name": "ICE Futures Europe Commitments of Traders",
-        "source_url": "https://www.theice.com/marketdata/reports/122",
+        "source_url": "https://www.ice.com/report/122",
     },
     {
         "id": "ice-gasoil",
@@ -187,7 +190,7 @@ ICE_CONTRACTS = [
         "benchmark_group": "Refined Products",
         "exchange": "ICE Futures Europe",
         "source_name": "ICE Futures Europe Commitments of Traders",
-        "source_url": "https://www.theice.com/marketdata/reports/122",
+        "source_url": "https://www.ice.com/report/122",
     },
     {
         "id": "ice-dubai",
@@ -196,9 +199,56 @@ ICE_CONTRACTS = [
         "benchmark_group": "Crude Oil",
         "exchange": "ICE Futures Europe",
         "source_name": "ICE Futures Europe Commitments of Traders",
-        "source_url": "https://www.theice.com/marketdata/reports/122",
+        "source_url": "https://www.ice.com/report/122",
     },
 ]
+
+
+def ice_cot_urls(year: int) -> list[str]:
+    """Current ICE annual COT CSV, then the previous public path.
+
+    ICE moved the live 2026 file to /publicdocs/cot_report/automated/. The older
+    /publicdocs/futures/COTHist2026.csv still answers 200 after the ice.com
+    redirect, but it stopped updating after the 3 Nov 2026 report.
+    """
+    return [
+        f"https://www.ice.com/publicdocs/cot_report/automated/COTHist{year}.csv",
+        f"https://www.ice.com/publicdocs/futures/COTHist{year}.csv",
+        f"https://www.theice.com/publicdocs/futures/COTHist{year}.csv",
+    ]
+
+
+def ice_csv_latest_date(csv_text: str) -> str:
+    latest = ""
+    reader = csv.DictReader(io.StringIO(csv_text))
+    for row in reader:
+        dt = parse_ice_date(row)
+        if dt and dt > latest:
+            latest = dt
+    return latest
+
+
+def fetch_ice_cot_csv(year: int) -> str:
+    """Download one ICE COT year, following redirects, and keep the freshest file."""
+    best_text = ""
+    best_date = ""
+    errors: list[str] = []
+    for url in ice_cot_urls(year):
+        try:
+            csv_text = fetch_text(url, timeout=30)
+        except Exception as exc:
+            errors.append(f"{url}: {exc}")
+            continue
+        if "Market_and_Exchange_Names" not in csv_text[:400] and "Market_and_Exchange_Names" not in csv_text[:800]:
+            errors.append(f"{url}: not an ICE COT CSV")
+            continue
+        latest = ice_csv_latest_date(csv_text)
+        if latest >= best_date:
+            best_text = csv_text
+            best_date = latest
+    if not best_text:
+        raise RuntimeError("; ".join(errors) or f"no ICE COT CSV for {year}")
+    return best_text
 
 
 def parse_ice_date(row: dict[str, str]) -> str | None:
@@ -257,9 +307,8 @@ def build_global_positioning() -> dict[str, Any]:
     ice_rows_by_market: dict[str, dict[str, dict[str, Any]]] = {c["market_name"]: {} for c in ICE_CONTRACTS}
     current_year = datetime.datetime.now(datetime.timezone.utc).year
     for yr in (current_year - 1, current_year):
-        url = f"https://www.theice.com/publicdocs/futures/COTHist{yr}.csv"
         try:
-            csv_text = fetch_text(url, timeout=30)
+            csv_text = fetch_ice_cot_csv(yr)
         except Exception as exc:
             print(f"::warning::ICE COT {yr} skipped: {exc}")
             continue
@@ -518,7 +567,7 @@ def build_nsta_ukcs() -> dict[str, Any]:
         "fetched_utc": now_utc(),
         "as_of": f"{latest_ym[:4]}-{latest_ym[4:6]}",
         "source_name": "North Sea Transition Authority (NSTA) Open Data — Petroleum Production Reporting System (PPRS)",
-        "source_url": "https://www.nstauthority.co.uk/data-and-insights/insights-and-analysis/production-data/",
+        "source_url": "https://www.nstauthority.co.uk/data-and-insights/data/themes/production/",
         "licence": "UK Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
         "summary": {
             **latest_summary,

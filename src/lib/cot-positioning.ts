@@ -56,6 +56,39 @@ export function getGlobalPositioningFeed(): GlobalPositioningFeed {
   return globalPosJson as GlobalPositioningFeed;
 }
 
+/** COT is weekly. A gap larger than one cycle means the two legs are not the same report. */
+export const COT_CYCLE_DAYS = 7;
+
+export function cotDateGapDays(left: string, right: string): number | null {
+  const a = Date.parse(`${left.slice(0, 10)}T00:00:00Z`);
+  const b = Date.parse(`${right.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(a) || Number.isNaN(b)) return null;
+  return Math.abs(Math.round((a - b) / 86_400_000));
+}
+
+export function iceRowIsStale(iceDate: string, nymexDate: string | null | undefined): boolean {
+  if (!nymexDate) return false;
+  const gap = cotDateGapDays(iceDate, nymexDate);
+  return gap != null && gap > COT_CYCLE_DAYS;
+}
+
+export function crowdingSpreadAllowed(
+  brentDate: string | null | undefined,
+  wtiDate: string | null | undefined
+): boolean {
+  if (!brentDate || !wtiDate) return false;
+  const gap = cotDateGapDays(brentDate, wtiDate);
+  return gap != null && gap <= COT_CYCLE_DAYS;
+}
+
+export function nymexCotDate(feed: GlobalPositioningFeed): string | null {
+  return feed.contracts.find((contract) => contract.id === "cftc-wti")?.report_date ?? null;
+}
+
+export function iceContractIsStale(contract: GlobalCotContract, nymexDate: string | null): boolean {
+  return contract.exchange.includes("ICE") && iceRowIsStale(contract.report_date, nymexDate);
+}
+
 export function regimeLabel(regime: CrowdingRegime): string {
   switch (regime) {
     case "crowded_long":

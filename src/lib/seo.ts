@@ -48,15 +48,17 @@ export function pageMeta(
   title: string,
   description: string,
   path: string,
-  options?: { dynamicImage?: boolean; keywords?: string[] }
+  options?: { dynamicImage?: boolean; keywords?: string[]; noIndex?: boolean }
 ): Metadata {
   const url = `${SITE.url}${path}`;
   const named = pageTitle(title);
   const dynamicImage = options?.dynamicImage === true;
   const keywords = options?.keywords;
+  const noIndex = options?.noIndex === true;
   return {
     title: named.title,
     description,
+    ...(noIndex ? { robots: { index: false, follow: true } } : {}),
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: url,
