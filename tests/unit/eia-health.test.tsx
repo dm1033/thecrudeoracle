@@ -23,15 +23,25 @@ function spotValue(series: string, brent: number, wti: number, hub = 3.12): numb
   return wti;
 }
 
-function payload(series: string, rows: Array<{ period: string; value: number }>) {
+function seriesFrom(input: RequestInfo | URL): string[] {
+  const ids = new URL(String(input)).searchParams.getAll("facets[series][]");
+  return ids.length ? ids : ["RWTC"];
+}
+
+function payloadFor(
+  input: RequestInfo | URL,
+  rowsFor: (series: string) => Array<{ period: string; value: number }>
+) {
   return {
     response: {
-      data: rows.map((row) => ({
-        period: row.period,
-        series,
-        value: String(row.value),
-        units: "$/BBL",
-      })),
+      data: seriesFrom(input).flatMap((series) =>
+        rowsFor(series).map((row) => ({
+          period: row.period,
+          series,
+          value: String(row.value),
+          units: series === "RNGWHHD" ? "$/MMBTU" : "$/BBL",
+        }))
+      ),
     },
   };
 }
@@ -123,8 +133,9 @@ describe("EIA spot fallback", () => {
   it("logs stale data and still reports the period", async () => {
     process.env.EIA_API_KEY = SECRET;
     vi.stubGlobal("fetch", (input: RequestInfo | URL) => {
-      const series = new URL(String(input)).searchParams.get("facets[series][]") ?? "RWTC";
-      return Promise.resolve(new Response(JSON.stringify(payload(series, [{ period: "2020-01-02", value: 80 }])), { status: 200 }));
+      return Promise.resolve(
+        new Response(JSON.stringify(payloadFor(input, () => [{ period: "2020-01-02", value: 80 }])), { status: 200 })
+      );
     });
     const health = await checkEiaHealth();
     expect(health.ok).toBe(false);
@@ -139,8 +150,9 @@ describe("EIA spot fallback", () => {
     process.env.EIA_API_KEY = SECRET;
     const period = daysAgo(1);
     vi.stubGlobal("fetch", (input: RequestInfo | URL) => {
-      const series = new URL(String(input)).searchParams.get("facets[series][]") ?? "RWTC";
-      return Promise.resolve(new Response(JSON.stringify(payload(series, [{ period, value: 900 }])), { status: 200 }));
+      return Promise.resolve(
+        new Response(JSON.stringify(payloadFor(input, () => [{ period, value: 900 }])), { status: 200 })
+      );
     });
     const feed = await getPublishedPrices();
     expect(feed.eia).toBe(false);
@@ -158,9 +170,11 @@ describe("EIA spot fallback", () => {
       expect(url.searchParams.get("frequency")).toBe("daily");
       expect(url.searchParams.get("data[0]")).toBe("value");
       expect(url.searchParams.get("api_key")).toBe(SECRET);
-      const series = url.searchParams.get("facets[series][]") ?? "RWTC";
       return Promise.resolve(
-        new Response(JSON.stringify(payload(series, [{ period, value: spotValue(series, 81.25, 76.5) }])), { status: 200 })
+        new Response(
+          JSON.stringify(payloadFor(input, (series) => [{ period, value: spotValue(series, 81.25, 76.5) }])),
+          { status: 200 }
+        )
       );
     });
     const feed = await getPublishedPrices();
@@ -184,18 +198,20 @@ describe("EIA spot fallback", () => {
       inits.push(init ?? {});
       inFlight += 1;
       maxInFlight = Math.max(maxInFlight, inFlight);
-      const series = new URL(String(input)).searchParams.get("facets[series][]") ?? "RWTC";
       return new Promise((resolve) => {
         setTimeout(() => {
           inFlight -= 1;
           resolve(
-            new Response(JSON.stringify(payload(series, [{ period, value: spotValue(series, 82, 77) }])), { status: 200 })
+            new Response(
+              JSON.stringify(payloadFor(input, (series) => [{ period, value: spotValue(series, 82, 77) }])),
+              { status: 200 }
+            )
           );
         }, 40);
       });
     });
     const feed = await getPublishedPrices();
-    expect(maxInFlight).toBe(3);
+    expect(maxInFlight).toBe(2);
     expect(feed.eia).toBe(true);
     expect(feed.prices.find((price) => price.ticker === "BRN")?.price).toBe(82);
     expect(feed.prices.find((price) => price.ticker === "WTI")?.price).toBe(77);
@@ -217,15 +233,21 @@ describe("EIA spot fallback", () => {
     vi.stubGlobal("fetch", (input: RequestInfo | URL) => {
       const url = new URL(String(input));
       expect(url.searchParams.get("start")).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      const series = url.searchParams.get("facets[series][]") ?? "RWTC";
-      const rows =
-        series === "RWTC"
-          ? [
-              { period: newerWti, value: 82.24 },
-              { period: shared, value: 89.53 },
-            ]
-          : [{ period: shared, value: spotValue(series, 92.94, 89.53, 3.1) }];
-      return Promise.resolve(new Response(JSON.stringify(payload(series, rows)), { status: 200 }));
+      return Promise.resolve(
+        new Response(
+          JSON.stringify(
+            payloadFor(input, (series) =>
+              series === "RWTC"
+                ? [
+                    { period: newerWti, value: 82.24 },
+                    { period: shared, value: 89.53 },
+                  ]
+                : [{ period: shared, value: spotValue(series, 92.94, 89.53, 3.1) }]
+            )
+          ),
+          { status: 200 }
+        )
+      );
     });
     const feed = await getPublishedPrices();
     expect(feed.eia).toBe(true);
@@ -240,9 +262,11 @@ describe("EIA spot fallback", () => {
     process.env.EIA_API_KEY = SECRET;
     const period = daysAgo(1);
     vi.stubGlobal("fetch", (input: RequestInfo | URL) => {
-      const series = new URL(String(input)).searchParams.get("facets[series][]") ?? "RWTC";
       return Promise.resolve(
-        new Response(JSON.stringify(payload(series, [{ period, value: spotValue(series, 81.25, 76.5) }])), { status: 200 })
+        new Response(
+          JSON.stringify(payloadFor(input, (series) => [{ period, value: spotValue(series, 81.25, 76.5) }])),
+          { status: 200 }
+        )
       );
     });
     const first = await getPublishedPrices();

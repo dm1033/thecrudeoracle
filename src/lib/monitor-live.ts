@@ -3,6 +3,7 @@ import {
   DEFAULT_TIMEOUT_MS,
   EIA_SERIES,
   getDailySpotSeries,
+  getDailySpotSeriesBatch,
   readEiaApiKey,
   redactApiKey,
   type EiaObservation,
@@ -212,19 +213,22 @@ async function optional<T>(what: string, run: () => Promise<T>): Promise<T | und
 const RENDER = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
 
 async function livePrices(fetchedUtc: string): Promise<MonitorModule | null> {
-  const [brent, wti, hub, gasoline, diesel] = await Promise.all([
-    getDailySpotSeries(EIA_SERIES.BRENT_SPOT, { length: 260, ...RENDER }),
-    getDailySpotSeries(EIA_SERIES.WTI_SPOT, { length: 260, ...RENDER }),
+  const [crude, hub, products] = await Promise.all([
+    getDailySpotSeriesBatch([EIA_SERIES.BRENT_SPOT, EIA_SERIES.WTI_SPOT], { length: 260, ...RENDER }),
     optional("Henry Hub", () => getDailySpotSeries(EIA_SERIES.HENRY_HUB_SPOT, { length: 260, ...RENDER })),
-    optional("NY Harbor gasoline", () => getDailySpotSeries(NYH_GASOLINE, { length: 10, ...RENDER })),
-    optional("NY Harbor diesel", () => getDailySpotSeries(NYH_DIESEL, { length: 10, ...RENDER })),
+    optional("NY Harbor products", () =>
+      getDailySpotSeriesBatch([NYH_GASOLINE, NYH_DIESEL], { length: 10, ...RENDER })
+    ),
   ]);
+  const brent = crude.get(EIA_SERIES.BRENT_SPOT.seriesId);
+  const wti = crude.get(EIA_SERIES.WTI_SPOT.seriesId);
+  if (!brent || !wti) return null;
   const built = pricesFromObservations({
     brent: brent.observations,
     wti: wti.observations,
     hub: hub?.observations,
-    gasoline: gasoline?.observations,
-    diesel: diesel?.observations,
+    gasoline: products?.get(NYH_GASOLINE.seriesId)?.observations,
+    diesel: products?.get(NYH_DIESEL.seriesId)?.observations,
   });
   if (!built) return null;
   return {

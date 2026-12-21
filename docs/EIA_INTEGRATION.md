@@ -126,6 +126,10 @@ required):
   4 realistic valid fixtures (`scripts/fixtures/valid/*.json`), including
   the daily/weekly/monthly % change and week-over-week absolute-change
   arithmetic.
+- Live page renders batch series that share an EIA route into one request,
+  coalesce identical in-flight URLs, keep at most two EIA calls in flight,
+  and pause further calls after HTTP 429 `OVER_RATE_LIMIT`. Spot reads are
+  reused for two hours; weekly stocks are reused for six hours.
 - The network layer's timeout, exponential-backoff retry, and hard retry
   cap, and — importantly — that a *non-transient* failure (4xx other than
   429, e.g. a bad key or bad series id) fails on the first attempt instead
