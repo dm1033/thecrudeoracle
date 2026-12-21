@@ -119,7 +119,7 @@ export default function ToolsPage() {
       <PageHeader
         eyebrow="Institutional Analytics Suite · 9 Live Modules"
         title="Quantitative Oil & Gas Toolkit"
-        intro="9 live automated analytical modules powered by official EIA, CFTC, ICE Futures Europe, FRED, JODI-Oil, GIE AGSI+, GDELT and UK NSTA public feeds—each featuring verifiable timestamps and CSV/PNG data export."
+        intro="9 analytical modules updated on official release cadences powered by official EIA, CFTC, ICE Futures Europe, FRED, JODI-Oil, GIE AGSI+, GDELT and UK NSTA public feeds—each featuring verifiable timestamps and CSV/PNG data export."
       />
       <div className="container-site space-y-12 py-10">
         <section aria-labelledby="live-tools-h">
@@ -183,7 +183,7 @@ export default function ToolsPage() {
 
         <SubscribeCTA
           heading="Open-Access Institutional Tools & 25-Company Coverage"
-          body="All 9 live data modules, CSV/PNG chart exports, the 25-company equity watchlist, and the daily multi-agency briefing are free to access."
+          body="All 9 data modules, CSV/PNG chart exports, the 25-company equity watchlist, and the daily multi-agency briefing are free to access."
         />
         <DisclaimerBlock />
       </div>

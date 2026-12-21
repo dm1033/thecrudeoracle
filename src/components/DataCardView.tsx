@@ -18,6 +18,8 @@ export default function DataCardView({ card }: { card: DataCard }) {
         lastUpdated={card.asOf}
         dataType={card.dataType}
         staleAfterHours={card.staleAfterHours}
+        dataDate={card.dataDate}
+        nextRelease={card.nextRelease}
       />
     </div>
   );

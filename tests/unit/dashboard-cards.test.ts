@@ -90,8 +90,12 @@ describe("buildDashboardCards", () => {
     const spare = cards.supply[1];
     expect(spare.label).toBe("OPEC spare capacity as EIA names it");
     expect(spare.value).toBe("0.01 million barrels per day");
-    expect(spare.detail).toBe("EIA estimate for Oct 2026. A year earlier: 3.00 (−2.99). EIA forecast for Jan 2027: 0.50.");
-    expect(spare.asOf).toBe("2026-10-01T00:00:00Z");
+    expect(spare.detail).toContain("EIA estimate for Oct 2026. A year earlier: 3.00 (−2.99). EIA forecast for Jan 2027: 0.50.");
+    expect(spare.detail).toContain("not the same as maximum sustainable capacity");
+    expect(spare.dataDate).toBe("Oct 2026");
+    // asOf is when we last verified against EIA (the feed fetch time), not
+    // the 1st of the estimate month.
+    expect(spare.asOf).toBe("2026-11-13T12:00:00Z");
 
     expect(cards.demand[0].detail).toBe("EIA estimate for Oct 2026.");
     expect(cards.demand[1].value).toBe("$36.86/bbl");

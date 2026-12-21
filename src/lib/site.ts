@@ -68,6 +68,7 @@ export const NAV_FOOTER_LEGAL: NavItem[] = [
 
 export const NAV_FOOTER_COMPANY: NavItem[] = [
   { label: "About", href: "/about" },
+  { label: "Methodology", href: "/methodology" },
   { label: "Advertise", href: "/advertise" },
   { label: "Media kit", href: "/media-kit" },
   { label: "Free Access", href: "/subscribe" },

@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 
+import { isDelayed } from "@/lib/freshness";
+
 /**
- * Automatic stale-data marking (charter quality gate: "stale data visibly
- * marked"). Computes age in the browser at view time — not at build time —
- * so a value past its freshness window is flagged even if the site hasn't
- * been redeployed. Stale values stay visible (never hidden, never replaced),
- * they are just honestly labelled.
+ * Automatic stale-data marking. The badge is rendered on first paint (so it
+ * is visible without JavaScript and to crawlers), then re-checked in the
+ * browser at view time so a value past its freshness window is flagged even
+ * if the site has not been redeployed. Delayed values stay visible — never
+ * hidden, never replaced — they are just honestly labelled.
  */
 export default function FreshnessBadge({
   lastUpdated,
@@ -16,25 +18,21 @@ export default function FreshnessBadge({
   lastUpdated: string;
   staleAfterHours?: number;
 }) {
-  const [ageDays, setAgeDays] = useState<number | null>(null);
+  const [delayed, setDelayed] = useState(() => isDelayed(lastUpdated, staleAfterHours));
 
   useEffect(() => {
-    const parsed = Date.parse(lastUpdated);
-    if (Number.isNaN(parsed)) return;
-    const ageHours = (Date.now() - parsed) / 3_600_000;
-    if (ageHours > staleAfterHours) {
-      setAgeDays(Math.floor(ageHours / 24));
-    }
+    setDelayed(isDelayed(lastUpdated, staleAfterHours));
   }, [lastUpdated, staleAfterHours]);
 
-  if (ageDays === null) return null;
+  if (!delayed) return null;
 
+  const verifiedDate = lastUpdated.slice(0, 10);
   return (
     <span
-      className="inline-block rounded bg-risk/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-risk"
-      title={`This value has not been re-verified for ${ageDays} day${ageDays === 1 ? "" : "s"} — treat with care and verify with the primary source.`}
+      className="inline-block rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-300"
+      title={`This value is older than its stated update cadence. Last verified ${verifiedDate} — verify with the primary source before relying on it.`}
     >
-      Stale — last verified {ageDays}d ago
+      Delayed — last verified {verifiedDate}
     </span>
   );
 }
