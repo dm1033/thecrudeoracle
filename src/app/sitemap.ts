@@ -50,6 +50,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/research-library", priority: 0.8, changeFrequency: "weekly" },
   { path: "/subscribe", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/methodology", priority: 0.6, changeFrequency: "monthly" },
   { path: "/beta", priority: 0.4, changeFrequency: "monthly" },
   { path: "/advertise", priority: 0.5, changeFrequency: "monthly" },
   { path: "/media-kit", priority: 0.5, changeFrequency: "monthly" },

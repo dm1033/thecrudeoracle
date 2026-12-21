@@ -25,6 +25,10 @@ export interface DataCard {
   asOf: string;
   dataType: "delayed";
   staleAfterHours: number;
+  /** Date/period the figure describes, when different from asOf. */
+  dataDate?: string;
+  /** Plain-English next official release. */
+  nextRelease?: string;
   /** Page on this site with more. */
   href: string;
 }
@@ -62,24 +66,33 @@ function fromChange(item: ChangeItem, staleAfterHours: number): DataCard {
     asOf: item.asOf,
     dataType: "delayed",
     staleAfterHours,
+    nextRelease: item.cadence === "weekly" ? "next weekly official release" : "next daily official release",
     href: item.href,
   };
 }
 
-function fromSteo(row: SteoRow): DataCard {
+function fromSteo(row: SteoRow, fetchedAt?: string): DataCard {
   const year =
     row.yearAgo && row.changeOnYear != null
       ? ` A year earlier: ${amount(row.yearAgo.value)} (${signed(row.changeOnYear)}).`
       : "";
   const forecast = row.forecast ? ` EIA forecast for ${formatSteoMonth(row.forecast.period)}: ${amount(row.forecast.value)}.` : "";
+  const context =
+    row.id === "COPS_OPEC"
+      ? " Effective spare capacity (EIA definition: onstream within 30 days, sustained 90 days) is near zero because most nameplate capacity sits behind disrupted export routes. This is not the same as maximum sustainable capacity."
+      : "";
   return {
     id: `steo-${row.id.toLowerCase()}`,
     label: row.description,
     value: `${amount(row.latest.value)} ${row.unit}`,
-    detail: `EIA estimate for ${formatSteoMonth(row.latest.period)}.${year}${forecast}`,
+    detail: `EIA estimate for ${formatSteoMonth(row.latest.period)}.${year}${forecast}${context}`,
     sourceName: "EIA Short-Term Energy Outlook",
     sourceUrl: STEO_URL,
-    asOf: `${row.latest.period}-01T00:00:00Z`,
+    // asOf is when we last verified against EIA, not the estimate month:
+    // showing the 1st of the estimate month as "updated" misled readers.
+    asOf: fetchedAt ?? `${row.latest.period}-01T00:00:00Z`,
+    dataDate: formatSteoMonth(row.latest.period),
+    nextRelease: "next monthly EIA STEO release",
     dataType: "delayed",
     staleAfterHours: MONTHLY_STALE,
     href: "/tools/balance-engine",
@@ -103,8 +116,10 @@ function newsCard(feed: MonitorFeed): DataCard | null {
     sourceName: news.sourceName,
     sourceUrl: news.sourceUrl,
     asOf: news.asOf,
+    nextRelease: "daily GDELT refresh",
     dataType: "delayed",
-    staleAfterHours: 72,
+    // The card describes the last 24 hours, so anything older is delayed.
+    staleAfterHours: 24,
     href: "/tools/supply-news",
   };
 }
@@ -140,7 +155,7 @@ export function buildDashboardCards(feed: MonitorFeed, steo: SteoFeed | null): D
   const steoCards = (ids: string[]) =>
     ids.flatMap((id) => {
       const row = steo?.rows.find((entry) => entry.id === id);
-      return row ? [fromSteo(row)] : [];
+      return row ? [fromSteo(row, steo?.fetchedAt)] : [];
     });
   const present = (card: DataCard | null) => (card ? [card] : []);
 

@@ -16,6 +16,13 @@ export const metadata: Metadata = pageMeta(
   "/watchlist"
 );
 
+/** Six-week re-verification cycle from the manual verification date. */
+function nextReviewDate(lastUpdated: string): string {
+  const parsed = Date.parse(lastUpdated);
+  if (Number.isNaN(parsed)) return "to be scheduled";
+  return new Date(parsed + 42 * 86_400_000).toISOString().slice(0, 10);
+}
+
 function CompanyCard({ c }: { c: WatchlistCompany }) {
   return (
     <div className="card card-hover flex flex-col">
@@ -54,7 +61,7 @@ function CompanyCard({ c }: { c: WatchlistCompany }) {
           <span className="text-steel-300">{c.investment_theme}</span>
         </p>
         <p>
-          <span className="font-semibold text-steel-200">Operational Catalysts: </span>
+          <span className="font-semibold text-steel-200">Reported operational milestones: </span>
           <span className="text-steel-400">{c.catalyst}</span>
         </p>
         <p>
@@ -74,8 +81,9 @@ function CompanyCard({ c }: { c: WatchlistCompany }) {
           </a>
         </span>
         <span>Verified: {c.last_updated}</span>
+        <span>Next review: {nextReviewDate(c.last_updated)}</span>
         <DataTypeBadge dataType={c.data_type} />
-        <FreshnessBadge lastUpdated={c.last_updated} staleAfterHours={720} />
+        <FreshnessBadge lastUpdated={c.last_updated} staleAfterHours={1008} />
         <span className="rounded bg-risk/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-risk">
           Factual Coverage · Not Advice
         </span>

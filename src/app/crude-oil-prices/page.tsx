@@ -208,6 +208,17 @@ export default async function CrudeOilPricesPage() {
               </Link>
             </div>
           </div>
+          {brentShown && wtiShown && brent && wti &&
+            Math.abs(brent.weekly_change - wti.weekly_change) > 5 && (
+              <p className="mt-4 rounded border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-200">
+                <strong>Why the weekly moves differ:</strong> Brent {signedPct(brent.weekly_change)} versus WTI{" "}
+                {signedPct(wti.weekly_change)} over the week to {formatPriceDate(brent.last_updated)} is a
+                Brent–WTI spread move, not a data error — the two benchmarks price different delivery points
+                (waterborne North Sea versus Cushing, Oklahoma), so freight, export economics and regional balances
+                can move one far more than the other. See the <Link href="/daily" className="underline">daily note</Link>{" "}
+                for the dated context behind this print.
+              </p>
+            )}
           {(brentShown || wtiShown) && (
             <div className="mt-6 overflow-x-auto rounded-lg border border-ink-700">
               <table className="table-dark min-w-[680px]">

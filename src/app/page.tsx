@@ -99,7 +99,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does access cost?",
-    a: "Nothing. The Crude Oracle is 100% open-access: all 9 live analytical modules, the Monthly Global & UKCS Oil Chartbook, the 25-company watchlist, 12 company dossiers, and CSV/PNG chart exports are free.",
+    a: "Nothing. The Crude Oracle is 100% open-access: all 9 analytical modules, updated on official release cadences, the Monthly Global & UKCS Oil Chartbook, the 25-company watchlist, 12 company dossiers, and CSV/PNG chart exports are free.",
   },
   {
     q: "How often are prices, positioning, inventories and UKCS data updated?",
@@ -324,6 +324,43 @@ export default async function HomePage() {
         </div>
       </header>
 
+      {/* Start here: plain-English bottom line for new readers */}
+      <section aria-labelledby="start-here-h" className="container-site py-6">
+        <h2 id="start-here-h" className="font-serif text-2xl text-ink-primary">
+          Start here — today&apos;s bottom line in plain English
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-secondary">
+          {latestNote
+            ? latestNote.summary[0]
+            : "The latest daily note is being prepared from the most recent official releases."}{" "}
+          Every number below is a delayed official print with its source and date attached — free to read, export
+          and cite, and never dressed up as a live price.
+        </p>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+          <li className="card p-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">1 · What changed</span>
+            <p className="mt-1 text-sm text-ink-secondary">
+              Read the <Link href="/daily" className="text-gold-400 underline">daily note</Link> for what moved in
+              prices, stocks and positioning since the last official release.
+            </p>
+          </li>
+          <li className="card p-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">2 · Check the receipts</span>
+            <p className="mt-1 text-sm text-ink-secondary">
+              Every module shows its source, data date and freshness status. How each figure is worked out is on the{" "}
+              <Link href="/methodology" className="text-gold-400 underline">methodology page</Link>.
+            </p>
+          </li>
+          <li className="card p-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">3 · Know what&apos;s next</span>
+            <p className="mt-1 text-sm text-ink-secondary">
+              The <Link href="/calendar" className="text-gold-400 underline">release calendar</Link> lists the next
+              EIA, COT and agency prints, so you know when each number will move.
+            </p>
+          </li>
+        </ol>
+      </section>
+
       {/* 2. Above-the-Fold 1-Step Morning Brief Capture */}
       <div className="container-site py-5">
         <NewsletterSignup
@@ -410,7 +447,7 @@ export default async function HomePage() {
               Core Data Monitors & Quantitative Models
             </h2>
             <Link href="/tools" className="font-mono text-xs text-brass underline">
-              All 9 Live Tools →
+              All 9 tools →
             </Link>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

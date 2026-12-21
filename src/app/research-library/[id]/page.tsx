@@ -427,7 +427,7 @@ export default async function ResearchNoteArticlePage({
           </footer>
         </article>
 
-        {/* Related Live Tools */}
+        {/* Related tools */}
         <section className="card">
           <h2 className="h3">Related Live Data Tools & Monitors</h2>
           <div className="mt-3 flex flex-wrap gap-3">
