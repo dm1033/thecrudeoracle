@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "fetched_utc": "2026-12-21T00:59:56Z",
-  "as_of": "2026-09",
+  "fetched_utc": "2026-12-21T15:21:25Z",
+  "as_of": "2026-10",
   "source_name": "JODI-Oil World Database (IEF / IEA / OPEC / APEC / Eurostat / UNSD)",
   "source_url": "https://www.jodidata.org/oil/",
   "note": "Official monthly closing stock levels (converted from thousand barrels to million barrels) and crude production, refinery intake and total product demand (converted from kb/d to mb/d). Where a country does not submit closing stock levels to JODI in a given month, the field is left null.",
@@ -11,46 +11,46 @@
       "country": "United States",
       "region": "North America",
       "crude_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 562.99,
-        "mom_change": 5.71,
-        "previous_period": "2026-08",
-        "yoy_change": -107.16,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 547.83,
+        "mom_change": -12.38,
+        "previous_period": "2026-09",
+        "yoy_change": -138.07,
+        "yoy_period": "2025-10"
       },
       "crude_stocks_raw_unit": "KBBL",
       "product_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 591.07,
-        "mom_change": 61.78,
-        "previous_period": "2026-08",
-        "yoy_change": 2.85,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 576.65,
+        "mom_change": 54.04,
+        "previous_period": "2026-09",
+        "yoy_change": 22.98,
+        "yoy_period": "2025-10"
       },
       "product_stocks_raw_unit": "KBBL",
       "crude_production_mbd": {
-        "period": "2026-09",
-        "value": 13.95,
-        "mom_change": -0.01,
-        "previous_period": "2026-08",
-        "yoy_change": 0.11,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 13.76,
+        "mom_change": -0.23,
+        "previous_period": "2026-09",
+        "yoy_change": -0.11,
+        "yoy_period": "2025-10"
       },
       "refinery_intake_mbd": {
-        "period": "2026-09",
-        "value": 16.81,
-        "mom_change": -0.71,
-        "previous_period": "2026-08",
-        "yoy_change": 0.35,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 16.65,
+        "mom_change": -0.14,
+        "previous_period": "2026-09",
+        "yoy_change": 1.12,
+        "yoy_period": "2025-10"
       },
       "total_product_demand_mbd": {
-        "period": "2026-09",
-        "value": 21.6,
-        "mom_change": 0.88,
-        "previous_period": "2026-08",
-        "yoy_change": 0.58,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 21.3,
+        "mom_change": 0.57,
+        "previous_period": "2026-09",
+        "yoy_change": 0.27,
+        "yoy_period": "2025-10"
       }
     },
     {
@@ -62,28 +62,28 @@
       "product_closing_stocks_mb": null,
       "product_stocks_raw_unit": null,
       "crude_production_mbd": {
-        "period": "2026-08",
-        "value": 4.35,
-        "mom_change": 0.04,
-        "previous_period": "2026-07",
-        "yoy_change": 0.04,
-        "yoy_period": "2025-08"
+        "period": "2026-10",
+        "value": 4.36,
+        "mom_change": -0.09,
+        "previous_period": "2026-09",
+        "yoy_change": 0.11,
+        "yoy_period": "2025-10"
       },
       "refinery_intake_mbd": {
-        "period": "2026-08",
-        "value": 13.25,
-        "mom_change": 0.56,
-        "previous_period": "2026-07",
-        "yoy_change": -2.71,
-        "yoy_period": "2025-08"
+        "period": "2026-10",
+        "value": 14.26,
+        "mom_change": 0.77,
+        "previous_period": "2026-09",
+        "yoy_change": -1.37,
+        "yoy_period": "2025-10"
       },
       "total_product_demand_mbd": {
-        "period": "2026-08",
-        "value": 13.29,
-        "mom_change": -0.1,
-        "previous_period": "2026-07",
-        "yoy_change": -3.38,
-        "yoy_period": "2025-08"
+        "period": "2026-10",
+        "value": 14.6,
+        "mom_change": 1.63,
+        "previous_period": "2026-09",
+        "yoy_change": -1.86,
+        "yoy_period": "2025-10"
       }
     },
     {
@@ -138,46 +138,46 @@
       "country": "Japan",
       "region": "Asia-Pacific",
       "crude_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 249.91,
-        "mom_change": -14.47,
-        "previous_period": "2026-08",
-        "yoy_change": -83.25,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 259.9,
+        "mom_change": 2.24,
+        "previous_period": "2026-09",
+        "yoy_change": -73.88,
+        "yoy_period": "2025-10"
       },
       "crude_stocks_raw_unit": "KBBL",
       "product_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 103.39,
-        "mom_change": -1.04,
-        "previous_period": "2026-08",
-        "yoy_change": -10.94,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 104.39,
+        "mom_change": 1.0,
+        "previous_period": "2026-09",
+        "yoy_change": -9.46,
+        "yoy_period": "2025-10"
       },
       "product_stocks_raw_unit": "KBBL",
       "crude_production_mbd": {
-        "period": "2026-09",
+        "period": "2026-10",
         "value": 0.0,
-        "mom_change": -0.0,
-        "previous_period": "2026-08",
-        "yoy_change": -0.0,
-        "yoy_period": "2025-09"
+        "mom_change": 0.0,
+        "previous_period": "2026-09",
+        "yoy_change": 0.0,
+        "yoy_period": "2025-10"
       },
       "refinery_intake_mbd": {
-        "period": "2026-09",
+        "period": "2026-10",
         "value": 2.42,
-        "mom_change": 0.07,
-        "previous_period": "2026-08",
-        "yoy_change": 0.08,
-        "yoy_period": "2025-09"
+        "mom_change": -0.0,
+        "previous_period": "2026-09",
+        "yoy_change": 0.05,
+        "yoy_period": "2025-10"
       },
       "total_product_demand_mbd": {
-        "period": "2026-09",
-        "value": 2.91,
-        "mom_change": -0.09,
-        "previous_period": "2026-08",
-        "yoy_change": -0.25,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 2.98,
+        "mom_change": 0.15,
+        "previous_period": "2026-09",
+        "yoy_change": -0.15,
+        "yoy_period": "2025-10"
       }
     },
     {
@@ -185,46 +185,46 @@
       "country": "South Korea",
       "region": "Asia-Pacific",
       "crude_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 114.56,
-        "mom_change": -3.01,
-        "previous_period": "2026-08",
-        "yoy_change": 14.73,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 122.03,
+        "mom_change": 7.47,
+        "previous_period": "2026-09",
+        "yoy_change": 10.74,
+        "yoy_period": "2025-10"
       },
       "crude_stocks_raw_unit": "KBBL",
       "product_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 69.29,
-        "mom_change": -1.21,
-        "previous_period": "2026-08",
-        "yoy_change": -2.52,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 69.73,
+        "mom_change": 0.44,
+        "previous_period": "2026-09",
+        "yoy_change": 2.26,
+        "yoy_period": "2025-10"
       },
       "product_stocks_raw_unit": "KBBL",
       "crude_production_mbd": {
-        "period": "2026-09",
+        "period": "2026-10",
         "value": 0.0,
         "mom_change": 0.0,
-        "previous_period": "2026-08",
+        "previous_period": "2026-09",
         "yoy_change": 0.0,
-        "yoy_period": "2025-09"
+        "yoy_period": "2025-10"
       },
       "refinery_intake_mbd": {
-        "period": "2026-09",
-        "value": 2.91,
-        "mom_change": -0.07,
-        "previous_period": "2026-08",
-        "yoy_change": 0.12,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 2.76,
+        "mom_change": -0.14,
+        "previous_period": "2026-09",
+        "yoy_change": 0.01,
+        "yoy_period": "2025-10"
       },
       "total_product_demand_mbd": {
-        "period": "2026-09",
-        "value": 2.69,
-        "mom_change": 0.19,
-        "previous_period": "2026-08",
-        "yoy_change": -0.24,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 2.56,
+        "mom_change": -0.13,
+        "previous_period": "2026-09",
+        "yoy_change": -0.27,
+        "yoy_period": "2025-10"
       }
     },
     {
@@ -244,46 +244,46 @@
       "country": "Saudi Arabia",
       "region": "Middle East",
       "crude_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 153.91,
-        "mom_change": 10.71,
-        "previous_period": "2026-08",
-        "yoy_change": 3.38,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 200.33,
+        "mom_change": 46.42,
+        "previous_period": "2026-09",
+        "yoy_change": 51.54,
+        "yoy_period": "2025-10"
       },
       "crude_stocks_raw_unit": "KBBL",
       "product_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 57.19,
-        "mom_change": 0.82,
-        "previous_period": "2026-08",
-        "yoy_change": -16.47,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 52.91,
+        "mom_change": -4.27,
+        "previous_period": "2026-09",
+        "yoy_change": -21.98,
+        "yoy_period": "2025-10"
       },
       "product_stocks_raw_unit": "KBBL",
       "crude_production_mbd": {
-        "period": "2026-09",
-        "value": 8.37,
-        "mom_change": 2.13,
-        "previous_period": "2026-08",
-        "yoy_change": -1.59,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 10.56,
+        "mom_change": 2.19,
+        "previous_period": "2026-09",
+        "yoy_change": 0.56,
+        "yoy_period": "2025-10"
       },
       "refinery_intake_mbd": {
-        "period": "2026-09",
-        "value": 2.28,
-        "mom_change": -0.01,
-        "previous_period": "2026-08",
-        "yoy_change": -0.66,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 2.44,
+        "mom_change": 0.15,
+        "previous_period": "2026-09",
+        "yoy_change": -0.28,
+        "yoy_period": "2025-10"
       },
       "total_product_demand_mbd": {
-        "period": "2026-09",
-        "value": 2.57,
-        "mom_change": -0.01,
-        "previous_period": "2026-08",
-        "yoy_change": 0.03,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 2.45,
+        "mom_change": -0.12,
+        "previous_period": "2026-09",
+        "yoy_change": 0.01,
+        "yoy_period": "2025-10"
       }
     },
     {
@@ -291,21 +291,21 @@
       "country": "United Arab Emirates",
       "region": "Middle East",
       "crude_closing_stocks_mb": {
-        "period": "2026-09",
+        "period": "2026-10",
         "value": 7.6,
         "mom_change": 0.0,
-        "previous_period": "2026-08",
+        "previous_period": "2026-09",
         "yoy_change": 0.0,
-        "yoy_period": "2025-09"
+        "yoy_period": "2025-10"
       },
       "crude_stocks_raw_unit": "CONVBBL",
       "product_closing_stocks_mb": {
-        "period": "2026-09",
+        "period": "2026-10",
         "value": 7.6,
         "mom_change": 0.0,
-        "previous_period": "2026-08",
+        "previous_period": "2026-09",
         "yoy_change": 0.0,
-        "yoy_period": "2025-09"
+        "yoy_period": "2025-10"
       },
       "product_stocks_raw_unit": "CONVBBL",
       "crude_production_mbd": null,
@@ -317,46 +317,46 @@
       "country": "United Kingdom",
       "region": "Europe",
       "crude_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 19.66,
-        "mom_change": 2.51,
-        "previous_period": "2026-08",
-        "yoy_change": -3.74,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 20.54,
+        "mom_change": -1.05,
+        "previous_period": "2026-09",
+        "yoy_change": -0.89,
+        "yoy_period": "2025-10"
       },
       "crude_stocks_raw_unit": "KBBL",
       "product_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 39.78,
-        "mom_change": -0.05,
-        "previous_period": "2026-08",
-        "yoy_change": -2.1,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 39.91,
+        "mom_change": 0.13,
+        "previous_period": "2026-09",
+        "yoy_change": -0.39,
+        "yoy_period": "2025-10"
       },
       "product_stocks_raw_unit": "KBBL",
       "crude_production_mbd": {
-        "period": "2026-09",
-        "value": 0.49,
-        "mom_change": 0.07,
-        "previous_period": "2026-08",
-        "yoy_change": 0.03,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 0.5,
+        "mom_change": -0.04,
+        "previous_period": "2026-09",
+        "yoy_change": -0.1,
+        "yoy_period": "2025-10"
       },
       "refinery_intake_mbd": {
-        "period": "2026-09",
-        "value": 0.9,
-        "mom_change": -0.01,
-        "previous_period": "2026-08",
-        "yoy_change": 0.02,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 0.7,
+        "mom_change": -0.19,
+        "previous_period": "2026-09",
+        "yoy_change": -0.21,
+        "yoy_period": "2025-10"
       },
       "total_product_demand_mbd": {
-        "period": "2026-09",
-        "value": 1.42,
-        "mom_change": 0.07,
-        "previous_period": "2026-08",
-        "yoy_change": -0.02,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 1.38,
+        "mom_change": -0.04,
+        "previous_period": "2026-09",
+        "yoy_change": -0.06,
+        "yoy_period": "2025-10"
       }
     },
     {
@@ -364,46 +364,46 @@
       "country": "Germany",
       "region": "Europe",
       "crude_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 133.54,
-        "mom_change": -1.25,
-        "previous_period": "2026-08",
-        "yoy_change": -5.01,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 133.32,
+        "mom_change": -3.66,
+        "previous_period": "2026-09",
+        "yoy_change": -6.73,
+        "yoy_period": "2025-10"
       },
       "crude_stocks_raw_unit": "KBBL",
       "product_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 108.11,
-        "mom_change": -8.17,
-        "previous_period": "2026-08",
-        "yoy_change": -5.93,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 102.03,
+        "mom_change": -15.9,
+        "previous_period": "2026-09",
+        "yoy_change": -13.84,
+        "yoy_period": "2025-10"
       },
       "product_stocks_raw_unit": "KBBL",
       "crude_production_mbd": {
-        "period": "2026-09",
-        "value": 0.02,
-        "mom_change": -0.01,
-        "previous_period": "2026-08",
-        "yoy_change": -0.01,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 0.03,
+        "mom_change": 0.0,
+        "previous_period": "2026-09",
+        "yoy_change": -0.0,
+        "yoy_period": "2025-10"
       },
       "refinery_intake_mbd": {
-        "period": "2026-09",
-        "value": 1.45,
-        "mom_change": -0.23,
-        "previous_period": "2026-08",
-        "yoy_change": -0.24,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 1.67,
+        "mom_change": -0.0,
+        "previous_period": "2026-09",
+        "yoy_change": -0.05,
+        "yoy_period": "2025-10"
       },
       "total_product_demand_mbd": {
-        "period": "2026-09",
-        "value": 1.63,
-        "mom_change": -0.4,
-        "previous_period": "2026-08",
-        "yoy_change": -0.53,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 1.87,
+        "mom_change": -0.08,
+        "previous_period": "2026-09",
+        "yoy_change": -0.33,
+        "yoy_period": "2025-10"
       }
     },
     {
@@ -411,46 +411,46 @@
       "country": "Netherlands (ARA Hub Host)",
       "region": "Europe",
       "crude_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 34.08,
-        "mom_change": 1.22,
-        "previous_period": "2026-08",
-        "yoy_change": 5.73,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 34.37,
+        "mom_change": 3.07,
+        "previous_period": "2026-09",
+        "yoy_change": 4.22,
+        "yoy_period": "2025-10"
       },
       "crude_stocks_raw_unit": "KBBL",
       "product_closing_stocks_mb": {
-        "period": "2026-09",
-        "value": 65.04,
-        "mom_change": 2.16,
-        "previous_period": "2026-08",
-        "yoy_change": -10.27,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 63.57,
+        "mom_change": -3.0,
+        "previous_period": "2026-09",
+        "yoy_change": -8.54,
+        "yoy_period": "2025-10"
       },
       "product_stocks_raw_unit": "KBBL",
       "crude_production_mbd": {
-        "period": "2026-09",
+        "period": "2026-10",
         "value": 0.01,
-        "mom_change": 0.0,
-        "previous_period": "2026-08",
+        "mom_change": -0.0,
+        "previous_period": "2026-09",
         "yoy_change": 0.0,
-        "yoy_period": "2025-09"
+        "yoy_period": "2025-10"
       },
       "refinery_intake_mbd": {
-        "period": "2026-09",
-        "value": 1.02,
-        "mom_change": 0.07,
-        "previous_period": "2026-08",
-        "yoy_change": 0.02,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 1.04,
+        "mom_change": -0.09,
+        "previous_period": "2026-09",
+        "yoy_change": -0.04,
+        "yoy_period": "2025-10"
       },
       "total_product_demand_mbd": {
-        "period": "2026-09",
-        "value": 0.99,
-        "mom_change": 0.03,
-        "previous_period": "2026-08",
-        "yoy_change": 0.14,
-        "yoy_period": "2025-09"
+        "period": "2026-10",
+        "value": 0.94,
+        "mom_change": -0.01,
+        "previous_period": "2026-09",
+        "yoy_change": 0.11,
+        "yoy_period": "2025-10"
       }
     }
   ],

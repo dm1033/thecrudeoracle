@@ -1,20 +1,86 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-18T23:40:21Z",
+  "generated_utc": "2026-12-21T15:19:02Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
-      "status": "not_loaded",
-      "reason": "EIA figures are unavailable"
+      "status": "ok",
+      "fetched_utc": "2026-12-21T15:19:02Z",
+      "as_of": "2026-12-15",
+      "source_name": "U.S. Energy Information Administration, Open Data API v2",
+      "source_url": "https://www.eia.gov/opendata/",
+      "data_type": "delayed",
+      "values": {
+        "brent_usd_bbl": 83.33,
+        "brent_date": "2026-12-15",
+        "wti_usd_bbl": 77.73,
+        "wti_date": "2026-12-15",
+        "brent_wti_spread_usd_bbl": 5.6,
+        "wti_50d_average_usd_bbl": 93.09,
+        "wti_200d_average_usd_bbl": 92.03,
+        "wti_30d_average_daily_move_usd_bbl": 1.74,
+        "henry_hub_usd_mmbtu": 3.29,
+        "henry_hub_date": "2026-12-15",
+        "crack_321_usd_bbl": 25.91,
+        "crack_321_date": "2026-12-15",
+        "changes": {
+          "brent": {
+            "change": -0.95,
+            "previous_date": "2026-12-14",
+            "vs_usual": -0.21,
+            "changes_compared": 250
+          },
+          "wti": {
+            "change": -1.46,
+            "previous_date": "2026-12-14",
+            "vs_usual": -0.41,
+            "changes_compared": 250
+          },
+          "henry_hub": {
+            "change": 0.13,
+            "previous_date": "2026-12-14",
+            "vs_usual": 0.08,
+            "changes_compared": 250
+          }
+        }
+      }
     },
     "inventories": {
-      "status": "not_loaded",
-      "reason": "EIA figures are unavailable"
+      "status": "ok",
+      "fetched_utc": "2026-12-21T15:19:02Z",
+      "as_of": "2026-12-11",
+      "source_name": "EIA Weekly Petroleum Status Report",
+      "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
+      "data_type": "delayed",
+      "values": {
+        "us_commercial_crude": {
+          "week_ending": "2026-12-11",
+          "million_barrels": 422.481,
+          "change_million_barrels": -2.074,
+          "previous_week_ending": "2026-12-04",
+          "change_vs_usual": -0.37,
+          "changes_compared": 52,
+          "weeks_in_comparison": 52,
+          "average_million_barrels": 428.608,
+          "z_score": -0.37
+        },
+        "cushing": {
+          "week_ending": "2026-12-11",
+          "million_barrels": 24.234,
+          "change_million_barrels": -0.257,
+          "previous_week_ending": "2026-12-04",
+          "change_vs_usual": -0.22,
+          "changes_compared": 52,
+          "weeks_in_comparison": 52,
+          "average_million_barrels": 24.528,
+          "z_score": -0.09
+        }
+      }
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-18T23:40:21Z",
+      "fetched_utc": "2026-12-21T15:19:02Z",
       "as_of": "2026-12-16",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
