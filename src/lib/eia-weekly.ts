@@ -2,21 +2,22 @@ import { unstable_cache } from "next/cache";
 import {
   DEFAULT_MAX_RETRIES,
   DEFAULT_TIMEOUT_MS,
-  EIA_DATA_REVALIDATE_SECONDS,
   EIA_SERIES,
-  getWeeklyStockSeries,
+  EIA_WEEKLY_REVALIDATE_SECONDS,
+  getWeeklyStockSeriesBatch,
   isThousandBarrelUnits,
   logEiaFallback,
   readEiaApiKey,
   recentEiaWindow,
   redactApiKey,
+  resetEiaTransport,
   type EiaSeriesDef,
   type WeeklySeriesResult,
 } from "@/lib/eia";
 
 /** Same age cap as the daily note. A missed Wednesday release falls out of this window. */
 const MAX_AGE_DAYS = 21;
-const MEMORY_TTL_MS = EIA_DATA_REVALIDATE_SECONDS * 1000;
+const MEMORY_TTL_MS = EIA_WEEKLY_REVALIDATE_SECONDS * 1000;
 
 const WEEKLY_SERIES: { def: EiaSeriesDef; name: string }[] = [
   { def: EIA_SERIES.US_COMMERCIAL_CRUDE_STOCKS, name: "US crude (ex-SPR)" },
@@ -215,19 +216,55 @@ export function buildAdjustmentForensics(obsNewestFirst: readonly { date: string
   };
 }
 
+function groupByRoute<T extends { def: EiaSeriesDef }>(series: readonly T[]): T[][] {
+  const groups = new Map<string, T[]>();
+  for (const item of series) {
+    const key = `${item.def.route}|${item.def.frequency}`;
+    const group = groups.get(key);
+    if (group) group.push(item);
+    else groups.set(key, [item]);
+  }
+  return Array.from(groups.values());
+}
+
+async function loadSeriesGroups<T extends { def: EiaSeriesDef }>(
+  series: readonly T[],
+  window: { length?: number; start?: string },
+  opts: { timeoutMs: number; maxRetries: number; cache: "no-store" }
+): Promise<Array<{ item: T; result: WeeklySeriesResult | null; error: string | null }>> {
+  const groups = groupByRoute(series);
+  const settled = await Promise.allSettled(
+    groups.map((group) => getWeeklyStockSeriesBatch(group.map((entry) => entry.def), { ...window, ...opts }))
+  );
+  const rows: Array<{ item: T; result: WeeklySeriesResult | null; error: string | null }> = [];
+  settled.forEach((item, index) => {
+    const group = groups[index];
+    if (item.status === "rejected") {
+      const detail = redactApiKey(item.reason instanceof Error ? item.reason.message : String(item.reason));
+      for (const entry of group) rows.push({ item: entry, result: null, error: detail });
+      return;
+    }
+    for (const entry of group) {
+      const result = item.value.get(entry.def.seriesId) ?? null;
+      rows.push({
+        item: entry,
+        result,
+        error: result ? null : `EIA response for ${entry.def.seriesId} contained zero observation rows`,
+      });
+    }
+  });
+  return rows;
+}
+
 async function loadReport(): Promise<WeeklySnapshot> {
   if (!readEiaApiKey()) throw new Error("EIA API key is not set");
   const stockWindow = recentEiaWindow("weekly");
   const flowWindow = { start: new Date(Date.now() - 400 * 86_400_000).toISOString().slice(0, 10), length: 65 };
   const opts = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
 
-  const [stockSettled, flowSettled] = await Promise.all([
-    Promise.allSettled(
-      WEEKLY_SERIES.map((series) => getWeeklyStockSeries(series.def, { ...stockWindow, ...opts })),
-    ),
-    Promise.allSettled(
-      WEEKLY_FLOW_SERIES.map((series) => getWeeklyStockSeries(series.def, { ...flowWindow, ...opts })),
-    ),
+  const [stockRows, flowRows] = await Promise.all([
+    loadSeriesGroups(WEEKLY_SERIES, stockWindow, opts),
+    loadSeriesGroups(WEEKLY_FLOW_SERIES, flowWindow, opts),
   ]);
 
   const lines: WeeklyStockLine[] = [];
@@ -235,19 +272,18 @@ async function loadReport(): Promise<WeeklySnapshot> {
   let crudeHistory: WeeklyHistoryRow[] = [];
   const failures: string[] = [];
 
-  stockSettled.forEach((item, index) => {
-    const series = WEEKLY_SERIES[index];
-    if (item.status === "rejected") {
-      const detail = redactApiKey(item.reason instanceof Error ? item.reason.message : String(item.reason));
-      failures.push(`${series.def.seriesId}: ${detail}`);
-      return;
+  for (const row of stockRows) {
+    const series = row.item;
+    if (!row.result) {
+      failures.push(`${series.def.seriesId}: ${row.error ?? "EIA weekly stocks were not available"}`);
+      continue;
     }
     try {
-      lines.push(lineFrom(series.name, series.def, item.value));
-      seriesHistory.push(historyFrom(series.name, series.def, item.value));
+      lines.push(lineFrom(series.name, series.def, row.result));
+      seriesHistory.push(historyFrom(series.name, series.def, row.result));
       if (series.def === EIA_SERIES.US_COMMERCIAL_CRUDE_STOCKS) {
-        crudeHistory = item.value.observations.slice(0, 16).map((obs, obsIndex) => {
-          const previous = item.value.observations[obsIndex + 1];
+        crudeHistory = row.result.observations.slice(0, 16).map((obs, obsIndex) => {
+          const previous = row.result?.observations[obsIndex + 1];
           return {
             weekEnding: obs.date.slice(0, 10),
             millionBarrels: round3(obs.value),
@@ -260,7 +296,7 @@ async function loadReport(): Promise<WeeklySnapshot> {
       logEiaFallback("out-of-range", detail);
       failures.push(detail);
     }
-  });
+  }
 
   if (!lines.length) {
     logEiaFallback("fetch error", failures.join("; ") || "EIA weekly stocks were not available");
@@ -271,11 +307,11 @@ async function loadReport(): Promise<WeeklySnapshot> {
   const flows: WeeklyFlowLine[] = [];
   let adjustmentForensics: AdjustmentForensics | null = null;
 
-  flowSettled.forEach((item, index) => {
-    const spec = WEEKLY_FLOW_SERIES[index];
-    if (item.status !== "fulfilled") return;
-    const res = item.value;
-    if (!matchesFlowUnits(res.latest.units, spec.expectedUnitKind)) return;
+  for (const row of flowRows) {
+    const spec = row.item;
+    if (!row.result) continue;
+    const res = row.result;
+    if (!matchesFlowUnits(res.latest.units, spec.expectedUnitKind)) continue;
     const prev = res.previous;
     flows.push({
       name: spec.name,
@@ -291,7 +327,7 @@ async function loadReport(): Promise<WeeklySnapshot> {
     if (spec.def === EIA_SERIES.US_CRUDE_ADJUSTMENT) {
       adjustmentForensics = buildAdjustmentForensics(res.observations);
     }
-  });
+  }
 
   const crude = lines.find((line) => line.seriesId === EIA_SERIES.US_COMMERCIAL_CRUDE_STOCKS.seriesId) ?? lines[0];
   if (!fresh(crude.weekEnding)) {
@@ -310,8 +346,8 @@ async function loadReport(): Promise<WeeklySnapshot> {
   };
 }
 
-const loadCachedReport = unstable_cache(loadReport, ["eia-weekly-wpsr-v4"], {
-  revalidate: EIA_DATA_REVALIDATE_SECONDS,
+const loadCachedReport = unstable_cache(loadReport, ["eia-weekly-wpsr-v5"], {
+  revalidate: EIA_WEEKLY_REVALIDATE_SECONDS,
   tags: ["eia-weekly", "eia-spot"],
 });
 
@@ -377,6 +413,7 @@ export function resetEiaWeeklyCache(): void {
   memory = null;
   pending = null;
   refreshFailed = false;
+  resetEiaTransport();
 }
 
 /** Test helper: the next read should treat the in-process snapshot as stale. */

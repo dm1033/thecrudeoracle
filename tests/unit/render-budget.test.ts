@@ -67,7 +67,7 @@ describe("render fetch budget", () => {
     const elapsed = Date.now() - started;
     expect(feed.eia).toBe(false);
     expect(feed.prices.find((price) => price.ticker === "BRN")?.price).toBe(79.15);
-    expect(calls).toBe(3);
+    expect(calls).toBe(2);
     expect(elapsed).toBeGreaterThan(3_000);
     expect(elapsed).toBeLessThan(DEFAULT_TIMEOUT_MS + 1_500);
   }, 10_000);
@@ -75,8 +75,9 @@ describe("render fetch budget", () => {
   it("returns the last weekly print without waiting on a hung refresh", async () => {
     process.env.EIA_API_KEY = SECRET;
     vi.stubGlobal("fetch", (input: RequestInfo | URL) => {
-      const series = new URL(String(input)).searchParams.get("facets[series][]") ?? "WCESTUS1";
-      return Promise.resolve(new Response(JSON.stringify(weeklyPayload(series)), { status: 200 }));
+      const seriesIds = new URL(String(input)).searchParams.getAll("facets[series][]");
+      const data = (seriesIds.length ? seriesIds : ["WCESTUS1"]).flatMap((series) => weeklyPayload(series).response.data);
+      return Promise.resolve(new Response(JSON.stringify({ response: { data } }), { status: 200 }));
     });
     const first = await getEiaWeekly();
     expect(first?.report.lines.length).toBeGreaterThan(0);

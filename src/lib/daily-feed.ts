@@ -1,17 +1,12 @@
 import { unstable_cache } from "next/cache";
 import {
-  DEFAULT_MAX_RETRIES,
-  DEFAULT_TIMEOUT_MS,
   EIA_DATA_REVALIDATE_SECONDS,
-  getBrentSpot,
-  getHenryHubSpot,
-  getWtiSpot,
   logEiaFallback,
   readEiaApiKey,
-  recentEiaWindow,
-  redactApiKey,
+  resetEiaTransport,
   type EiaObservation,
 } from "@/lib/eia";
+import { getSharedDailySpots, resetSharedDailySpotsCache } from "@/lib/eia-daily-spots";
 import { buildDailyNote, noteDates, type DailyNote, type PricePoint } from "@/lib/daily-note";
 
 /** Same age cap as the homepage overlay. Older last-good prints are not shown as a morning note. */
@@ -74,25 +69,17 @@ async function loadHistory(): Promise<SpotHistory> {
   if (!readEiaApiKey()) {
     throw new Error("EIA API key is not set");
   }
-  const opts = { ...recentEiaWindow("daily"), timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
-  const [brentSettled, wtiSettled, hubSettled] = await Promise.allSettled([
-    getBrentSpot(opts),
-    getWtiSpot(opts),
-    getHenryHubSpot(opts),
-  ]);
-  if (brentSettled.status !== "fulfilled" || wtiSettled.status !== "fulfilled") {
-    const detail = [brentSettled, wtiSettled]
-      .filter((item) => item.status === "rejected")
-      .map((item) => redactApiKey(item.reason instanceof Error ? item.reason.message : String(item.reason)))
-      .join("; ");
+  const spots = await getSharedDailySpots();
+  if (!spots.brent || !spots.wti) {
+    const detail = [spots.brentError, spots.wtiError].filter(Boolean).join("; ");
     logEiaFallback("fetch error", detail || "Brent or WTI spot was not available");
     throw new Error("EIA Brent or WTI spot was not available");
   }
   const history: SpotHistory = {
-    brent: toPoints(brentSettled.value.observations),
-    wti: toPoints(wtiSettled.value.observations),
-    henryHub: hubSettled.status === "fulfilled" ? toPoints(hubSettled.value.observations) : null,
-    fetchedAt: new Date().toISOString(),
+    brent: toPoints(spots.brent.observations),
+    wti: toPoints(spots.wti.observations),
+    henryHub: spots.hub ? toPoints(spots.hub.observations) : null,
+    fetchedAt: spots.fetchedAt,
   };
   const newest = newestBrent(history);
   if (!fresh(newest)) {
@@ -198,6 +185,8 @@ export function resetDailyFeedCache(): void {
   memory = null;
   pending = null;
   refreshFailed = false;
+  resetSharedDailySpotsCache();
+  resetEiaTransport();
 }
 
 /** Test helper: the next read should treat the in-process snapshot as stale. */

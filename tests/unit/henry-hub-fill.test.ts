@@ -149,14 +149,14 @@ describe("published prices Henry Hub fallback", () => {
     const month = daysAgo(31);
     let hubCalls = 0;
     vi.stubGlobal("fetch", (input: RequestInfo | URL) => {
-      const series = new URL(String(input)).searchParams.get("facets[series][]") ?? "RWTC";
-      if (series === "RNGWHHD") {
+      const seriesIds = new URL(String(input)).searchParams.getAll("facets[series][]");
+      if (seriesIds.includes("RNGWHHD")) {
         hubCalls += 1;
         if (hubCalls === 1) return Promise.reject(new Error("hub overlay missed"));
         return Promise.resolve(
           new Response(
             JSON.stringify(
-              payload(series, [
+              payload("RNGWHHD", [
                 { period: month, value: 2.42 },
                 { period: week, value: 3.3 },
                 { period: prior, value: 3.1 },
@@ -167,10 +167,11 @@ describe("published prices Henry Hub fallback", () => {
           )
         );
       }
-      const value = series === "RBRTE" ? 98.28 : 86.72;
-      return Promise.resolve(
-        new Response(JSON.stringify(payload(series, [{ period: latest, value }])), { status: 200 })
-      );
+      const data = (seriesIds.length ? seriesIds : ["RWTC"]).flatMap((series) => {
+        const value = series === "RBRTE" ? 98.28 : 86.72;
+        return payload(series, [{ period: latest, value }]).response.data;
+      });
+      return Promise.resolve(new Response(JSON.stringify({ response: { data } }), { status: 200 }));
     });
 
     const feed = await getPublishedPrices();

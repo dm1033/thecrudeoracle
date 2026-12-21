@@ -7,18 +7,22 @@ import {
   EiaFetchError,
   EiaValidationError,
   buildDailySeriesResult,
-  getBrentSpot,
   getHenryHubSpot,
-  getWtiSpot,
   logEiaFallback,
   readEiaApiKey,
   recentEiaWindow,
   redactApiKey,
+  resetEiaTransport,
   type DailySpotFetch,
   type EiaObservation,
 } from "@/lib/eia";
+import {
+  expireSharedDailySpotsCache,
+  getSharedDailySpots,
+  resetSharedDailySpotsCache,
+  type SharedDailySpots,
+} from "@/lib/eia-daily-spots";
 import { marketPrices, type MarketPrice } from "@/lib/data";
-import { getDailyFeed } from "@/lib/daily-feed";
 import { seriesWindow, sortPoints, type PricePoint } from "@/lib/daily-note";
 import { isPlaceholderPrice, priceAgeDays, priceFigureShown } from "@/lib/price-stamp";
 import type { TapePrint } from "@/lib/desk-tape";
@@ -241,23 +245,21 @@ function newerPeriod(a: string | null, b: string | null): string | null {
 }
 
 async function probeSpots(): Promise<SpotProbe> {
-  // One combined window, fetched together and not from Next's per-URL cache.
-  // Separate cached URLs were serving Brent from one release and WTI or Henry
-  // Hub from another, including across pages.
-  const window = recentEiaWindow("daily");
-  const opts = { ...window, timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
-  const [brentSettled, wtiSettled, hubSettled] = await Promise.allSettled([
-    getBrentSpot(opts),
-    getWtiSpot(opts),
-    getHenryHubSpot(opts),
-  ]);
+  // One shared Brent/WTI read plus Henry Hub. The daily note uses the same snapshot.
   const reasons: string[] = [];
-  const brent = brentSettled.status === "fulfilled" ? brentSettled.value : null;
-  const wti = wtiSettled.status === "fulfilled" ? wtiSettled.value : null;
-  const hub = hubSettled.status === "fulfilled" ? hubSettled.value : null;
-  if (brentSettled.status === "rejected") reasons.push(logThrownFallback(brentSettled.reason));
-  if (wtiSettled.status === "rejected") reasons.push(logThrownFallback(wtiSettled.reason));
-  if (hubSettled.status === "rejected") reasons.push(logThrownFallback(hubSettled.reason));
+  let spots: SharedDailySpots;
+  try {
+    spots = await getSharedDailySpots();
+  } catch (err) {
+    reasons.push(logThrownFallback(err));
+    return { ok: false, reason: reasons.join("; "), latestPeriod: null, value: null };
+  }
+  const brent = spots.brent;
+  const wti = spots.wti;
+  const hub = spots.hub;
+  if (spots.brentError) reasons.push(logThrownFallback(new Error(spots.brentError)));
+  if (spots.wtiError) reasons.push(logThrownFallback(new Error(spots.wtiError)));
+  if (spots.hubError) reasons.push(logThrownFallback(new Error(spots.hubError)));
 
   const shared = brent && wti ? latestSharedDate(brent.observations, wti.observations) : null;
   const brentAsOf = brent && shared ? asOfSharedDate(brent.observations, shared) : null;
@@ -381,8 +383,21 @@ export function mergeHenryHubPrint(
 async function withHenryHub(board: PublishedPrices): Promise<PublishedPrices> {
   const hub = board.prices.find((price) => price.ticker === "HH");
   if (hub && priceFigureShown(hub)) return board;
-  const daily = await getDailyFeed();
-  return mergeHenryHubPrint(board, daily?.history.henryHub);
+  try {
+    const window = recentEiaWindow("daily");
+    const result = await getHenryHubSpot({
+      ...window,
+      timeoutMs: DEFAULT_TIMEOUT_MS,
+      maxRetries: DEFAULT_MAX_RETRIES,
+      cache: "no-store",
+    });
+    return mergeHenryHubPrint(
+      board,
+      result.observations.map((row) => ({ date: row.date.slice(0, 10), value: row.value }))
+    );
+  } catch {
+    return board;
+  }
 }
 
 /** Fresh Brent and WTI read. Throws on failure so a bad payload is not cached. */
@@ -495,9 +510,12 @@ export function resetPublishedPricesCache(): void {
   memory = null;
   pending = null;
   lastFailure = null;
+  resetSharedDailySpotsCache();
+  resetEiaTransport();
 }
 
 /** Test helper: the next read should treat the in-process snapshot as stale. */
 export function expirePublishedPricesCache(): void {
   if (memory) memory.at = Date.now() - MEMORY_TTL_MS - 1;
+  expireSharedDailySpotsCache();
 }

@@ -5,6 +5,7 @@ import {
   EIA_SERIES,
   buildEiaDataUrl,
   fetchWithRetry,
+  getDailySpotSeriesBatch,
   parseEiaResponse,
   readEiaApiKey,
   redactApiKey,
@@ -24,11 +25,20 @@ async function loadHistorical(now: Date): Promise<SpotHistory> {
   const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   start.setUTCDate(start.getUTCDate() - 5 * 366);
   const windowStart = start.toISOString().slice(0, 10);
-  const [brent, wti, henryHub] = await Promise.all([
-    daily(EIA_SERIES.BRENT_SPOT, 1400, windowStart),
-    daily(EIA_SERIES.WTI_SPOT, 1400, windowStart),
+  const [crude, henryHub] = await Promise.all([
+    getDailySpotSeriesBatch([EIA_SERIES.BRENT_SPOT, EIA_SERIES.WTI_SPOT], {
+      length: 1400,
+      start: windowStart,
+      ...RENDER,
+    }),
     daily(EIA_SERIES.HENRY_HUB_SPOT, 1400, windowStart),
   ]);
+  const brent = (crude.get(EIA_SERIES.BRENT_SPOT.seriesId)?.observations ?? [])
+    .map((row) => ({ date: row.date, value: row.value }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const wti = (crude.get(EIA_SERIES.WTI_SPOT.seriesId)?.observations ?? [])
+    .map((row) => ({ date: row.date, value: row.value }))
+    .sort((a, b) => a.date.localeCompare(b.date));
   if (brent.length < 2 && wti.length < 2 && henryHub.length < 2) {
     throw new Error("EIA spot history was empty");
   }

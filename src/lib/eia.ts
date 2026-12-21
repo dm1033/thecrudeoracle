@@ -92,6 +92,23 @@ export function isEiaEdgeBlock(status: number, bodyText: string): boolean {
 export const EIA_DATA_REVALIDATE_SECONDS = 2 * 60 * 60;
 
 /**
+ * Weekly Petroleum Status Report prints once a week. Six hours keeps the
+ * Wednesday release fresh without re-reading the same week on every ISR tick.
+ */
+export const EIA_WEEKLY_REVALIDATE_SECONDS = 6 * 60 * 60;
+
+/** EIA asks clients to stay under about 5 requests a second. Two in flight leaves headroom. */
+export const EIA_MAX_CONCURRENT_REQUESTS = 2;
+
+/** Spacing between request starts so a page render cannot burst past EIA's throttle. */
+export const EIA_MIN_START_GAP_MS = process.env.VITEST === "true" ? 0 : 250;
+
+/** After OVER_RATE_LIMIT, skip the network until EIA's ban window can clear. */
+export const EIA_RATE_LIMIT_COOLDOWN_MS = 60_000;
+
+const EIA_MAX_ROWS = 5_000;
+
+/**
  * One attempt, a few seconds. A page render must not sit on a silent EIA
  * connection, and it must not multiply that wait with retries. Callers that
  * are not on the render path can still pass a longer timeoutMs or maxRetries.
@@ -442,13 +459,36 @@ export function recentEiaWindow(frequency: "daily" | "weekly", now = new Date())
 }
 
 export function buildEiaDataUrl(seriesDef: EiaSeriesDef, opts: { length?: number; start?: string } = {}): string {
+  return buildEiaSeriesUrl([seriesDef], opts);
+}
+
+/**
+ * One EIA v2 request for every series that shares a route and frequency.
+ * `length` is the per-series row budget; the request asks for that many rows
+ * times the series count, capped at EIA's 5,000-row JSON limit.
+ */
+export function buildEiaSeriesUrl(
+  seriesDefs: readonly EiaSeriesDef[],
+  opts: { length?: number; start?: string } = {}
+): string {
+  if (seriesDefs.length === 0) {
+    throw new EiaConfigError("EIA series list is empty");
+  }
+  const route = seriesDefs[0].route;
+  const frequency = seriesDefs[0].frequency;
+  for (const def of seriesDefs) {
+    if (def.route !== route || def.frequency !== frequency) {
+      throw new EiaConfigError("EIA batched series must share a route and frequency");
+    }
+  }
   const apiKey = getApiKey();
-  const length = opts.length ?? 10;
-  const url = new URL(`${EIA_API_BASE}/${seriesDef.route}/data/`);
+  const perSeries = opts.length ?? 10;
+  const length = Math.min(EIA_MAX_ROWS, perSeries * seriesDefs.length);
+  const url = new URL(`${EIA_API_BASE}/${route}/data/`);
   url.searchParams.set("api_key", apiKey);
-  url.searchParams.set("frequency", seriesDef.frequency === "daily" ? "daily" : "weekly");
+  url.searchParams.set("frequency", frequency === "daily" ? "daily" : "weekly");
   url.searchParams.append("data[0]", "value");
-  url.searchParams.append("facets[series][]", seriesDef.seriesId);
+  for (const def of seriesDefs) url.searchParams.append("facets[series][]", def.seriesId);
   url.searchParams.set("sort[0][column]", "period");
   url.searchParams.set("sort[0][direction]", "desc");
   url.searchParams.set("offset", "0");
@@ -530,11 +570,15 @@ function directGet(url: string, timeoutMs: number, signal: AbortSignal): Promise
       res.on("data", (chunk: Buffer) => chunks.push(chunk));
       res.on("error", (err) => finish(err));
       res.on("end", () => {
+        const headers = new Headers();
+        const retryAfter = res.headers["retry-after"];
+        if (typeof retryAfter === "string") headers.set("retry-after", retryAfter);
         finish(
           null,
           new Response(Buffer.concat(chunks), {
             status: res.statusCode ?? 0,
             statusText: res.statusMessage ?? "",
+            headers,
           })
         );
       });
@@ -587,6 +631,7 @@ async function attemptFetchOnce(url: string, timeoutMs: number, cache?: "no-stor
     }
 
     const bodyText = await res.text().catch(() => "");
+    if (res.status === 429) noteRateLimit(res.headers.get("retry-after"));
     const transient = res.status === 429 || res.status >= 500 || isEiaEdgeBlock(res.status, bodyText);
     throw new ClassifiedFetchError(
       redactApiKey(`EIA API responded ${res.status} ${res.statusText} for ${url}: ${bodyText.slice(0, 500)}`),
@@ -609,16 +654,58 @@ async function attemptFetchOnce(url: string, timeoutMs: number, cache?: "no-stor
   }
 }
 
-/**
- * Fetches a URL with a hard timeout and bounded exponential-backoff retry.
- * Retries only on transient failures: network errors, timeouts, HTTP 429,
- * HTTP 5xx, and an Akamai HTML 403 from EIA's edge. Non-transient errors
- * (JSON API_KEY_* 403s, a bad series id) fail immediately without burning
- * retry budget.
- * Exported mainly so tests can monkey-patch globalThis.fetch and exercise
- * this path without a real network.
- */
-export async function fetchWithRetry(url: string, opts: FetchRetryOptions = {}): Promise<unknown> {
+let cooldownUntil = 0;
+let activeRequests = 0;
+let lastStartAt = 0;
+const slotWaiters: Array<() => void> = [];
+const inflightGets = new Map<string, Promise<unknown>>();
+
+function retryAfterMs(header: string | null): number {
+  if (!header) return EIA_RATE_LIMIT_COOLDOWN_MS;
+  const trimmed = header.trim();
+  if (/^\d+$/.test(trimmed)) {
+    return Math.min(5 * 60_000, Math.max(15_000, Number(trimmed) * 1000));
+  }
+  const when = Date.parse(trimmed);
+  if (!Number.isNaN(when)) {
+    return Math.min(5 * 60_000, Math.max(15_000, when - Date.now()));
+  }
+  return EIA_RATE_LIMIT_COOLDOWN_MS;
+}
+
+function noteRateLimit(retryAfter: string | null): void {
+  cooldownUntil = Math.max(cooldownUntil, Date.now() + retryAfterMs(retryAfter));
+}
+
+function rateLimitCoolingDown(): boolean {
+  return Date.now() < cooldownUntil;
+}
+
+async function acquireSlot(): Promise<void> {
+  while (activeRequests >= EIA_MAX_CONCURRENT_REQUESTS) {
+    await new Promise<void>((resolve) => slotWaiters.push(resolve));
+  }
+  const wait = lastStartAt + EIA_MIN_START_GAP_MS - Date.now();
+  if (wait > 0) await sleep(wait);
+  activeRequests += 1;
+  lastStartAt = Date.now();
+}
+
+function releaseSlot(): void {
+  activeRequests = Math.max(0, activeRequests - 1);
+  slotWaiters.shift()?.();
+}
+
+/** Drops in-flight bookkeeping and any 429 cooldown. Used by tests. */
+export function resetEiaTransport(): void {
+  cooldownUntil = 0;
+  activeRequests = 0;
+  lastStartAt = 0;
+  slotWaiters.length = 0;
+  inflightGets.clear();
+}
+
+async function fetchWithRetryUncoalesced(url: string, opts: FetchRetryOptions): Promise<unknown> {
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   let maxRetries = opts.maxRetries ?? DEFAULT_MAX_RETRIES;
   const baseDelayMs = opts.retryBaseDelayMs ?? DEFAULT_RETRY_BASE_DELAY_MS;
@@ -626,6 +713,7 @@ export async function fetchWithRetry(url: string, opts: FetchRetryOptions = {}):
   let lastError: EiaFetchError | null = null;
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    await acquireSlot();
     try {
       return await attemptFetchOnce(url, timeoutMs, opts.cache);
     } catch (err) {
@@ -637,6 +725,7 @@ export async function fetchWithRetry(url: string, opts: FetchRetryOptions = {}):
       const fetchErr = err instanceof EiaFetchError ? err : new EiaFetchError(err instanceof Error ? err.message : String(err));
       // Render path stays at zero retries for timeouts. An Akamai HTML 403 is
       // worth one extra attempt: the same key succeeds from other networks.
+      // A 429 is not retried on the render path: another immediate call extends the ban.
       if (transient && /Access Denied|edgesuite\.net/i.test(fetchErr.message) && maxRetries < 1) {
         maxRetries = 1;
       }
@@ -646,6 +735,8 @@ export async function fetchWithRetry(url: string, opts: FetchRetryOptions = {}):
         throw fetchErr;
       }
       lastError = fetchErr;
+    } finally {
+      releaseSlot();
     }
 
     const jitter = Math.floor(Math.random() * 250);
@@ -656,6 +747,34 @@ export async function fetchWithRetry(url: string, opts: FetchRetryOptions = {}):
   // Unreachable in practice (the loop always returns or throws), but keeps
   // the function's return type honest for TypeScript's control-flow analysis.
   throw lastError ?? new EiaFetchError("EIA API request failed after retries");
+}
+
+/**
+ * Fetches a URL with a hard timeout and bounded exponential-backoff retry.
+ * Retries only on transient failures: network errors, timeouts, HTTP 429,
+ * HTTP 5xx, and an Akamai HTML 403 from EIA's edge. Non-transient errors
+ * (JSON API_KEY_* 403s, a bad series id) fail immediately without burning
+ * retry budget.
+ *
+ * Identical in-flight URLs share one HTTP call. After a 429 the process
+ * refuses further EIA calls until the cooldown ends, so a layout render
+ * cannot keep the key banned.
+ * Exported mainly so tests can monkey-patch globalThis.fetch and exercise
+ * this path without a real network.
+ */
+export async function fetchWithRetry(url: string, opts: FetchRetryOptions = {}): Promise<unknown> {
+  const pending = inflightGets.get(url);
+  if (pending) return pending;
+  if (rateLimitCoolingDown()) {
+    const err = new EiaFetchError("EIA API rate limit cooldown active");
+    logEiaFallback("fetch error", err.message);
+    throw err;
+  }
+  const run = fetchWithRetryUncoalesced(url, opts).finally(() => {
+    if (inflightGets.get(url) === run) inflightGets.delete(url);
+  });
+  inflightGets.set(url, run);
+  return run;
 }
 
 // ============================================================================
@@ -863,20 +982,61 @@ export async function getDailySpotSeries(
   seriesDef: EiaSeriesDef,
   opts: { length?: number; start?: string } & FetchRetryOptions = {}
 ): Promise<DailySpotFetch> {
-  const url = buildEiaDataUrl(seriesDef, { length: opts.length ?? 45, start: opts.start });
+  const batch = await getDailySpotSeriesBatch([seriesDef], opts);
+  const result = batch.get(seriesDef.seriesId);
+  if (!result) {
+    throw new EiaValidationError(`EIA response for ${seriesDef.seriesId} contained zero observation rows`);
+  }
+  return result;
+}
+
+export async function getDailySpotSeriesBatch(
+  seriesDefs: readonly EiaSeriesDef[],
+  opts: { length?: number; start?: string } & FetchRetryOptions = {}
+): Promise<Map<string, DailySpotFetch>> {
+  const url = buildEiaSeriesUrl(seriesDefs, { length: opts.length ?? 45, start: opts.start });
   const json = await fetchWithRetry(url, opts);
-  const observations = parseEiaResponse(json, seriesDef);
-  return { ...buildDailySeriesResult(observations), observations };
+  const out = new Map<string, DailySpotFetch>();
+  for (const def of seriesDefs) {
+    try {
+      const observations = parseEiaResponse(json, def);
+      out.set(def.seriesId, { ...buildDailySeriesResult(observations), observations });
+    } catch {
+      // parseEiaResponse already logged the unusable series. Other series in
+      // the same payload can still be used.
+    }
+  }
+  return out;
 }
 
 export async function getWeeklyStockSeries(
   seriesDef: EiaSeriesDef,
   opts: { length?: number; start?: string } & FetchRetryOptions = {}
 ): Promise<WeeklySeriesResult> {
-  const url = buildEiaDataUrl(seriesDef, { length: opts.length ?? 6, start: opts.start });
+  const batch = await getWeeklyStockSeriesBatch([seriesDef], opts);
+  const result = batch.get(seriesDef.seriesId);
+  if (!result) {
+    throw new EiaValidationError(`EIA response for ${seriesDef.seriesId} contained zero observation rows`);
+  }
+  return result;
+}
+
+export async function getWeeklyStockSeriesBatch(
+  seriesDefs: readonly EiaSeriesDef[],
+  opts: { length?: number; start?: string } & FetchRetryOptions = {}
+): Promise<Map<string, WeeklySeriesResult>> {
+  const url = buildEiaSeriesUrl(seriesDefs, { length: opts.length ?? 6, start: opts.start });
   const json = await fetchWithRetry(url, opts);
-  const observations = parseEiaResponse(json, seriesDef);
-  return buildWeeklySeriesResult(observations);
+  const out = new Map<string, WeeklySeriesResult>();
+  for (const def of seriesDefs) {
+    try {
+      const observations = parseEiaResponse(json, def);
+      out.set(def.seriesId, buildWeeklySeriesResult(observations));
+    } catch {
+      // Same as the daily batch: keep every series that parsed.
+    }
+  }
+  return out;
 }
 
 type SeriesFetchOptions = { length?: number; start?: string } & FetchRetryOptions;
