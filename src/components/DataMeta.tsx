@@ -1,6 +1,5 @@
 import { formatUpdated } from "@/lib/data";
 import FreshnessBadge from "@/components/FreshnessBadge";
-import { isDelayed } from "@/lib/freshness";
 
 const BADGE_STYLES: Record<string, string> = {
   live: "bg-gain/15 text-gain",
@@ -44,7 +43,6 @@ export default function DataMeta({
   /** Plain-English next official release, e.g. "Wednesdays, EIA WPSR". */
   nextRelease?: string;
 }) {
-  const delayed = isDelayed(lastUpdated, staleAfterHours);
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-700 pt-2 text-[11px] text-steel-500">
       <span>
@@ -60,9 +58,12 @@ export default function DataMeta({
       {dataDate ? <span>Data date: {dataDate}</span> : null}
       <span>Last verified: {formatUpdated(lastUpdated)}</span>
       {nextRelease ? <span>Next release: {nextRelease}</span> : null}
-      <span>Status: {delayed ? "Delayed" : "Current"}</span>
-      <DataTypeBadge dataType={dataType} />
-      <FreshnessBadge lastUpdated={lastUpdated} staleAfterHours={staleAfterHours} />
+      {/* Status is rendered once, by FreshnessBadge, so it can flip at view
+          time. A "delayed" data-type badge beside it would repeat the word
+          ("Status: Delayed delayed Delayed — …"), so it is omitted here;
+          other data types (manual, indicative, …) still show. */}
+      {dataType !== "delayed" ? <DataTypeBadge dataType={dataType} /> : null}
+      <FreshnessBadge lastUpdated={lastUpdated} staleAfterHours={staleAfterHours} statusLabel />
     </div>
   );
 }

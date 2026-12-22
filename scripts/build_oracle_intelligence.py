@@ -53,7 +53,13 @@ GDELT_QUERY = "(" + " OR ".join(f'"{term}"' for term in GDELT_TERMS) + ") source
 GDELT_BASE = "https://api.gdeltproject.org/api/v2/doc/doc"
 GDELT_TERM_MAX_AGE_HOURS = 168  # Keep a per-term figure for a week so a 429 does not blank the card.
 GDELT_GAP_SECONDS = 12  # GDELT asks for about five seconds between calls; shared runners use a wider gap.
-GDELT_MIN_TIMELINE_POINTS = 24
+# GDELT timelinevol only prints points where coverage was non-zero, at
+# irregular intervals, so a quiet week for these phrases is sparse: the
+# combined query returned 16 points over 7 days on 2026-12-22. A 24-point
+# floor therefore discarded every fresh fetch from 8 Dec onwards and the
+# card kept its last good module. Eight points spanning the week is enough
+# for the last-24h vs 7-day comparison the card makes.
+GDELT_MIN_TIMELINE_POINTS = 8
 GDELT_MIN_TERM_POINTS = 8  # Sparse phrases such as Libya oilfield often print fewer than 24 points.
 
 
@@ -569,8 +575,11 @@ def gdelt_timeline(query, minimum_points=GDELT_MIN_TIMELINE_POINTS):
         if len(points) >= minimum_points:
             points.sort()
             return points
-        last_error = NotLoaded("GDELT returned too few timeline points")
-        time.sleep(GDELT_GAP_SECONDS)
+        # A successful response with too few points is deterministic:
+        # asking again seconds later returns the same sparse timeline and
+        # only spends GDELT's rate limit (the 429s recorded on the card).
+        # Fail this module once and keep the last good one, honestly dated.
+        raise NotLoaded("GDELT returned too few timeline points")
     raise last_error or NotLoaded("GDELT returned too few timeline points")
 
 
