@@ -8,6 +8,7 @@ import {
 } from "@/lib/eia";
 import { expireEiaWeeklyCache, getEiaWeekly, resetEiaWeeklyCache } from "@/lib/eia-weekly";
 import { getPublishedPrices, resetPublishedPricesCache } from "@/lib/published-prices";
+import { marketPrices } from "@/lib/data";
 
 const SECRET = "SECRETKEYVALUE";
 
@@ -144,6 +145,9 @@ describe("EIA request batching and throttle", () => {
     );
     const feed = await getPublishedPrices();
     expect(feed.eia).toBe(false);
-    expect(feed.prices.find((price) => price.ticker === "BRN")?.data_type).not.toBe("delayed");
+    // No invented overlay: the Brent row is exactly the stored row, unchanged.
+    expect(feed.prices.find((price) => price.ticker === "BRN")).toEqual(
+      marketPrices.find((price) => price.ticker === "BRN")
+    );
   });
 });

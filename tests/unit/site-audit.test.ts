@@ -11,6 +11,7 @@ import {
   subscribeEmail,
 } from "@/lib/newsletter";
 import { getPublishedPrices, resetPublishedPricesCache } from "@/lib/published-prices";
+import { marketPrices } from "@/lib/data";
 import { FEED_URL, googleSiteVerification, pageMeta, pageTitle } from "@/lib/seo";
 import { ROUTE_LASTMOD } from "@/lib/content-dates";
 import { SITE } from "@/lib/site";
@@ -177,8 +178,13 @@ describe("published prices", () => {
     resetPublishedPricesCache();
     const feed = await getPublishedPrices();
     expect(feed.eia).toBe(false);
-    expect(feed.manualUpdated).toBe("2026-07-15T07:00:00Z");
-    expect(feed.prices.find((price) => price.ticker === "BRN")?.data_type).toBe("manual");
+    // The stored board is returned as-is; its marks move as data updates land,
+    // so assert against the stored board rather than a hard-coded vintage.
+    const storedBrent = marketPrices.find((price) => price.ticker === "BRN");
+    expect(feed.prices.find((price) => price.ticker === "BRN")).toEqual(storedBrent);
+    expect(feed.manualUpdated).toBe(
+      marketPrices.reduce((best, price) => (price.last_updated > best ? price.last_updated : best), "")
+    );
     if (saved === undefined) delete process.env.EIA_API_KEY;
     else process.env.EIA_API_KEY = saved;
     if (savedAlt === undefined) delete process.env.EIA_API;

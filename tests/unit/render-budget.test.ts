@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_MS } from "@/lib/eia";
 import { expireEiaWeeklyCache, getEiaWeekly, resetEiaWeeklyCache } from "@/lib/eia-weekly";
 import { getPublishedPrices, resetPublishedPricesCache } from "@/lib/published-prices";
+import { marketPrices } from "@/lib/data";
 
 const SECRET = "SECRETKEYVALUE";
 
@@ -66,7 +67,9 @@ describe("render fetch budget", () => {
     const feed = await getPublishedPrices();
     const elapsed = Date.now() - started;
     expect(feed.eia).toBe(false);
-    expect(feed.prices.find((price) => price.ticker === "BRN")?.price).toBe(79.15);
+    expect(feed.prices.find((price) => price.ticker === "BRN")).toEqual(
+      marketPrices.find((price) => price.ticker === "BRN")
+    );
     expect(calls).toBe(2);
     expect(elapsed).toBeGreaterThan(3_000);
     expect(elapsed).toBeLessThan(DEFAULT_TIMEOUT_MS + 1_500);
