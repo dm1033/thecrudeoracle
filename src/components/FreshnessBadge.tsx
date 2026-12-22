@@ -14,9 +14,16 @@ import { isDelayed } from "@/lib/freshness";
 export default function FreshnessBadge({
   lastUpdated,
   staleAfterHours = 96,
+  statusLabel = false,
 }: {
   lastUpdated: string;
   staleAfterHours?: number;
+  /**
+   * Render the whole "Status: …" line from this component, so the status
+   * word appears exactly once and flips at view time with the badge.
+   * Without it, only the delayed badge is rendered (nothing when current).
+   */
+  statusLabel?: boolean;
 }) {
   const [delayed, setDelayed] = useState(() => isDelayed(lastUpdated, staleAfterHours));
 
@@ -24,15 +31,22 @@ export default function FreshnessBadge({
     setDelayed(isDelayed(lastUpdated, staleAfterHours));
   }, [lastUpdated, staleAfterHours]);
 
-  if (!delayed) return null;
+  if (!delayed) return statusLabel ? <span>Status: Current</span> : null;
 
   const verifiedDate = lastUpdated.slice(0, 10);
-  return (
+  const badge = (
     <span
       className="inline-block rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-300"
       title={`This value is older than its stated update cadence. Last verified ${verifiedDate} — verify with the primary source before relying on it.`}
     >
       Delayed — last verified {verifiedDate}
     </span>
+  );
+  return statusLabel ? (
+    <span>
+      Status: {badge}
+    </span>
+  ) : (
+    badge
   );
 }
