@@ -107,6 +107,9 @@ describe("route inventory", () => {
     expect(routes).toContain("/dashboard");
   });
 
+  // Importing every route module (57 pages and their data/component chains)
+  // takes several seconds alone and longer under parallel CI load, so this
+  // test gets an explicit budget instead of the 5s default.
   it("every route file has a default export that is a function (page builds/imports cleanly)", async () => {
     const failures: string[] = [];
     for (const route of routes) {
@@ -139,7 +142,7 @@ describe("route inventory", () => {
       }
     }
     expect(failures, failures.join("\n")).toEqual([]);
-  });
+  }, 60_000);
 });
 
 describe("sitemap coverage (src/app/sitemap.ts)", () => {

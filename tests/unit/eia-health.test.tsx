@@ -6,6 +6,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { GET } from "@/app/api/eia-health/route";
 import { buildEiaDataUrl, EIA_SERIES, readEiaApiKey } from "@/lib/eia";
 import { checkEiaHealth, expirePublishedPricesCache, getPublishedPrices, resetPublishedPricesCache } from "@/lib/published-prices";
+import { marketPrices } from "@/lib/data";
 import PriceFreshness from "@/components/PriceFreshness";
 import DeskTape from "@/components/DeskTape";
 
@@ -95,7 +96,10 @@ describe("EIA spot fallback", () => {
     vi.stubGlobal("fetch", () => Promise.reject(new Error(`network down ${SECRET}`)));
     const feed = await getPublishedPrices();
     expect(feed.eia).toBe(false);
-    expect(feed.prices.find((price) => price.ticker === "BRN")?.price).toBe(79.15);
+    // Fallback must return the stored board unchanged, whatever its current marks are.
+    expect(feed.prices.find((price) => price.ticker === "BRN")).toEqual(
+      marketPrices.find((price) => price.ticker === "BRN")
+    );
     const text = logged(vi.mocked(console.error));
     expect(text).toMatch(/fallback \(fetch error\)/);
     expect(text).toMatch(/network down/);

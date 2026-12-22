@@ -5,6 +5,23 @@ import type { PricePoint } from "@/lib/daily-note";
 import { priceFigureShown } from "@/lib/price-stamp";
 import { getPublishedPrices, mergeHenryHubPrint, resetPublishedPricesCache, type PublishedPrices } from "@/lib/published-prices";
 
+// Pin the stored board to July desk marks. The live board's marks move as
+// data updates land (Brent/WTI already carry December EIA prints), and these
+// tests are about the merge/fill logic when the board's Henry Hub row is a
+// stale manual mark — not about whatever the board happens to hold today.
+vi.mock("@/lib/data", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/data")>();
+  const deskMarks: Record<string, number> = { BRN: 79.15, WTI: 75.4, HH: 2.91 };
+  return {
+    ...actual,
+    marketPrices: actual.marketPrices.map((price) =>
+      price.ticker in deskMarks
+        ? { ...price, price: deskMarks[price.ticker], data_type: "manual", last_updated: "2026-07-15T07:00:00Z" }
+        : price
+    ),
+  };
+});
+
 const NOW = Date.parse("2026-12-07T12:00:00Z");
 const SECRET = "SECRETKEYVALUE";
 
@@ -18,9 +35,25 @@ const DECEMBER_HUB: PricePoint[] = [
   { date: "2026-12-01", value: 3.14 },
 ];
 
+/**
+ * Fixture board with July desk marks, independent of the live stored board:
+ * the merge logic must be tested against a stale manual Henry Hub row even
+ * after the stored board's marks move on.
+ */
+const DESK_MARKS: Record<string, number> = { BRN: 79.15, WTI: 75.4, HH: 2.91 };
+
 function deskBoard(): PublishedPrices {
   return {
-    prices: marketPrices.map((price) => ({ ...price })),
+    prices: marketPrices.map((price) =>
+      price.ticker in DESK_MARKS
+        ? {
+            ...price,
+            price: DESK_MARKS[price.ticker],
+            data_type: "manual",
+            last_updated: "2026-07-15T07:00:00Z",
+          }
+        : { ...price }
+    ),
     eia: true,
     manualUpdated: "2026-07-15T07:00:00Z",
     eiaUpdated: "2026-12-01T00:00:00Z",
@@ -50,6 +83,7 @@ function payload(series: string, rows: Array<{ period: string; value: number }>)
 
 describe("mergeHenryHubPrint", () => {
   it("copies the daily-note Henry Hub print when the board still has the July desk mark", () => {
+    const storedHub = { ...marketPrices.find((price) => price.ticker === "HH") };
     const board = deskBoard();
     const merged = mergeHenryHubPrint(board, DECEMBER_HUB, NOW);
     const hub = merged.prices.find((price) => price.ticker === "HH");
@@ -69,7 +103,8 @@ describe("mergeHenryHubPrint", () => {
     expect(merged.henryHubHistory.map((point) => point.date)).toEqual(DECEMBER_HUB.map((point) => point.date));
     expect(merged.eia).toBe(true);
     expect(merged.prices.find((price) => price.ticker === "BRN")?.price).toBe(79.15);
-    expect(marketPrices.find((price) => price.ticker === "HH")?.price).toBe(2.91);
+    // The stored board itself is not mutated by the merge.
+    expect(marketPrices.find((price) => price.ticker === "HH")).toEqual(storedHub);
   });
 
   it("leaves the board unchanged when the history is empty", () => {
@@ -142,6 +177,7 @@ describe("published prices Henry Hub fallback", () => {
   });
 
   it("uses the daily-note history when the price-board Henry Hub read fails", async () => {
+    const storedHub = { ...marketPrices.find((price) => price.ticker === "HH") };
     process.env.EIA_API_KEY = SECRET;
     const latest = daysAgo(1);
     const prior = daysAgo(2);
@@ -189,6 +225,7 @@ describe("published prices Henry Hub fallback", () => {
     });
     expect(priceFigureShown(hub!)).toBe(true);
     expect(hubCalls).toBe(2);
-    expect(marketPrices.find((price) => price.ticker === "HH")?.price).toBe(2.91);
+    // Overlaying a print must not mutate the stored board.
+    expect(marketPrices.find((price) => price.ticker === "HH")).toEqual(storedHub);
   });
 });
