@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-21T15:19:02Z",
+  "generated_utc": "2026-12-22T02:58:34Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2026-12-21T15:19:02Z",
+      "fetched_utc": "2026-12-22T02:58:34Z",
       "as_of": "2026-12-15",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -48,7 +48,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2026-12-21T15:19:02Z",
+      "fetched_utc": "2026-12-22T02:58:34Z",
       "as_of": "2026-12-11",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-21T15:19:02Z",
+      "fetched_utc": "2026-12-22T02:58:34Z",
       "as_of": "2026-12-16",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -104,29 +104,29 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-18T01:10:02Z",
-      "as_of": "2026-12-16",
+      "fetched_utc": "2026-12-22T02:58:34Z",
+      "as_of": "2026-12-18",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
       "data_type": "delayed",
       "values": {
-        "broad_dollar_index": 125.16,
-        "broad_dollar_date": "2026-12-11",
-        "real_yield_10y_pct": 2.81,
-        "real_yield_date": "2026-12-16",
+        "broad_dollar_index": 125.88,
+        "broad_dollar_date": "2026-12-18",
+        "real_yield_10y_pct": 2.84,
+        "real_yield_date": "2026-12-18",
         "broad_dollar_change": {
-          "change": -0.04,
-          "previous_date": "2026-12-10",
-          "vs_usual": -0.15,
+          "change": 0.1,
+          "previous_date": "2026-12-17",
+          "vs_usual": 0.35,
           "changes_compared": 78
         },
         "real_yield_10y_change": {
-          "change": 0.04,
-          "previous_date": "2026-12-15",
-          "vs_usual": 0.82,
+          "change": -0.02,
+          "previous_date": "2026-12-17",
+          "vs_usual": -0.41,
           "changes_compared": 78
         },
-        "wti_vs_broad_dollar_correlation": 0.23,
+        "wti_vs_broad_dollar_correlation": 0.28,
         "wti_vs_broad_dollar_days": 30,
         "wti_vs_broad_dollar_60d_correlation": 0.15,
         "wti_vs_broad_dollar_60d_days": 60,
@@ -134,7 +134,7 @@
         "wti_vs_real_yield_10y_days": 30,
         "wti_vs_real_yield_10y_60d_correlation": 0.04,
         "wti_vs_real_yield_10y_60d_days": 60,
-        "brent_vs_broad_dollar_60d_correlation": 0.14,
+        "brent_vs_broad_dollar_60d_correlation": 0.17,
         "brent_vs_broad_dollar_60d_days": 60,
         "brent_vs_real_yield_10y_60d_correlation": 0.1,
         "brent_vs_real_yield_10y_60d_days": 60
