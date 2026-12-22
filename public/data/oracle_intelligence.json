@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-22T02:58:34Z",
+  "generated_utc": "2026-12-22T13:59:26Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2026-12-22T02:58:34Z",
+      "fetched_utc": "2026-12-22T13:59:26Z",
       "as_of": "2026-12-15",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -48,7 +48,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2026-12-22T02:58:34Z",
+      "fetched_utc": "2026-12-22T13:59:26Z",
       "as_of": "2026-12-11",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-22T02:58:34Z",
+      "fetched_utc": "2026-12-22T13:59:26Z",
       "as_of": "2026-12-16",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -104,7 +104,7 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-22T02:58:34Z",
+      "fetched_utc": "2026-12-22T13:59:26Z",
       "as_of": "2026-12-18",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
@@ -142,144 +142,76 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-08T18:25:03Z",
-      "as_of": "2026-12-08T17:00:00Z",
+      "fetched_utc": "2026-12-22T13:59:26Z",
+      "as_of": "2026-12-22T06:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.3531,
-        "share_7d_average_pct": 0.2016,
-        "share_last_24h_vs_7d_average": 1.75,
-        "timeline_points": 32,
+        "share_last_24h_pct": 0.1566,
+        "share_7d_average_pct": 0.1579,
+        "share_last_24h_vs_7d_average": 0.99,
+        "timeline_points": 15,
         "timeline": [
           {
-            "t": "2026-12-01T20:00:00Z",
-            "share_pct": 0.0543
+            "t": "2026-12-15T15:00:00Z",
+            "share_pct": 0.4425
           },
           {
-            "t": "2026-12-01T21:00:00Z",
-            "share_pct": 0.1531
+            "t": "2026-12-16T05:00:00Z",
+            "share_pct": 0.0745
           },
           {
-            "t": "2026-12-01T22:00:00Z",
-            "share_pct": 0.3737
+            "t": "2026-12-16T07:00:00Z",
+            "share_pct": 0.0629
           },
           {
-            "t": "2026-12-02T00:00:00Z",
-            "share_pct": 0.1722
+            "t": "2026-12-16T21:00:00Z",
+            "share_pct": 0.0641
           },
           {
-            "t": "2026-12-02T02:00:00Z",
-            "share_pct": 0.1445
+            "t": "2026-12-17T10:00:00Z",
+            "share_pct": 0.2458
           },
           {
-            "t": "2026-12-02T03:00:00Z",
+            "t": "2026-12-19T01:00:00Z",
+            "share_pct": 0.0997
+          },
+          {
+            "t": "2026-12-19T08:00:00Z",
+            "share_pct": 0.0
+          },
+          {
+            "t": "2026-12-20T12:00:00Z",
+            "share_pct": 0.0781
+          },
+          {
+            "t": "2026-12-20T17:00:00Z",
             "share_pct": 0.1787
           },
           {
-            "t": "2026-12-02T04:00:00Z",
-            "share_pct": 0.256
+            "t": "2026-12-21T06:00:00Z",
+            "share_pct": 0.3398
           },
           {
-            "t": "2026-12-02T05:00:00Z",
-            "share_pct": 0.1709
+            "t": "2026-12-21T13:00:00Z",
+            "share_pct": 0.1747
           },
           {
-            "t": "2026-12-02T06:00:00Z",
-            "share_pct": 0.2646
+            "t": "2026-12-21T23:00:00Z",
+            "share_pct": 0.1527
           },
           {
-            "t": "2026-12-02T23:00:00Z",
-            "share_pct": 0.0
+            "t": "2026-12-22T01:00:00Z",
+            "share_pct": 0.1738
           },
           {
-            "t": "2026-12-03T00:00:00Z",
-            "share_pct": 0.1472
+            "t": "2026-12-22T04:00:00Z",
+            "share_pct": 0.1625
           },
           {
-            "t": "2026-12-03T01:00:00Z",
-            "share_pct": 0.2177
-          },
-          {
-            "t": "2026-12-03T02:00:00Z",
-            "share_pct": 0.1969
-          },
-          {
-            "t": "2026-12-03T03:00:00Z",
-            "share_pct": 0.2484
-          },
-          {
-            "t": "2026-12-03T21:00:00Z",
-            "share_pct": 0.1871
-          },
-          {
-            "t": "2026-12-03T22:00:00Z",
-            "share_pct": 0.0
-          },
-          {
-            "t": "2026-12-03T23:00:00Z",
-            "share_pct": 0.0
-          },
-          {
-            "t": "2026-12-04T00:00:00Z",
-            "share_pct": 0.0
-          },
-          {
-            "t": "2026-12-04T01:00:00Z",
-            "share_pct": 0.1275
-          },
-          {
-            "t": "2026-12-04T02:00:00Z",
-            "share_pct": 0.3218
-          },
-          {
-            "t": "2026-12-04T03:00:00Z",
-            "share_pct": 0.0918
-          },
-          {
-            "t": "2026-12-04T04:00:00Z",
-            "share_pct": 0.0878
-          },
-          {
-            "t": "2026-12-04T05:00:00Z",
-            "share_pct": 0.7109
-          },
-          {
-            "t": "2026-12-04T06:00:00Z",
-            "share_pct": 0.3683
-          },
-          {
-            "t": "2026-12-04T11:00:00Z",
-            "share_pct": 0.1417
-          },
-          {
-            "t": "2026-12-05T12:00:00Z",
-            "share_pct": 0.3984
-          },
-          {
-            "t": "2026-12-05T21:00:00Z",
-            "share_pct": 0.2291
-          },
-          {
-            "t": "2026-12-06T04:00:00Z",
-            "share_pct": 0.3425
-          },
-          {
-            "t": "2026-12-06T07:00:00Z",
-            "share_pct": 0.0
-          },
-          {
-            "t": "2026-12-06T16:00:00Z",
-            "share_pct": 0.3062
-          },
-          {
-            "t": "2026-12-07T11:00:00Z",
-            "share_pct": 0.2072
-          },
-          {
-            "t": "2026-12-08T17:00:00Z",
-            "share_pct": 0.3531
+            "t": "2026-12-22T06:00:00Z",
+            "share_pct": 0.1193
           }
         ],
         "search_terms": [
@@ -292,100 +224,82 @@
         ],
         "headlines": [
           {
-            "title": "India allows refiners to use China , Hong Kong vessels to import oil , gas",
-            "domain": "thehindubusinessline.com",
-            "url": "https://www.thehindubusinessline.com/economy/india-allows-refiners-to-use-china-hong-kong-vessels-to-import-oil-gas/article71792075.ece",
-            "seen_utc": "2026-12-08T17:15:00Z"
+            "title": "Oil Prices Slip as Saudi Crude Exports Hit an Eight - Month High",
+            "domain": "oilprice.com",
+            "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Saudi-Crude-Exports-Hit-an-Eight-Month-High.html",
+            "seen_utc": "2026-12-22T06:30:00Z"
           },
           {
-            "title": "Iran Escalating Attacks on Gulf Tankers : A New Phase in Regional Conflict ?",
-            "domain": "gulfnews.com",
-            "url": "https://gulfnews.com/world/gulf/qatar/could-iran-s-tanker-attacks-draw-gulf-states-into-the-conflict-1.500775396",
-            "seen_utc": "2026-12-08T17:15:00Z"
+            "title": "Rubio Says US Is Not Closer to Ending Iran War as Strait of Hormuz Tanker Attacks Continue",
+            "domain": "military.com",
+            "url": "https://www.military.com/rubio-says-us-is-not-closer-to-ending-iran-war-as-strait-of-hormuz-tanker-attacks-continue",
+            "seen_utc": "2026-12-22T01:15:00Z"
           },
           {
-            "title": "Greece , Bahrain Establish 20 - Nation Group of Friend for Red Sea Safety",
-            "domain": "breitbart.com",
-            "url": "https://www.breitbart.com/national-security/2026/12/07/greece-and-bahrain-establish-20-nation-group-of-friends-for-red-sea-safety/",
-            "seen_utc": "2026-12-08T17:15:00Z"
+            "title": "Oil steadies with vessel attacks , Trump - Eisenkot meeting in focus",
+            "domain": "businesstimes.com.sg",
+            "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-steadies-vessel-attacks-trump-eisenkot-meeting-focus",
+            "seen_utc": "2026-12-22T01:15:00Z"
           },
           {
-            "title": "US Fighter Jet Likely Downed by Friendly Fire Near Strait of Hormuz",
-            "domain": "wmal.com",
-            "url": "https://www.wmal.com/2026/12/07/us-fighter-jet-likely-downed-by-friendly-fire-near-strait-of-hormuz/",
-            "seen_utc": "2026-12-07T11:45:00Z"
+            "title": "Strait of Hormuz disruptions leave developing economies facing higher costs and slower growth in 2027",
+            "domain": "hellenicshippingnews.com",
+            "url": "https://www.hellenicshippingnews.com/strait-of-hormuz-disruptions-leave-developing-economies-facing-higher-costs-and-slower-growth-in-2027/",
+            "seen_utc": "2026-12-21T23:15:00Z"
           },
           {
-            "title": "US Fighter Jet Likely Downed by Friendly Fire Near Strait of Hormuz",
-            "domain": "newsradio1029.com",
-            "url": "https://www.newsradio1029.com/2026/12/07/us-fighter-jet-likely-downed-by-friendly-fire-near-strait-of-hormuz/",
-            "seen_utc": "2026-12-07T11:45:00Z"
+            "title": "Two vessels struck , set ablaze in Hormuz",
+            "domain": "surinametimes.com",
+            "url": "https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz",
+            "seen_utc": "2026-12-21T23:15:00Z"
           },
           {
-            "title": "Oil Climbs Nearly 2 % as Tanker Attacks Fuel Supply",
-            "domain": "aogdigital.com",
-            "url": "https://aogdigital.com/news/544831-oil-climbs-nearly-2-as-tanker-attacks-fuel-supply-fears",
-            "seen_utc": "2026-12-07T11:45:00Z"
+            "title": "Barclays doubts the 2027 oil glut and sees upside risk to its $88 Brent forecast",
+            "domain": "investinglive.com",
+            "url": "https://investinglive.com/commodities/barclays-doubts-the-2027-oil-glut-and-sees-upside-risk-to-its-88-brent-forecast/",
+            "seen_utc": "2026-12-21T23:15:00Z"
           },
           {
-            "title": "NetNewsLedger - Three tankers attacked off UAE coast in two days",
-            "domain": "netnewsledger.com",
-            "url": "https://www.netnewsledger.com/2026/12/06/three-tankers-attacked-off-uae-coast-in-two-days/",
-            "seen_utc": "2026-12-06T16:00:00Z"
-          },
-          {
-            "title": "ðŸŽ¥U . S . forces destroy another Iranian sea drone in Straight of Hormuz",
-            "domain": "hayspost.com",
-            "url": "https://hayspost.com/posts/8ccd3727-a6ce-4199-ad37-9f18f7c73fbe",
-            "seen_utc": "2026-12-06T16:00:00Z"
-          },
-          {
-            "title": "Five oil tankers catch fire in Strait of Hormuz , Iran says | Peak Oil News and Message Boards",
-            "domain": "peakoil.com",
-            "url": "https://peakoil.com/publicpolicy/five-oil-tankers-catch-fire-in-strait-of-hormuz-iran-says",
-            "seen_utc": "2026-12-06T04:15:00Z"
-          },
-          {
-            "title": "FRIENDLY FIRE : U . S . F - 16 Downed Near Strait Of Hormuz Was Apparently Hit By Another American Fighter Jet",
-            "domain": "theyeshivaworld.com",
-            "url": "https://www.theyeshivaworld.com/news/israel-news/2632599/friendly-fire-u-s-f-16-downed-near-strait-of-hormuz-was-apparently-hit-by-another-american-fighter-jet.html",
-            "seen_utc": "2026-12-05T21:30:00Z"
+            "title": "Iran says 2 oil tankers hit sea mines in Strait of Hormuz",
+            "domain": "aa.com.tr",
+            "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340",
+            "seen_utc": "2026-12-20T17:45:00Z"
           }
         ],
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-12-08T17:00:00Z",
-            "share_last_24h_pct": 0.3531,
-            "share_7d_average_pct": 0.1983,
-            "share_last_24h_vs_7d_average": 1.78,
-            "fetched_utc": "2026-12-08T18:28:37Z"
+            "as_of": "2026-12-22T06:00:00Z",
+            "share_last_24h_pct": 0.1458,
+            "share_7d_average_pct": 0.1472,
+            "share_last_24h_vs_7d_average": 0.99,
+            "fetched_utc": "2026-12-22T14:01:34Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2026-12-08T17:00:00Z",
-            "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0041,
-            "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-08T18:28:37Z"
+            "as_of": "2026-12-22T06:00:00Z",
+            "share_last_24h_pct": 0.0225,
+            "share_7d_average_pct": 0.0133,
+            "share_last_24h_vs_7d_average": 1.7,
+            "fetched_utc": "2026-12-22T14:01:34Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2026-12-05T21:00:00Z",
-            "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0067,
-            "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-07T03:05:40Z"
+            "as_of": "2026-12-22T06:00:00Z",
+            "share_last_24h_pct": 0.0116,
+            "share_7d_average_pct": 0.0085,
+            "share_last_24h_vs_7d_average": 1.37,
+            "fetched_utc": "2026-12-22T14:01:34Z"
           }
         ],
         "terms_without_figures": [
           {
             "term": "Red Sea tanker",
-            "reason": "api.gdeltproject.org answered HTTP 429"
+            "reason": "GDELT returned too few timeline points"
           },
           {
             "term": "OPEC quota",
-            "reason": "api.gdeltproject.org answered HTTP 429"
+            "reason": "GDELT returned too few timeline points"
           },
           {
             "term": "Libya oilfield",
