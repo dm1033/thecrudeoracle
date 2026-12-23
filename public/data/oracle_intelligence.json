@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-23T01:55:38Z",
+  "generated_utc": "2026-12-23T13:48:16Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2026-12-23T01:55:38Z",
+      "fetched_utc": "2026-12-23T13:48:16Z",
       "as_of": "2026-12-15",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -48,7 +48,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2026-12-23T01:55:38Z",
+      "fetched_utc": "2026-12-23T13:48:16Z",
       "as_of": "2026-12-11",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-23T01:55:38Z",
+      "fetched_utc": "2026-12-23T13:48:16Z",
       "as_of": "2026-12-16",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -104,7 +104,7 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-23T01:55:38Z",
+      "fetched_utc": "2026-12-23T13:48:16Z",
       "as_of": "2026-12-21",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
@@ -142,25 +142,17 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-23T01:55:38Z",
+      "fetched_utc": "2026-12-23T13:48:16Z",
       "as_of": "2026-12-22T18:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
         "share_last_24h_pct": 0.182,
-        "share_7d_average_pct": 0.1485,
-        "share_last_24h_vs_7d_average": 1.23,
-        "timeline_points": 15,
+        "share_7d_average_pct": 0.1608,
+        "share_last_24h_vs_7d_average": 1.13,
+        "timeline_points": 13,
         "timeline": [
-          {
-            "t": "2026-12-16T05:00:00Z",
-            "share_pct": 0.0745
-          },
-          {
-            "t": "2026-12-16T07:00:00Z",
-            "share_pct": 0.0629
-          },
           {
             "t": "2026-12-16T21:00:00Z",
             "share_pct": 0.0641
@@ -224,21 +216,33 @@
         ],
         "headlines": [
           {
+            "title": "3 Tankers Carrying Indian Seafarers Hit By Projectiles In Gulf Waters , India Closely Monitors Situation Amid Maritime Security Concerns",
+            "domain": "freepressjournal.in",
+            "url": "https://www.freepressjournal.in/world/3-tankers-carrying-indian-seafarers-hit-by-projectiles-in-gulf-waters-india-closely-monitors-situation-amid-maritime-security-concerns",
+            "seen_utc": "2026-12-22T18:15:00Z"
+          },
+          {
+            "title": "Iran Revolutionary Guard reports explosions on 4 oil tankers near Strait of Hormuz",
+            "domain": "aa.com.tr",
+            "url": "https://aa.com.tr/en/middle-east/iran-s-revolutionary-guard-reports-explosions-on-4-oil-tankers-near-strait-of-hormuz/4167537",
+            "seen_utc": "2026-12-22T18:15:00Z"
+          },
+          {
             "title": "Oil Prices Slip as Saudi Crude Exports Hit an Eight - Month High",
             "domain": "oilprice.com",
             "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Saudi-Crude-Exports-Hit-an-Eight-Month-High.html",
             "seen_utc": "2026-12-22T06:30:00Z"
           },
           {
-            "title": "Rubio Says US Is Not Closer to Ending Iran War as Strait of Hormuz Tanker Attacks Continue",
-            "domain": "military.com",
-            "url": "https://www.military.com/rubio-says-us-is-not-closer-to-ending-iran-war-as-strait-of-hormuz-tanker-attacks-continue",
-            "seen_utc": "2026-12-22T01:15:00Z"
-          },
-          {
             "title": "Oil steadies with vessel attacks , Trump - Eisenkot meeting in focus",
             "domain": "businesstimes.com.sg",
             "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-steadies-vessel-attacks-trump-eisenkot-meeting-focus",
+            "seen_utc": "2026-12-22T01:15:00Z"
+          },
+          {
+            "title": "Rubio Says US Is Not Closer to Ending Iran War as Strait of Hormuz Tanker Attacks Continue",
+            "domain": "military.com",
+            "url": "https://www.military.com/rubio-says-us-is-not-closer-to-ending-iran-war-as-strait-of-hormuz-tanker-attacks-continue",
             "seen_utc": "2026-12-22T01:15:00Z"
           },
           {
@@ -258,15 +262,8 @@
             "domain": "investinglive.com",
             "url": "https://investinglive.com/commodities/barclays-doubts-the-2027-oil-glut-and-sees-upside-risk-to-its-88-brent-forecast/",
             "seen_utc": "2026-12-21T23:15:00Z"
-          },
-          {
-            "title": "Iran says 2 oil tankers hit sea mines in Strait of Hormuz",
-            "domain": "aa.com.tr",
-            "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340",
-            "seen_utc": "2026-12-20T17:45:00Z"
           }
         ],
-        "headlines_note": "Headlines are from the previous fetch. A newer article list was not available.",
         "terms": [
           {
             "term": "Strait of Hormuz",
@@ -280,17 +277,17 @@
             "term": "Bab el-Mandeb",
             "as_of": "2026-12-22T18:00:00Z",
             "share_last_24h_pct": 0.0108,
-            "share_7d_average_pct": 0.0133,
-            "share_last_24h_vs_7d_average": 0.82,
-            "fetched_utc": "2026-12-23T02:01:09Z"
+            "share_7d_average_pct": 0.0124,
+            "share_last_24h_vs_7d_average": 0.87,
+            "fetched_utc": "2026-12-23T13:54:05Z"
           },
           {
             "term": "Suez Canal",
             "as_of": "2026-12-22T18:00:00Z",
             "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0085,
+            "share_7d_average_pct": 0.0098,
             "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-23T02:01:09Z"
+            "fetched_utc": "2026-12-23T13:54:05Z"
           }
         ],
         "terms_without_figures": [
