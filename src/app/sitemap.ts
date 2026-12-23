@@ -15,6 +15,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/daily", priority: 0.9, changeFrequency: "daily" },
   { path: "/eia-weekly", priority: 0.9, changeFrequency: "weekly" },
   { path: "/eia-weekly-petroleum-status", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/eia-preview/2026-12-23", priority: 0.7, changeFrequency: "weekly" },
   { path: "/brent-wti-spread", priority: 0.9, changeFrequency: "daily" },
   { path: "/cftc-cot-crude-oil", priority: 0.8, changeFrequency: "weekly" },
   { path: "/jodi-oil-global-supply-demand", priority: 0.8, changeFrequency: "monthly" },

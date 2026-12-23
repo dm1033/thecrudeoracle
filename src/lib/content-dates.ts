@@ -93,6 +93,7 @@ export const ROUTE_LASTMOD: Record<string, string> = {
   "/media-kit": "2026-12-16T00:00:00Z",
   "/corrections": "2026-10-29T00:00:00Z",
   "/calendar": "2026-11-15T00:00:00Z",
+  "/eia-preview/2026-12-23": "2026-12-23T00:00:00Z",
   "/subscribe": "2026-12-16T00:00:00Z",
   "/contact": "2026-12-11T00:00:00Z",
   "/privacy-policy": "2026-12-11T00:00:00Z",
