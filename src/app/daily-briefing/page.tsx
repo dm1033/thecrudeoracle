@@ -24,6 +24,7 @@ import { getGlobalInventoriesFeed } from "@/lib/global-inventories";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { num } from "@/lib/oracle-intelligence";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
+import { briefingHeadlineDate } from "@/lib/briefing-date";
 
 export const revalidate = 7200;
 
@@ -100,6 +101,11 @@ export default async function DailyBriefingPage() {
   const real10y = monitor.macro.status === "ok" ? num(monitor.macro.values, "real_yield_10y_pct") : null;
 
   const liveDate = feed.eiaUpdated ?? positioning.as_of;
+  const headlineDate = briefingHeadlineDate(liveDate);
+  const gasStorageLoaded = monitor.gas_storage.status === "ok";
+  const gasFeedPhrase = gasStorageLoaded
+    ? "GIE AGSI+"
+    : "GIE AGSI+ (currently unavailable)";
 
   const liveSections = [
     {
@@ -118,7 +124,7 @@ export default async function DailyBriefingPage() {
       } ${
         euGasPct != null
           ? `GIE AGSI+ European Union underground gas storage stands at ${euGasPct.toFixed(1)}% full (as of ${euGasDate}).`
-          : "European TTF and UK NBP exchange futures are not displayed without a redistribution licence."
+          : "GIE AGSI+ EU gas storage is currently unavailable. European TTF and UK NBP exchange futures are not displayed without a redistribution licence."
       }`,
     },
     {
@@ -194,7 +200,7 @@ export default async function DailyBriefingPage() {
   const liveJsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: `The Crude Oracle Automated Multi-Agency Energy Briefing (${liveDate})`,
+    headline: `The Crude Oracle Automated Multi-Agency Energy Briefing (${headlineDate})`,
     datePublished: `${liveDate.slice(0, 10)}T00:00:00Z`,
     dateModified: positioning.fetched_utc,
     image: [`${SITE.url}/og-logo.jpg`],
@@ -214,7 +220,7 @@ export default async function DailyBriefingPage() {
       <PageHeader
         eyebrow={`Multi-Agency Edition · Data as of ${liveDate}`}
         title="The Crude Oracle Daily Briefing"
-        intro="Automated 11-part institutional morning note synthesized directly from official US EIA, CFTC, ICE Futures Europe, GIE AGSI+, JODI-Oil and UK NSTA public feeds—every figure dated, sourced and reproducible."
+        intro={`Automated 11-part institutional morning note synthesized directly from official US EIA, CFTC, ICE Futures Europe, ${gasFeedPhrase}, JODI-Oil and UK NSTA public feeds—every figure dated, sourced and reproducible.`}
       />
       <div className="container-site space-y-10 py-10">
         <BottomLineCard feed={feed} />
@@ -247,7 +253,7 @@ export default async function DailyBriefingPage() {
                 11 · Institutional Governance & Bottom Line
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-steel-200">
-                All figures in this briefing come directly from official public statistical and regulatory releases (EIA, CFTC, ICE Futures Europe, FRED, GIE AGSI+, JODI-Oil, and UK NSTA PPRS). Unlicensed exchange futures and PRA physical assessments are never estimated or fabricated. Published strictly for factual market research — never financial or trading advice.
+                All figures in this briefing come directly from official public statistical and regulatory releases (EIA, CFTC, ICE Futures Europe, FRED, {gasStorageLoaded ? "GIE AGSI+, " : ""}JODI-Oil, and UK NSTA PPRS). {gasStorageLoaded ? "" : "GIE AGSI+ EU gas storage is currently unavailable and is not treated as an active feed. "}Unlicensed exchange futures and PRA physical assessments are never estimated or fabricated. Published strictly for factual market research — never financial or trading advice.
               </p>
             </section>
           </div>

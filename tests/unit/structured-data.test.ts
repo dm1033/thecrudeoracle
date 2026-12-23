@@ -36,12 +36,23 @@ describe("Dataset and FAQPage JSON-LD", () => {
     for (const route of [
       "app/brent-wti-spread/page.tsx",
       "app/eia-weekly-petroleum-status/page.tsx",
-      "app/cftc-cot-crude-oil/page.tsx",
       "app/jodi-oil-global-supply-demand/page.tsx",
     ]) {
       const text = readFileSync(path.join(SRC, route), "utf8");
       expect(text, route).not.toMatch(/"@type"\s*:\s*"Dataset"/);
       expect(text, route).not.toMatch(/FAQPage|<FAQ/);
+    }
+  });
+
+  it("adds Dataset and FAQ structured data on methodology, positioning and COT pages", () => {
+    for (const route of [
+      "app/methodology/page.tsx",
+      "app/tools/positioning/page.tsx",
+      "app/cftc-cot-crude-oil/page.tsx",
+    ]) {
+      const text = readFileSync(path.join(SRC, route), "utf8");
+      expect(text, route).toMatch(/"@type"\s*:\s*"Dataset"/);
+      expect(text, route).toMatch(/<FAQ/);
     }
   });
 });

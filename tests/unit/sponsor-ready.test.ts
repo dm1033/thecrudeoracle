@@ -53,15 +53,15 @@ describe("audience metrics", () => {
 });
 
 describe("sponsorship offer", () => {
-  it("publishes one $100 offer and no second price", () => {
+  it("publishes one £100 offer and no second price", () => {
     expect(sponsorOfferJsonLd()).toMatchObject({
       "@type": "Offer",
       url: `${SITE.url}/advertise`,
       price: "100.00",
-      priceCurrency: "USD",
+      priceCurrency: "GBP",
       availability: "https://schema.org/InStock",
     });
-    expect(SPONSOR_OFFER.price).toBe("$100/month");
+    expect(SPONSOR_OFFER.price).toBe("£100/month");
   });
 
   it("keeps the placement on four pages and off the chrome", () => {
@@ -89,7 +89,7 @@ describe("sponsorship offer", () => {
     }
   });
 
-  it("states $100/month and does not sell bundles, barter, or call the data live", () => {
+  it("states £100/month and does not sell bundles, barter, or call the data live", () => {
     const files = [
       "src/app/advertise/page.tsx",
       "src/app/media-kit/page.tsx",
@@ -107,7 +107,7 @@ describe("sponsorship offer", () => {
     expect(slots).toContain('SPONSOR_CONTACT_PATH = "/contact"');
     const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
     const sponsorLine = llms.split("\n").find((line) => line.includes("/advertise"));
-    expect(sponsorLine).toContain("$100/month");
+    expect(sponsorLine).toContain("£100/month");
     expect(sponsorLine).not.toMatch(/Custom B2B Quote|Barter|\blive\b|real-time/i);
   });
 });

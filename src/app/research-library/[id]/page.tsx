@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { RESEARCH_META_DESCRIPTIONS, clipMetaDescription } from "@/lib/meta-copy";
 import { pageMeta } from "@/lib/seo";
 import { researchNotes } from "@/lib/data";
 import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
@@ -321,11 +322,10 @@ export async function generateMetadata({
   const note = researchNotes.find((n) => n.id === id);
   const body = ARTICLE_CONTENT[id];
   const shortTitle = body?.shortTitle ?? (note ? note.title.slice(0, 38) : "Research Note");
-  return pageMeta(
-    shortTitle,
-    note?.summary ?? "Institutional oil and gas technical research note by David John Miller CEng.",
-    `/research-library/${id}`
-  );
+  const description =
+    RESEARCH_META_DESCRIPTIONS[id] ??
+    clipMetaDescription(note?.summary ?? "Institutional oil and gas technical research note by David John Miller CEng.");
+  return pageMeta(shortTitle, description, `/research-library/${id}`);
 }
 
 export default async function ResearchNoteArticlePage({

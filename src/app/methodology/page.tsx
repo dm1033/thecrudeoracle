@@ -2,14 +2,33 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
+import { METHODOLOGY_META_DESCRIPTION } from "@/lib/meta-copy";
 import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { STEO_SPARE_CAPACITY_METHODOLOGY_NOTE } from "@/lib/steo";
 
 export const metadata: Metadata = pageMeta(
   "Methodology — how figures are calculated",
-  "How The Crude Oracle calculates COT Z-scores, ex-COVID stock bands, the EIA adjustment factor and OPEC spare capacity, what is deliberately not shown, and how freshness is labelled.",
+  METHODOLOGY_META_DESCRIPTION,
   "/methodology"
 );
+
+const METHODOLOGY_FAQ = [
+  {
+    q: "Are Brent and WTI prices on this site live exchange ticks?",
+    a: "No. Brent (EIA RBRTE), WTI (RWTC) and Henry Hub (RNGWHHD) are official EIA daily spot prints, published on EIA's weekly cadence and shown with their trade date. They are delayed public data, not live prices.",
+  },
+  {
+    q: "How is a COT crowding Z-score calculated?",
+    a: "Managed-money net position from the weekly CFTC or ICE report is expressed as a Z-score against its own trailing 52-week mean and standard deviation. A reading of −2σ means positioning is two standard deviations below its one-year average. It is not a forecast.",
+  },
+  {
+    q: "What does a Delayed badge mean?",
+    a: "Delayed values stay visible and are badged “Delayed — last verified [date]”. They are never hidden, backfilled with an estimate, or presented as current.",
+  },
+];
 
 const SECTIONS: { title: string; body: string[] }[] = [
   {
@@ -67,6 +86,25 @@ const SECTIONS: { title: string; body: string[] }[] = [
 export default function MethodologyPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Dataset",
+          name: "The Crude Oracle methodology for derived oil-market figures",
+          description:
+            "How COT Z-scores, ex-COVID stock bands, the EIA adjustment factor and OPEC spare capacity are calculated from named public sources.",
+          url: `${SITE.url}/methodology`,
+          dateModified: "2026-12-21",
+          isAccessibleForFree: true,
+          creator: { "@id": `${SITE.url}/#organization` },
+          license: `${SITE.url}/data-sources`,
+          citation: [
+            "U.S. Energy Information Administration",
+            "U.S. Commodity Futures Trading Commission",
+            "ICE Futures Europe",
+          ],
+        }}
+      />
       <PageHeader
         eyebrow="Trust"
         title="Methodology"
@@ -87,6 +125,9 @@ export default function MethodologyPage() {
             Errors can be reported under the <Link href="/corrections">corrections policy</Link>. Who is accountable
             for the site is on the <Link href="/about">about page</Link>.
           </p>
+        </div>
+        <div className="mt-10">
+          <FAQ items={METHODOLOGY_FAQ} />
         </div>
         <div className="mt-10">
           <DisclaimerBlock />

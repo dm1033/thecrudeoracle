@@ -55,15 +55,20 @@ describe("sitemap lastmod", () => {
   it("uses content dates, and drops the retired premium routes", async () => {
     const entries = await sitemap();
     const home = entries.find((entry) => entry.url === SITE.url);
-    const fund = entries.find((entry) => entry.url === `${SITE.url}/portfolio`);
     const book = entries.find((entry) => entry.url === `${SITE.url}/paper-book`);
     const about = entries.find((entry) => entry.url === `${SITE.url}/about`);
     const daily = entries.find((entry) => entry.url === `${SITE.url}/daily`);
     const weekly = entries.find((entry) => entry.url === `${SITE.url}/eia-weekly`);
+    const methodology = entries.find((entry) => entry.url === `${SITE.url}/methodology`);
     const today = new Date().toISOString().slice(0, 10);
     expect(home?.lastModified).toEqual(new Date(ROUTE_LASTMOD["/"]));
     expect((home?.lastModified as Date).getTime()).toBeGreaterThan(Date.parse("2026-11-01T00:00:00Z"));
-    expect(fund?.lastModified).toEqual(new Date("2026-07-04T07:00:00Z"));
+    expect(entries.some((entry) => entry.url === `${SITE.url}/portfolio`)).toBe(false);
+    expect(entries.some((entry) => entry.url === `${SITE.url}/portfolio/dashboard`)).toBe(false);
+    expect(entries.some((entry) => entry.url === `${SITE.url}/tools/flow-map`)).toBe(false);
+    expect(entries.some((entry) => entry.url === `${SITE.url}/tools/hypothesis-builder`)).toBe(false);
+    expect(entries.some((entry) => entry.url === `${SITE.url}/tools/news-to-barrels`)).toBe(false);
+    expect(methodology?.lastModified).toEqual(new Date(ROUTE_LASTMOD["/methodology"]));
     expect(book?.lastModified).toEqual(new Date("2026-10-08T06:18:54.557178+00:00"));
     expect(about?.lastModified).toEqual(new Date("2026-12-11T00:00:00Z"));
     expect(daily?.lastModified).toEqual(new Date(`${today}T00:00:00Z`));

@@ -765,6 +765,35 @@ def build_jodi_global_inventories() -> dict[str, Any]:
     }
 
 
+def preserve_prior_ice_contracts(path: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Keep previously published ICE COT rows when a refresh returns only CFTC contracts."""
+    ice_ids = {spec["id"] for spec in ICE_CONTRACTS}
+    current_ids = {str(contract.get("id")) for contract in payload.get("contracts") or []}
+    if ice_ids <= current_ids or not os.path.exists(path):
+        return payload
+    try:
+        with open(path, encoding="utf-8") as fh:
+            prior = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return payload
+    prior_ice = [
+        contract
+        for contract in prior.get("contracts") or []
+        if str(contract.get("id")) in ice_ids and str(contract.get("id")) not in current_ids
+    ]
+    if not prior_ice:
+        return payload
+    print(f"::warning::ICE COT missing from this refresh; keeping {len(prior_ice)} prior ICE contract(s).")
+    merged = list(payload.get("contracts") or []) + prior_ice
+    order_ids = ["ice-brent", "cftc-wti", "ice-dubai", "ice-gasoil", "cftc-ulsd", "cftc-rbob", "cftc-ng"]
+    merged.sort(key=lambda item: order_ids.index(item["id"]) if item.get("id") in order_ids else 99)
+    payload = {**payload, "contracts": merged}
+    dates = [str(contract.get("report_date") or "") for contract in merged if contract.get("report_date")]
+    if dates:
+        payload["as_of"] = max(dates)
+    return payload
+
+
 def write_json(path: str, payload: dict[str, Any]) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
@@ -782,6 +811,8 @@ def main() -> int:
     ]:
         try:
             payload = builder()
+            if path.endswith("global_positioning.json"):
+                payload = preserve_prior_ice_contracts(path, payload)
             write_json(path, payload)
         except Exception as exc:
             print(f"::warning::{label} failed ({exc}); keeping prior {path} if present.")

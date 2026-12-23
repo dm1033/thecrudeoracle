@@ -7,6 +7,7 @@ import PublicDataMonitor from "@/components/PublicDataMonitor";
 import EuropeanFlowCards from "@/components/EuropeanFlowCards";
 import { loadEuropeanFlows } from "@/lib/european-flows";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
+import SubscribeCTA from "@/components/SubscribeCTA";
 
 export const revalidate = 7200;
 
@@ -128,6 +129,11 @@ export default async function PublicDataMonitorPage() {
           </div>
         </div>
 
+        <SubscribeCTA
+          location="public_data_monitor"
+          heading="Subscribe to the weekday morning oil brief"
+          body="The same delayed public EIA, CFTC, FRED and GDELT figures from this monitor, in a weekday email. Information only — not financial advice."
+        />
         <p className="text-sm font-medium text-steel-200">Not financial advice.</p>
         <DisclaimerBlock />
       </div>

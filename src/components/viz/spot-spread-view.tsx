@@ -19,29 +19,68 @@ function stamp(date: string): UTCTimestamp {
 export default function SpotSpreadView({
   data,
   showHenry = true,
+  deepHistory = false,
 }: {
   data: SpotSpreadPayload | null;
   showHenry?: boolean;
+  deepHistory?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const [range, setRange] = useState<HistoryRange>("1Y");
   const [mode, setMode] = useState<"price" | "rebased">("price");
   const [log, setLog] = useState(false);
+  const [history, setHistory] = useState<SpotSpreadPayload | null>(data);
+  const [deepStatus, setDeepStatus] = useState<"idle" | "loading" | "ready" | "failed">("idle");
+  const deepStatusRef = useRef(deepStatus);
+  deepStatusRef.current = deepStatus;
+
+  useEffect(() => {
+    setHistory(data);
+    setDeepStatus("idle");
+  }, [data]);
+
+  useEffect(() => {
+    if (!deepHistory) return;
+    if (range !== "5Y" && range !== "MAX") return;
+    if (deepStatusRef.current === "loading" || deepStatusRef.current === "ready") return;
+    let cancelled = false;
+    setDeepStatus("loading");
+    fetch("/api/eia-spot-history")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("history unavailable");
+        return (await response.json()) as SpotSpreadPayload;
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        if (!payload?.brent?.length && !payload?.wti?.length) {
+          setDeepStatus("failed");
+          return;
+        }
+        setHistory(payload);
+        setDeepStatus("ready");
+      })
+      .catch(() => {
+        if (!cancelled) setDeepStatus("failed");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [deepHistory, range]);
 
   const windowed = useMemo(() => {
-    if (!data) return null;
+    if (!history) return null;
     const apply = (points: HistoryPoint[]) => {
       const sliced = sliceRange(points, range);
       return mode === "rebased" ? rebase(sliced) : sliced;
     };
     return {
-      brent: apply(data.brent),
-      wti: apply(data.wti),
-      henryHub: showHenry ? apply(data.henryHub) : [],
-      spread: sliceRange(data.spread, range),
+      brent: apply(history.brent),
+      wti: apply(history.wti),
+      henryHub: showHenry ? apply(history.henryHub) : [],
+      spread: sliceRange(history.spread, range),
     };
-  }, [data, range, mode, showHenry]);
+  }, [history, range, mode, showHenry]);
 
   useEffect(() => {
     const node = ref.current;
@@ -72,7 +111,7 @@ export default function SpotSpreadView({
     };
   }, [windowed, log, showHenry]);
 
-  if (!data || data.brent.length + data.wti.length < 2) {
+  if (!history || history.brent.length + history.wti.length < 2) {
     return (
       <p className="p-4 text-sm text-ink-secondary">
         EIA daily history is not loaded. No stand-in series is drawn. EIA spot figures temporarily unavailable.
@@ -102,6 +141,14 @@ export default function SpotSpreadView({
         <span className="mr-3 inline-flex items-center gap-1"><span className="inline-block h-1.5 w-1.5 bg-gas" /> Henry Hub</span>
         Lower bars are Brent minus WTI · delayed EIA spot
       </p>
+      {deepHistory && (range === "5Y" || range === "MAX") && deepStatus === "loading" ? (
+        <p className="px-3 pb-2 text-xs text-ink-muted">Loading the longer delayed EIA history.</p>
+      ) : null}
+      {deepHistory && (range === "5Y" || range === "MAX") && deepStatus === "failed" ? (
+        <p className="px-3 pb-2 text-xs text-ink-muted">
+          The longer delayed EIA history is not loaded. The chart stays on the year already on this page.
+        </p>
+      ) : null}
     </div>
   );
 }

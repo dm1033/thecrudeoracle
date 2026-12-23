@@ -7,6 +7,7 @@ import GooglePreferredSource from "@/components/GooglePreferredSource";
 import JsonLd from "@/components/JsonLd";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import PresentedBy from "@/components/PresentedBy";
+import EiaPreviewLink from "@/components/EiaPreviewLink";
 import SeaborneTerminalMap from "@/components/viz/SeaborneTerminalMap";
 import { DeferredSeasonalChart, DeferredSpotChart } from "@/components/viz/DeferredCharts";
 import { getDashboardCards, pickCards } from "@/lib/dashboard-cards";
@@ -531,6 +532,7 @@ export default async function HomePage() {
       </section>
 
       <div className="container-site space-y-10 pb-16">
+        <EiaPreviewLink location="home" />
         <PresentedBy location="home_sponsor" />
         <GooglePreferredSource location="home" />
         <FAQ items={faq} />

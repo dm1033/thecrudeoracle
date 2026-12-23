@@ -4,19 +4,20 @@ import PageHeader from "@/components/PageHeader";
 import AudienceMetrics from "@/components/AudienceMetrics";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SavePdfButton from "@/components/SavePdfButton";
-import { SPONSOR_OFFER } from "@/lib/sponsor-slots";
+import { SPONSOR_OFFER, sponsorBooking } from "@/lib/sponsor-slots";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "Media kit and chart reproduction license",
-  "Chart reproduction license and the $100/month sponsorship for The Crude Oracle.",
+  "Chart reproduction license and the £100/month sponsorship for The Crude Oracle.",
   "/media-kit",
 );
 
 const MAILTO = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("Media kit enquiry")}`;
 
 export default function MediaKitPage() {
+  const booking = sponsorBooking();
   return (
     <>
       <div className="media-kit-screen">
@@ -102,7 +103,32 @@ export default function MediaKitPage() {
               <Link href="/advertise" className="text-gold-400 underline">
                 advertise page
               </Link>
-              .
+              {booking.kind === "checkout" ? (
+                <>
+                  {" "}
+                  or with the Stripe checkout below.
+                </>
+              ) : (
+                "."
+              )}
+            </p>
+            {booking.kind === "checkout" ? (
+              <p className="mt-4">
+                <a
+                  href={booking.href}
+                  className="btn-primary inline-flex"
+                  rel="noopener noreferrer"
+                >
+                  Book £100/month sponsorship now
+                </a>
+              </p>
+            ) : null}
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-steel-300">
+              Enquiries:{" "}
+              <a href={`mailto:${SITE.contactEmail}`} className="text-gold-400 underline">
+                {SITE.contactEmail}
+              </a>
+              . The Crude Oracle is not authorised or regulated by the FCA. Sponsorship is not financial advice.
             </p>
           </section>
 

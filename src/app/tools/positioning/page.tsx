@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
@@ -171,8 +174,35 @@ export default function PositioningPage() {
     crowding_regime: c.crowding_regime,
   }));
 
+  const positioningFaq = [
+    {
+      q: "What does a 52-week COT Z-score measure?",
+      a: "Managed-money net position from the weekly CFTC or ICE report is expressed against its own trailing 52-week mean and standard deviation. It describes crowding. It is not a forecast or a trading signal.",
+    },
+    {
+      q: "Are these live futures positions?",
+      a: "No. CFTC and ICE Commitments of Traders reports are delayed weekly public data. Positions are as of Tuesday and usually published later in the week. Holiday delays are labelled when the report dates diverge.",
+    },
+  ];
+
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Dataset",
+          name: "Dual CFTC and ICE Futures Europe COT positioning",
+          description:
+            "Weekly managed-money positioning, 52-week percentiles and crowding Z-scores for NYMEX WTI, ICE Brent and related energy contracts.",
+          url: `${SITE.url}/tools/positioning`,
+          dateModified: feed.as_of,
+          temporalCoverage: feed.as_of,
+          isAccessibleForFree: true,
+          creator: { "@id": `${SITE.url}/#organization` },
+          citation: ["U.S. Commodity Futures Trading Commission", "ICE Futures Europe"],
+          license: `${SITE.url}/data-sources`,
+        }}
+      />
       <PageHeader
         eyebrow="Trader Toolkit · Module 5"
         title="Dual CFTC & ICE Positioning & Crowd-Risk Engine"
@@ -393,6 +423,7 @@ export default function PositioningPage() {
           heading="Friday COT Crowding & Monday Morning Oil Brief"
           body="Receive weekly CFTC + ICE Managed-Money crowding Z-scores alongside official EIA spot and stock updates — 100% free."
         />
+        <FAQ items={positioningFaq} />
         <DisclaimerBlock />
       </div>
     </>

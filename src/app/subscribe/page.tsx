@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMeta(
 
 const INCLUDED = [
   ["Full market dashboard", "/dashboard", "Brent, WTI and Henry Hub from EIA daily spots alongside STEO global balances, Dual COT, and macro drivers."],
-  ["Daily 11-part briefing", "/daily-briefing", "Automated multi-agency morning note synthesized from EIA, CFTC/ICE, JODI-Oil, GIE AGSI+ and UK NSTA feeds."],
+  ["Daily 11-part briefing", "/daily-briefing", "Automated multi-agency morning note synthesized from EIA, CFTC/ICE, JODI-Oil and UK NSTA feeds. GIE AGSI+ EU gas storage is currently unavailable."],
   ["25-company watchlist", "/watchlist", "25 verified listed issuers across 12 energy subsectors linked to LSE RNS, SEC EDGAR, Oslo Børs and NSTA field returns."],
   ["12 company dossiers", "/company-intelligence", "Structured institutional profiles on Harbour, Ithaca, Serica, EnQuest, BP, Shell, TotalEnergies, Equinor, ExxonMobil, Cheniere, Frontline and SLB."],
   ["9 analytical tools", "/tools", "Global Balance Engine, Curve & Cracks, Dual CFTC+ICE COT, Global 4-Hub Inventories, 78% EPL UKCS Fiscal Calculator, and Event Study."],
@@ -45,7 +45,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How is the platform funded without reader paywalls?",
-    a: "The Crude Oracle is free to read. It is funded by one sponsorship placement at $100/month (/advertise). A sponsor does not preview or change the data or the research before publication.",
+    a: "The Crude Oracle is free to read. It is funded by one sponsorship placement at £100/month (/advertise). A sponsor does not preview or change the data or the research before publication.",
   },
 ];
 

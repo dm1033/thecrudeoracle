@@ -40,6 +40,7 @@ const ROUTES = [
   ...NAV,
   { label: "Daily Note", href: "/daily" },
   { label: "Daily Briefing", href: "/daily-briefing" },
+  { label: "Subscribe", href: "/subscribe" },
   { label: "Dashboard", href: "/dashboard" },
   { label: "Company Intelligence", href: "/company-intelligence" },
   { label: "Gas / LNG", href: "/gas-lng" },
@@ -197,15 +198,21 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               </button>
             )}
             <Link
+              href="/daily-briefing"
+              className="hidden border border-border-strong px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-ink-primary hover:text-brass sm:inline-block"
+            >
+              BRIEFING
+            </Link>
+            <Link
               href="/subscribe"
               className="hidden bg-brass px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-canvas hover:opacity-90 sm:inline-block"
             >
-              BRIEFING
+              SUBSCRIBE
             </Link>
           </div>
         </header>
         <nav aria-label="Mobile" className="flex gap-3 overflow-x-auto border-t border-border-hairline px-3 py-2 lg:hidden">
-          {NAV.map((item) => (
+          {[{ label: "Subscribe", href: "/subscribe" }, { label: "Briefing", href: "/daily-briefing" }, ...NAV].map((item) => (
             <Link
               key={item.href}
               href={item.href}

@@ -1,11 +1,13 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { adsText } from "@/lib/advertising";
 import {
   SPONSOR_CONTACT_PATH,
   SPONSOR_OFFER,
+  DEFAULT_STRIPE_SPONSOR_URL,
   sponsorBooking,
+  sponsorCheckoutUrl,
   sponsorState,
   type SponsorCreative,
 } from "@/lib/sponsor-slots";
@@ -19,9 +21,10 @@ const creative: SponsorCreative = {
 };
 
 describe("sponsor window", () => {
-  it("publishes one empty slot at $100/month", () => {
-    expect(SPONSOR_OFFER.price).toBe("$100/month");
-    expect(SPONSOR_OFFER.priceUsd).toBe(100);
+  it("publishes one empty slot at £100/month", () => {
+    expect(SPONSOR_OFFER.price).toBe("£100/month");
+    expect(SPONSOR_OFFER.priceAmount).toBe(100);
+    expect(SPONSOR_OFFER.priceCurrency).toBe("GBP");
     expect(SPONSOR_OFFER.id).toBe("site-sponsor");
     expect(sponsorState().status).toBe("available");
     const file = JSON.parse(readFileSync(resolve(process.cwd(), "data/sponsor-slots.json"), "utf8")) as {
@@ -92,29 +95,40 @@ describe("sponsor checkout", () => {
     ).toEqual({ kind: "contact", href: SPONSOR_CONTACT_PATH, reason: "booked" });
   });
 
-  it("reads NEXT_PUBLIC_SPONSOR_CHECKOUT_URL and does not bake a Payment Link into the repo", () => {
-    const previous = process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
+  it("defaults to the published Payment Link and lets NEXT_PUBLIC_STRIPE_SPONSOR_URL override it", () => {
+    const previousCheckout = process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
+    const previousStripe = process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL;
     try {
       delete process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
-      expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z")).kind).toBe("contact");
+      delete process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL;
+      expect(sponsorCheckoutUrl()).toBe(DEFAULT_STRIPE_SPONSOR_URL);
+      expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z"))).toEqual({
+        kind: "checkout",
+        href: `${DEFAULT_STRIPE_SPONSOR_URL}?client_reference_id=site-sponsor`,
+      });
       process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL = "https://pay.example/from-env";
       expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z")).kind).toBe("checkout");
+      process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL = "https://pay.example/stripe-slot";
+      expect(sponsorCheckoutUrl()).toBe("https://pay.example/stripe-slot");
+      expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z"))).toEqual({
+        kind: "checkout",
+        href: "https://pay.example/stripe-slot?client_reference_id=site-sponsor",
+      });
     } finally {
-      if (previous === undefined) delete process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
-      else process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL = previous;
+      if (previousCheckout === undefined) delete process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
+      else process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL = previousCheckout;
+      if (previousStripe === undefined) delete process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL;
+      else process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL = previousStripe;
     }
 
-    const banned = ["buy.stripe.com", "aFa3cw3vb0LY2lfaFOgYU0b"];
-    const roots = ["src", "data", "public", ".github"].map((dir) => resolve(process.cwd(), dir));
-    const files = [...roots.flatMap((root) => walk(root)), resolve(process.cwd(), ".env.example")];
-    const textFile = /\.(tsx?|jsx?|mjs|cjs|json|txt|md|css|html|yml|yaml|toml|svg)$/;
-    for (const file of files) {
-      if (!textFile.test(file) && !file.endsWith(".env.example")) continue;
-      const text = readFileSync(file, "utf8");
-      for (const token of banned) {
-        expect(text, file).not.toContain(token);
-      }
-    }
+    const slots = readFileSync(resolve(process.cwd(), "src/lib/sponsor-slots.ts"), "utf8");
+    expect(slots).toContain(DEFAULT_STRIPE_SPONSOR_URL);
+    const advertise = readFileSync(resolve(process.cwd(), "src/app/advertise/page.tsx"), "utf8");
+    const mediaKit = readFileSync(resolve(process.cwd(), "src/app/media-kit/page.tsx"), "utf8");
+    expect(advertise).toContain("Book £100/month sponsorship now");
+    expect(mediaKit).toContain("Book £100/month sponsorship now");
+    expect(advertise).toContain("SponsorEnquiryForm");
+    expect(advertise).toContain("SITE.contactEmail");
   });
 });
 
@@ -128,20 +142,3 @@ describe("advertising gate", () => {
     );
   });
 });
-
-function walk(dir: string): string[] {
-  let entries: string[];
-  try {
-    entries = readdirSync(dir);
-  } catch {
-    return [];
-  }
-  const files: string[] = [];
-  for (const entry of entries) {
-    const path = join(dir, entry);
-    const info = statSync(path);
-    if (info.isDirectory()) files.push(...walk(path));
-    else files.push(path);
-  }
-  return files;
-}

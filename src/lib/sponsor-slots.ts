@@ -2,8 +2,8 @@ import slotsFile from "../../data/sponsor-slots.json";
 import { SITE } from "@/lib/site";
 
 /**
- * One sponsorship. The public price is $100/month.
- * `data/sponsor-slots.json` holds only the current booking.
+ * One sponsorship. The public price is £100/month, matching the GBP
+ * Stripe Payment Link. `data/sponsor-slots.json` holds only the current booking.
  * A booking is shown when name, https link, startsAt and endsAt are all set
  * and today (UTC) falls inside that window. endsAt is the last day shown.
  * The next UTC day the slot is available again, with no webhook.
@@ -13,10 +13,14 @@ export const SPONSOR_OFFER = {
   name: "Site sponsorship",
   description: "Sponsor name, link and a short tagline, labelled as an advertisement.",
   placement: "Homepage, crude oil prices, EIA weekly stocks, and positioning",
-  price: "$100/month",
-  priceUsd: 100,
+  price: "£100/month",
+  priceAmount: 100,
+  priceCurrency: "GBP",
   period: "month",
 } as const;
+
+/** Public Payment Link for the single placement. Override with NEXT_PUBLIC_STRIPE_SPONSOR_URL. */
+export const DEFAULT_STRIPE_SPONSOR_URL = "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b";
 
 export const SPONSOR_SLOTS = [SPONSOR_OFFER];
 
@@ -125,13 +129,27 @@ export function sponsorState(now: Date = new Date(), creative: SponsorCreative |
 }
 
 /**
- * Stripe Payment Link from NEXT_PUBLIC_SPONSOR_CHECKOUT_URL.
- * Anything else, including a blank or non-https value, uses the contact page.
- * A booked window does not open checkout.
+ * Public Stripe Payment Link. NEXT_PUBLIC_STRIPE_SPONSOR_URL wins, then the
+ * legacy checkout env var, then the default Payment Link.
+ */
+export function sponsorCheckoutUrl(
+  env: Record<string, string | undefined> = process.env,
+): string {
+  const preferred = env.NEXT_PUBLIC_STRIPE_SPONSOR_URL?.trim();
+  if (preferred) return preferred;
+  const legacy = env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL?.trim();
+  if (legacy) return legacy;
+  return DEFAULT_STRIPE_SPONSOR_URL;
+}
+
+/**
+ * Stripe Payment Link from NEXT_PUBLIC_STRIPE_SPONSOR_URL, the legacy checkout
+ * env var, or the default Payment Link. A blank or non-https override uses the contact
+ * page. A booked window does not open checkout.
  */
 export function sponsorBooking(
   now: Date = new Date(),
-  checkoutRaw: string | null | undefined = process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL,
+  checkoutRaw: string | null | undefined = sponsorCheckoutUrl(),
   creative: SponsorCreative | null = publishedCreative(),
 ): SponsorBooking {
   const state = sponsorState(now, creative);
@@ -160,8 +178,8 @@ export function sponsorOfferJsonLd(now: Date = new Date(), creative: SponsorCrea
     name: `${SITE.name} sponsorship`,
     description: `${SPONSOR_OFFER.description} Shown on ${SPONSOR_OFFER.placement}.`,
     url: `${SITE.url}/advertise`,
-    price: SPONSOR_OFFER.priceUsd.toFixed(2),
-    priceCurrency: "USD",
+    price: SPONSOR_OFFER.priceAmount.toFixed(2),
+    priceCurrency: SPONSOR_OFFER.priceCurrency,
     availability,
     seller: { "@type": "Organization", name: SITE.name, url: SITE.url },
   };
