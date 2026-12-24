@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { watchlistCompanies } from "@/lib/data";
 import MarketCard from "@/components/MarketCard";
+import ReleaseStatusStrip from "@/components/ReleaseStatusStrip";
 import { DataCardGrid } from "@/components/DataCardView";
 import { getDashboardCards } from "@/lib/dashboard-cards";
 import BottomLineCard from "@/components/BottomLineCard";
@@ -18,7 +19,9 @@ import { BrentWtiChart, HenryHubChart } from "@/components/charts/Charts";
 import SeasonalChart from "@/components/viz/SeasonalChart";
 import SpotSpreadTerminal from "@/components/viz/SpotSpreadTerminal";
 import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
+import { fiveYearForTicker } from "@/lib/five-year";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
+import { storedReleaseDates } from "@/lib/release-status";
 import { compactSeasonalSuite, DASHBOARD_CHART_POINTS, tailPoints, trimSpotHistory } from "@/lib/chart-payload";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import EiaPreviewLink from "@/components/EiaPreviewLink";
@@ -59,6 +62,7 @@ export default async function DashboardPage() {
     getHistoricalSpotSeries(),
     getEiaSeasonalSuite(),
   ]);
+  const stored = storedReleaseDates();
   const chartHistory = trimSpotHistory(history);
   const seasonalChart = compactSeasonalSuite(seasonal);
   const brentWtiChart = tailPoints(feed.brentWtiHistory, DASHBOARD_CHART_POINTS);
@@ -105,6 +109,7 @@ export default async function DashboardPage() {
         intro="Brent, WTI and Henry Hub from the EIA daily spot, plus supply, demand, news and positioning figures from public data. Dubai, NBP and TTF are not on this board."
       />
       <div className="container-site space-y-10 py-10">
+        <ReleaseStatusStrip eiaWeekEnding={stored.eiaWeekEnding} cotReportDate={stored.cotReportDate} />
         <section aria-labelledby="mp-h">
           <h2 id="mp-h" className="h2">
             Market prices
@@ -116,7 +121,7 @@ export default async function DashboardPage() {
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {feed.prices.map((p) => (
-              <MarketCard key={p.ticker} price={p} />
+              <MarketCard key={p.ticker} price={p} fiveYear={fiveYearForTicker(p.ticker, history)} />
             ))}
           </div>
         </section>

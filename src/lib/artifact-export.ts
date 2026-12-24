@@ -50,7 +50,7 @@ export async function downloadWatermarkedPng(source: HTMLCanvasElement | string,
   ctx.fillStyle = "#8A94A6";
   ctx.font = "12px ui-monospace, monospace";
   ctx.fillText("THE CRUDE ORACLE · THECRUDEORACLE.COM · DELAYED PUBLIC DATA · NOT INVESTMENT ADVICE", 16, image.height + 22);
-  ctx.fillStyle = "#566073";
+  ctx.fillStyle = "#7D8799";
   ctx.fillText(caption.slice(0, 180), 16, image.height + 42);
   const link = document.createElement("a");
   link.href = canvas.toDataURL("image/png");

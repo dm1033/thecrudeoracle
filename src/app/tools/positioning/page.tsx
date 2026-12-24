@@ -74,17 +74,17 @@ function CrowdingDiagnosticCard({
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="text-base font-semibold text-white">{contract.instrument}</h3>
-          <p className="font-mono text-[11px] text-steel-500">
+          <p className="font-mono text-xs text-steel-500">
             {contract.exchange} · As of {formatLongDate(contract.report_date)}
             {stale ? " · Stale ICE cycle" : ""}
           </p>
         </div>
-        <span className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${REGIME_BADGE[contract.crowding_regime]}`}>
+        <span className={`rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${REGIME_BADGE[contract.crowding_regime]}`}>
           {regimeLabel(contract.crowding_regime)}
         </span>
       </header>
 
-      <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
+      <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
         <div>
           <dt className="text-steel-500">MM Net</dt>
           <dd className="num mt-0.5 font-semibold text-white">{signedInt(contract.managed_money_net)}</dd>
@@ -92,6 +92,10 @@ function CrowdingDiagnosticCard({
         <div>
           <dt className="text-steel-500">Δ w/w</dt>
           <dd className="num mt-0.5 text-steel-200">{signedInt(contract.net_change)}</dd>
+        </div>
+        <div>
+          <dt className="text-steel-500">52w percentile</dt>
+          <dd className="num mt-0.5 text-steel-200">{contract.percentile_52w.toFixed(1)}%</dd>
         </div>
         <div>
           <dt className="text-steel-500">52w Z-Score</dt>
@@ -103,13 +107,17 @@ function CrowdingDiagnosticCard({
             {contract.long_short_ratio != null ? `${contract.long_short_ratio.toFixed(2)}×` : "n/a"}
           </dd>
         </div>
+        <div>
+          <dt className="text-steel-500">Regime</dt>
+          <dd className="mt-0.5 text-steel-200">{regimeLabel(contract.crowding_regime)}</dd>
+        </div>
       </dl>
 
       <p className="mt-3 flex-1 border-l-2 border-gold-600/60 pl-3 text-xs leading-relaxed text-steel-300">
         {setupNote}
       </p>
 
-      <footer className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-ink-700 pt-2 text-[11px] text-steel-500">
+      <footer className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-ink-700 pt-2 text-xs text-steel-500">
         <span>
           52w Range: <span className="num">{contract.range_52w_low.toLocaleString("en-GB")}</span> to{" "}
           <span className="num">{contract.range_52w_high.toLocaleString("en-GB")}</span> ({contract.percentile_52w.toFixed(1)}%ile)
@@ -213,28 +221,28 @@ export default function PositioningPage() {
         <section aria-label="Positioning Extremes Telemetry" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {mostShort && (
             <div className="card">
-              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+              <div className="font-mono text-xs uppercase tracking-[0.08em] text-steel-500">
                 Most Stretched Short
               </div>
               <div className="mt-1 text-sm font-semibold text-white">{mostShort.instrument}</div>
               <div className="num mt-1 font-mono text-2xl font-bold text-gold-400">
                 {signedDec(mostShort.zscore_52w)}σ
               </div>
-              <div className="mt-1 font-mono text-[11px] text-steel-400">
+              <div className="mt-1 font-mono text-xs text-steel-400">
                 {mostShort.percentile_52w.toFixed(1)}%ile · Net {signedInt(mostShort.managed_money_net)}
               </div>
             </div>
           )}
           {brent && (
             <div className="card">
-              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+              <div className="font-mono text-xs uppercase tracking-[0.08em] text-steel-500">
                 ICE Brent Managed Money
               </div>
               <div className="mt-1 text-sm font-semibold text-white">ICE Futures Europe</div>
               <div className="num mt-1 font-mono text-2xl font-bold text-white">
                 {signedInt(brent.managed_money_net)}
               </div>
-              <div className="mt-1 font-mono text-[11px] text-steel-400">
+              <div className="mt-1 font-mono text-xs text-steel-400">
                 {signedDec(brent.zscore_52w)}σ · {brent.percentile_52w.toFixed(1)}%ile ({regimeLabel(brent.crowding_regime)})
                 {iceStale ? ` · Stale ICE report ${brent.report_date}` : ` · Report ${brent.report_date}`}
               </div>
@@ -242,27 +250,27 @@ export default function PositioningPage() {
           )}
           {largestFlow && (
             <div className="card">
-              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+              <div className="font-mono text-xs uppercase tracking-[0.08em] text-steel-500">
                 Largest Weekly Flow (Δ w/w)
               </div>
               <div className="mt-1 text-sm font-semibold text-white">{largestFlow.instrument}</div>
               <div className="num mt-1 font-mono text-2xl font-bold text-steel-100">
                 {signedInt(largestFlow.net_change)}
               </div>
-              <div className="mt-1 font-mono text-[11px] text-steel-400">
+              <div className="mt-1 font-mono text-xs text-steel-400">
                 Lots week-on-week · As of {largestFlow.report_date}
               </div>
             </div>
           )}
           <div className="card flex flex-col justify-between border-brass/40">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">
+              <div className="font-mono text-xs uppercase tracking-[0.08em] text-brass">
                 Brent–WTI Crowding Spread
               </div>
               <div className="num mt-1 font-mono text-2xl font-bold text-white">
                 {zSpread != null ? `${signedDec(zSpread)}σ` : "—"}
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-steel-400">
+              <p className="mt-1 text-xs leading-relaxed text-steel-400">
                 {spreadOk
                   ? `ICE Brent Z minus NYMEX WTI Z (${brent ? signedDec(brent.zscore_52w) : "—"} vs ${wti ? signedDec(wti.zscore_52w) : "—"}).`
                   : `ICE Brent (${brent?.report_date ?? "—"}) and NYMEX WTI (${wti?.report_date ?? "—"}) are not the same COT cycle, so the crowding spread is withheld.`}
@@ -270,7 +278,7 @@ export default function PositioningPage() {
             </div>
             <Link
               href="/research-library/brent-wti-cot-crowding-divergence-2026"
-              className="mt-2 inline-block font-mono text-[11px] font-semibold text-gold-400 underline hover:text-gold-300"
+              className="mt-2 inline-block font-mono text-xs font-semibold text-gold-400 underline hover:text-gold-300"
             >
               Read COT Divergence Forensics →
             </Link>
@@ -291,7 +299,44 @@ export default function PositioningPage() {
             releases. Zero manual overrides or sample assumptions.
           </p>
 
-          <div className="mt-4 overflow-x-auto rounded-lg border border-ink-700">
+          <div className="mt-4 space-y-3 md:hidden">
+            {contracts.map((c) => (
+              <article key={c.id} className="card">
+                <header className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-semibold text-white">{c.instrument}</h3>
+                    <p className="font-mono text-xs text-steel-500">
+                      {c.exchange} · {c.report_date}
+                      {iceContractIsStale(c, nymexDate) ? " · Stale ICE" : ""}
+                    </p>
+                  </div>
+                  <span className={`rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${REGIME_BADGE[c.crowding_regime]}`}>
+                    {regimeLabel(c.crowding_regime)}
+                  </span>
+                </header>
+                <dl className="mt-3 grid grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <dt className="text-steel-500">MM Net</dt>
+                    <dd className="num mt-0.5 font-semibold text-white">{signedInt(c.managed_money_net)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-steel-500">Δ w/w</dt>
+                    <dd className="num mt-0.5 text-steel-200">{signedInt(c.net_change)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-steel-500">52w percentile</dt>
+                    <dd className="num mt-0.5 text-steel-200">{c.percentile_52w.toFixed(1)}%</dd>
+                  </div>
+                  <div>
+                    <dt className="text-steel-500">52w Z-Score</dt>
+                    <dd className="num mt-0.5 font-semibold text-gold-400">{signedDec(c.zscore_52w)}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-4 hidden overflow-x-auto rounded-lg border border-ink-700 md:block">
             <table className="table-dark min-w-[920px]">
               <caption className="sr-only">
                 Managed-money futures positioning, 52-week percentiles and crowding Z-scores across ICE and NYMEX
@@ -323,14 +368,14 @@ export default function PositioningPage() {
                       >
                         {c.instrument}
                       </a>
-                      <span className="mt-0.5 block font-mono text-[10px] font-normal text-steel-500">
+                      <span className="mt-0.5 block font-mono text-xs font-normal text-steel-500">
                         {c.exchange}
                       </span>
                     </th>
                     <td className="whitespace-nowrap font-mono text-xs">
                       {c.report_date}
                       {iceContractIsStale(c, nymexDate) ? (
-                        <span className="mt-0.5 block text-[10px] uppercase tracking-wide text-risk">Stale ICE</span>
+                        <span className="mt-0.5 block text-xs uppercase tracking-wide text-risk">Stale ICE</span>
                       ) : null}
                     </td>
                     <td className="num whitespace-nowrap text-right font-semibold text-white">
@@ -351,7 +396,7 @@ export default function PositioningPage() {
                     </td>
                     <td className="text-center">
                       <span
-                        className={`inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${REGIME_BADGE[c.crowding_regime]}`}
+                        className={`inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-semibold uppercase ${REGIME_BADGE[c.crowding_regime]}`}
                       >
                         {regimeLabel(c.crowding_regime)}
                       </span>
@@ -385,7 +430,7 @@ export default function PositioningPage() {
             market-structure telemetry only — never a trading signal or recommendation.
           </p>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            {contracts.slice(0, 6).map((c) => (
+            {contracts.map((c) => (
               <CrowdingDiagnosticCard key={c.id} contract={c} stale={iceContractIsStale(c, nymexDate)} />
             ))}
           </div>

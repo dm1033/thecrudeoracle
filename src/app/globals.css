@@ -62,7 +62,7 @@ body {
 
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -153,7 +153,7 @@ body {
 .table-dark th {
   border-bottom: 1px solid var(--color-border-strong);
   padding: 0.45rem 0.7rem;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -188,7 +188,7 @@ body {
   position: absolute;
   color: var(--color-ink-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
 }
 

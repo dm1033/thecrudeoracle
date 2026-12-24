@@ -33,15 +33,14 @@ describe("Dataset and FAQPage JSON-LD", () => {
     const datasetFiles = files.filter((file) => /"@type"\s*:\s*"Dataset"/.test(readFileSync(file, "utf8")));
     expect(faqFiles.map((file) => path.relative(SRC, file))).toEqual(["components/FAQ.tsx"]);
     expect(datasetFiles.length).toBeGreaterThan(0);
-    for (const route of [
-      "app/brent-wti-spread/page.tsx",
-      "app/eia-weekly-petroleum-status/page.tsx",
-      "app/jodi-oil-global-supply-demand/page.tsx",
-    ]) {
+    for (const route of ["app/brent-wti-spread/page.tsx", "app/eia-weekly-petroleum-status/page.tsx"]) {
       const text = readFileSync(path.join(SRC, route), "utf8");
       expect(text, route).not.toMatch(/"@type"\s*:\s*"Dataset"/);
       expect(text, route).not.toMatch(/FAQPage|<FAQ/);
     }
+    const jodi = readFileSync(path.join(SRC, "app/jodi-oil-global-supply-demand/page.tsx"), "utf8");
+    expect(jodi).toMatch(/"@type"\s*:\s*"Dataset"/);
+    expect(jodi).toMatch(/<FAQ/);
   });
 
   it("adds Dataset and FAQ structured data on methodology, positioning and COT pages", () => {

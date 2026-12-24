@@ -127,21 +127,21 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
         <div className="flex h-8 items-stretch overflow-x-auto border-b border-border-hairline">
           {tape.map((cell) => (
             <div key={cell.label} className="flex min-w-[8.5rem] items-center gap-2 border-r border-border-hairline px-3">
-              <span className="font-mono text-[10px] tracking-[0.08em] text-ink-muted">{cell.label}</span>{" "}
+              <span className="font-mono text-xs tracking-[0.08em] text-ink-muted">{cell.label}</span>{" "}
               <span className="num text-xs text-ink-primary" title={cell.title ?? undefined}>{cell.value}</span>
-              {cell.delta && <>{" "}<span className="num text-[10px] text-ink-secondary">{cell.delta}</span></>}
-              {cell.asOf && <>{" "}<span className="num text-[10px] text-ink-muted">{cell.asOf}</span></>}
+              {cell.delta && <>{" "}<span className="num text-xs text-ink-secondary">{cell.delta}</span></>}
+              {cell.asOf && <>{" "}<span className="num text-xs text-ink-muted">{cell.asOf}</span></>}
             </div>
           ))}
           <div className="ml-auto flex items-center gap-3 px-3">
             {" "}
-            <span className={`whitespace-nowrap font-mono text-[10px] tracking-[0.08em] ${notice ? "text-ink-muted" : "text-brass"}`}>
+            <span className={`whitespace-nowrap font-mono text-xs tracking-[0.08em] ${notice ? "text-ink-muted" : "text-brass"}`}>
               {notice ?? "DELAYED EIA SPOT"}
             </span>
             <div className="hidden min-w-[23rem] items-center justify-end gap-3 xl:flex">
               {now &&
                 ZONES.map((item) => (
-                  <span key={item.id} className="flex items-center gap-1 font-mono text-[10px] text-ink-secondary">
+                  <span key={item.id} className="flex items-center gap-1 font-mono text-xs text-ink-secondary">
                     <span className={`inline-block h-1.5 w-1.5 ${sessionOpen(item.zone, now) ? "bg-bull" : "bg-ink-muted"}`} />
                     {item.label} {clock(item.zone, now)}
                   </span>
@@ -152,7 +152,7 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
         <header className="flex h-11 items-center gap-4 px-4">
           <Link href="/" className="flex items-center gap-2">
             <BrandMark alt="" priority className="h-7 w-auto" sizes="32px" />
-            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-primary">Crude Oracle</span>
+            <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-primary">Crude Oracle</span>
           </Link>
           <nav aria-label="Main navigation" className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -161,7 +161,7 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
                   <Link
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
-                    className={`block border-b-2 px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] ${pathname === item.href ? "border-brass text-brass" : "border-transparent text-ink-secondary hover:text-ink-primary"}`}
+                    className={`block border-b-2 px-2 py-2 text-xs font-semibold uppercase tracking-[0.08em] ${pathname === item.href ? "border-brass text-brass" : "border-transparent text-ink-secondary hover:text-ink-primary"}`}
                   >
                     {item.label}
                   </Link>
@@ -175,14 +175,14 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               target="_blank"
               rel="noopener noreferrer"
               title="Add The Crude Oracle as a preferred source on Google Search & AI Overviews"
-              className="hidden border border-brass/50 px-2 py-1 font-mono text-[10px] tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary md:inline-flex"
+              className="hidden border border-brass/50 px-2 py-1 font-mono text-xs tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary md:inline-flex"
             >
               ★ PREFER ON GOOGLE
             </a>
             <button
               type="button"
               aria-label="Search routes, series and tools"
-              className="border border-border-strong px-2 py-1 font-mono text-[10px] tracking-[0.08em] text-ink-secondary hover:text-ink-primary"
+              className="border border-border-strong px-2 py-1 font-mono text-xs tracking-[0.08em] text-ink-secondary hover:text-ink-primary"
               onClick={() => setPalette(true)}
             >
               SEARCH ⌘K
@@ -191,7 +191,7 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               <button
                 type="button"
                 aria-label="Open Desk Bot query drawer"
-                className="border border-border-strong px-2 py-1 font-mono text-[10px] tracking-[0.08em] text-ink-secondary hover:text-ink-primary"
+                className="border border-border-strong px-2 py-1 font-mono text-xs tracking-[0.08em] text-ink-secondary hover:text-ink-primary"
                 onClick={() => setDrawer(true)}
               >
                 ASK DESK ⌘J
@@ -199,13 +199,13 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
             )}
             <Link
               href="/daily-briefing"
-              className="hidden border border-border-strong px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-ink-primary hover:text-brass sm:inline-block"
+              className="hidden border border-border-strong px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink-primary hover:text-brass sm:inline-block"
             >
               BRIEFING
             </Link>
             <Link
               href="/subscribe"
-              className="hidden bg-brass px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-canvas hover:opacity-90 sm:inline-block"
+              className="hidden bg-brass px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.08em] text-canvas hover:opacity-90 sm:inline-block"
             >
               SUBSCRIBE
             </Link>
@@ -217,7 +217,7 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className={`whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.08em] ${
+              className={`whitespace-nowrap font-mono text-xs uppercase tracking-[0.08em] ${
                 pathname === item.href ? "font-bold text-brass" : "text-ink-secondary"
               }`}
             >

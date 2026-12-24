@@ -395,6 +395,44 @@ export function upcomingReleases(now: Date): ReleaseEvent[] {
   return [wpsrEvent(eia.instant), rigsEvent(rig), cotEvent(cot)];
 }
 
+function previousDated(now: Date, matches: (ymd: Ymd) => boolean, hour: number, minute: number): DatedInstant {
+  const start = zonedParts(now, NEW_YORK);
+  const startYmd = { year: start.year, month: start.month, day: start.day };
+  for (let i = 0; i < 21; i++) {
+    const ymd = addDays(startYmd, -i);
+    if (!matches(ymd)) continue;
+    const instant = zonedTimeToUtc(ymd, hour, minute, NEW_YORK);
+    if (instant.getTime() <= now.getTime()) return { ymd, instant };
+  }
+  throw new Error("No release found in the previous three weeks");
+}
+
+/** Most recent EIA, Baker Hughes and CFTC releases whose scheduled time has passed. */
+export function lastPassedReleases(now: Date): ReleaseEvent[] {
+  const eia = previousDated(now, isWpsrDate, 10, 30);
+  const rigs = previousDated(now, (ymd) => rigHit(ymd) !== null, 13, 0);
+  const cot = previousDated(now, isCotDate, 15, 30);
+  const rig = rigHit(rigs.ymd);
+  if (!rig) throw new Error("No Baker Hughes release found in the previous three weeks");
+  return [wpsrEvent(eia.instant), rigsEvent(rig), cotEvent(cot)];
+}
+
+/** Friday week-ending date for the WPSR released on `releaseDay`. */
+export function expectedWpsrWeekEnding(releaseDay: string): string {
+  const ymd = fromIso(releaseDay.slice(0, 10));
+  const day = weekday(ymd);
+  const friday = addDays(ymd, day === 4 ? -6 : -5);
+  return iso(friday);
+}
+
+/** Tuesday position date for a CFTC COT release. Holiday Mondays still cover the prior Tuesday. */
+export function expectedCotReportDate(releaseDay: string): string {
+  const ymd = fromIso(releaseDay.slice(0, 10));
+  const day = weekday(ymd);
+  const back = day === 1 ? 6 : day === 5 ? 3 : (day + 5) % 7;
+  return iso(addDays(ymd, -back));
+}
+
 /**
  * Next day EIA posts the Brent (RBRTE) and WTI (RWTC) daily spots.
  * Those series are daily observations released in a weekly batch with the

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import DataCardView from "@/components/DataCardView";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import FAQ from "@/components/FAQ";
+import FiveYearRange from "@/components/FiveYearRange";
+import ReleaseStatusStrip from "@/components/ReleaseStatusStrip";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
 import JsonLd from "@/components/JsonLd";
 import NewsletterSignup from "@/components/NewsletterSignup";
@@ -14,7 +16,9 @@ import { getDashboardCards, pickCards } from "@/lib/dashboard-cards";
 import { loadDailyNote } from "@/lib/daily-feed";
 import { formatLongDate } from "@/lib/daily-note";
 import { getEiaSeasonalSuite, type SeasonalSuite } from "@/lib/eia-seasonal";
+import { fiveYearForTicker } from "@/lib/five-year";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
+import { storedReleaseDates } from "@/lib/release-status";
 import { newsletterFormReady } from "@/lib/newsletter";
 import { crowdingSpreadAllowed, getGlobalPositioningFeed } from "@/lib/cot-positioning";
 import { monthLabel, positioningModuleCopy, ukcsModuleCopy } from "@/lib/desk-vintage";
@@ -162,6 +166,9 @@ export default async function HomePage() {
   );
   const wtiCot = positioning.contracts.find((c) => c.id === "cftc-wti");
   const brentCot = positioning.contracts.find((c) => c.id === "ice-brent");
+  const stored = storedReleaseDates();
+  const brentFiveYear = fiveYearForTicker("BRN", rawHistory);
+  const wtiFiveYear = fiveYearForTicker("WTI", rawHistory);
 
   const signals = pickCards(cards, ["us-crude", "steo-cops_opec", "wti-positioning", "supply-news", "cushing"], 5);
   const releases = upcomingReleases(new Date()).slice(0, 3);
@@ -269,7 +276,7 @@ export default async function HomePage() {
         {/* 4-Card Above-the-Fold Telemetry Strip */}
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Link href="/crude-oil-prices" className="card card-hover block p-3.5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
               Brent vs WTI Spot (EIA)
             </span>
             <span className="num mt-1 block text-lg font-bold text-ink-primary">
@@ -277,22 +284,23 @@ export default async function HomePage() {
                 ? `$${latestNote.brent.window.latest.value.toFixed(2)} / $${latestNote.wti.window.latest.value.toFixed(2)}`
                 : "See Spot Board →"}
             </span>
-            <span className="mt-0.5 block font-mono text-[11px] text-brass">
+            <span className="mt-0.5 block font-mono text-xs text-brass">
               {latestNote?.spread
                 ? `Spread ${latestNote.spread.value >= 0 ? "+" : ""}$${latestNote.spread.value.toFixed(2)}/bbl · ${latestNote.date}`
                 : "Series RBRTE & RWTC →"}
             </span>
+            {wtiFiveYear ? <FiveYearRange context={wtiFiveYear} /> : brentFiveYear ? <FiveYearRange context={brentFiveYear} /> : null}
           </Link>
 
           <Link href="/tools/positioning" className="card card-hover block p-3.5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
               WTI vs ICE Brent COT ({wtiCot?.report_date ?? positioning.as_of})
             </span>
             <span className="num mt-1 block text-lg font-bold text-ink-primary">
               {wtiCot?.zscore_52w != null ? `${wtiCot.zscore_52w.toFixed(2)}σ` : "—"} vs{" "}
               {brentCot?.zscore_52w != null ? `${brentCot.zscore_52w.toFixed(2)}σ` : "—"}
             </span>
-            <span className="mt-0.5 block font-mono text-[11px] text-brass">
+            <span className="mt-0.5 block font-mono text-xs text-brass">
               {crowdingSpreadAllowed(brentCot?.report_date, wtiCot?.report_date)
                 ? `WTI ${wtiCot?.managed_money_net.toLocaleString("en-GB")} · Brent ${brentCot?.managed_money_net.toLocaleString("en-GB")} net →`
                 : `ICE Brent report ${brentCot?.report_date ?? "—"} is a stale ICE cycle vs NYMEX ${wtiCot?.report_date ?? "—"} →`}
@@ -300,30 +308,34 @@ export default async function HomePage() {
           </Link>
 
           <Link href="/north-sea" className="card card-hover block p-3.5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
               UKCS NSTA Output ({nsta.as_of})
             </span>
             <span className="num mt-1 block text-lg font-bold text-ink-primary">
               {nsta.summary.total_kboed.toFixed(1)} kboe/d
             </span>
-            <span className="mt-0.5 block font-mono text-[11px] text-bear">
+            <span className="mt-0.5 block font-mono text-xs text-bear">
               {nsta.summary.yoy_total_pct_change}% YoY · {nsta.summary.active_fields} fields · 78% EPL →
             </span>
           </Link>
 
           <Link href="/chartbook" className="card card-hover block border-brass/50 p-3.5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">
               Executive Briefing Pack
             </span>
             <span className="mt-1 block text-base font-bold text-ink-primary">
               Monthly Oil Chartbook →
             </span>
-            <span className="mt-0.5 block font-mono text-[11px] text-ink-secondary">
+            <span className="mt-0.5 block font-mono text-xs text-ink-secondary">
               Printable PDF · CSV & Press PNGs
             </span>
           </Link>
         </div>
       </header>
+
+      <div className="container-site py-4">
+        <ReleaseStatusStrip eiaWeekEnding={stored.eiaWeekEnding} cotReportDate={stored.cotReportDate} />
+      </div>
 
       {/* Start here: plain-English bottom line for new readers */}
       <section aria-labelledby="start-here-h" className="container-site py-6">
@@ -339,21 +351,21 @@ export default async function HomePage() {
         </p>
         <ol className="mt-4 grid gap-3 sm:grid-cols-3">
           <li className="card p-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">1 · What changed</span>
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">1 · What changed</span>
             <p className="mt-1 text-sm text-ink-secondary">
               Read the <Link href="/daily" className="text-gold-400 underline">daily note</Link> for what moved in
               prices, stocks and positioning since the last official release.
             </p>
           </li>
           <li className="card p-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">2 · Check the receipts</span>
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">2 · Check the receipts</span>
             <p className="mt-1 text-sm text-ink-secondary">
               Every module shows its source, data date and freshness status. How each figure is worked out is on the{" "}
               <Link href="/methodology" className="text-gold-400 underline">methodology page</Link>.
             </p>
           </li>
           <li className="card p-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">3 · Know what&apos;s next</span>
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">3 · Know what&apos;s next</span>
             <p className="mt-1 text-sm text-ink-secondary">
               The <Link href="/calendar" className="text-gold-400 underline">release calendar</Link> lists the next
               EIA, COT and agency prints, so you know when each number will move.
@@ -379,12 +391,12 @@ export default async function HomePage() {
         <div className="hairline-grid lg:grid-cols-12">
           <section className="bg-canvas lg:col-span-8">
             <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline px-4 py-3">
-              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+              <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                 Brent, WTI, Spread & Henry Hub (EIA Spot)
               </h2>
               <Link
                 href="/crude-oil-prices"
-                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
+                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-xs tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
               >
                 Open Prices & Spreads →
               </Link>
@@ -402,7 +414,7 @@ export default async function HomePage() {
                   ))}
                 </div>
                 {noteResult.fallback ? (
-                  <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+                  <p className="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
                     Last successful read. A newer note did not load.
                   </p>
                 ) : null}
@@ -419,20 +431,20 @@ export default async function HomePage() {
             <div className="mt-4 flex flex-wrap gap-2">
               <Link
                 href="/daily"
-                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
+                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-xs tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
               >
                 Read Morning Note →
               </Link>
               <Link
                 href="/daily-briefing"
-                className="inline-flex min-h-[32px] items-center rounded border border-border-strong px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-ink-secondary hover:text-ink-primary"
+                className="inline-flex min-h-[32px] items-center rounded border border-border-strong px-3 py-1 font-mono text-xs tracking-[0.06em] text-ink-secondary hover:text-ink-primary"
               >
                 11-Part Briefing →
               </Link>
             </div>
             <ul className="mt-6 space-y-2 border-t border-border-hairline pt-4">
               {releases.map((item) => (
-                <li key={item.id} className="flex justify-between gap-3 font-mono text-[11px] text-ink-secondary">
+                <li key={item.id} className="flex justify-between gap-3 font-mono text-xs text-ink-secondary">
                   <span>{item.title}</span>
                   <span className="num text-ink-muted">{item.whenUk}</span>
                 </li>
@@ -454,7 +466,7 @@ export default async function HomePage() {
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {hubs.map((hub) => (
               <Link key={hub.href} href={hub.href} className="card card-hover block p-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">{hub.eyebrow}</span>
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">{hub.eyebrow}</span>
                 <h3 className="mt-1 text-base font-semibold text-ink-primary">{hub.title}</h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{hub.body}</p>
               </Link>
@@ -466,12 +478,12 @@ export default async function HomePage() {
         <div className="hairline-grid lg:grid-cols-12">
           <section className="flex flex-col bg-canvas lg:col-span-7">
             <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline px-4 py-3">
-              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+              <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
                 EIA Five-Year Stock Band (Ex-COVID Toggle)
               </h2>
               <Link
                 href="/eia-weekly"
-                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-[11px] tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
+                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-xs tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
               >
                 Open WPSR & SPR Forensics →
               </Link>
@@ -479,7 +491,7 @@ export default async function HomePage() {
             <DeferredSeasonalChart suite={seasonal} />
           </section>
           <section className="bg-surface-1 p-4 lg:col-span-5">
-            <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-secondary">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
               Supply, Positioning & Physical Signals
             </h2>
             <div className="mt-3 space-y-3">
@@ -503,14 +515,14 @@ export default async function HomePage() {
           <SeaborneTerminalMap load="desktop" />
         </div>
       </details>
-      <p className="container-site mt-2 font-mono text-[10px] leading-relaxed text-ink-muted">
+      <p className="container-site mt-2 font-mono text-xs leading-relaxed text-ink-muted">
         The tanker layer is delayed AIS for hulls at or above 1 knot. It leaves out anchored, moored and drifting hulls, so it cannot detect floating storage. A separate dwell count for Fujairah, Singapore, Rotterdam and the US Gulf Coast is on the physical flow map.
       </p>
 
       {/* 7. Desk Bot Quick Queries (nofollow on parameterized links to protect crawl budget) */}
       <section aria-labelledby="desk-queries-h" className="container-site py-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="desk-queries-h" className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+          <h2 id="desk-queries-h" className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
             Instant Desk Bot Slash Queries (CSV Exportable):
           </h2>
           <Link href="/desk-bot" className="font-mono text-xs text-brass underline">
@@ -523,7 +535,7 @@ export default async function HomePage() {
               key={command}
               href={`/desk-bot?cmd=${encodeURIComponent(command)}`}
               rel="nofollow"
-              className="min-h-[32px] border border-border-strong px-3 py-1.5 font-mono text-[11px] text-brass hover:border-brass"
+              className="min-h-[32px] border border-border-strong px-3 py-1.5 font-mono text-xs text-brass hover:border-brass"
             >
               {command}
             </Link>
