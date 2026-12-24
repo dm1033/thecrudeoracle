@@ -119,14 +119,14 @@ function isThanksgiving(ymd: Ymd): boolean {
 }
 
 /**
- * CFTC Commitments of Traders release dates for 2026, 3:30 p.m. Eastern.
+ * CFTC Commitments of Traders release dates, 3:30 p.m. Eastern.
  * Source: https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm
- * (tentative schedule through 2026, read 23 Nov 2026). Dates CFTC marks with an
- * asterisk are delayed for a federal holiday. Several of those Mondays are not
- * "the next business day after a Friday holiday": 5 Jan, 16 Nov and 30 Nov
- * replace a Friday that was itself a business day. The published list is the
- * source for 2026. Other years use the Friday business-day rule below until
- * CFTC posts that year's table.
+ * (read 24 Dec 2026). From mid-December 2026 CFTC publishes twice a week:
+ * the Wednesday report is the previous Monday, and the Friday report is the
+ * previous Wednesday. Dates CFTC marks with an asterisk are delayed for a
+ * federal holiday. The published list is the source for 2026 and 2027.
+ * Other years use the Wednesday-and-Friday rule below until CFTC posts that
+ * year's table.
  */
 const CFTC_COT_RELEASES_2026 = [
   "2026-01-05",
@@ -179,11 +179,127 @@ const CFTC_COT_RELEASES_2026 = [
   "2026-11-30",
   "2026-12-04",
   "2026-12-11",
+  "2026-12-16",
   "2026-12-18",
-  "2026-12-28",
+  "2026-12-23",
+  "2026-12-30",
 ] as const;
 
-const CFTC_COT_BY_YEAR = new Map<number, Set<string>>([[2026, new Set(CFTC_COT_RELEASES_2026)]]);
+/** CFTC 2027 release dates from the same published schedule, read 24 Dec 2026. */
+const CFTC_COT_RELEASES_2027 = [
+  "2027-01-04",
+  "2027-01-06",
+  "2027-01-08",
+  "2027-01-13",
+  "2027-01-15",
+  "2027-01-20",
+  "2027-01-22",
+  "2027-01-27",
+  "2027-01-29",
+  "2027-02-03",
+  "2027-02-05",
+  "2027-02-10",
+  "2027-02-12",
+  "2027-02-17",
+  "2027-02-19",
+  "2027-02-24",
+  "2027-02-26",
+  "2027-03-03",
+  "2027-03-05",
+  "2027-03-10",
+  "2027-03-12",
+  "2027-03-17",
+  "2027-03-19",
+  "2027-03-24",
+  "2027-03-26",
+  "2027-03-31",
+  "2027-04-02",
+  "2027-04-07",
+  "2027-04-09",
+  "2027-04-14",
+  "2027-04-16",
+  "2027-04-21",
+  "2027-04-23",
+  "2027-04-28",
+  "2027-04-30",
+  "2027-05-05",
+  "2027-05-07",
+  "2027-05-12",
+  "2027-05-14",
+  "2027-05-19",
+  "2027-05-21",
+  "2027-05-26",
+  "2027-05-28",
+  "2027-06-02",
+  "2027-06-04",
+  "2027-06-09",
+  "2027-06-11",
+  "2027-06-16",
+  "2027-06-21",
+  "2027-06-23",
+  "2027-06-25",
+  "2027-06-30",
+  "2027-07-02",
+  "2027-07-07",
+  "2027-07-09",
+  "2027-07-14",
+  "2027-07-16",
+  "2027-07-21",
+  "2027-07-23",
+  "2027-07-28",
+  "2027-07-30",
+  "2027-08-04",
+  "2027-08-06",
+  "2027-08-11",
+  "2027-08-13",
+  "2027-08-18",
+  "2027-08-20",
+  "2027-08-25",
+  "2027-08-27",
+  "2027-09-01",
+  "2027-09-03",
+  "2027-09-08",
+  "2027-09-10",
+  "2027-09-15",
+  "2027-09-17",
+  "2027-09-22",
+  "2027-09-24",
+  "2027-09-29",
+  "2027-10-01",
+  "2027-10-06",
+  "2027-10-08",
+  "2027-10-13",
+  "2027-10-15",
+  "2027-10-20",
+  "2027-10-22",
+  "2027-10-27",
+  "2027-10-29",
+  "2027-11-03",
+  "2027-11-05",
+  "2027-11-10",
+  "2027-11-15",
+  "2027-11-17",
+  "2027-11-19",
+  "2027-11-24",
+  "2027-11-29",
+  "2027-12-01",
+  "2027-12-03",
+  "2027-12-08",
+  "2027-12-10",
+  "2027-12-15",
+  "2027-12-17",
+  "2027-12-22",
+  "2027-12-27",
+  "2027-12-29",
+] as const;
+
+const CFTC_COT_BY_YEAR = new Map<number, Set<string>>([
+  [2026, new Set(CFTC_COT_RELEASES_2026)],
+  [2027, new Set(CFTC_COT_RELEASES_2027)],
+]);
+
+/** First CFTC release on the twice-weekly Monday/Wednesday observation cycle. */
+const CFTC_TWICE_WEEKLY_FROM = "2026-12-16";
 
 /**
  * Baker Hughes North America rig-count days posted on
@@ -293,6 +409,8 @@ const RIGS_SHIFTED_DETAIL =
 const RIGS_UNCONFIRMED_DETAIL =
   "Baker Hughes publishes at noon Central on the last workday of the week and moves earlier in some holiday weeks. No substitute day is posted here, so the time may shift — check Baker Hughes. Link only. This note does not republish rig-count figures.";
 const COT_FRIDAY_DETAIL = "Friday 3:30pm ET. Positions are as of the previous Tuesday.";
+const COT_TWICE_WEEKLY_NOTE =
+  "CFTC now publishes twice a week: the Wednesday report is the previous Monday, and the Friday report is the previous Wednesday.";
 const COT_SCHEDULE_URL = "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm";
 
 interface DatedInstant {
@@ -312,9 +430,13 @@ function nextDated(now: Date, matches: (ymd: Ymd) => boolean, hour: number, minu
   throw new Error("No release found in the next three weeks");
 }
 
-/** Friday, unless that Friday is a US holiday, in which case the next business day. */
+/**
+ * Wednesday, and Friday unless that Friday is a US holiday, in which case the
+ * next business day. Used only when CFTC has not posted that year's table.
+ */
 function inferredCotDate(ymd: Ymd): boolean {
   const day = weekday(ymd);
+  if (day === 3) return isBusinessDay(ymd);
   if (day === 0 || day === 6) return false;
   const friday = addDays(ymd, -((day + 2) % 7));
   if (weekday(friday) !== 5) return false;
@@ -368,6 +490,18 @@ function rigsEvent(hit: RigHit): ReleaseEvent {
 }
 
 function cotDetail(ymd: Ymd): string {
+  const releaseDay = iso(ymd);
+  const asOf = expectedCotReportDate(releaseDay);
+  if (releaseDay >= CFTC_TWICE_WEEKLY_FROM) {
+    const day = weekday(ymd);
+    if (day === 3) {
+      return `Wednesday 3:30pm ET. ${COT_TWICE_WEEKLY_NOTE} This release is as of ${asOf}.`;
+    }
+    if (day === 5) {
+      return `Friday 3:30pm ET. ${COT_TWICE_WEEKLY_NOTE} This release is as of ${asOf}.`;
+    }
+    return `3:30pm ET. CFTC's published schedule moves this report for a federal holiday. Positions are as of the CFTC report date ${asOf}.`;
+  }
   if (weekday(ymd) === 5) return COT_FRIDAY_DETAIL;
   const published = CFTC_COT_BY_YEAR.has(ymd.year);
   const why = published
@@ -425,10 +559,23 @@ export function expectedWpsrWeekEnding(releaseDay: string): string {
   return iso(friday);
 }
 
-/** Tuesday position date for a CFTC COT release. Holiday Mondays still cover the prior Tuesday. */
+/**
+ * CFTC observation date for a release. Before 16 Dec 2026 the report was the
+ * previous Tuesday. From that date the Wednesday report is the previous Monday
+ * and the Friday report is the previous Wednesday. A delayed Monday keeps the
+ * observation date of the Friday report it replaced.
+ */
 export function expectedCotReportDate(releaseDay: string): string {
-  const ymd = fromIso(releaseDay.slice(0, 10));
+  const key = releaseDay.slice(0, 10);
+  const ymd = fromIso(key);
   const day = weekday(ymd);
+  if (key >= CFTC_TWICE_WEEKLY_FROM) {
+    if (day === 3) return iso(addDays(ymd, -2));
+    if (day === 5) return iso(addDays(ymd, -2));
+    if (day === 1) return iso(addDays(ymd, -5));
+    if (day === 4) return iso(addDays(ymd, -3));
+    if (day === 2) return iso(addDays(ymd, -1));
+  }
   const back = day === 1 ? 6 : day === 5 ? 3 : (day + 5) % 7;
   return iso(addDays(ymd, -back));
 }
@@ -465,11 +612,6 @@ function inHorizon(start: Ymd, ymd: Ymd, horizonDays: number): boolean {
   return delta >= 0 && delta < horizonDays;
 }
 
-/** Friday of the week containing `ymd`, for a Mon–Fri release. */
-function fridayOf(ymd: Ymd): Ymd {
-  return addDays(ymd, -((weekday(ymd) + 2) % 7));
-}
-
 export function calendarReleases(now: Date, horizonDays = 35): ReleaseEvent[] {
   const start = zonedParts(now, NEW_YORK);
   const startYmd = { year: start.year, month: start.month, day: start.day };
@@ -493,12 +635,9 @@ export function calendarReleases(now: Date, horizonDays = 35): ReleaseEvent[] {
         if (new Date(event.at).getTime() >= cutoff) events.push(event);
       }
     }
-    if (isCotDate(ymd)) {
-      const anchor = weekday(ymd) === 5 ? ymd : fridayOf(ymd);
-      if (inside || inHorizon(startYmd, anchor, horizonDays)) {
-        const instant = zonedTimeToUtc(ymd, 15, 30, NEW_YORK);
-        if (instant.getTime() >= cutoff) events.push(cotEvent({ ymd, instant }));
-      }
+    if (isCotDate(ymd) && inside) {
+      const instant = zonedTimeToUtc(ymd, 15, 30, NEW_YORK);
+      if (instant.getTime() >= cutoff) events.push(cotEvent({ ymd, instant }));
     }
   }
   return events.sort((a, b) => a.at.localeCompare(b.at));

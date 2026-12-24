@@ -22,8 +22,8 @@ const SOURCE_NOTES = [
     covers:
       "NYMEX WTI managed-money futures positions (contract 067651) from the Disaggregated Commitments of Traders report. Net is long minus short, in contracts.",
     update:
-      "The desk reads the report on the weekly cycle. CFTC usually releases it on Friday at 3:30 p.m. US Eastern, and later when its own schedule records a holiday delay.",
-    delay: "Positions are as of the previous Tuesday. The print is delayed.",
+      "The desk reads the report on CFTC's published cycle. From mid-December 2026 that is Wednesday and Friday at 3:30 p.m. US Eastern, and later when the schedule records a holiday delay.",
+    delay: "Positions are as of the CFTC report date shown. The print is delayed.",
   },
   {
     source: "FRED",

@@ -31,7 +31,7 @@ export function positioningModuleCopy(feed: GlobalPositioningFeed): { eyebrow: s
     eyebrow: `NYMEX WTI COT · report ${wtiDate}`,
     body: sameCycle
       ? `Same 52-week managed-money Z-score as the tape: NYMEX WTI ${signedSigma(wti?.zscore_52w)} (contract 067651, report ${wtiDate}). ICE Brent ${signedSigma(brent?.zscore_52w)} (report ${brentDate}).`
-      : `Same 52-week managed-money Z-score as the tape: NYMEX WTI ${signedSigma(wti?.zscore_52w)} (contract 067651, report ${wtiDate}). ICE Brent ${signedSigma(brent?.zscore_52w)} (report ${brentDate}) is from an earlier ICE cycle, so the Brent–WTI crowding spread is withheld.`,
+      : `Same 52-week managed-money Z-score as the tape: NYMEX WTI ${signedSigma(wti?.zscore_52w)} (contract 067651, report ${wtiDate}). ICE Brent ${signedSigma(brent?.zscore_52w)} (report ${brentDate}) is a different report date, so the Brent–WTI crowding spread is withheld.`,
   };
 }
 

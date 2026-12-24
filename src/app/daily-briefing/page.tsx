@@ -124,7 +124,7 @@ export default async function DailyBriefingPage() {
       } ${
         euGasPct != null
           ? `GIE AGSI+ European Union underground gas storage stands at ${euGasPct.toFixed(1)}% full (as of ${euGasDate}).`
-          : "GIE AGSI+ EU gas storage is currently unavailable. European TTF and UK NBP exchange futures are not displayed without a redistribution licence."
+          : "GIE AGSI+ EU gas storage is currently unavailable until a free GIE API key from https://agsi.gie.eu/account is added as AGSI_API_KEY. European TTF and UK NBP exchange futures are not displayed without a redistribution licence."
       }`,
     },
     {

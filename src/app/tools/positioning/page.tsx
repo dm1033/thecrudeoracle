@@ -185,11 +185,11 @@ export default function PositioningPage() {
   const positioningFaq = [
     {
       q: "What does a 52-week COT Z-score measure?",
-      a: "Managed-money net position from the weekly CFTC or ICE report is expressed against its own trailing 52-week mean and standard deviation. It describes crowding. It is not a forecast or a trading signal.",
+      a: "Managed-money net position from the CFTC or ICE report is expressed against its own trailing 52-week mean and standard deviation. CFTC now publishes twice a week; ICE remains weekly. The score describes crowding. It is not a forecast or a trading signal.",
     },
     {
       q: "Are these live futures positions?",
-      a: "No. CFTC and ICE Commitments of Traders reports are delayed weekly public data. Positions are as of Tuesday and usually published later in the week. Holiday delays are labelled when the report dates diverge.",
+      a: "No. CFTC and ICE Commitments of Traders reports are delayed public data. Each row is as of the report date the publisher printed. From mid-December 2026 CFTC publishes twice a week: Wednesday for the previous Monday, and Friday for the previous Wednesday. ICE Futures Europe remains a weekly Tuesday report. Holiday delays are labelled when the report dates diverge.",
     },
   ];
 
@@ -214,7 +214,7 @@ export default function PositioningPage() {
       <PageHeader
         eyebrow="Trader Toolkit · Module 5"
         title="Dual CFTC & ICE Positioning & Crowd-Risk Engine"
-        intro="Automated weekly Managed-Money positioning across ICE Futures Europe (Brent, Gasoil, Dubai 1st Line) and CME NYMEX (WTI, ULSD, RBOB, Henry Hub) — with trailing 52-week percentiles and crowding Z-scores."
+        intro="Managed-money positioning across ICE Futures Europe (Brent, Gasoil, Dubai 1st Line) and CME NYMEX (WTI, ULSD, RBOB, Henry Hub), each as of the report date shown, with trailing 52-week percentiles and crowding Z-scores."
       />
       <div className="container-site space-y-10 py-10">
         {/* 4-Card Extreme Crowding Telemetry Strip */}
@@ -440,9 +440,11 @@ export default function PositioningPage() {
 
         <div className="card text-xs leading-relaxed text-steel-500">
           <p>
-            <strong className="text-steel-300">Methodology &amp; Release Cadence:</strong> {feed.methodology} CFTC
-            reports publish Fridays at 15:30 ET (positions as of Tuesday close); ICE Futures Europe publishes weekly
-            COT CSVs in London (positions as of Tuesday close).
+            <strong className="text-steel-300">Methodology &amp; Release Cadence:</strong> {feed.methodology} From
+            mid-December 2026 CFTC publishes twice a week at 15:30 ET: the Wednesday report is the previous Monday,
+            and the Friday report is the previous Wednesday. ICE Futures Europe still publishes a weekly COT CSV in
+            London, usually as of Tuesday. The Brent–WTI crowding spread is shown only when both legs share the same
+            report date.
           </p>
         </div>
 

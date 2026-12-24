@@ -63,7 +63,7 @@ const spreadEditorial: ModuleEditorial = {
         " shows Cushing and US commercial crude for the week the arbitrage is being tested. That report is released on Wednesdays at 10:30 AM ET, or on Thursday after a US federal holiday. The "
       ),
       link(MODULE_PATH.cot, MODULE_ANCHOR.cot),
-      text(", released on Fridays, shows whether managed money is leaning with that physical signal. The "),
+      text(", released on CFTC's Wednesday and Friday cycle, shows whether managed money is leaning with that physical signal. The "),
       link(MODULE_PATH.jodi, MODULE_ANCHOR.jodi),
       text(" places the US week inside monthly production, refinery intake, and stock changes."),
     ],
@@ -90,7 +90,7 @@ const eiaEditorial: ModuleEditorial = {
       link(MODULE_PATH.spread, MODULE_ANCHOR.spread),
       text(" when the question is whether the stock change pays for US exports. Use the "),
       link(MODULE_PATH.cot, MODULE_ANCHOR.cot),
-      text(", published on Fridays, when the question is whether managed money can absorb the surprise. Use the "),
+      text(", published on CFTC's Wednesday and Friday cycle, when the question is whether managed money can absorb the surprise. Use the "),
       link(MODULE_PATH.jodi, MODULE_ANCHOR.jodi),
       text(" when the US week needs monthly production, refinery intake, and stock-change context."),
     ],
@@ -107,7 +107,7 @@ const cotEditorial: ModuleEditorial = {
     ],
     [
       text(
-        "The official source is the U.S. Commodity Futures Trading Commission Disaggregated Commitments of Traders report for NYMEX crude oil. CFTC releases it on Fridays. The positions are as of the preceding Tuesday close, and that Friday file is the one drawn here."
+        "The official source is the U.S. Commodity Futures Trading Commission Disaggregated Commitments of Traders report for NYMEX crude oil. From mid-December 2026 CFTC releases it on Wednesday and Friday. Each print is as of the CFTC report date shown: the Wednesday report is the previous Monday, and the Friday report is the previous Wednesday."
       ),
     ],
     [
@@ -152,7 +152,7 @@ const jodiEditorial: ModuleEditorial = {
       link(MODULE_PATH.spread, MODULE_ANCHOR.spread),
       text(" for export economics, and next to the "),
       link(MODULE_PATH.cot, MODULE_ANCHOR.cot),
-      text(", released on Fridays, for the futures book that has to carry the balance."),
+      text(", released on CFTC's Wednesday and Friday cycle, for the futures book that has to carry the balance."),
     ],
   ],
 };

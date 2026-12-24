@@ -34,7 +34,7 @@ describe("parseMonitorFeed", () => {
     });
     expect(feed.news.status).toBe("ok");
     if (feed.news.status === "ok") expect(headlineNote(feed.news.values)).toBe("Headlines were not available on the last fetch.");
-    expect(visitorModuleReason("the AGSI_API_KEY repository secret is not set")).toBe("The public feed did not return a figure.");
+    expect(visitorModuleReason("the AGSI_API_KEY repository secret is not set")).toBe("the AGSI_API_KEY repository secret is not set");
     expect(visitorModuleReason("EU gas storage is unavailable")).toBe("EU gas storage is unavailable");
   });
 
@@ -150,6 +150,7 @@ describe("news coverage helpers", () => {
     expect(
       newsTermStatuses({
         search_terms: ["Strait of Hormuz", "Suez Canal"],
+        terms_without_figures: [{ term: "Suez Canal", reason: "api.gdeltproject.org answered HTTP 429" }],
         terms: [
           {
             term: "Strait of Hormuz",
@@ -172,8 +173,9 @@ describe("news coverage helpers", () => {
           asOf: "2026-11-12T07:00:00Z",
           fetchedUtc: "2026-11-14T10:00:00Z",
         },
+        missingReason: null,
       },
-      { term: "Suez Canal", figures: null },
+      { term: "Suez Canal", figures: null, missingReason: "api.gdeltproject.org answered HTTP 429" },
     ]);
   });
 });

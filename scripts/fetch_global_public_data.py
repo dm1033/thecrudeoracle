@@ -61,6 +61,20 @@ def parse_float(val: Any) -> float | None:
     return f if math.isfinite(f) else None
 
 
+def trailing_52_weeks(history_oldest_first: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep observations inside the trailing 52 calendar weeks of the newest print."""
+    if not history_oldest_first:
+        return history_oldest_first
+    latest = datetime.date.fromisoformat(str(history_oldest_first[-1]["date"])[:10])
+    start = latest - datetime.timedelta(days=364)
+    window = [
+        row
+        for row in history_oldest_first
+        if datetime.date.fromisoformat(str(row["date"])[:10]) >= start
+    ]
+    return window if len(window) >= 2 else history_oldest_first
+
+
 def calc_stats(history_oldest_first: list[dict[str, Any]]) -> dict[str, Any]:
     nets = [row["net"] for row in history_oldest_first]
     latest = history_oldest_first[-1]
@@ -129,7 +143,7 @@ def calc_stats(history_oldest_first: list[dict[str, Any]]) -> dict[str, Any]:
                 "short": round(r["short"]),
                 "open_interest": round(r["open_interest"]) if r["open_interest"] is not None else None,
             }
-            for r in history_oldest_first[-26:]
+            for r in history_oldest_first
         ],
     }
 
@@ -275,7 +289,7 @@ def build_global_positioning() -> dict[str, Any]:
         rows = fetch_json(
             "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
             {
-                "$limit": "60",
+                "$limit": "130",
                 "$order": "report_date_as_yyyy_mm_dd DESC",
                 "cftc_contract_market_code": spec["code"],
             },
@@ -298,7 +312,7 @@ def build_global_positioning() -> dict[str, Any]:
                     "prod_long": pm_l,
                     "prod_short": pm_s,
                 }
-        ordered = [by_date[k] for k in sorted(by_date.keys())][-52:]
+        ordered = trailing_52_weeks([by_date[k] for k in sorted(by_date.keys())])
         if len(ordered) >= 2:
             stats = calc_stats(ordered)
             contracts_out.append({**spec, **stats})
@@ -336,7 +350,7 @@ def build_global_positioning() -> dict[str, Any]:
 
     for spec in ICE_CONTRACTS:
         by_date = ice_rows_by_market[spec["market_name"]]
-        ordered = [by_date[k] for k in sorted(by_date.keys())][-52:]
+        ordered = trailing_52_weeks([by_date[k] for k in sorted(by_date.keys())])
         if len(ordered) >= 2:
             stats = calc_stats(ordered)
             contracts_out.append(
@@ -362,10 +376,11 @@ def build_global_positioning() -> dict[str, Any]:
         "fetched_utc": now_utc(),
         "as_of": newest_date,
         "methodology": (
-            "Managed-money futures-only positioning from official weekly CFTC Disaggregated COT "
+            "Managed-money futures-only positioning from official CFTC Disaggregated COT "
             "(NYMEX WTI, RBOB, ULSD, Henry Hub) and ICE Futures Europe COT (ICE Brent Crude, ICE Gasoil, "
-            "ICE Dubai 1st Line). 52-week percentiles and z-scores are computed directly from the trailing "
-            "52 weekly observations per contract with zero assumed parameters. Delayed public data; not financial advice."
+            "ICE Dubai 1st Line). CFTC now publishes twice a week; ICE remains weekly. 52-week percentiles "
+            "and z-scores are computed from every official observation in the trailing 52 calendar weeks, "
+            "with zero assumed parameters. Delayed public data; not financial advice."
         ),
         "contracts": contracts_out,
     }
@@ -738,8 +753,8 @@ def build_jodi_global_inventories() -> dict[str, Any]:
                 "id": "eu-gie-agsi",
                 "hub": "European Union Natural Gas Storage",
                 "agency": "Gas Infrastructure Europe (GIE AGSI+)",
-                "cadence": "Daily (when AGSI_API_KEY is configured)",
-                "status": "live_automated",
+                "cadence": "Daily once the free GIE key is configured; currently unavailable without AGSI_API_KEY",
+                "status": "key_required",
                 "internal_href": "/tools/public-data-monitor",
                 "source_url": "https://agsi.gie.eu/",
             },
@@ -763,6 +778,33 @@ def build_jodi_global_inventories() -> dict[str, Any]:
             },
         ],
     }
+
+
+def preserve_newer_contract_dates(path: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Do not replace a stored contract with an older official print."""
+    if not os.path.exists(path):
+        return payload
+    try:
+        with open(path, encoding="utf-8") as fh:
+            prior = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return payload
+    prior_by_id = {str(contract.get("id")): contract for contract in prior.get("contracts") or []}
+    kept = []
+    for contract in payload.get("contracts") or []:
+        old = prior_by_id.get(str(contract.get("id")))
+        new_date = str(contract.get("report_date") or "")
+        old_date = str(old.get("report_date") or "") if isinstance(old, dict) else ""
+        if old and old_date and new_date and new_date < old_date:
+            print(f"::warning::{contract.get('id')} refresh {new_date} is older than stored {old_date}; keeping stored print.")
+            kept.append(old)
+        else:
+            kept.append(contract)
+    payload = {**payload, "contracts": kept}
+    dates = [str(contract.get("report_date") or "") for contract in kept if contract.get("report_date")]
+    if dates:
+        payload["as_of"] = max(dates)
+    return payload
 
 
 def preserve_prior_ice_contracts(path: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -813,6 +855,7 @@ def main() -> int:
             payload = builder()
             if path.endswith("global_positioning.json"):
                 payload = preserve_prior_ice_contracts(path, payload)
+                payload = preserve_newer_contract_dates(path, payload)
             write_json(path, payload)
         except Exception as exc:
             print(f"::warning::{label} failed ({exc}); keeping prior {path} if present.")

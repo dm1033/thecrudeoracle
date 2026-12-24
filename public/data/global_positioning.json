@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "fetched_utc": "2026-12-24T02:49:57Z",
+  "fetched_utc": "2026-12-24T09:16:02Z",
   "as_of": "2026-12-21",
-  "methodology": "Managed-money futures-only positioning from official weekly CFTC Disaggregated COT (NYMEX WTI, RBOB, ULSD, Henry Hub) and ICE Futures Europe COT (ICE Brent Crude, ICE Gasoil, ICE Dubai 1st Line). 52-week percentiles and z-scores are computed directly from the trailing 52 weekly observations per contract with zero assumed parameters. Delayed public data; not financial advice.",
+  "methodology": "Managed-money futures-only positioning from official CFTC Disaggregated COT (NYMEX WTI, RBOB, ULSD, Henry Hub) and ICE Futures Europe COT (ICE Brent Crude, ICE Gasoil, ICE Dubai 1st Line). CFTC now publishes twice a week; ICE remains weekly. 52-week percentiles and z-scores are computed from every official observation in the trailing 52 calendar weeks, with zero assumed parameters. Delayed public data; not financial advice.",
   "contracts": [
     {
       "id": "ice-brent",
@@ -24,13 +24,202 @@
       "prod_merc_net": -387422,
       "mm_net_pct_open_interest": 3.69,
       "long_short_ratio": 1.53,
-      "percentile_52w": 0.0,
-      "zscore_52w": -1.7,
+      "percentile_52w": 14.2,
+      "zscore_52w": -1.59,
       "crowding_regime": "crowded_short",
-      "weeks_in_sample": 52,
-      "range_52w_low": 89317,
+      "weeks_in_sample": 53,
+      "range_52w_low": 40988,
       "range_52w_high": 382072,
       "history": [
+        {
+          "date": "2025-12-16",
+          "net": 40988,
+          "long": 262856,
+          "short": 221868,
+          "open_interest": 3147759
+        },
+        {
+          "date": "2025-12-23",
+          "net": 99095,
+          "long": 286322,
+          "short": 187227,
+          "open_interest": 3184272
+        },
+        {
+          "date": "2025-12-30",
+          "net": 126906,
+          "long": 303005,
+          "short": 176099,
+          "open_interest": 3198791
+        },
+        {
+          "date": "2026-01-06",
+          "net": 120686,
+          "long": 309492,
+          "short": 188806,
+          "open_interest": 3221926
+        },
+        {
+          "date": "2026-01-13",
+          "net": 193366,
+          "long": 362138,
+          "short": 168772,
+          "open_interest": 3261805
+        },
+        {
+          "date": "2026-01-20",
+          "net": 205771,
+          "long": 362132,
+          "short": 156361,
+          "open_interest": 3314411
+        },
+        {
+          "date": "2026-01-27",
+          "net": 217962,
+          "long": 372993,
+          "short": 155031,
+          "open_interest": 3383349
+        },
+        {
+          "date": "2026-02-03",
+          "net": 244306,
+          "long": 367654,
+          "short": 123348,
+          "open_interest": 3152147
+        },
+        {
+          "date": "2026-02-10",
+          "net": 250542,
+          "long": 377645,
+          "short": 127103,
+          "open_interest": 3229028
+        },
+        {
+          "date": "2026-02-17",
+          "net": 250016,
+          "long": 375350,
+          "short": 125334,
+          "open_interest": 3298036
+        },
+        {
+          "date": "2026-02-24",
+          "net": 300712,
+          "long": 407328,
+          "short": 106616,
+          "open_interest": 3303675
+        },
+        {
+          "date": "2026-03-03",
+          "net": 246514,
+          "long": 351125,
+          "short": 104611,
+          "open_interest": 3050974
+        },
+        {
+          "date": "2026-03-10",
+          "net": 286968,
+          "long": 367329,
+          "short": 80361,
+          "open_interest": 2951702
+        },
+        {
+          "date": "2026-03-17",
+          "net": 328704,
+          "long": 397911,
+          "short": 69207,
+          "open_interest": 3068646
+        },
+        {
+          "date": "2026-03-24",
+          "net": 315830,
+          "long": 411964,
+          "short": 96134,
+          "open_interest": 3184135
+        },
+        {
+          "date": "2026-03-31",
+          "net": 382072,
+          "long": 432381,
+          "short": 50309,
+          "open_interest": 3056623
+        },
+        {
+          "date": "2026-04-07",
+          "net": 374726,
+          "long": 425195,
+          "short": 50469,
+          "open_interest": 2952647
+        },
+        {
+          "date": "2026-04-14",
+          "net": 350520,
+          "long": 404095,
+          "short": 53575,
+          "open_interest": 2956863
+        },
+        {
+          "date": "2026-04-21",
+          "net": 344387,
+          "long": 405256,
+          "short": 60869,
+          "open_interest": 2896816
+        },
+        {
+          "date": "2026-04-28",
+          "net": 354542,
+          "long": 418839,
+          "short": 64297,
+          "open_interest": 2875333
+        },
+        {
+          "date": "2026-05-05",
+          "net": 342042,
+          "long": 417792,
+          "short": 75750,
+          "open_interest": 2772945
+        },
+        {
+          "date": "2026-05-12",
+          "net": 315849,
+          "long": 398036,
+          "short": 82187,
+          "open_interest": 2810011
+        },
+        {
+          "date": "2026-05-19",
+          "net": 313264,
+          "long": 400490,
+          "short": 87226,
+          "open_interest": 2855733
+        },
+        {
+          "date": "2026-05-26",
+          "net": 272627,
+          "long": 380088,
+          "short": 107461,
+          "open_interest": 2844602
+        },
+        {
+          "date": "2026-06-02",
+          "net": 246909,
+          "long": 363035,
+          "short": 116126,
+          "open_interest": 2672462
+        },
+        {
+          "date": "2026-06-09",
+          "net": 218090,
+          "long": 338224,
+          "short": 120134,
+          "open_interest": 2656533
+        },
+        {
+          "date": "2026-06-16",
+          "net": 174807,
+          "long": 329415,
+          "short": 154608,
+          "open_interest": 2725446
+        },
         {
           "date": "2026-06-23",
           "net": 138638,
@@ -236,12 +425,208 @@
       "mm_net_pct_open_interest": 0.53,
       "long_short_ratio": 1.07,
       "percentile_52w": 14.5,
-      "zscore_52w": -1.71,
+      "zscore_52w": -1.61,
       "crowding_regime": "crowded_short",
-      "weeks_in_sample": 52,
+      "weeks_in_sample": 54,
       "range_52w_low": -7675,
       "range_52w_high": 111731,
       "history": [
+        {
+          "date": "2025-12-23",
+          "net": 11360,
+          "long": 146806,
+          "short": 135446,
+          "open_interest": 1863543
+        },
+        {
+          "date": "2025-12-30",
+          "net": 15743,
+          "long": 146234,
+          "short": 130491,
+          "open_interest": 1898257
+        },
+        {
+          "date": "2026-01-06",
+          "net": 24528,
+          "long": 148771,
+          "short": 124243,
+          "open_interest": 1968879
+        },
+        {
+          "date": "2026-01-13",
+          "net": 47570,
+          "long": 174209,
+          "short": 126639,
+          "open_interest": 2018789
+        },
+        {
+          "date": "2026-01-20",
+          "net": 47500,
+          "long": 169655,
+          "short": 122155,
+          "open_interest": 1964359
+        },
+        {
+          "date": "2026-01-27",
+          "net": 59047,
+          "long": 176380,
+          "short": 117333,
+          "open_interest": 2035649
+        },
+        {
+          "date": "2026-02-03",
+          "net": 76760,
+          "long": 189550,
+          "short": 112790,
+          "open_interest": 2091314
+        },
+        {
+          "date": "2026-02-10",
+          "net": 79146,
+          "long": 191747,
+          "short": 112601,
+          "open_interest": 2070538
+        },
+        {
+          "date": "2026-02-17",
+          "net": 63785,
+          "long": 183954,
+          "short": 120169,
+          "open_interest": 2087493
+        },
+        {
+          "date": "2026-02-24",
+          "net": 67700,
+          "long": 193433,
+          "short": 125733,
+          "open_interest": 2102705
+        },
+        {
+          "date": "2026-03-03",
+          "net": 68385,
+          "long": 187335,
+          "short": 118950,
+          "open_interest": 2073033
+        },
+        {
+          "date": "2026-03-10",
+          "net": 92122,
+          "long": 189998,
+          "short": 97876,
+          "open_interest": 2051321
+        },
+        {
+          "date": "2026-03-17",
+          "net": 96371,
+          "long": 189353,
+          "short": 92982,
+          "open_interest": 2081576
+        },
+        {
+          "date": "2026-03-24",
+          "net": 94336,
+          "long": 181139,
+          "short": 86803,
+          "open_interest": 2002065
+        },
+        {
+          "date": "2026-03-31",
+          "net": 73347,
+          "long": 177780,
+          "short": 104433,
+          "open_interest": 2030970
+        },
+        {
+          "date": "2026-04-07",
+          "net": 78700,
+          "long": 186768,
+          "short": 108068,
+          "open_interest": 2037857
+        },
+        {
+          "date": "2026-04-14",
+          "net": 98368,
+          "long": 200130,
+          "short": 101762,
+          "open_interest": 2094492
+        },
+        {
+          "date": "2026-04-21",
+          "net": 99887,
+          "long": 200831,
+          "short": 100944,
+          "open_interest": 1984747
+        },
+        {
+          "date": "2026-04-28",
+          "net": 80331,
+          "long": 193329,
+          "short": 112998,
+          "open_interest": 2017038
+        },
+        {
+          "date": "2026-05-05",
+          "net": 70791,
+          "long": 185755,
+          "short": 114964,
+          "open_interest": 2067827
+        },
+        {
+          "date": "2026-05-12",
+          "net": 72801,
+          "long": 187332,
+          "short": 114531,
+          "open_interest": 2081927
+        },
+        {
+          "date": "2026-05-19",
+          "net": 98219,
+          "long": 207565,
+          "short": 109346,
+          "open_interest": 2002950
+        },
+        {
+          "date": "2026-05-26",
+          "net": 79924,
+          "long": 200581,
+          "short": 120657,
+          "open_interest": 2003795
+        },
+        {
+          "date": "2026-06-02",
+          "net": 90765,
+          "long": 218787,
+          "short": 128022,
+          "open_interest": 2025180
+        },
+        {
+          "date": "2026-06-09",
+          "net": 94725,
+          "long": 213483,
+          "short": 118758,
+          "open_interest": 2006635
+        },
+        {
+          "date": "2026-06-16",
+          "net": 96228,
+          "long": 220173,
+          "short": 123945,
+          "open_interest": 2007709
+        },
+        {
+          "date": "2026-06-23",
+          "net": 82872,
+          "long": 209683,
+          "short": 126811,
+          "open_interest": 1911877
+        },
+        {
+          "date": "2026-06-30",
+          "net": 81282,
+          "long": 203601,
+          "short": 122319,
+          "open_interest": 1914443
+        },
         {
           "date": "2026-07-07",
           "net": 64041,
@@ -446,13 +831,202 @@
       "prod_merc_net": 22022,
       "mm_net_pct_open_interest": 3.4,
       "long_short_ratio": 2.62,
-      "percentile_52w": 75.5,
-      "zscore_52w": 1.09,
+      "percentile_52w": 71.0,
+      "zscore_52w": 0.98,
       "crowding_regime": "stretched_long",
-      "weeks_in_sample": 52,
+      "weeks_in_sample": 53,
       "range_52w_low": -27763,
-      "range_52w_high": 33961,
+      "range_52w_high": 37895,
       "history": [
+        {
+          "date": "2025-12-16",
+          "net": 37895,
+          "long": 60872,
+          "short": 22977,
+          "open_interest": 900945
+        },
+        {
+          "date": "2025-12-23",
+          "net": 33961,
+          "long": 58390,
+          "short": 24429,
+          "open_interest": 928403
+        },
+        {
+          "date": "2025-12-30",
+          "net": 33370,
+          "long": 60827,
+          "short": 27457,
+          "open_interest": 953622
+        },
+        {
+          "date": "2026-01-06",
+          "net": 28207,
+          "long": 60427,
+          "short": 32220,
+          "open_interest": 795936
+        },
+        {
+          "date": "2026-01-13",
+          "net": 19898,
+          "long": 59219,
+          "short": 39321,
+          "open_interest": 923582
+        },
+        {
+          "date": "2026-01-20",
+          "net": 3573,
+          "long": 43799,
+          "short": 40226,
+          "open_interest": 1001749
+        },
+        {
+          "date": "2026-01-27",
+          "net": 6297,
+          "long": 47772,
+          "short": 41475,
+          "open_interest": 1047143
+        },
+        {
+          "date": "2026-02-03",
+          "net": -1339,
+          "long": 41013,
+          "short": 42352,
+          "open_interest": 879251
+        },
+        {
+          "date": "2026-02-10",
+          "net": -8929,
+          "long": 44107,
+          "short": 53036,
+          "open_interest": 927393
+        },
+        {
+          "date": "2026-02-17",
+          "net": -8955,
+          "long": 41664,
+          "short": 50619,
+          "open_interest": 959349
+        },
+        {
+          "date": "2026-02-24",
+          "net": -166,
+          "long": 46794,
+          "short": 46960,
+          "open_interest": 1022230
+        },
+        {
+          "date": "2026-03-03",
+          "net": 23346,
+          "long": 36757,
+          "short": 13411,
+          "open_interest": 786656
+        },
+        {
+          "date": "2026-03-10",
+          "net": 10264,
+          "long": 24556,
+          "short": 14292,
+          "open_interest": 830244
+        },
+        {
+          "date": "2026-03-17",
+          "net": 3009,
+          "long": 19793,
+          "short": 16784,
+          "open_interest": 864133
+        },
+        {
+          "date": "2026-03-24",
+          "net": 5434,
+          "long": 20290,
+          "short": 14856,
+          "open_interest": 881746
+        },
+        {
+          "date": "2026-03-31",
+          "net": 4041,
+          "long": 20166,
+          "short": 16125,
+          "open_interest": 910631
+        },
+        {
+          "date": "2026-04-07",
+          "net": 3505,
+          "long": 18950,
+          "short": 15445,
+          "open_interest": 690941
+        },
+        {
+          "date": "2026-04-14",
+          "net": 5471,
+          "long": 20995,
+          "short": 15524,
+          "open_interest": 708835
+        },
+        {
+          "date": "2026-04-21",
+          "net": 9230,
+          "long": 23665,
+          "short": 14435,
+          "open_interest": 762982
+        },
+        {
+          "date": "2026-04-28",
+          "net": 11361,
+          "long": 25758,
+          "short": 14397,
+          "open_interest": 781410
+        },
+        {
+          "date": "2026-05-05",
+          "net": 10404,
+          "long": 18523,
+          "short": 8119,
+          "open_interest": 594610
+        },
+        {
+          "date": "2026-05-12",
+          "net": 11519,
+          "long": 20630,
+          "short": 9111,
+          "open_interest": 614189
+        },
+        {
+          "date": "2026-05-19",
+          "net": 16380,
+          "long": 26052,
+          "short": 9672,
+          "open_interest": 647325
+        },
+        {
+          "date": "2026-05-26",
+          "net": 15377,
+          "long": 24641,
+          "short": 9264,
+          "open_interest": 687826
+        },
+        {
+          "date": "2026-06-02",
+          "net": 6442,
+          "long": 13472,
+          "short": 7030,
+          "open_interest": 562390
+        },
+        {
+          "date": "2026-06-09",
+          "net": 3600,
+          "long": 11582,
+          "short": 7982,
+          "open_interest": 626616
+        },
+        {
+          "date": "2026-06-16",
+          "net": 6297,
+          "long": 15218,
+          "short": 8921,
+          "open_interest": 717760
+        },
         {
           "date": "2026-06-23",
           "net": 7775,
@@ -658,12 +1232,201 @@
       "mm_net_pct_open_interest": 4.35,
       "long_short_ratio": 1.86,
       "percentile_52w": 18.4,
-      "zscore_52w": -1.85,
+      "zscore_52w": -1.79,
       "crowding_regime": "crowded_short",
-      "weeks_in_sample": 52,
+      "weeks_in_sample": 53,
       "range_52w_low": 18316,
       "range_52w_high": 96374,
       "history": [
+        {
+          "date": "2025-12-16",
+          "net": 37031,
+          "long": 92357,
+          "short": 55326,
+          "open_interest": 965928
+        },
+        {
+          "date": "2025-12-23",
+          "net": 18316,
+          "long": 73379,
+          "short": 55063,
+          "open_interest": 966422
+        },
+        {
+          "date": "2025-12-30",
+          "net": 25012,
+          "long": 79502,
+          "short": 54490,
+          "open_interest": 976371
+        },
+        {
+          "date": "2026-01-06",
+          "net": 35555,
+          "long": 91556,
+          "short": 56001,
+          "open_interest": 1013472
+        },
+        {
+          "date": "2026-01-13",
+          "net": 51047,
+          "long": 103430,
+          "short": 52383,
+          "open_interest": 1104154
+        },
+        {
+          "date": "2026-01-20",
+          "net": 64418,
+          "long": 110036,
+          "short": 45618,
+          "open_interest": 1120035
+        },
+        {
+          "date": "2026-01-27",
+          "net": 72539,
+          "long": 120070,
+          "short": 47531,
+          "open_interest": 1081295
+        },
+        {
+          "date": "2026-02-03",
+          "net": 78552,
+          "long": 122326,
+          "short": 43774,
+          "open_interest": 1047953
+        },
+        {
+          "date": "2026-02-10",
+          "net": 74600,
+          "long": 116607,
+          "short": 42007,
+          "open_interest": 1031183
+        },
+        {
+          "date": "2026-02-17",
+          "net": 71104,
+          "long": 112138,
+          "short": 41034,
+          "open_interest": 1028517
+        },
+        {
+          "date": "2026-02-24",
+          "net": 96374,
+          "long": 132793,
+          "short": 36419,
+          "open_interest": 1046850
+        },
+        {
+          "date": "2026-03-03",
+          "net": 73800,
+          "long": 112142,
+          "short": 38342,
+          "open_interest": 960106
+        },
+        {
+          "date": "2026-03-10",
+          "net": 76239,
+          "long": 108088,
+          "short": 31849,
+          "open_interest": 863893
+        },
+        {
+          "date": "2026-03-17",
+          "net": 71048,
+          "long": 101867,
+          "short": 30819,
+          "open_interest": 875822
+        },
+        {
+          "date": "2026-03-24",
+          "net": 75134,
+          "long": 105369,
+          "short": 30235,
+          "open_interest": 902564
+        },
+        {
+          "date": "2026-03-31",
+          "net": 67369,
+          "long": 99392,
+          "short": 32023,
+          "open_interest": 887433
+        },
+        {
+          "date": "2026-04-07",
+          "net": 64137,
+          "long": 93984,
+          "short": 29847,
+          "open_interest": 840208
+        },
+        {
+          "date": "2026-04-14",
+          "net": 51108,
+          "long": 86419,
+          "short": 35311,
+          "open_interest": 832299
+        },
+        {
+          "date": "2026-04-21",
+          "net": 53795,
+          "long": 90557,
+          "short": 36762,
+          "open_interest": 830197
+        },
+        {
+          "date": "2026-04-28",
+          "net": 59571,
+          "long": 92490,
+          "short": 32919,
+          "open_interest": 827298
+        },
+        {
+          "date": "2026-05-05",
+          "net": 59089,
+          "long": 92106,
+          "short": 33017,
+          "open_interest": 826179
+        },
+        {
+          "date": "2026-05-12",
+          "net": 59360,
+          "long": 93833,
+          "short": 34473,
+          "open_interest": 815667
+        },
+        {
+          "date": "2026-05-19",
+          "net": 58278,
+          "long": 93903,
+          "short": 35625,
+          "open_interest": 819246
+        },
+        {
+          "date": "2026-05-26",
+          "net": 54373,
+          "long": 88965,
+          "short": 34592,
+          "open_interest": 809251
+        },
+        {
+          "date": "2026-06-02",
+          "net": 52360,
+          "long": 86529,
+          "short": 34169,
+          "open_interest": 805731
+        },
+        {
+          "date": "2026-06-09",
+          "net": 51763,
+          "long": 82624,
+          "short": 30861,
+          "open_interest": 791192
+        },
+        {
+          "date": "2026-06-16",
+          "net": 61053,
+          "long": 87423,
+          "short": 26370,
+          "open_interest": 798936
+        },
         {
           "date": "2026-06-23",
           "net": 62036,
@@ -869,12 +1632,208 @@
       "mm_net_pct_open_interest": 1.39,
       "long_short_ratio": 1.16,
       "percentile_52w": 31.5,
-      "zscore_52w": -1.11,
+      "zscore_52w": -1.05,
       "crowding_regime": "stretched_short",
-      "weeks_in_sample": 52,
+      "weeks_in_sample": 54,
       "range_52w_low": -5460,
       "range_52w_high": 24377,
       "history": [
+        {
+          "date": "2025-12-23",
+          "net": 3161,
+          "long": 33117,
+          "short": 29956,
+          "open_interest": 347639
+        },
+        {
+          "date": "2025-12-30",
+          "net": 3628,
+          "long": 34619,
+          "short": 30991,
+          "open_interest": 343725
+        },
+        {
+          "date": "2026-01-06",
+          "net": 451,
+          "long": 34025,
+          "short": 33574,
+          "open_interest": 353374
+        },
+        {
+          "date": "2026-01-13",
+          "net": -5460,
+          "long": 30152,
+          "short": 35612,
+          "open_interest": 367652
+        },
+        {
+          "date": "2026-01-20",
+          "net": -443,
+          "long": 32534,
+          "short": 32977,
+          "open_interest": 395075
+        },
+        {
+          "date": "2026-01-27",
+          "net": 11174,
+          "long": 42613,
+          "short": 31439,
+          "open_interest": 381075
+        },
+        {
+          "date": "2026-02-03",
+          "net": 24377,
+          "long": 46860,
+          "short": 22483,
+          "open_interest": 366997
+        },
+        {
+          "date": "2026-02-10",
+          "net": 20575,
+          "long": 46494,
+          "short": 25919,
+          "open_interest": 360147
+        },
+        {
+          "date": "2026-02-17",
+          "net": 12880,
+          "long": 45463,
+          "short": 32583,
+          "open_interest": 377488
+        },
+        {
+          "date": "2026-02-24",
+          "net": 22876,
+          "long": 52940,
+          "short": 30064,
+          "open_interest": 365555
+        },
+        {
+          "date": "2026-03-03",
+          "net": 23352,
+          "long": 46027,
+          "short": 22675,
+          "open_interest": 309519
+        },
+        {
+          "date": "2026-03-10",
+          "net": 20439,
+          "long": 35570,
+          "short": 15131,
+          "open_interest": 287020
+        },
+        {
+          "date": "2026-03-17",
+          "net": 24319,
+          "long": 34917,
+          "short": 10598,
+          "open_interest": 266684
+        },
+        {
+          "date": "2026-03-24",
+          "net": 19571,
+          "long": 29280,
+          "short": 9709,
+          "open_interest": 255642
+        },
+        {
+          "date": "2026-03-31",
+          "net": 19425,
+          "long": 27311,
+          "short": 7886,
+          "open_interest": 234794
+        },
+        {
+          "date": "2026-04-07",
+          "net": 17766,
+          "long": 26603,
+          "short": 8837,
+          "open_interest": 228879
+        },
+        {
+          "date": "2026-04-14",
+          "net": 16582,
+          "long": 27170,
+          "short": 10588,
+          "open_interest": 243365
+        },
+        {
+          "date": "2026-04-21",
+          "net": 13866,
+          "long": 27895,
+          "short": 14029,
+          "open_interest": 247175
+        },
+        {
+          "date": "2026-04-28",
+          "net": 12499,
+          "long": 28393,
+          "short": 15894,
+          "open_interest": 240526
+        },
+        {
+          "date": "2026-05-05",
+          "net": 11779,
+          "long": 29682,
+          "short": 17903,
+          "open_interest": 242727
+        },
+        {
+          "date": "2026-05-12",
+          "net": 9770,
+          "long": 27224,
+          "short": 17454,
+          "open_interest": 261758
+        },
+        {
+          "date": "2026-05-19",
+          "net": 11023,
+          "long": 27616,
+          "short": 16593,
+          "open_interest": 257101
+        },
+        {
+          "date": "2026-05-26",
+          "net": 7689,
+          "long": 25271,
+          "short": 17582,
+          "open_interest": 248371
+        },
+        {
+          "date": "2026-06-02",
+          "net": 11997,
+          "long": 30147,
+          "short": 18150,
+          "open_interest": 249449
+        },
+        {
+          "date": "2026-06-09",
+          "net": 9507,
+          "long": 30002,
+          "short": 20495,
+          "open_interest": 254634
+        },
+        {
+          "date": "2026-06-16",
+          "net": 9519,
+          "long": 31819,
+          "short": 22300,
+          "open_interest": 271983
+        },
+        {
+          "date": "2026-06-23",
+          "net": 6408,
+          "long": 29976,
+          "short": 23568,
+          "open_interest": 270034
+        },
+        {
+          "date": "2026-06-30",
+          "net": 8481,
+          "long": 33123,
+          "short": 24642,
+          "open_interest": 263160
+        },
         {
           "date": "2026-07-07",
           "net": 4786,
@@ -1080,12 +2039,208 @@
       "mm_net_pct_open_interest": 23.16,
       "long_short_ratio": 7.0,
       "percentile_52w": 64.7,
-      "zscore_52w": 0.5,
+      "zscore_52w": 0.54,
       "crowding_regime": "neutral",
-      "weeks_in_sample": 52,
+      "weeks_in_sample": 54,
       "range_52w_low": 49065,
       "range_52w_high": 97908,
       "history": [
+        {
+          "date": "2025-12-23",
+          "net": 52651,
+          "long": 76317,
+          "short": 23666,
+          "open_interest": 419188
+        },
+        {
+          "date": "2025-12-30",
+          "net": 52631,
+          "long": 78239,
+          "short": 25608,
+          "open_interest": 410358
+        },
+        {
+          "date": "2026-01-06",
+          "net": 49065,
+          "long": 77345,
+          "short": 28280,
+          "open_interest": 420878
+        },
+        {
+          "date": "2026-01-13",
+          "net": 57380,
+          "long": 81942,
+          "short": 24562,
+          "open_interest": 450217
+        },
+        {
+          "date": "2026-01-20",
+          "net": 60994,
+          "long": 84622,
+          "short": 23628,
+          "open_interest": 456118
+        },
+        {
+          "date": "2026-01-27",
+          "net": 65207,
+          "long": 91426,
+          "short": 26219,
+          "open_interest": 464345
+        },
+        {
+          "date": "2026-02-03",
+          "net": 67731,
+          "long": 92829,
+          "short": 25098,
+          "open_interest": 469165
+        },
+        {
+          "date": "2026-02-10",
+          "net": 79741,
+          "long": 94517,
+          "short": 14776,
+          "open_interest": 463056
+        },
+        {
+          "date": "2026-02-17",
+          "net": 77784,
+          "long": 91519,
+          "short": 13735,
+          "open_interest": 464672
+        },
+        {
+          "date": "2026-02-24",
+          "net": 88820,
+          "long": 97365,
+          "short": 8545,
+          "open_interest": 467301
+        },
+        {
+          "date": "2026-03-03",
+          "net": 85285,
+          "long": 91889,
+          "short": 6604,
+          "open_interest": 413790
+        },
+        {
+          "date": "2026-03-10",
+          "net": 76098,
+          "long": 81677,
+          "short": 5579,
+          "open_interest": 391278
+        },
+        {
+          "date": "2026-03-17",
+          "net": 78523,
+          "long": 83262,
+          "short": 4739,
+          "open_interest": 380579
+        },
+        {
+          "date": "2026-03-24",
+          "net": 71252,
+          "long": 76447,
+          "short": 5195,
+          "open_interest": 355100
+        },
+        {
+          "date": "2026-03-31",
+          "net": 63483,
+          "long": 68734,
+          "short": 5251,
+          "open_interest": 328518
+        },
+        {
+          "date": "2026-04-07",
+          "net": 59177,
+          "long": 63811,
+          "short": 4634,
+          "open_interest": 320497
+        },
+        {
+          "date": "2026-04-14",
+          "net": 56451,
+          "long": 63457,
+          "short": 7006,
+          "open_interest": 337375
+        },
+        {
+          "date": "2026-04-21",
+          "net": 58127,
+          "long": 65515,
+          "short": 7388,
+          "open_interest": 330039
+        },
+        {
+          "date": "2026-04-28",
+          "net": 61800,
+          "long": 68803,
+          "short": 7003,
+          "open_interest": 313234
+        },
+        {
+          "date": "2026-05-05",
+          "net": 65703,
+          "long": 72002,
+          "short": 6299,
+          "open_interest": 312115
+        },
+        {
+          "date": "2026-05-12",
+          "net": 62935,
+          "long": 68169,
+          "short": 5234,
+          "open_interest": 327707
+        },
+        {
+          "date": "2026-05-19",
+          "net": 61674,
+          "long": 67933,
+          "short": 6259,
+          "open_interest": 319846
+        },
+        {
+          "date": "2026-05-26",
+          "net": 67062,
+          "long": 71673,
+          "short": 4611,
+          "open_interest": 300935
+        },
+        {
+          "date": "2026-06-02",
+          "net": 67773,
+          "long": 72765,
+          "short": 4992,
+          "open_interest": 302492
+        },
+        {
+          "date": "2026-06-09",
+          "net": 64125,
+          "long": 70760,
+          "short": 6635,
+          "open_interest": 314521
+        },
+        {
+          "date": "2026-06-16",
+          "net": 67420,
+          "long": 76364,
+          "short": 8944,
+          "open_interest": 310469
+        },
+        {
+          "date": "2026-06-23",
+          "net": 71095,
+          "long": 82306,
+          "short": 11211,
+          "open_interest": 316160
+        },
+        {
+          "date": "2026-06-30",
+          "net": 71924,
+          "long": 82710,
+          "short": 10786,
+          "open_interest": 302285
+        },
         {
           "date": "2026-07-07",
           "net": 71249,
@@ -1291,12 +2446,208 @@
       "mm_net_pct_open_interest": -14.16,
       "long_short_ratio": 0.43,
       "percentile_52w": 17.8,
-      "zscore_52w": -1.46,
-      "crowding_regime": "stretched_short",
-      "weeks_in_sample": 52,
+      "zscore_52w": -1.5,
+      "crowding_regime": "crowded_short",
+      "weeks_in_sample": 54,
       "range_52w_low": -257478,
       "range_52w_high": -47,
       "history": [
+        {
+          "date": "2025-12-23",
+          "net": -106407,
+          "long": 171235,
+          "short": 277642,
+          "open_interest": 1557649
+        },
+        {
+          "date": "2025-12-30",
+          "net": -83965,
+          "long": 171053,
+          "short": 255018,
+          "open_interest": 1533985
+        },
+        {
+          "date": "2026-01-06",
+          "net": -101384,
+          "long": 195019,
+          "short": 296403,
+          "open_interest": 1596169
+        },
+        {
+          "date": "2026-01-13",
+          "net": -105134,
+          "long": 204133,
+          "short": 309267,
+          "open_interest": 1635220
+        },
+        {
+          "date": "2026-01-20",
+          "net": -77101,
+          "long": 193342,
+          "short": 270443,
+          "open_interest": 1614025
+        },
+        {
+          "date": "2026-01-27",
+          "net": -21934,
+          "long": 174417,
+          "short": 196351,
+          "open_interest": 1625943
+        },
+        {
+          "date": "2026-02-03",
+          "net": -47,
+          "long": 170283,
+          "short": 170330,
+          "open_interest": 1655983
+        },
+        {
+          "date": "2026-02-10",
+          "net": -8188,
+          "long": 163583,
+          "short": 171771,
+          "open_interest": 1623408
+        },
+        {
+          "date": "2026-02-17",
+          "net": -26765,
+          "long": 163115,
+          "short": 189880,
+          "open_interest": 1613556
+        },
+        {
+          "date": "2026-02-24",
+          "net": -75875,
+          "long": 154403,
+          "short": 230278,
+          "open_interest": 1619531
+        },
+        {
+          "date": "2026-03-03",
+          "net": -76252,
+          "long": 167244,
+          "short": 243496,
+          "open_interest": 1606292
+        },
+        {
+          "date": "2026-03-10",
+          "net": -62982,
+          "long": 164388,
+          "short": 227370,
+          "open_interest": 1565341
+        },
+        {
+          "date": "2026-03-17",
+          "net": -44628,
+          "long": 172794,
+          "short": 217422,
+          "open_interest": 1560291
+        },
+        {
+          "date": "2026-03-24",
+          "net": -54155,
+          "long": 161226,
+          "short": 215381,
+          "open_interest": 1504052
+        },
+        {
+          "date": "2026-03-31",
+          "net": -67616,
+          "long": 149348,
+          "short": 216964,
+          "open_interest": 1514508
+        },
+        {
+          "date": "2026-04-07",
+          "net": -86033,
+          "long": 157461,
+          "short": 243494,
+          "open_interest": 1558863
+        },
+        {
+          "date": "2026-04-14",
+          "net": -114095,
+          "long": 167780,
+          "short": 281875,
+          "open_interest": 1585240
+        },
+        {
+          "date": "2026-04-21",
+          "net": -100574,
+          "long": 175219,
+          "short": 275793,
+          "open_interest": 1576663
+        },
+        {
+          "date": "2026-04-28",
+          "net": -97245,
+          "long": 180286,
+          "short": 277531,
+          "open_interest": 1578600
+        },
+        {
+          "date": "2026-05-05",
+          "net": -107489,
+          "long": 180450,
+          "short": 287939,
+          "open_interest": 1628637
+        },
+        {
+          "date": "2026-05-12",
+          "net": -120065,
+          "long": 181980,
+          "short": 302045,
+          "open_interest": 1628279
+        },
+        {
+          "date": "2026-05-19",
+          "net": -96303,
+          "long": 188978,
+          "short": 285281,
+          "open_interest": 1599429
+        },
+        {
+          "date": "2026-05-26",
+          "net": -134426,
+          "long": 180797,
+          "short": 315223,
+          "open_interest": 1640082
+        },
+        {
+          "date": "2026-06-02",
+          "net": -114854,
+          "long": 189645,
+          "short": 304499,
+          "open_interest": 1664003
+        },
+        {
+          "date": "2026-06-09",
+          "net": -122617,
+          "long": 190936,
+          "short": 313553,
+          "open_interest": 1637740
+        },
+        {
+          "date": "2026-06-16",
+          "net": -84909,
+          "long": 199050,
+          "short": 283959,
+          "open_interest": 1644546
+        },
+        {
+          "date": "2026-06-23",
+          "net": -82722,
+          "long": 202818,
+          "short": 285540,
+          "open_interest": 1613059
+        },
+        {
+          "date": "2026-06-30",
+          "net": -64808,
+          "long": 221288,
+          "short": 286096,
+          "open_interest": 1634535
+        },
         {
           "date": "2026-07-07",
           "net": -60295,

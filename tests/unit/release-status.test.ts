@@ -8,9 +8,14 @@ describe("release calendar lookback", () => {
     expect(expectedWpsrWeekEnding("2026-11-12")).toBe("2026-11-06");
   });
 
-  it("maps a Friday COT release to Tuesday and a Monday holiday release to the prior Tuesday", () => {
-    expect(expectedCotReportDate("2026-12-18")).toBe("2026-12-15");
-    expect(expectedCotReportDate("2026-12-28")).toBe("2026-12-22");
+  it("maps the old Friday COT release to Tuesday and the twice-weekly cycle to Monday and Wednesday", () => {
+    expect(expectedCotReportDate("2026-12-11")).toBe("2026-12-08");
+    expect(expectedCotReportDate("2026-11-30")).toBe("2026-11-24");
+    expect(expectedCotReportDate("2026-12-16")).toBe("2026-12-14");
+    expect(expectedCotReportDate("2026-12-18")).toBe("2026-12-16");
+    expect(expectedCotReportDate("2026-12-23")).toBe("2026-12-21");
+    expect(expectedCotReportDate("2026-12-30")).toBe("2026-12-28");
+    expect(expectedCotReportDate("2027-01-04")).toBe("2026-12-30");
   });
 });
 
@@ -20,7 +25,7 @@ describe("release status strip", () => {
     const upcoming = upcomingReleases(now);
     expect(upcoming[0].whenUk).toContain("30 Dec 2026");
     expect(upcoming[1].whenUk).toContain("30 Dec 2026");
-    expect(upcoming[2].whenUk).toContain("28 Dec 2026");
+    expect(upcoming[2].whenUk).toContain("30 Dec 2026");
     const items = releaseStripItems(now, { eiaWeekEnding: "2026-12-18", cotReportDate: "2026-12-21" });
     expect(items.map((item) => item.id)).toEqual(["eia-wpsr", "baker-hughes", "cftc-cot"]);
     expect(items[1].state).toBe("link-only");
@@ -63,6 +68,6 @@ describe("release status strip", () => {
     const passed = lastPassedReleases(new Date("2026-12-24T12:00:00Z"));
     expect(passed[0].whenEt).toContain("23 Dec 2026");
     expect(passed[1].whenEt).toContain("23 Dec 2026");
-    expect(passed[2].whenEt).toContain("18 Dec 2026");
+    expect(passed[2].whenEt).toContain("23 Dec 2026");
   });
 });

@@ -52,7 +52,7 @@ GDELT_TERMS = ["Strait of Hormuz", "Bab el-Mandeb", "Red Sea tanker", "OPEC quot
 GDELT_QUERY = "(" + " OR ".join(f'"{term}"' for term in GDELT_TERMS) + ") sourcelang:english"
 GDELT_BASE = "https://api.gdeltproject.org/api/v2/doc/doc"
 GDELT_TERM_MAX_AGE_HOURS = 168  # Keep a per-term figure for a week so a 429 does not blank the card.
-GDELT_GAP_SECONDS = 12  # GDELT asks for about five seconds between calls; shared runners use a wider gap.
+GDELT_GAP_SECONDS = 20  # GDELT asks for about five seconds between calls; shared runners use a wider gap after 429s.
 # GDELT timelinevol only prints points where coverage was non-zero, at
 # irregular intervals, so a quiet week for these phrases is sparse: the
 # combined query returned 16 points over 7 days on 2026-12-22. A 24-point
@@ -112,6 +112,9 @@ def fetch_json(url, params=None, headers=None, timeout=25):
                 continue
             raise NotLoaded(f"{host} answered HTTP {exc.code}") from None
         except (urllib.error.URLError, TimeoutError, OSError):
+            if attempt < 4:
+                time.sleep(15 * (attempt + 1))
+                continue
             raise NotLoaded(f"{host} could not be reached") from None
         except ValueError:
             raise NotLoaded(f"{host} did not return JSON") from None
@@ -344,7 +347,7 @@ def build_positioning():
         {
             "$where": f"cftc_contract_market_code='{CFTC_WTI_CONTRACT}'",
             "$order": "report_date_as_yyyy_mm_dd DESC",
-            "$limit": 53,
+            "$limit": 130,
         },
     )
     if not isinstance(rows, list):
@@ -387,6 +390,8 @@ def build_positioning():
         warn(f"positioning: producer/merchant net left out; columns seen: {sorted(k for k in sample if 'prod_merc' in k)}")
 
     latest = reports[0]
+    window_start = datetime.date.fromisoformat(latest["date"]) - datetime.timedelta(days=364)
+    window = [report for report in reports if datetime.date.fromisoformat(report["date"]) >= window_start]
     net = latest["long"] - latest["short"]
     values = {
         "managed_money_long": latest["long"],
@@ -401,11 +406,11 @@ def build_positioning():
         previous = reports[1]
         values["net_change"] = net - (previous["long"] - previous["short"])
         values["previous_report_date"] = previous["date"]
-        _, vs_usual, compared = change_stats([r["long"] - r["short"] for r in reports], limit=52)
+        _, vs_usual, compared = change_stats([r["long"] - r["short"] for r in window], limit=len(window))
         if vs_usual is not None:
             values["net_change_vs_usual"] = vs_usual
             values["net_changes_compared"] = compared
-    nets = [r["long"] - r["short"] for r in reports[:52]]
+    nets = [r["long"] - r["short"] for r in window]
     if len(nets) >= 26 and max(nets) > min(nets):
         # Where the latest net sits between the lowest and highest net of the period.
         values["net_position_in_range_pct"] = round(100 * (net - min(nets)) / (max(nets) - min(nets)), 1)
@@ -745,14 +750,22 @@ def build_news(previous_module=None):
 def build_gas_storage():
     if not AGSI_API_KEY:
         warn("AGSI_API_KEY is not set")
-        raise NotLoaded("EU gas storage is unavailable")
+        raise NotLoaded(
+            "GIE AGSI+ EU gas storage needs a free GIE API key. Register at https://agsi.gie.eu/account. "
+            "The same account covers GIE ALSI. Add AGSI_API_KEY as a GitHub Actions secret and as a Vercel "
+            "environment variable. No storage figure is shown until that key is set."
+        )
     payload = fetch_json(
         "https://agsi.gie.eu/api",
         {"type": "eu", "size": 5},
         headers={"x-key": AGSI_API_KEY, "Accept": "application/json"},
     )
     if isinstance(payload, dict) and payload.get("error"):
-        raise NotLoaded("EU gas storage is unavailable")
+        raise NotLoaded(
+            "GIE AGSI+ EU gas storage needs a free GIE API key. Register at https://agsi.gie.eu/account. "
+            "The same account covers GIE ALSI. Add AGSI_API_KEY as a GitHub Actions secret and as a Vercel "
+            "environment variable. No storage figure is shown until that key is set."
+        )
     rows = payload.get("data") if isinstance(payload, dict) else None
     best = None
     for row in rows if isinstance(rows, list) else []:

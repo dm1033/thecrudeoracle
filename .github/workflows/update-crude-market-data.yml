@@ -4,6 +4,8 @@ on:
   schedule:
     # Runs Wednesdays at 15:40 UTC (after EIA 10:30 AM ET Weekly Petroleum Status Report)
     - cron: '40 15 * * 3'
+    # Runs Wednesdays at 20:45 UTC (after CFTC 3:30 PM ET Commitments of Traders release)
+    - cron: '45 20 * * 3'
     # Runs Fridays at 20:45 UTC (after CFTC 3:30 PM ET Commitments of Traders release)
     - cron: '45 20 * * 5'
   workflow_dispatch:

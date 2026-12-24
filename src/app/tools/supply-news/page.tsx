@@ -137,7 +137,9 @@ export default function SupplyNewsPage() {
                               {row.term}
                             </th>
                             <td colSpan={4} className="text-sm text-steel-400">
-                              No figure. GDELT did not return this term on the last successful fetch, so none is shown.
+                              No figure. {row.missingReason
+                                ? `${row.missingReason}.`
+                                : "GDELT did not return this term on the last successful fetch, so none is shown."}
                             </td>
                           </tr>
                         )
@@ -160,6 +162,11 @@ export default function SupplyNewsPage() {
                 Matched by keyword, one per publisher, newest first. They are links to other publishers&apos; reporting
                 and are not checked, summarised or endorsed by The Crude Oracle.
               </p>
+              {values && headlineNote(values) ? (
+                <p className="mt-3 max-w-3xl rounded-lg border border-ink-700 bg-ink-900 p-3 text-sm text-steel-400">
+                  {headlineNote(values)}
+                </p>
+              ) : null}
               {items.length ? (
                 <ul className="mt-4 space-y-3">
                   {items.map((item) => (

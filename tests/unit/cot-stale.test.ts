@@ -41,8 +41,11 @@ describe("ICE COT cycle guards", () => {
   it("treats an ICE row as stale when it is more than one weekly cycle behind NYMEX", () => {
     expect(iceRowIsStale("2026-11-03", "2026-12-16")).toBe(true);
     expect(iceRowIsStale("2026-12-15", "2026-12-16")).toBe(false);
+    expect(iceRowIsStale("2026-12-15", "2026-12-21")).toBe(false);
     expect(crowdingSpreadAllowed("2026-11-03", "2026-12-16")).toBe(false);
-    expect(crowdingSpreadAllowed("2026-12-15", "2026-12-16")).toBe(true);
+    expect(crowdingSpreadAllowed("2026-12-15", "2026-12-16")).toBe(false);
+    expect(crowdingSpreadAllowed("2026-12-15", "2026-12-21")).toBe(false);
+    expect(crowdingSpreadAllowed("2026-12-21", "2026-12-21")).toBe(true);
   });
 
   it("marks ICE contracts stale against the NYMEX WTI report date", () => {

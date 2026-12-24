@@ -38,13 +38,13 @@ const ROWS: { dataset: string; source: string; terms: string; frequency: string 
     dataset: "CFTC Disaggregated Commitments of Traders (NYMEX WTI 067651, RBOB, ULSD, Henry Hub)",
     source: "U.S. Commodity Futures Trading Commission Socrata API (publicreporting.cftc.gov) powering /tools/positioning.",
     terms: "U.S. government work — Public domain.",
-    frequency: "Weekly Fridays post-15:30 ET (positions as of Tuesday close).",
+    frequency: "Twice weekly, Wednesday and Friday after 15:30 ET. Each print is as of the CFTC report date.",
   },
   {
     dataset: "ICE Futures Europe Commitments of Traders (ICE Brent, ICE Gasoil, ICE Dubai 1st Line)",
     source: "ICE Futures Europe public regulatory COT CSV filings (theice.com/marketdata/reports/122).",
     terms: "Public regulatory positioning disclosures; zero intraday or live ICE futures prices republished.",
-    frequency: "Weekly Fridays (positions as of Tuesday close).",
+    frequency: "Weekly. Each ICE print is as of the report date ICE published, usually Tuesday.",
   },
   {
     dataset: "UK Continental Shelf Field & Operator Production (NSTA PPRS, current monthly vintage)",
@@ -61,8 +61,8 @@ const ROWS: { dataset: string; source: string; terms: string; frequency: string 
   {
     dataset: "Macro Dollar & Real Yields (FRED DTWEXBGS, DFII10), EU Gas Storage (GIE AGSI+), ENTSOG Nominations, GIE ALSI Send-out & News Velocity (GDELT)",
     source: "Federal Reserve Board via FRED, Gas Infrastructure Europe AGSI+ and ALSI, the ENTSOG Transparency Platform, and The GDELT Project DOC 2.0.",
-    terms: "Public statistical & open-research series credited per card on /tools/public-data-monitor.",
-    frequency: "Scheduled 4x daily automated workflow refresh.",
+    terms: "Public statistical & open-research series credited per card on /tools/public-data-monitor. GIE AGSI+ and ALSI need a free key from https://agsi.gie.eu/account; until AGSI_API_KEY is set, those cards stay blank.",
+    frequency: "Scheduled 4x daily automated workflow refresh. GIE storage and LNG send-out stay unavailable without the free GIE key.",
   },
   {
     dataset: "25-Company Watchlist & 12 Company Intelligence Dossiers",

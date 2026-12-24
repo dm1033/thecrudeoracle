@@ -54,7 +54,7 @@ function httpsUrl(value: unknown): string | null {
 
 function parseModule(value: unknown): MonitorModule {
   if (!isRecord(value) || value.status !== "ok") {
-    const reason = isRecord(value) && typeof value.reason === "string" ? value.reason.slice(0, 200) : "no data in the file";
+    const reason = isRecord(value) && typeof value.reason === "string" ? value.reason.slice(0, 400) : "no data in the file";
     return { status: "not_loaded", reason };
   }
   if (!isDateLike(value.as_of) || !isRecord(value.values) || typeof value.source_name !== "string") {
@@ -153,6 +153,8 @@ export interface NewsTermStatus {
   term: string;
   /** Null when this search term has no figure of its own in the file. */
   figures: NewsTerm | null;
+  /** Why GDELT did not return this term, when the file recorded a reason. */
+  missingReason: string | null;
 }
 
 /**
@@ -166,16 +168,25 @@ export function newsTermStatuses(values: Record<string, unknown>): NewsTermStatu
     ? values.search_terms.flatMap((term) => (typeof term === "string" && term.trim() ? [term.trim()] : []))
     : [];
   const names = requested.length ? requested : figured.map((row) => row.term);
+  const missing = new Map<string, string>();
+  const listed = Array.isArray(values.terms_without_figures) ? values.terms_without_figures : [];
+  for (const entry of listed) {
+    if (!isRecord(entry) || typeof entry.term !== "string" || typeof entry.reason !== "string") continue;
+    const term = entry.term.trim();
+    const reason = entry.reason.trim();
+    if (term && reason) missing.set(term, reason);
+  }
   const seen = new Set<string>();
   const rows: NewsTermStatus[] = [];
   for (const term of names) {
     if (seen.has(term)) continue;
     seen.add(term);
-    rows.push({ term, figures: byTerm.get(term) ?? null });
+    const figures = byTerm.get(term) ?? null;
+    rows.push({ term, figures, missingReason: figures ? null : missing.get(term) ?? null });
   }
   for (const row of figured) {
     if (seen.has(row.term)) continue;
-    rows.push({ term: row.term, figures: row });
+    rows.push({ term: row.term, figures: row, missingReason: null });
   }
   return rows;
 }

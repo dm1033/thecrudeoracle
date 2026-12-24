@@ -317,7 +317,7 @@
     },
     "gas_storage": {
       "status": "not_loaded",
-      "reason": "EU gas storage is unavailable"
+      "reason": "GIE AGSI+ EU gas storage needs a free GIE API key. Register at https://agsi.gie.eu/account. The same account covers GIE ALSI. Add AGSI_API_KEY as a GitHub Actions secret and as a Vercel environment variable. No storage figure is shown until that key is set."
     }
   }
 }
