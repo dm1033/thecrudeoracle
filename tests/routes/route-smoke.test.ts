@@ -67,14 +67,14 @@ async function renderedTitle(mod: Record<string, unknown>, route: string): Promi
 /** Exact document titles required for the four module routes. The EIA title is 62 characters. */
 const MODULE_META: Record<string, { title: string; description: string }> = {
   "/brent-wti-spread": {
-    title: "Brent-WTI Spread: Live Chart & Data | The Crude Oracle",
+    title: "Brent-WTI Spread: EIA Daily Spot | The Crude Oracle",
     description:
-      "Track the live Brent-WTI crude oil spread with historical charts, arbitrage context, and daily spot pricing. Free, open-access data for energy desks.",
+      "Track the delayed EIA Brent-WTI spot spread with historical charts, arbitrage context, and daily spot pricing. Free, open-access data for energy desks.",
   },
   "/eia-weekly-petroleum-status": {
-    title: "EIA Weekly Crude Oil Inventories: Live Data | The Crude Oracle",
+    title: "EIA Weekly Crude Inventories: WPSR Data | The Crude Oracle",
     description:
-      "Monitor weekly US crude oil inventories, Cushing stocks, and refinery utilization from the EIA Petroleum Status Report. Free, live interactive charts.",
+      "Monitor weekly US crude oil inventories, Cushing stocks, and refinery utilization from the EIA Petroleum Status Report. Delayed public charts.",
   },
   "/cftc-cot-crude-oil": {
     title: "CFTC COT Crude Oil Positioning Chart | The Crude Oracle",
@@ -88,7 +88,7 @@ const MODULE_META: Record<string, { title: string; description: string }> = {
   },
 };
 
-const TITLES_OVER_60 = new Set([MODULE_META["/eia-weekly-petroleum-status"].title]);
+const TITLES_OVER_60 = new Set<string>();
 
 const EXCLUDED_FROM_SITEMAP = new Set([
   "/admin",
@@ -98,6 +98,12 @@ const EXCLUDED_FROM_SITEMAP = new Set([
   // Dynamic templates whose concrete URLs are pushed dynamically inside sitemap().
   "/daily/[date]",
   "/research-library/[id]",
+  // noindex archive and paper-fund surfaces kept out of sitemap.xml.
+  "/portfolio",
+  "/portfolio/dashboard",
+  "/tools/flow-map",
+  "/tools/hypothesis-builder",
+  "/tools/news-to-barrels",
 ]);
 
 describe("route inventory", () => {

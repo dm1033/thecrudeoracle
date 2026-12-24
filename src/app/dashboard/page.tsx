@@ -19,6 +19,9 @@ import SeasonalChart from "@/components/viz/SeasonalChart";
 import SpotSpreadTerminal from "@/components/viz/SpotSpreadTerminal";
 import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
+import { compactSeasonalSuite, DASHBOARD_CHART_POINTS, tailPoints, trimSpotHistory } from "@/lib/chart-payload";
+import SubscribeCTA from "@/components/SubscribeCTA";
+import EiaPreviewLink from "@/components/EiaPreviewLink";
 
 export const revalidate = 7200;
 
@@ -56,6 +59,13 @@ export default async function DashboardPage() {
     getHistoricalSpotSeries(),
     getEiaSeasonalSuite(),
   ]);
+  const chartHistory = trimSpotHistory(history);
+  const seasonalChart = compactSeasonalSuite(seasonal);
+  const brentWtiChart = tailPoints(feed.brentWtiHistory, DASHBOARD_CHART_POINTS);
+  const henryHubChart = tailPoints(
+    feed.henryHubHistory.map((point) => ({ date: point.date, hh: point.value })),
+    DASHBOARD_CHART_POINTS,
+  );
   const intelRows = INTEL_GROUPS.flatMap((group) => {
     const company = watchlistCompanies.find(
       (row) =>
@@ -146,14 +156,18 @@ export default async function DashboardPage() {
             Chart pack
           </h2>
           <div className="mt-4 border border-border-hairline">
-            <SpotSpreadTerminal data={history} />
+            <SpotSpreadTerminal data={chartHistory} deepHistory />
           </div>
+          <p className="mt-2 text-xs text-steel-500">
+            The first chart window is the latest year of delayed EIA spots. Longer ranges load on request. Headline
+            prices above stay on the page without the chart library.
+          </p>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <BrentWtiChart points={feed.brentWtiHistory} />
-            <HenryHubChart points={feed.henryHubHistory.map((point) => ({ date: point.date, hh: point.value }))} />
+            <BrentWtiChart points={brentWtiChart} />
+            <HenryHubChart points={henryHubChart} />
           </div>
           <div className="mt-4 border border-border-hairline">
-            <SeasonalChart suite={seasonal} />
+            <SeasonalChart suite={seasonalChart} />
           </div>
         </section>
 
@@ -223,6 +237,12 @@ export default async function DashboardPage() {
           </Link>
         </section>
 
+        <EiaPreviewLink location="dashboard" />
+        <SubscribeCTA
+          location="dashboard"
+          heading="Subscribe to the weekday morning oil brief"
+          body="EIA spot prints, WPSR stock forensics, CFTC/ICE positioning and UKCS updates on trading days. Information only — not financial advice."
+        />
         <GooglePreferredSource location="dashboard" />
 
         <DisclaimerBlock />

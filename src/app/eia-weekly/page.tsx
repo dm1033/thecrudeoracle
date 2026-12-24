@@ -17,6 +17,8 @@ import {
   type WeeklyStockLine,
 } from "@/lib/eia-weekly";
 import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
+import { compactSeasonalSuite } from "@/lib/chart-payload";
+import EiaPreviewLink from "@/components/EiaPreviewLink";
 import SeasonalChart from "@/components/viz/SeasonalChart";
 import { formatLongDate } from "@/lib/daily-note";
 import { formatLondonTimestamp } from "@/lib/release-calendar";
@@ -274,6 +276,7 @@ function AdjustmentSection({ adj }: { adj: AdjustmentForensics }) {
 
 export default async function EiaWeeklyPage() {
   const [feed, seasonal] = await Promise.all([getEiaWeekly(), getEiaSeasonalSuite()]);
+  const seasonalChart = compactSeasonalSuite(seasonal);
   return (
     <>
       <PageHeader
@@ -292,7 +295,7 @@ export default async function EiaWeeklyPage() {
         {feed?.report.sprReconciliation ? <SprReconciliationCard rec={feed.report.sprReconciliation} /> : null}
 
         <section className="border border-border-hairline" aria-label="Five-year seasonal band">
-          <SeasonalChart suite={seasonal} />
+          <SeasonalChart suite={seasonalChart} />
         </section>
 
         {feed ? (
@@ -387,6 +390,7 @@ export default async function EiaWeeklyPage() {
           </Link>
         </div>
 
+        <EiaPreviewLink location="eia_weekly" />
         <SubscribeCTA
           location="eia_weekly"
           heading="Get Wednesday WPSR + SPR Reconciliation & WCRNTUS2 Forensics"

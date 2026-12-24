@@ -31,7 +31,7 @@ describe("sponsor enquiry", () => {
     const href = decodeURIComponent(sponsorEnquiryMailto(parsed.value, "intelligence@thecrudeoracle.com"));
     expect(href).toContain("Sponsorship enquiry: Site sponsorship");
     expect(href).toContain("site-sponsor");
-    expect(href).toContain("$100/month");
+    expect(href).toContain("£100/month");
     expect(href).toContain("Homepage, crude oil prices");
   });
 

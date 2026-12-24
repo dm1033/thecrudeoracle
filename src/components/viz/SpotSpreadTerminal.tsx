@@ -8,6 +8,14 @@ const View = dynamic(() => import("./spot-spread-view"), {
   loading: () => <div className="h-[460px] bg-surface-1" />,
 });
 
-export default function SpotSpreadTerminal({ data, showHenry = true }: { data: SpotSpreadPayload | null; showHenry?: boolean }) {
-  return <View data={data} showHenry={showHenry} />;
+export default function SpotSpreadTerminal({
+  data,
+  showHenry = true,
+  deepHistory = false,
+}: {
+  data: SpotSpreadPayload | null;
+  showHenry?: boolean;
+  deepHistory?: boolean;
+}) {
+  return <View data={data} showHenry={showHenry} deepHistory={deepHistory} />;
 }

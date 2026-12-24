@@ -20,7 +20,7 @@ export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
   "Advertise and sponsor The Crude Oracle",
-  "One sponsorship on The Crude Oracle: $100 a month, shown as Presented by on the homepage, crude oil prices, EIA weekly stocks, and positioning.",
+  "One sponsorship on The Crude Oracle: £100 a month, shown as Presented by on the homepage, crude oil prices, EIA weekly stocks, and positioning.",
   "/advertise",
 );
 
@@ -76,7 +76,7 @@ export default function AdvertisePage() {
       <PageHeader
         eyebrow="Sponsorship"
         title="Advertise"
-        intro="One placement. $100 a month. Your name, link and a short line appear as Presented by. The prices and the notes are written without the sponsor."
+        intro="One placement. £100 a month. Your name, link and a short line appear as Presented by. The prices and the notes are written without the sponsor."
       />
       <div className="container-site max-w-3xl space-y-10 py-10">
         <section aria-labelledby="tiers-h">
@@ -84,8 +84,9 @@ export default function AdvertisePage() {
             Sponsorship tiers
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-steel-300">
-            Three ways to sponsor a module or the weekly EIA recap. Ask about a tier in the form below. These
-            tiers sit alongside the monthly placement further down the page.
+            Three ways to sponsor a module or the weekly EIA recap. Ask about a multi-module or custom tier in the
+            form below, or email {SITE.contactEmail}. These tiers sit alongside the monthly placement further down
+            the page.
           </p>
           <div className="mt-5 grid gap-4 lg:grid-cols-3">
             {TIERS.map((tier) => (
@@ -148,7 +149,8 @@ export default function AdvertisePage() {
           <p>
             The strip is labelled Advertisement. The sponsor link uses <code>rel=&quot;sponsored&quot;</code>. A
             sponsor does not see or change the data or the writing before publication. That split is in the{" "}
-            <Link href="/editorial-policy">editorial policy</Link>. This is not financial advice.
+            <Link href="/editorial-policy">editorial policy</Link>. The Crude Oracle is not authorised or regulated by
+            the UK Financial Conduct Authority (FCA). This is not financial advice.
           </p>
         </section>
       </div>
@@ -187,7 +189,7 @@ function BookLink({ booking }: { booking: SponsorBooking }) {
           className="btn-primary"
           rel="noopener noreferrer"
         >
-          Book this placement
+          Book £100/month sponsorship now
         </AdvertiseCtaLink>
       );
     case "contact":

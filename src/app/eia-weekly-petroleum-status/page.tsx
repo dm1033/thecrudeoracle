@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ModuleLanding from "@/components/modules/ModuleLanding";
 import SeasonalChart from "@/components/viz/SeasonalChart";
 import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
+import { compactSeasonalSuite } from "@/lib/chart-payload";
 import { MODULE_LANDINGS } from "@/lib/module-landings";
 import { pageMeta } from "@/lib/seo";
 
@@ -12,7 +13,7 @@ export const revalidate = 7200;
 export const metadata: Metadata = pageMeta(page.title, page.description, page.path);
 
 export default async function EiaWeeklyPetroleumStatusPage() {
-  const seasonal = await getEiaSeasonalSuite();
+  const seasonal = compactSeasonalSuite(await getEiaSeasonalSuite());
   return (
     <ModuleLanding
       page={page}

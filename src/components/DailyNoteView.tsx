@@ -3,6 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import BeehiivSignup from "@/components/BeehiivSignup";
+import EiaPreviewLink from "@/components/EiaPreviewLink";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
 import { EIA_SERIES } from "@/lib/eia";
 import {
@@ -205,6 +206,7 @@ export function DailyNoteUnavailable({
             ))}
           </div>
         </section>
+        <EiaPreviewLink location="daily" />
         <SponsorAndNewsletter />
         <DisclaimerBlock />
       </div>
@@ -437,6 +439,7 @@ export default function DailyNoteView({
           </div>
         </section>
 
+        <EiaPreviewLink location="daily" />
         <SponsorAndNewsletter />
 
         <nav aria-label="Note archive" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">

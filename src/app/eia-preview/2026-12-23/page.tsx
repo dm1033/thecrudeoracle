@@ -4,11 +4,12 @@ import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import PresentedBy from "@/components/PresentedBy";
 import SubscribeCTA from "@/components/SubscribeCTA";
+import { EIA_PREVIEW_META_DESCRIPTION } from "@/lib/meta-copy";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
   "Pre-EIA one-pager — 23 December 2026",
-  "API estimate vs analyst consensus vs five-year seasonal for the EIA Weekly Petroleum Status Report due 23 December 2026, with SPR reconciliation and CFTC positioning. Sourced and dated; no live prices, no trading advice.",
+  EIA_PREVIEW_META_DESCRIPTION,
   "/eia-preview/2026-12-23"
 );
 

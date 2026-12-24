@@ -100,6 +100,15 @@ describe("buildEventStudy", () => {
     expect(all.wti[0].count).toBe(60);
     // Brent is WTI plus a constant, so the spread never changes.
     expect(all.spread.every((row) => row.median === 0 && row.min === 0 && row.max === 0)).toBe(true);
+    expect(study.lastWeek).toBe(stocks[stocks.length - 1].date);
+    expect(study.latestStockWeek).toBe(stocks[stocks.length - 1].date);
+  });
+
+  it("keeps a later stock week visible when prices have not yet covered the release", () => {
+    const later = [...stocks, { date: "2026-03-13", value: 410 }];
+    const study = buildEventStudy(later, wti, brent, "now")!;
+    expect(study.lastWeek).toBe(stocks[stocks.length - 1].date);
+    expect(study.latestStockWeek).toBe("2026-03-13");
   });
 
   it("returns null with less than a year of weeks", () => {

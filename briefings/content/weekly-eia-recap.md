@@ -13,7 +13,7 @@ Fill every bracket from the EIA Weekly Petroleum Status Report for that release 
 
 ## Market Context & Positioning
 
-Set the stock change next to the [live Brent-WTI spread chart](/brent-wti-spread/) and the [CFTC COT crude oil positioning chart](/cftc-cot-crude-oil/). Note whether the spread still covers Gulf Coast export costs, and whether managed-money net length added or cut on the Friday report. [One sentence on how the physical arb and the futures book line up with this week's draw or build.]
+Set the stock change next to the [delayed Brent-WTI spread chart](/brent-wti-spread/) and the [CFTC COT crude oil positioning chart](/cftc-cot-crude-oil/). Note whether the spread still covers Gulf Coast export costs, and whether managed-money net length added or cut on the Friday report. [One sentence on how the physical arb and the futures book line up with this week's draw or build.]
 
 ## Footer
 

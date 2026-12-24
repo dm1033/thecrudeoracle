@@ -160,6 +160,14 @@ export default async function EventStudyPage() {
                 {formatLongDate(study.firstWeek)} to the week ending {formatLongDate(study.lastWeek)}. The largest{" "}
                 {study.groupSize} builds and the largest {study.groupSize} draws are compared with all weeks.
               </p>
+              {study.latestStockWeek > study.lastWeek ? (
+                <p className="mt-2">
+                  The latest EIA commercial crude week ending {formatLongDate(study.latestStockWeek)} is not in this
+                  sample yet. A week is added only after EIA has published a WTI spot print on or after that week&apos;s
+                  usual Wednesday release. Until then the study ends on the previous complete release window. The later
+                  stock print itself is on the EIA weekly page.
+                </p>
+              ) : null}
               <p className="mt-2 text-xs text-steel-500">Fetched {formatLondonTimestamp(study.fetchedAt)}.</p>
               <DataMeta
                 source="EIA Weekly Petroleum Status Report and EIA daily spot prices"

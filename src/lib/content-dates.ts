@@ -88,6 +88,7 @@ export const ROUTE_LASTMOD: Record<string, string> = {
   "/research-library": notes,
   "/chartbook": latest(notes, cotAt, jodiAt, nstaAt, monitorAt ?? undefined)!,
   "/about": "2026-12-11T00:00:00Z",
+  "/methodology": "2026-12-21T22:20:10Z",
   "/beta": "2026-12-11T00:00:00Z",
   "/advertise": "2026-12-17T00:00:00Z",
   "/media-kit": "2026-12-16T00:00:00Z",

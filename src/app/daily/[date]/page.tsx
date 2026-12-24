@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import DailyNoteView, { DailyNoteUnavailable } from "@/components/DailyNoteView";
 import { loadDailyNote } from "@/lib/daily-feed";
 import { formatLongDate, isNoteDate } from "@/lib/daily-note";
+import { dailyArchiveDescription } from "@/lib/meta-copy";
 import { upcomingReleases } from "@/lib/release-calendar";
 import { pageMeta } from "@/lib/seo";
 
@@ -13,15 +14,28 @@ export function generateStaticParams(): { date: string }[] {
   return [];
 }
 
-export function generateMetadata({ params }: { params: { date: string } }): Metadata {
-  const path = isNoteDate(params.date) ? `/daily/${params.date}` : "/daily";
-  const title = isNoteDate(params.date) ? `Daily morning note, ${formatLongDate(params.date)}` : "Daily morning note";
-  return pageMeta(
-    title,
-    "EIA daily Brent, WTI and Henry Hub on this trade date, with day, week and month changes. Information only, not investment advice.",
-    path,
-    { dynamicImage: true }
-  );
+async function routeDate(params: { date: string } | Promise<{ date: string }>): Promise<string> {
+  const resolved = await Promise.resolve(params);
+  return resolved.date;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { date: string } | Promise<{ date: string }>;
+}): Promise<Metadata> {
+  const date = await routeDate(params);
+  const path = isNoteDate(date) ? `/daily/${date}` : "/daily";
+  const title = isNoteDate(date) ? `Daily morning note, ${formatLongDate(date)}` : "Daily morning note";
+  if (!isNoteDate(date)) {
+    return pageMeta(title, dailyArchiveDescription(date, null), path, { dynamicImage: true, noIndex: true });
+  }
+  const result = await loadDailyNote(date);
+  const note = result.status === "ready" ? result.note : null;
+  return pageMeta(title, dailyArchiveDescription(date, note), path, {
+    dynamicImage: true,
+    noIndex: result.status !== "ready",
+  });
 }
 
 export default async function DailyArchivePage({ params }: { params: { date: string } }) {

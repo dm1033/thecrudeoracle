@@ -205,7 +205,7 @@ export default function PublicDataMonitor({ feed }: { feed: MonitorFeed }) {
         title="WTI price statistics"
         about="Plain averages of the EIA daily WTI spot price. The daily move is the average absolute day-to-day change over 30 trading days. These describe the past; they are not levels to trade against."
         module={feed.prices}
-        staleAfterHours={192}
+        staleAfterHours={EIA_SPOT_STALE_AFTER_HOURS}
       >
         {(v) => {
           const wti = num(v, "wti_usd_bbl");

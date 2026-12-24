@@ -32,7 +32,7 @@ function PresentedLine({ state, location }: { state: SponsorState; location: str
         <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
           Presented by{" "}
           <AdvertiseCtaLink href="/advertise" location={location} className="font-semibold text-brass underline">
-            available · {SPONSOR_OFFER.price}
+            Sponsor this desk · £100/mo — Reach oil traders & energy analysts →
           </AdvertiseCtaLink>
         </p>
       );

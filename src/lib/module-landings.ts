@@ -6,7 +6,7 @@ export const MODULE_PATH = {
 } as const;
 
 export const MODULE_ANCHOR = {
-  spread: "live Brent-WTI spread chart",
+  spread: "delayed Brent-WTI spread chart",
   eia: "EIA Weekly Crude Oil Inventories dashboard",
   cot: "CFTC COT crude oil positioning chart",
   jodi: "JODI-Oil global supply & demand data",
@@ -160,18 +160,18 @@ const jodiEditorial: ModuleEditorial = {
 export const MODULE_LANDINGS = {
   spread: {
     path: MODULE_PATH.spread,
-    title: "Brent-WTI Spread: Live Chart & Data | The Crude Oracle",
+    title: "Brent-WTI Spread: EIA Daily Spot | The Crude Oracle",
     description:
-      "Track the live Brent-WTI crude oil spread with historical charts, arbitrage context, and daily spot pricing. Free, open-access data for energy desks.",
+      "Track the delayed EIA Brent-WTI spot spread with historical charts, arbitrage context, and daily spot pricing. Free, open-access data for energy desks.",
     eyebrow: "EIA daily spot",
     h1: "Brent–WTI spread",
     editorial: spreadEditorial,
   },
   eia: {
     path: MODULE_PATH.eia,
-    title: "EIA Weekly Crude Oil Inventories: Live Data | The Crude Oracle",
+    title: "EIA Weekly Crude Inventories: WPSR Data | The Crude Oracle",
     description:
-      "Monitor weekly US crude oil inventories, Cushing stocks, and refinery utilization from the EIA Petroleum Status Report. Free, live interactive charts.",
+      "Monitor weekly US crude oil inventories, Cushing stocks, and refinery utilization from the EIA Petroleum Status Report. Delayed public charts.",
     eyebrow: "EIA Weekly Petroleum Status Report",
     h1: "EIA weekly crude inventories",
     editorial: eiaEditorial,

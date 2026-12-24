@@ -77,6 +77,8 @@ export interface EventStudy {
   weeks: number;
   firstWeek: string;
   lastWeek: string;
+  /** Newest EIA commercial-crude week in the loaded stock history, which can be later than lastWeek. */
+  latestStockWeek: string;
   /** How many weeks are in each of the builds and draws groups. */
   groupSize: number;
   fetchedAt: string;
@@ -184,6 +186,7 @@ export function buildEventStudy(stocks: Point[], wti: Point[], brent: Point[], f
   const builds = byChange.slice(0, groupSize).filter((event) => event.stockChange > 0);
   const draws = byChange.slice(-groupSize).filter((event) => event.stockChange < 0).reverse();
   const weeks = events.map((event) => event.weekEnding).sort();
+  const latestStockWeek = [...stocks].map((point) => point.date).sort().at(-1) ?? weeks[weeks.length - 1];
   return {
     groups: [
       group("builds", "Largest weekly builds", builds),
@@ -193,6 +196,7 @@ export function buildEventStudy(stocks: Point[], wti: Point[], brent: Point[], f
     weeks: events.length,
     firstWeek: weeks[0],
     lastWeek: weeks[weeks.length - 1],
+    latestStockWeek,
     groupSize,
     fetchedAt,
   };
