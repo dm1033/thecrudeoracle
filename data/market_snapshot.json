@@ -1,17 +1,1911 @@
 {
   "source": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "license": "CC-BY-4.0",
-  "updated_at_utc": "2026-12-18T23:54:51Z",
+  "updated_at_utc": "2026-12-23T20:53:12Z",
   "eia_us_crude_stocks": {
-    "updated_at_utc": null,
-    "rows": [],
+    "updated_at_utc": "2026-12-23T20:53:12Z",
+    "rows": [
+      {
+        "period": "2026-12-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423309.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-12-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 422481.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-12-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424555.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-11-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 422194.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-11-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418906.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-11-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 417797.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-11-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 414417.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-10-30",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 409760.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-10-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 410625.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-10-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 412517.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-10-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415577.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-10-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424134.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-09-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 427320.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-09-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426398.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-09-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423429.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-09-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424069.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-08-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424460.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-08-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 428910.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-08-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 428815.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-08-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424410.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-07-31",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 406987.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-07-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 404508.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-07-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 411675.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-07-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 409665.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-07-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 411357.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-06-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 408359.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-06-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 412134.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-06-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418222.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-06-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426485.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-05-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 433712.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-05-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 441686.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-05-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 445013.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-05-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 452876.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-05-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 457182.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-04-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 459495.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-04-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 465729.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-04-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 463804.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-04-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 464717.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-03-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 461636.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-03-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 456185.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-03-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 449259.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-03-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 443103.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-02-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439279.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-02-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 435804.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-02-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 419815.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-02-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 428829.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-01-30",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420299.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-01-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423754.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-01-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426049.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-01-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 422447.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2026-01-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 419056.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-12-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 422888.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-12-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424822.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-12-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424417.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-12-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 425691.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-11-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 427503.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-11-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426929.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-11-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424155.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-11-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 427581.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-10-31",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 421168.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-10-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415966.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-10-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 422824.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-10-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423785.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-10-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420261.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-09-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 416546.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-09-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 414754.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-09-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415361.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-09-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424646.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-08-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420707.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-08-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418292.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-08-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420684.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-08-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426698.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-08-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423662.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-07-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426691.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-07-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418993.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-07-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 422162.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-07-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426021.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-06-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418951.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-06-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415106.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-06-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420942.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-06-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 432415.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-05-30",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 436059.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-05-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 440363.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-05-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 443158.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-05-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 441830.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-05-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 438376.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-04-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 440408.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-04-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 443104.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-04-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 442860.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-04-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 442345.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-03-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439792.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-03-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 433627.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-03-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 436968.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-03-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 435223.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-02-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 433775.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-02-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 430161.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-02-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 432493.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-02-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 427860.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-01-31",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423790.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-01-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415126.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-01-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 411663.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-01-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 412680.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2025-01-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 414642.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-12-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415601.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-12-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 416779.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-12-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 421016.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-12-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 421950.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-11-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423375.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-11-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 428448.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-11-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 430292.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-11-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 429747.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-11-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 427658.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-10-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 425509.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-10-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426024.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-10-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420550.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-10-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 422741.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-09-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 416931.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-09-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 413042.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-09-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 417513.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-09-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 419143.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-08-30",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418310.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-08-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 425183.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-08-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426029.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-08-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 430678.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-08-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 429321.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-07-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 433049.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-07-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 436485.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-07-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 440226.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-07-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 445096.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-06-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 448539.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-06-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 460696.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-06-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 457105.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-06-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 459652.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-05-31",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 455922.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-05-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 454689.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-05-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 458845.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-05-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 457020.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-05-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 459528.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-04-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 460890.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-04-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 453625.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-04-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 459993.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-04-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 457258.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-03-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 451417.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-03-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 448207.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-03-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 445042.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-03-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 446994.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-03-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 448530.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-02-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 447163.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-02-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 442964.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-02-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439450.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-02-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 427432.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-01-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 421912.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-01-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420678.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-01-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 429911.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2024-01-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 432403.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-12-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 431065.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-12-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 436568.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-12-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 443682.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-12-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 440773.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-12-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 445031.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-11-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 449664.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-11-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 448054.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-11-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439354.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-11-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 435762.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-10-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 421893.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-10-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 421120.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-10-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 419748.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-10-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424239.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-09-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 414063.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-09-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 416287.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-09-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418456.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-09-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420592.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-09-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 416637.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-08-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 422944.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-08-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 433528.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-08-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439662.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-08-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 445622.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-07-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439771.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-07-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 456820.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-07-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 457420.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-07-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 458128.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-06-30",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 452182.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-06-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 453690.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-06-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 463293.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-06-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 467124.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-06-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 459205.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-05-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 459657.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-05-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 455168.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-05-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 467624.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-05-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 462584.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-04-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 459633.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-04-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 460914.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-04-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 465968.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-04-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 470549.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-03-31",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 469952.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-03-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 473691.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-03-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 481180.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-03-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 480063.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-03-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 478513.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-02-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 480207.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-02-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 479041.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-02-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 471394.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-02-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 455111.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-01-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 452688.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-01-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 448548.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-01-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 448015.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2023-01-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439607.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-12-30",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420646.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-12-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418952.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-12-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418234.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-12-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424129.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-12-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 413898.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-11-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 419084.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-11-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 431665.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-11-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 435355.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-11-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 440755.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-10-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 436830.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-10-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439945.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-10-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 437357.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-10-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439082.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-09-30",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 429203.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-09-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 430559.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-09-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 430774.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-09-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 429633.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-09-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 427191.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-08-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418346.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-08-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 421672.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-08-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424954.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-08-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 432010.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-07-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426553.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-07-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 422086.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-07-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426609.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-07-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 427054.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-07-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423800.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-06-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415566.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-06-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418328.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-06-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418714.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-06-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 416758.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-05-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 414733.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-05-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 419801.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-05-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420820.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-05-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 424214.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-04-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415727.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-04-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 414424.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-04-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 413733.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-04-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 421753.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-04-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 412371.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-03-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 409950.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-03-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 413399.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-03-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415907.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-03-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 411562.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-02-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 413425.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-02-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 416022.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-02-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 411508.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-02-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 410387.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-01-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 415143.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-01-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 416190.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-01-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 413813.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2022-01-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 413298.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-12-31",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 417851.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-12-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 419995.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-12-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423571.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-12-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 428286.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-12-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 432870.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-11-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 433111.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-11-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 434020.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-11-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 433003.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-11-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 435104.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-10-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 434102.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-10-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 430812.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-10-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426544.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-10-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 426975.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-10-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 420887.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-09-24",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 418542.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-09-17",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 413964.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-09-10",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 417445.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-09-03",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 423867.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-08-27",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 425395.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-08-20",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 432564.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-08-13",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 435544.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-08-06",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 438777.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-07-30",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439225.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-07-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 435598.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-07-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 439687.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-07-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 437580.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-07-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 445476.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-06-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 452342.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-06-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 459060.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-06-11",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 466674.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-06-04",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 474029.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-05-28",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 479270.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-05-21",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 484349.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-05-14",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 486011.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-05-07",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 484691.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-04-30",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 485117.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-04-23",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 493107.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-04-16",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 493017.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-04-09",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 492423.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-04-02",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 498313.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-03-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 501835.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-03-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 502711.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-03-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 500799.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-03-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 498403.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-02-26",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 484605.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-02-19",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 463042.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-02-12",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 461757.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-02-05",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 469014.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-01-29",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 475659.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-01-22",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 476653.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-01-15",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 486563.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-01-08",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 482211.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2021-01-01",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 485459.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2020-12-25",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 493469.0,
+        "units": "MBBL"
+      },
+      {
+        "period": "2020-12-18",
+        "series": "WCESTUS1",
+        "value_thousand_bbl": 499534.0,
+        "units": "MBBL"
+      }
+    ],
     "series": "WCESTUS1",
     "series_name": "U.S. Ending Stocks excluding SPR of Crude Oil",
     "origin": "U.S. Energy Information Administration, API v2"
   },
   "cftc_wti_managed_money": {
-    "updated_at_utc": "2026-12-18T23:54:51Z",
+    "updated_at_utc": "2026-12-23T20:53:12Z",
     "rows": [
+      {
+        "report_date": "2026-12-21",
+        "contract": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+        "open_interest": 1826935,
+        "managed_money_long": 150200,
+        "managed_money_short": 140520,
+        "managed_money_spreading": 295117,
+        "managed_money_net": 9680
+      },
       {
         "report_date": "2026-12-16",
         "contract": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
@@ -110,15 +2004,6 @@
         "managed_money_short": 131399,
         "managed_money_spreading": 286687,
         "managed_money_net": 40574
-      },
-      {
-        "report_date": "2026-10-06",
-        "contract": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
-        "open_interest": 1889422,
-        "managed_money_long": 178353,
-        "managed_money_short": 124755,
-        "managed_money_spreading": 311571,
-        "managed_money_net": 53598
       }
     ],
     "origin": "CFTC Disaggregated Futures-Only Commitments of Traders (72hh-3qpy)"
