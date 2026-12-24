@@ -35,7 +35,7 @@ export default function DualCotChart({ contracts }: { contracts: GlobalCotContra
           <span className="text-sm font-semibold text-white">
             {active.instrument} — Managed-Money Net Positioning (26-Week History)
           </span>
-          <span className="mt-0.5 block font-mono text-[10px] text-steel-500">
+          <span className="mt-0.5 block font-mono text-xs text-steel-500">
             {active.exchange} · Report date {active.report_date} · 52w Z-Score:{" "}
             {active.zscore_52w != null ? (active.zscore_52w > 0 ? `+${active.zscore_52w.toFixed(2)}` : active.zscore_52w.toFixed(2)) : "n/a"}
           </span>
@@ -46,7 +46,7 @@ export default function DualCotChart({ contracts }: { contracts: GlobalCotContra
               key={c.id}
               type="button"
               onClick={() => setSelectedId(c.id)}
-              className={`rounded px-2 py-1 font-mono text-[10px] uppercase tracking-[0.06em] ${
+              className={`rounded px-2 py-1 font-mono text-xs uppercase tracking-[0.06em] ${
                 c.id === active.id
                   ? "bg-brass text-canvas font-semibold"
                   : "border border-border-hairline bg-surface-2 text-ink-secondary hover:text-ink-primary"
@@ -64,9 +64,9 @@ export default function DualCotChart({ contracts }: { contracts: GlobalCotContra
             backgroundColor: "transparent",
             grid: { left: 64, right: 16, top: 28, bottom: 28 },
             tooltip: { trigger: "axis" },
-            legend: { data: ["Managed Money Net", "Long", "Short"], textStyle: { color: THEME.inkSecondary }, top: 0 },
-            xAxis: { type: "category", data: active.history.map((h) => h.date), axisLabel: { color: THEME.inkMuted } },
-            yAxis: { type: "value", scale: true, axisLabel: { color: THEME.inkMuted }, splitLine: { lineStyle: { color: THEME.hairline } } },
+            legend: { data: ["Managed Money Net", "Long", "Short"], textStyle: { color: THEME.inkSecondary, fontSize: 12 }, top: 0 },
+            xAxis: { type: "category", data: active.history.map((h) => h.date), axisLabel: { color: THEME.inkMuted, fontSize: 12 } },
+            yAxis: { type: "value", scale: true, axisLabel: { color: THEME.inkMuted, fontSize: 12 }, splitLine: { lineStyle: { color: THEME.hairline } } },
             series: [
               {
                 type: "bar",

@@ -3,6 +3,9 @@ import { EIA_SPOT_STALE_AFTER_HOURS } from "@/lib/price-stamp";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
 import { formatSteoMonth, getSteoFeed, type SteoFeed, type SteoRow } from "@/lib/steo";
 import { SIZE_LABEL, whatChanged, type ChangeItem } from "@/lib/what-changed";
+import { fiveYearFromSuite, type FiveYearContext } from "@/lib/five-year";
+import { getEiaSeasonalSuite, type SeasonalSuite } from "@/lib/eia-seasonal";
+import { EIA_SERIES } from "@/lib/eia";
 
 /**
  * Supply, demand and context cards for the dashboard, home page and the OPEC
@@ -31,6 +34,8 @@ export interface DataCard {
   nextRelease?: string;
   /** Page on this site with more. */
   href: string;
+  /** Five-year same-week context, only when the EIA seasonal band loaded. */
+  fiveYear?: FiveYearContext;
 }
 
 export interface DashboardCards {
@@ -175,10 +180,34 @@ export function buildDashboardCards(feed: MonitorFeed, steo: SteoFeed | null): D
   };
 }
 
+const FIVE_YEAR_SERIES: Record<string, string> = {
+  "us-crude": EIA_SERIES.US_COMMERCIAL_CRUDE_STOCKS.seriesId,
+  cushing: EIA_SERIES.CUSHING_CRUDE_STOCKS.seriesId,
+};
+
+/** Adds five-year context when the seasonal band for that card loaded. */
+export function attachFiveYearContext(cards: DashboardCards, seasonal: SeasonalSuite | null): DashboardCards {
+  const attach = (card: DataCard): DataCard => {
+    const seriesId = FIVE_YEAR_SERIES[card.id];
+    if (!seriesId) return card;
+    const fiveYear = fiveYearFromSuite(seasonal, seriesId);
+    return fiveYear ? { ...card, fiveYear } : card;
+  };
+  return {
+    supply: cards.supply.map(attach),
+    demand: cards.demand.map(attach),
+    context: cards.context.map(attach),
+  };
+}
+
 /** Reads the feeds and builds the cards. Never throws; sections can be empty. */
 export async function getDashboardCards(): Promise<DashboardCards> {
-  const [feed, steo] = await Promise.all([getMonitorFeedWithLiveEia(), getSteoFeed()]);
-  return buildDashboardCards(feed, steo);
+  const [feed, steo, seasonal] = await Promise.all([
+    getMonitorFeedWithLiveEia(),
+    getSteoFeed(),
+    getEiaSeasonalSuite(),
+  ]);
+  return attachFiveYearContext(buildDashboardCards(feed, steo), seasonal);
 }
 
 /** Up to `count` cards for a preview, in the order of `ids`, skipping any that did not load. */

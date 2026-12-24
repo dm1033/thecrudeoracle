@@ -37,13 +37,13 @@ function ChartFrame({
     <figure className="card">
       <figcaption className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <span className="text-sm font-semibold text-white">{title}</span>
-        <span className="text-[10px] uppercase tracking-wide text-steel-500">{note}</span>
+        <span className="text-xs uppercase tracking-wide text-steel-500">{note}</span>
       </figcaption>
       <div ref={chartRef} aria-hidden className="h-64 w-full">
         <EChart option={option} />
       </div>
       <ChartDataTable caption={`${title} — data table`} columns={columns} rows={data} />
-      <p className="mt-2 text-[11px] text-steel-300">
+      <p className="mt-2 text-xs text-steel-300">
         Last updated <time dateTime={updated}>{updated}</time> · Source: EIA
       </p>
       <ChartExportBar
@@ -86,9 +86,9 @@ export function BrentWtiChart({ points }: { points: BrentWtiPoint[] }) {
       ]}
       option={{
         ...base,
-        legend: { textStyle: { color: THEME.inkSecondary }, top: 0 },
-        xAxis: { type: "category", data: points.map((point) => point.date), axisLabel: { color: THEME.inkMuted } },
-        yAxis: { type: "value", scale: true, axisLabel: { color: THEME.inkMuted }, splitLine: { lineStyle: { color: THEME.hairline } } },
+        legend: { textStyle: { color: THEME.inkSecondary, fontSize: 12 }, top: 0 },
+        xAxis: { type: "category", data: points.map((point) => point.date), axisLabel: { color: THEME.inkMuted, fontSize: 12 } },
+        yAxis: { type: "value", scale: true, axisLabel: { color: THEME.inkMuted, fontSize: 12 }, splitLine: { lineStyle: { color: THEME.hairline } } },
         series: [
           { type: "line", name: "Brent", data: points.map((point) => point.brent), showSymbol: false, lineStyle: { color: THEME.brent, width: 1.5 } },
           { type: "line", name: "WTI", data: points.map((point) => point.wti), showSymbol: false, lineStyle: { color: THEME.wti, width: 1.5 } },
@@ -113,8 +113,8 @@ export function HenryHubChart({ points }: { points: HenryHubPoint[] }) {
       ]}
       option={{
         ...base,
-        xAxis: { type: "category", data: points.map((point) => point.date), axisLabel: { color: THEME.inkMuted } },
-        yAxis: { type: "value", scale: true, axisLabel: { color: THEME.inkMuted }, splitLine: { lineStyle: { color: THEME.hairline } } },
+        xAxis: { type: "category", data: points.map((point) => point.date), axisLabel: { color: THEME.inkMuted, fontSize: 12 } },
+        yAxis: { type: "value", scale: true, axisLabel: { color: THEME.inkMuted, fontSize: 12 }, splitLine: { lineStyle: { color: THEME.hairline } } },
         series: [{ type: "line", name: "Henry Hub", data: points.map((point) => point.hh), showSymbol: false, lineStyle: { color: THEME.gas, width: 1.5 } }],
       }}
     />

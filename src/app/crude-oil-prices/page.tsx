@@ -12,6 +12,10 @@ import PriceFreshness from "@/components/PriceFreshness";
 import { EIA_SERIES } from "@/lib/eia";
 import { formatPriceDate, priceFigureShown } from "@/lib/price-stamp";
 import { getPublishedPrices } from "@/lib/published-prices";
+import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
+import { num } from "@/lib/oracle-intelligence";
+import { fiveYearForTicker } from "@/lib/five-year";
+import { getHistoricalSpotSeries } from "@/lib/historical-feed";
 import { SITE } from "@/lib/site";
 import { BrentWtiChart } from "@/components/charts/Charts";
 import PresentedBy from "@/components/PresentedBy";
@@ -65,8 +69,20 @@ function signedPct(value: number): string {
 
 export const revalidate = 7200;
 
+function versusAverage(spot: number, average: number): string {
+  const delta = Math.round((spot - average) * 100) / 100;
+  const abs = Math.abs(delta).toFixed(2);
+  if (delta > 0) return `$${abs} above`;
+  if (delta < 0) return `$${abs} below`;
+  return "in line with";
+}
+
 export default async function CrudeOilPricesPage() {
-  const feed = await getPublishedPrices();
+  const [feed, monitor, history] = await Promise.all([
+    getPublishedPrices(),
+    getMonitorFeedWithLiveEia(),
+    getHistoricalSpotSeries(),
+  ]);
   const crude = feed.prices.filter((p) => ["BRN", "WTI"].includes(p.ticker));
   const brent = crude.find((p) => p.ticker === "BRN");
   const wti = crude.find((p) => p.ticker === "WTI");
@@ -81,6 +97,11 @@ export default async function CrudeOilPricesPage() {
   );
   const spreadValue =
     sameDay && brent && wti ? Math.round((brent.price - wti.price) * 100) / 100 : null;
+  const pricesOk = monitor.prices.status === "ok" ? monitor.prices.values : null;
+  const wtiSpot = pricesOk ? num(pricesOk, "wti_usd_bbl") : null;
+  const wti50 = pricesOk ? num(pricesOk, "wti_50d_average_usd_bbl") : null;
+  const wti200 = pricesOk ? num(pricesOk, "wti_200d_average_usd_bbl") : null;
+  const wtiAverageDate = pricesOk && typeof pricesOk.wti_date === "string" ? pricesOk.wti_date : null;
 
   return (
     <>
@@ -164,11 +185,11 @@ export default async function CrudeOilPricesPage() {
           <PriceFreshness feed={feed} />
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {crude.map((p) => (
-              <MarketCard key={p.ticker} price={p} />
+              <MarketCard key={p.ticker} price={p} fiveYear={fiveYearForTicker(p.ticker, history)} />
             ))}
             <div className="card flex flex-col justify-between">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
+                <div className="font-mono text-xs uppercase tracking-[0.08em] text-steel-500">
                   Brent–WTI Spot Spread (RBRTE − RWTC)
                 </div>
                 <div className="num mt-1 text-2xl font-bold text-brass">
@@ -190,7 +211,7 @@ export default async function CrudeOilPricesPage() {
             </div>
             <div className="card flex flex-col justify-between border-brass/40">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">
+                <div className="font-mono text-xs uppercase tracking-[0.08em] text-brass">
                   Refining &amp; Curve Structure
                 </div>
                 <div className="mt-1 text-base font-semibold text-white">
@@ -208,6 +229,23 @@ export default async function CrudeOilPricesPage() {
               </Link>
             </div>
           </div>
+          {wtiSpot != null && (wti50 != null || wti200 != null) ? (
+            <div className="mt-4 rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-sm leading-relaxed text-steel-300">
+              <p className="font-semibold text-white">WTI against its stored moving averages</p>
+              <p className="mt-1">
+                WTI ${wtiSpot.toFixed(2)}/bbl
+                {wtiAverageDate ? ` on ${wtiAverageDate}` : ""}
+                {wti50 != null
+                  ? ` is ${versusAverage(wtiSpot, wti50)} its 50-day average of $${wti50.toFixed(2)}/bbl`
+                  : wti200 != null
+                    ? " is"
+                    : ""}
+                {wti50 != null && wti200 != null ? " and" : ""}
+                {wti200 != null ? ` ${versusAverage(wtiSpot, wti200)} its 200-day average of $${wti200.toFixed(2)}/bbl` : ""}
+                . These are plain averages of delayed EIA RWTC prints. They describe the past. They are not levels to trade against.
+              </p>
+            </div>
+          ) : null}
           {brentShown && wtiShown && brent && wti &&
             Math.abs(brent.weekly_change - wti.weekly_change) > 5 && (
               <p className="mt-4 rounded border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-200">

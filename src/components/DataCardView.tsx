@@ -1,5 +1,6 @@
 import Link from "next/link";
 import DataMeta from "@/components/DataMeta";
+import FiveYearRange from "@/components/FiveYearRange";
 import type { DataCard } from "@/lib/dashboard-cards";
 
 /** A figure from a public feed, with what it is, its source and its date. No rating. */
@@ -8,7 +9,8 @@ export default function DataCardView({ card }: { card: DataCard }) {
     <div className="card card-hover flex flex-col">
       <h3 className="text-sm font-semibold text-white">{card.label}</h3>
       <p className="num mt-2 text-base font-semibold text-gold-300">{card.value}</p>
-      <p className="mt-2 flex-1 text-xs leading-relaxed text-steel-400">{card.detail}</p>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-steel-400">{card.detail}</p>
+      {card.fiveYear ? <FiveYearRange context={card.fiveYear} /> : null}
       <Link href={card.href} className="mt-2 text-xs font-semibold text-gold-400 hover:text-gold-300">
         More on this →
       </Link>

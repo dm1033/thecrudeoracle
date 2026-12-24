@@ -28,11 +28,11 @@
       "author": "David John Miller CEng",
       "category": "Supply Forensics",
       "access": "free",
-      "summary": "Why EIA STEO series COPC_OPEC fell below 1.0 mb/d in mid-2026: decomposing the UAE's exit from OPEC, Strait of Hormuz transit constraints, unplanned outages (PADI_OPEC), and IEA vs. EIA spare-capacity definitional divergence.",
+      "summary": "Why EIA STEO series COPS_OPEC fell below 1.0 mb/d in mid-2026: decomposing the UAE's exit from OPEC, Strait of Hormuz transit constraints, unplanned outages (PADI_OPEC), and IEA vs. EIA spare-capacity definitional divergence.",
       "date": "2026-11-25",
       "reading_time": "14 min",
       "sources": [
-        "EIA Short-Term Energy Outlook (COPC_OPEC, PADI_OPEC)",
+        "EIA Short-Term Energy Outlook (COPS_OPEC, PADI_OPEC)",
         "OPEC Secretariat Communiqués",
         "IEA Oil Market Report Methodology"
       ],

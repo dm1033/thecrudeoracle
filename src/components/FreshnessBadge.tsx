@@ -36,7 +36,7 @@ export default function FreshnessBadge({
   const verifiedDate = lastUpdated.slice(0, 10);
   const badge = (
     <span
-      className="inline-block rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-300"
+      className="inline-block rounded bg-amber-500/15 px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-amber-300"
       title={`This value is older than its stated update cadence. Last verified ${verifiedDate} — verify with the primary source before relying on it.`}
     >
       Delayed — last verified {verifiedDate}

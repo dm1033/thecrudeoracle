@@ -31,18 +31,12 @@ export default function PriceStamp({
   const date = formatPriceDate(lastUpdated);
 
   return (
-    <div className="mt-3 rounded-md border border-ink-600 bg-ink-950/70 px-2.5 py-2 text-xs leading-relaxed text-steel-200">
+    <div className="mt-3 text-xs leading-relaxed text-steel-200">
       <p>
-        Last updated <time dateTime={lastUpdated.slice(0, 10)} className="font-semibold text-white">{date}</time>
-        {" · "}
-        Source: <span className="font-semibold text-white">{sourceLabel}</span>
+        Trade date <time dateTime={lastUpdated.slice(0, 10)} className="font-semibold text-white">{date}</time>
+        {sourceLabel === "EIA" ? " · EIA daily spot, posted with the petroleum report" : ` · ${sourceLabel}`}
+        {sourceLabel === "EIA" && nextUpdate ? ` · Next EIA update: ${nextUpdate}` : ""}
       </p>
-      {sourceLabel === "EIA" ? (
-        <p className="mt-1 text-[11px] text-steel-400">
-          EIA daily spot, trade date {date}. Posted once a week with the petroleum report.
-          {nextUpdate ? ` Next EIA update: ${nextUpdate}.` : ""}
-        </p>
-      ) : null}
       {stale ? (
         <p className="mt-1 font-bold uppercase tracking-wide text-risk" role="status">
           Stale — more than 10 days old

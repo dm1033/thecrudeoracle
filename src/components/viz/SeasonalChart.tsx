@@ -51,7 +51,7 @@ export default function SeasonalChart({ suite }: { suite: SeasonalSuite | null }
               key={item.id}
               type="button"
               onClick={() => setId(item.id)}
-              className={`px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] ${
+              className={`px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] ${
                 item.id === series.id ? "bg-brass text-canvas" : "text-ink-secondary hover:text-ink-primary"
               }`}
             >
@@ -63,7 +63,7 @@ export default function SeasonalChart({ suite }: { suite: SeasonalSuite | null }
           type="button"
           onClick={() => setExcludeCovid((prev) => !prev)}
           aria-pressed={excludeCovid}
-          className={`border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] ${
+          className={`border px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] ${
             excludeCovid
               ? "border-brass bg-brass/15 text-brass"
               : "border-border-strong text-ink-secondary hover:text-ink-primary"
@@ -76,7 +76,7 @@ export default function SeasonalChart({ suite }: { suite: SeasonalSuite | null }
         <Band series={series} bands={activeBands} excludeCovid={excludeCovid} />
       </div>
       <div className="border-t border-border-hairline px-3 pb-2.5 pt-2">
-        <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+        <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
           EIA weekly · million barrels ·{" "}
           {excludeCovid
             ? "ISO-week band uses up to five prior non-COVID ISO years (2020–2021 excluded)"
@@ -118,9 +118,9 @@ function Band({
             backgroundColor: "transparent",
             grid: { left: 48, right: 12, top: 36, bottom: 24 },
             tooltip: { trigger: "axis" },
-            legend: { data: [meanName, "Prior year", "Current year"], textStyle: { color: THEME.inkSecondary }, top: 4 },
-            xAxis: { type: "category", data: weeks, axisLabel: { color: THEME.inkMuted } },
-            yAxis: { type: "value", scale: true, axisLabel: { color: THEME.inkMuted }, splitLine: { lineStyle: { color: THEME.hairline } } },
+            legend: { data: [meanName, "Prior year", "Current year"], textStyle: { color: THEME.inkSecondary, fontSize: 12 }, top: 4 },
+            xAxis: { type: "category", data: weeks, axisLabel: { color: THEME.inkMuted, fontSize: 12 } },
+            yAxis: { type: "value", scale: true, axisLabel: { color: THEME.inkMuted, fontSize: 12 }, splitLine: { lineStyle: { color: THEME.hairline } } },
             series: [
               { type: "line", data: bands.map((band) => band.min), showSymbol: false, lineStyle: { opacity: 0 }, stack: "band", areaStyle: { color: "transparent" }, silent: true },
               { type: "line", data: bands.map((band) => (band.min != null && band.max != null ? band.max - band.min : null)), showSymbol: false, lineStyle: { opacity: 0 }, stack: "band", areaStyle: { color: "rgba(200,155,60,0.18)" }, silent: true },
@@ -138,8 +138,8 @@ function Band({
             backgroundColor: "transparent",
             grid: { left: 48, right: 12, top: 16, bottom: 24 },
             tooltip: { trigger: "axis" },
-            xAxis: { type: "category", data: recent.map((point) => point.date), axisLabel: { color: THEME.inkMuted } },
-            yAxis: { type: "value", axisLabel: { color: THEME.inkMuted }, splitLine: { lineStyle: { color: THEME.hairline } } },
+            xAxis: { type: "category", data: recent.map((point) => point.date), axisLabel: { color: THEME.inkMuted, fontSize: 12 } },
+            yAxis: { type: "value", axisLabel: { color: THEME.inkMuted, fontSize: 12 }, splitLine: { lineStyle: { color: THEME.hairline } } },
             series: [
               {
                 type: "bar",

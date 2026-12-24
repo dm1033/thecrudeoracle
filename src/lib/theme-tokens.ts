@@ -10,7 +10,7 @@ export const THEME = {
   borderStrong: "#2B3445",
   ink: "#ECEEF2",
   inkSecondary: "#8A94A6",
-  inkMuted: "#566073",
+  inkMuted: "#7D8799",
   brass: "#C89B3C",
   brent: "#D97724",
   wti: "#1F9D8B",

@@ -52,4 +52,12 @@ describe("data/research-library.json", () => {
       assertValidPastDate(n.date, `${n.id}.date`);
     }
   });
+
+  it("names COPS_OPEC, not COPC_OPEC, in the spare-capacity forensics summary", () => {
+    const note = data.notes.find((item) => item.id === "opec-spare-capacity-forensics-2026");
+    expect(note?.summary).toContain("COPS_OPEC");
+    expect(note?.summary).not.toContain("COPC_OPEC");
+    expect(note?.sources.join(" ")).toContain("COPS_OPEC");
+    expect(note?.sources.join(" ")).not.toContain("COPC_OPEC");
+  });
 });
