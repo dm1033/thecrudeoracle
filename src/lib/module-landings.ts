@@ -53,7 +53,11 @@ const spreadEditorial: ModuleEditorial = {
     ],
     [
       text(
-        "The official source is the U.S. Energy Information Administration Open Data API, on the petroleum spot-price route. EIA posts a new business-day print after the trade date, usually on the following US business day. Desks watch the spread because it prices the export valve out of the United States: the pipeline tariff from Cushing to the Gulf, dock costs, and freight, set against the Brent premium. A wide gap pulls barrels toward the coast and can draw Cushing. A narrow gap leaves more crude inland and can soften prompt WTI timespreads."
+        "The official source is the U.S. Energy Information Administration "
+      ),
+      link("https://www.eia.gov/opendata/", "Open Data API"),
+      text(
+        ", on the petroleum spot-price route. EIA publishes a price for each trading day and releases the new batch once a week alongside the Weekly Petroleum Status Report (typically Wednesdays, or Thursdays after a US federal holiday). Desks watch the spread because it prices the US export valve: the Cushing-to-Gulf pipeline tariff, dock costs and freight, set against the Brent premium. A wide gap pulls barrels toward the coast and can draw Cushing. A narrow gap leaves more crude inland."
       ),
     ],
     [

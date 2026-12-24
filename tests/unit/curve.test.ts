@@ -87,6 +87,7 @@ describe("buildCurveFeed", () => {
     expect(feed.asOf).toBe("2026-11-06");
     expect(feed.history).toHaveLength(42);
     expect(feed.history[0].date < feed.history.at(-1)!.date).toBe(true);
+    expect(feed.latestBrentWti).toEqual({ date: "2026-11-06", brent: 65, wti: 61, spread: 4 });
   });
 
   it("leaves a day out of a spread when one of its prices is missing", () => {
@@ -99,6 +100,7 @@ describe("buildCurveFeed", () => {
     expect(feed.spreads.map((spread) => spread.key)).toEqual(["brent_wti"]);
     expect(feed.spreads[0].latest).toEqual({ date: "2026-11-05", value: 3.5 });
     expect(feed.history.map((item) => item.date)).toEqual(["2026-11-04", "2026-11-05"]);
+    expect(feed.latestBrentWti).toEqual({ date: "2026-11-05", brent: 64, wti: 60.5, spread: 3.5 });
   });
 
   it("shows no crack without a crude price", () => {

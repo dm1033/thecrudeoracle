@@ -91,11 +91,21 @@ export interface FuturesCurve {
   farContract: number | null;
 }
 
+/** Latest shared-date Brent and WTI spot prints used for the Brent–WTI spread. */
+export interface BrentWtiSpotPrint {
+  date: string;
+  brent: number;
+  wti: number;
+  spread: number;
+}
+
 export interface CurveFeed {
   spots: CurveRow[];
   spreads: SpreadRow[];
   /** Oldest first, for the chart. */
   history: SpreadHistoryRow[];
+  /** Latest RBRTE, RWTC and RBRTE−RWTC on the newest shared trade date. */
+  latestBrentWti: BrentWtiSpotPrint | null;
   futures: FuturesCurve | null;
   /** Set when EIA returned futures figures that are too old to show. */
   futuresLastDate: string | null;
@@ -246,6 +256,15 @@ export function buildCurveFeed(
     }
   }
   const history = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+  const brentByDate = new Map(brent.map((point) => [point.date, point.value]));
+  const wtiByDate = new Map(wti.map((point) => [point.date, point.value]));
+  const latestShared = definitions.find((definition) => definition.key === "brent_wti")?.points[0] ?? null;
+  const latestBrent = latestShared ? brentByDate.get(latestShared.date) : undefined;
+  const latestWti = latestShared ? wtiByDate.get(latestShared.date) : undefined;
+  const latestBrentWti: BrentWtiSpotPrint | null =
+    latestShared && latestBrent != null && latestWti != null
+      ? { date: latestShared.date, brent: latestBrent, wti: latestWti, spread: latestShared.value }
+      : null;
 
   // Futures: only the contracts that share the newest date, and only if recent.
   const withData = futuresSeries.filter((series) => series.points.length);
@@ -284,6 +303,7 @@ export function buildCurveFeed(
     spots,
     spreads,
     history,
+    latestBrentWti,
     futures,
     futuresLastDate: futures ? null : futuresLastDate,
     asOf: dates.sort().at(-1)!,

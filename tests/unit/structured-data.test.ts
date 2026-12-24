@@ -33,7 +33,7 @@ describe("Dataset and FAQPage JSON-LD", () => {
     const datasetFiles = files.filter((file) => /"@type"\s*:\s*"Dataset"/.test(readFileSync(file, "utf8")));
     expect(faqFiles.map((file) => path.relative(SRC, file))).toEqual(["components/FAQ.tsx"]);
     expect(datasetFiles.length).toBeGreaterThan(0);
-    for (const route of ["app/brent-wti-spread/page.tsx", "app/eia-weekly-petroleum-status/page.tsx"]) {
+    for (const route of ["app/eia-weekly-petroleum-status/page.tsx"]) {
       const text = readFileSync(path.join(SRC, route), "utf8");
       expect(text, route).not.toMatch(/"@type"\s*:\s*"Dataset"/);
       expect(text, route).not.toMatch(/FAQPage|<FAQ/);
@@ -48,10 +48,25 @@ describe("Dataset and FAQPage JSON-LD", () => {
       "app/methodology/page.tsx",
       "app/tools/positioning/page.tsx",
       "app/cftc-cot-crude-oil/page.tsx",
+      "app/brent-wti-spread/page.tsx",
     ]) {
       const text = readFileSync(path.join(SRC, route), "utf8");
       expect(text, route).toMatch(/"@type"\s*:\s*"Dataset"/);
       expect(text, route).toMatch(/<FAQ/);
     }
+  });
+
+  it("adds Dataset structured data on the gas and LNG page", () => {
+    const text = readFileSync(path.join(SRC, "app/gas-lng/page.tsx"), "utf8");
+    expect(text).toMatch(/"@type"\s*:\s*"Dataset"/);
+    expect(text).toMatch(/RNGWHHD/);
+    expect(text).toMatch(/AGSI\+/);
+    expect(text).toMatch(/<FAQ/);
+  });
+
+  it("describes CFTC COT as a twice-weekly Wednesday and Friday release", () => {
+    const text = readFileSync(path.join(SRC, "app/cftc-cot-crude-oil/page.tsx"), "utf8");
+    expect(text).not.toMatch(/Weekly CFTC Disaggregated Commitments of Traders/);
+    expect(text).toMatch(/twice weekly on Wednesday and Friday/);
   });
 });

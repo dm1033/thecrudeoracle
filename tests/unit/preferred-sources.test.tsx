@@ -109,5 +109,8 @@ describe("Oil price search & AI answer-engine optimization", () => {
     expect(llms).toContain("RBRTE");
     expect(llms).toContain("RWTC");
     expect(llms).toContain("https://www.thecrudeoracle.com/crude-oil-prices");
+    expect(llms).toContain("https://www.thecrudeoracle.com/brent-wti-spread");
+    expect(llms).toContain("https://www.thecrudeoracle.com/cftc-cot-crude-oil");
+    expect(llms).toContain("https://www.thecrudeoracle.com/methodology");
   });
 });

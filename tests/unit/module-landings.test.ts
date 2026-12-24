@@ -30,6 +30,10 @@ describe("module landing copy", () => {
       const pageLinks = links(page.editorial.paragraphs);
       expect(pageLinks.length, page.path).toBeGreaterThan(0);
       for (const item of pageLinks) {
+        if (item.href.startsWith("https://www.eia.gov/")) {
+          expect(item.value.length, item.href).toBeGreaterThan(0);
+          continue;
+        }
         expect(ANCHORS.has(item.value), item.value).toBe(true);
         expect(item.href, page.path).not.toBe(page.path);
         expect(Object.values(MODULE_PATH)).toContain(item.href);
@@ -42,9 +46,15 @@ describe("module landing copy", () => {
   it("names the EIA Wednesday release and the CFTC Friday release", () => {
     const eia = MODULE_LANDINGS.eia.editorial.paragraphs.flat().map((part) => part.value).join("");
     const cot = MODULE_LANDINGS.cot.editorial.paragraphs.flat().map((part) => part.value).join("");
+    const spreadParts = MODULE_LANDINGS.spread.editorial.paragraphs.flat();
+    const spread = spreadParts.map((part) => part.value).join("");
     expect(eia).toContain("Wednesdays at 10:30 AM ET");
     expect(eia).toContain("Thursday after a US federal holiday");
     expect(cot).toContain("CFTC releases it on Wednesday and Friday");
+    expect(spread).toContain("once a week alongside the Weekly Petroleum Status Report");
+    expect(spread).toContain("typically Wednesdays, or Thursdays after a US federal holiday");
+    expect(spread).not.toContain("following US business day");
+    expect(spreadParts.some((part) => part.type === "link" && part.href === "https://www.eia.gov/opendata/")).toBe(true);
   });
 
   it("stores the weekly EIA recap as a fill-in template", () => {

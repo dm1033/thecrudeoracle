@@ -31,7 +31,7 @@ export default function CftcCotCrudeOilPage() {
           "@type": "Dataset",
           name: "CFTC COT crude oil positioning",
           description:
-            "Weekly CFTC Disaggregated Commitments of Traders managed-money positioning for NYMEX WTI crude oil, with delayed public report dates.",
+            "CFTC Disaggregated Commitments of Traders managed-money positioning for NYMEX WTI crude oil, released twice weekly on Wednesday and Friday, with delayed public report dates.",
           url: `${SITE.url}/cftc-cot-crude-oil`,
           dateModified: feed.as_of,
           temporalCoverage: wti?.report_date ?? feed.as_of,
