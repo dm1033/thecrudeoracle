@@ -56,7 +56,11 @@ export function getGlobalPositioningFeed(): GlobalPositioningFeed {
   return globalPosJson as GlobalPositioningFeed;
 }
 
-/** COT is weekly. A gap larger than one cycle means the two legs are not the same report. */
+/**
+ * ICE COT is still weekly. A gap larger than seven days means the ICE row is
+ * behind the NYMEX print. CFTC itself is now twice a week, so a Brent–WTI
+ * crowding spread is shown only when both legs share the same report date.
+ */
 export const COT_CYCLE_DAYS = 7;
 
 export function cotDateGapDays(left: string, right: string): number | null {
@@ -78,7 +82,7 @@ export function crowdingSpreadAllowed(
 ): boolean {
   if (!brentDate || !wtiDate) return false;
   const gap = cotDateGapDays(brentDate, wtiDate);
-  return gap != null && gap <= COT_CYCLE_DAYS;
+  return gap === 0;
 }
 
 export function nymexCotDate(feed: GlobalPositioningFeed): string | null {

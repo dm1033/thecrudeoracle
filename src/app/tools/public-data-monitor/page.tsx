@@ -26,7 +26,7 @@ const SOURCES = [
   {
     name: "Commodity Futures Trading Commission",
     url: "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
-    what: "Commitments of Traders. US government public-domain data, published weekly.",
+    what: "Commitments of Traders. US government public-domain data. From mid-December 2026 CFTC publishes twice a week.",
   },
   {
     name: "Federal Reserve Board, via FRED",
@@ -36,7 +36,7 @@ const SOURCES = [
   {
     name: "Gas Infrastructure Europe, AGSI+",
     url: "https://agsi.gie.eu/",
-    what: "Aggregate EU gas storage, reported by storage operators.",
+    what: "Aggregate EU gas storage, reported by storage operators. The API needs a free GIE key from https://agsi.gie.eu/account. Until AGSI_API_KEY is set, the card stays blank.",
   },
   {
     name: "ENTSOG Transparency Platform",
@@ -46,7 +46,7 @@ const SOURCES = [
   {
     name: "Gas Infrastructure Europe, ALSI",
     url: "https://alsi.gie.eu/",
-    what: "EU LNG terminal send-out. Blank when the feed does not return a figure.",
+    what: "EU LNG terminal send-out. The API needs the same free GIE key as AGSI+. Until ALSI_API_KEY or AGSI_API_KEY is set, the card stays blank.",
   },
   {
     name: "The GDELT Project",

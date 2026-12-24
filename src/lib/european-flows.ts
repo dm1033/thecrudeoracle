@@ -3,6 +3,8 @@
  * Flow and storage series only. No NBP or TTF price. Blank when a feed fails.
  */
 
+import { GIE_ALSI_UNAVAILABLE } from "@/lib/gie-access";
+
 export const ENTSOG_SOURCE = "ENTSOG Transparency Platform";
 export const ENTSOG_URL = "https://transparency.entsog.eu/";
 export const ALSI_SOURCE = "Gas Infrastructure Europe, ALSI";
@@ -54,6 +56,7 @@ const SENDOUT_LAG =
   "The gas day is the day GIE ALSI published. It is behind the clock. The figure is LNG terminal send-out, not an NBP or TTF price.";
 
 const UNAVAILABLE = "The public feed did not return a figure.";
+const ALSI_KEY_MISSING = GIE_ALSI_UNAVAILABLE;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -202,7 +205,7 @@ export async function loadEuropeanFlows(): Promise<EuropeanFlows> {
   const key = (process.env.ALSI_API_KEY || process.env.AGSI_API_KEY || "").trim();
   const sendOut = key
     ? parseAlsiSendOut(await readJson("https://alsi.gie.eu/api?type=eu", { "x-key": key }))
-    : parseAlsiSendOut(null);
+    : { ...parseAlsiSendOut(null), reason: ALSI_KEY_MISSING };
 
   return { retrievedAt, nominations, sendOut };
 }

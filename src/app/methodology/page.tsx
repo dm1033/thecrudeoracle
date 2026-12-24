@@ -22,7 +22,7 @@ const METHODOLOGY_FAQ = [
   },
   {
     q: "How is a COT crowding Z-score calculated?",
-    a: "Managed-money net position from the weekly CFTC or ICE report is expressed as a Z-score against its own trailing 52-week mean and standard deviation. A reading of −2σ means positioning is two standard deviations below its one-year average. It is not a forecast.",
+    a: "Managed-money net position from the CFTC or ICE report is expressed as a Z-score against its own trailing 52-week mean and standard deviation. A reading of −2σ means positioning is two standard deviations below its one-year average. It is not a forecast.",
   },
   {
     q: "What does a Delayed badge mean?",
@@ -48,8 +48,8 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: "Positioning: 52-week COT Z-scores",
     body: [
-      "For each Commitments of Traders contract we take managed-money net position (long minus short) from the weekly CFTC or ICE report and express it as a Z-score against its own trailing 52-week mean and standard deviation. A reading of −2σ means positioning is two standard deviations below its one-year average — unusually short by recent standards, not a forecast.",
-      "WTI and Brent Z-scores are only compared when their report dates belong to the same weekly cycle; when one report is a cycle behind, the page says so instead of implying a spread.",
+      "For each Commitments of Traders contract we take managed-money net position (long minus short) from the CFTC or ICE report and express it as a Z-score against its own trailing 52-week mean and standard deviation. CFTC now publishes twice a week; ICE remains weekly. A reading of −2σ means positioning is two standard deviations below its one-year average — unusually short by recent standards, not a forecast.",
+      "WTI and Brent Z-scores are only compared when both legs share the same report date. When the dates differ, the page says so instead of implying a spread.",
     ],
   },
   {

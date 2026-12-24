@@ -477,8 +477,8 @@
       "id": "eu-gie-agsi",
       "hub": "European Union Natural Gas Storage",
       "agency": "Gas Infrastructure Europe (GIE AGSI+)",
-      "cadence": "Daily (when AGSI_API_KEY is configured)",
-      "status": "live_automated",
+      "cadence": "Daily once the free GIE key is configured; currently unavailable without AGSI_API_KEY",
+      "status": "key_required",
       "internal_href": "/tools/public-data-monitor",
       "source_url": "https://agsi.gie.eu/"
     },

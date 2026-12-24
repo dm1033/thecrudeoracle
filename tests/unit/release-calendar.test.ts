@@ -56,11 +56,12 @@ describe("CFTC holiday schedule", () => {
     expect(cot?.whenEt).not.toContain("27 Nov");
   });
 
-  it("uses CFTC's published Monday 28 Dec 2026 instead of Christmas Day", () => {
+  it("uses CFTC's published Wednesday 23 and 30 Dec 2026 instead of Christmas Day", () => {
     const events = calendarReleases(new Date("2026-12-20T15:00:00Z"), 16);
     const cot = events.filter((event) => event.id === "cftc-cot").map((event) => event.whenEt);
-    expect(cot).toContain("Mon 28 Dec 2026, 15:30 ET");
-    expect(cot.some((label) => label.startsWith("Fri 25 Dec"))).toBe(false);
+    expect(cot).toContain("Wed 23 Dec 2026, 15:30 ET");
+    expect(cot).toContain("Wed 30 Dec 2026, 15:30 ET");
+    expect(cot.some((label) => label.startsWith("Fri 25 Dec") || label.startsWith("Mon 28 Dec"))).toBe(false);
   });
 
   it("follows the published 16 Nov and 5 Jan delays, which are not Friday holidays", () => {
@@ -70,12 +71,12 @@ describe("CFTC holiday schedule", () => {
     expect(january[2].whenEt).toBe("Mon 5 Jan 2026, 15:30 ET");
   });
 
-  it("keeps a normal Friday, and moves only a holiday Friday once the published table runs out", () => {
+  it("uses the published twice-weekly 2027 table, including a delayed Monday", () => {
     const july = upcomingReleases(new Date("2027-06-28T15:00:00Z"));
-    expect(july[2].whenEt).toBe("Fri 2 Jul 2027, 15:30 ET");
-    const christmas = upcomingReleases(new Date("2027-12-20T15:00:00Z"));
+    expect(july[2].whenEt).toBe("Wed 30 Jun 2027, 15:30 ET");
+    const christmas = upcomingReleases(new Date("2027-12-23T15:00:00Z"));
     expect(christmas[2].whenEt).toBe("Mon 27 Dec 2027, 15:30 ET");
-    expect(christmas[2].detail).toContain("next business day");
+    expect(christmas[2].detail).toContain("federal holiday");
   });
 });
 
@@ -134,7 +135,8 @@ describe("calendar page window", () => {
     const cot = events.filter((event) => event.id === "cftc-cot").map((event) => event.whenEt);
     const rigs = events.filter((event) => event.id === "baker-hughes").map((event) => event.whenEt);
     expect(cot).toContain("Mon 30 Nov 2026, 15:30 ET");
-    expect(cot).toContain("Mon 28 Dec 2026, 15:30 ET");
+    expect(cot).toContain("Wed 23 Dec 2026, 15:30 ET");
+    expect(cot).not.toContain("Mon 28 Dec 2026, 15:30 ET");
     expect(cot.some((label) => label.includes("27 Nov") || label.includes("25 Dec"))).toBe(false);
     expect(rigs).toContain("Wed 25 Nov 2026, 13:00 ET");
     expect(rigs).toContain("Wed 23 Dec 2026, 13:00 ET");

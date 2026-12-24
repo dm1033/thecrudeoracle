@@ -13,6 +13,16 @@ describe("Global Plan — Dual CFTC & ICE COT Positioning Engine", () => {
     const feed = getGlobalPositioningFeed();
     expect(feed.contracts.length).toBeGreaterThanOrEqual(7);
     const ids = feed.contracts.map((c) => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toEqual([
+      "ice-brent",
+      "cftc-wti",
+      "ice-dubai",
+      "ice-gasoil",
+      "cftc-ulsd",
+      "cftc-rbob",
+      "cftc-ng",
+    ]);
     expect(ids).toEqual(
       expect.arrayContaining([
         "cftc-wti",

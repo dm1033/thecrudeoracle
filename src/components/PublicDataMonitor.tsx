@@ -31,9 +31,8 @@ function whole(value: number): string {
   return value.toLocaleString("en-GB");
 }
 
-/** Reasons that name a secret or a repository setting stay off the page. */
+/** Visitor copy for a module that did not load. Credential names stay; secret values never appear here. */
 export function visitorModuleReason(reason: string): string {
-  if (/api[_ -]?key|secret|repository/i.test(reason)) return "The public feed did not return a figure.";
   return reason;
 }
 
@@ -156,7 +155,7 @@ export default function PublicDataMonitor({ feed }: { feed: MonitorFeed }) {
       <Card
         id="pdm-positioning"
         title="WTI futures positioning"
-        about="NYMEX WTI from the CFTC Disaggregated Commitments of Traders. Positions are as of a Tuesday and usually published the following Friday. A federal holiday can move the release; the calendar page follows CFTC's schedule. Net is long minus short, in contracts."
+        about="NYMEX WTI from the CFTC Disaggregated Commitments of Traders. Each print is as of the CFTC report date shown. From mid-December 2026 CFTC publishes twice a week, on Wednesday and Friday. A federal holiday can move the release; the calendar page follows CFTC's schedule. Net is long minus short, in contracts."
         module={feed.positioning}
         staleAfterHours={288}
       >
@@ -183,8 +182,8 @@ export default function PublicDataMonitor({ feed }: { feed: MonitorFeed }) {
               {place != null && reports != null ? (
                 <div className="mt-3">
                   <p className="text-xs text-steel-400">
-                    Latest net sits {place.toFixed(0)}% of the way from the lowest to the highest net of the last{" "}
-                    {reports} reports.
+                    Latest net sits {place.toFixed(0)}% of the way from the lowest to the highest net of the trailing
+                    52 weeks ({reports} reports).
                   </p>
                   <div
                     className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-ink-700"
@@ -273,7 +272,7 @@ export default function PublicDataMonitor({ feed }: { feed: MonitorFeed }) {
       <Card
         id="pdm-gas"
         title="EU gas storage"
-        about="How full European Union gas storage is, from the operators' transparency platform. The daily change is in percentage points."
+        about="How full European Union gas storage is, from the operators' transparency platform. The daily change is in percentage points. GIE AGSI+ needs a free API key; without it this card stays blank and no figure is invented."
         module={feed.gas_storage}
         staleAfterHours={96}
       >
@@ -321,6 +320,7 @@ export default function PublicDataMonitor({ feed }: { feed: MonitorFeed }) {
                 </dl>
                 <div className="lg:col-span-2">
                   <h3 className="text-[11px] uppercase tracking-wide text-steel-500">Recent matched headlines</h3>
+                  {note ? <p className="mt-2 text-sm text-steel-400">{note}</p> : null}
                   {items.length ? (
                     <ul className="mt-2 space-y-2">
                       {items.map((item) => (

@@ -7,7 +7,7 @@ import SubscribeCTA from "@/components/SubscribeCTA";
 
 export const metadata: Metadata = pageMeta(
   "Quantitative Crude Oil & Gas Data Tools",
-  "9 automated oil & gas tools built on EIA, CFTC, ICE Futures Europe, JODI-Oil, UK NSTA, FRED and GIE AGSI+ data—with CSV/PNG export and UKCS 78% EPL modelling.",
+  "9 automated oil & gas tools built on EIA, CFTC, ICE Futures Europe, JODI-Oil, UK NSTA, FRED and GDELT data—with CSV/PNG export and UKCS 78% EPL modelling. GIE AGSI+ storage stays blank until a free GIE key is configured.",
   "/tools"
 );
 
@@ -57,7 +57,7 @@ const LIVE_MODULES = [
     title: "Public Data & Macro Correlation Monitor",
     approach: "Cross-asset macro desks",
     description:
-      "EIA spot benchmarks and stocks, CFTC/ICE positioning, Federal Reserve dollar and real-yield correlations, GIE AGSI+ storage, ENTSOG nominations, GIE ALSI LNG send-out, and GDELT news volume.",
+      "EIA spot benchmarks and stocks, CFTC/ICE positioning, Federal Reserve dollar and real-yield correlations, ENTSOG nominations, and GDELT news volume. GIE AGSI+ storage and GIE ALSI LNG send-out stay blank until a free GIE API key is configured.",
     href: "/tools/public-data-monitor",
   },
   {
@@ -119,7 +119,7 @@ export default function ToolsPage() {
       <PageHeader
         eyebrow="Institutional Analytics Suite · 9 Live Modules"
         title="Quantitative Oil & Gas Toolkit"
-        intro="9 analytical modules updated on official release cadences powered by official EIA, CFTC, ICE Futures Europe, FRED, JODI-Oil, GIE AGSI+, GDELT and UK NSTA public feeds—each featuring verifiable timestamps and CSV/PNG data export."
+        intro="9 analytical modules updated on official release cadences powered by official EIA, CFTC, ICE Futures Europe, FRED, JODI-Oil, GDELT and UK NSTA public feeds—each featuring verifiable timestamps and CSV/PNG data export. GIE AGSI+ EU gas storage is a supported feed, but it stays blank until a free GIE API key is configured."
       />
       <div className="container-site space-y-12 py-10">
         <section aria-labelledby="live-tools-h">

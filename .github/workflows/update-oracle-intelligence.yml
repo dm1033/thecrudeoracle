@@ -11,7 +11,8 @@ on:
     - cron: '15 6 * * *'
     # After the EIA Weekly Petroleum Status Report (Wednesdays 10:30 ET)
     - cron: '35 15 * * 3'
-    # After the CFTC Commitments of Traders release (Fridays 15:30 ET)
+    # After the CFTC Commitments of Traders release (Wednesdays and Fridays 15:30 ET)
+    - cron: '15 20 * * 3'
     - cron: '15 20 * * 5'
     # After the US close: daily spot and FRED series
     - cron: '0 22 * * *'

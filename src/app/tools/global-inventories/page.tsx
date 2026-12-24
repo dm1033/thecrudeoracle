@@ -211,8 +211,8 @@ export default async function GlobalInventoriesPage() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="eyebrow">{hub.cadence}</span>
-                    <span className="rounded bg-gain/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-gain">
-                      {hub.status === "live_automated" ? "Automated Feed" : "Official Public Portal"}
+                    <span className={`rounded px-2 py-0.5 text-[10px] font-semibold uppercase ${hub.status === "live_automated" ? "bg-gain/15 text-gain" : hub.status === "key_required" ? "bg-risk/15 text-risk" : "bg-steel-500/15 text-steel-300"}`}>
+                      {hub.status === "live_automated" ? "Automated Feed" : hub.status === "key_required" ? "Key required" : "Official Public Portal"}
                     </span>
                   </div>
                   <h3 className="mt-2 text-base font-semibold text-white">{hub.hub}</h3>

@@ -53,10 +53,10 @@ export function CftcManagedMoneySnapshot() {
       </h2>
       <p className="mt-1 max-w-3xl text-sm text-steel-500">
         Managed-money futures positions in NYMEX WTI (contract 067651) from the CFTC Disaggregated
-        Commitments of Traders report, pulled automatically each Friday. Positions are as of the
-        Tuesday shown. CFTC usually releases them the following Friday at 3:30 p.m. ET, and on a
-        later day when its release schedule says a holiday delay, so this is delayed data. Net is
-        long minus short, in contracts.
+        Commitments of Traders report. Each row is as of the CFTC report date shown. From mid-December
+        2026 CFTC publishes twice a week: the Wednesday report is the previous Monday, and the Friday
+        report is the previous Wednesday, at 3:30 p.m. ET, or later when the release schedule records
+        a holiday delay. This is delayed data. Net is long minus short, in contracts.
       </p>
       {latest ? (
         <>

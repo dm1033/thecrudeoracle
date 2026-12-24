@@ -48,7 +48,7 @@ export default function MediaKitPage() {
                 <strong>US EIA Open Data API v2 (Weekly & Monthly):</strong> Spot benchmark series for Europe Brent (<code>RBRTE</code>), Cushing WTI (<code>RWTC</code>), NY Harbor cracks, and Henry Hub (<code>RNGWHHD</code>) are published weekly by the EIA alongside the Wednesday 10:30 ET Weekly Petroleum Status Report (WPSR, covering commercial crude, SPR <code>WCSSTUS1</code>, refinery runs, imports/exports, and unaccounted-for crude adjustment <code>WCRNTUS2</code>), supplemented monthly by the Short-Term Energy Outlook (STEO).
               </li>
               <li>
-                <strong>Dual CFTC & ICE Futures Europe COT (Fridays):</strong> 52-week disaggregated managed-money and producer/merchant positioning across NYMEX WTI, ICE Brent, ICE Gasoil, RBOB, ULSD, Henry Hub, and ICE Dubai 1st Line.
+                <strong>Dual CFTC & ICE Futures Europe COT:</strong> 52-week disaggregated managed-money and producer/merchant positioning across NYMEX WTI, ICE Brent, ICE Gasoil, RBOB, ULSD, Henry Hub, and ICE Dubai 1st Line. CFTC publishes Wednesday and Friday; ICE remains weekly.
               </li>
               <li>
                 <strong>JODI-Oil & UK NSTA Open Data (Monthly):</strong> Closing crude and product stocks, refinery intake, and demand across 11 major global economies (JODI-Oil) plus field-by-field UKCS hydrocarbon production returns (NSTA PPRS) paired with an interactive 78% EPL fiscal calculator.
@@ -157,7 +157,7 @@ export default function MediaKitPage() {
 
         <h2>Public data</h2>
         <p>
-          US EIA WPSR/SPR/STEO (Wednesdays and monthly), CFTC and ICE Futures Europe COT across 7 benchmarks (Fridays), JODI-Oil stocks and demand (monthly), UK NSTA field production and the EPL fiscal calculator, and 25 listed energy issuers. Figures are delayed public data.
+          US EIA WPSR/SPR/STEO (Wednesdays and monthly), CFTC COT across NYMEX contracts (Wednesday and Friday) and ICE Futures Europe COT across Brent, Gasoil and Dubai (weekly), JODI-Oil stocks and demand (monthly), UK NSTA field production and the EPL fiscal calculator, and 25 listed energy issuers. Figures are delayed public data.
         </p>
 
         <h2>Sponsorship</h2>

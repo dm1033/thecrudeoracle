@@ -307,7 +307,7 @@ const CONDITIONS: string[] = [
   `- **A tighter reading would look like:** US commercial crude and Cushing stocks falling in the next EIA weekly report, and the crack spreads widening. These are conditions to check, not a forecast.`,
   `- **A looser reading would look like:** stocks rising in the next EIA weekly report, the crack spreads narrowing, and managed-money net length in WTI falling in the next CFTC report. Again, conditions to check, not a forecast.`,
   `- **EIA Weekly Petroleum Status Report (Wednesdays 10:30 ET):** commercial crude, Cushing, gasoline and distillate stock changes.`,
-  `- **CFTC Commitments of Traders (usually Friday 15:30 ET; later when CFTC's release schedule says so):** managed-money long, short and net in NYMEX WTI.`,
+  `- **CFTC Commitments of Traders (Wednesday and Friday 15:30 ET from mid-December 2026; later when CFTC's release schedule says so):** managed-money long, short and net in NYMEX WTI, as of the CFTC report date.`,
   `- **EIA Short-Term Energy Outlook (monthly):** world production, consumption and OPEC spare capacity estimates, which EIA revises.`,
   `- I give no forecast, no price target and no view on what anyone should do.`,
 ];

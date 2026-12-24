@@ -44,7 +44,7 @@ describe("module landing copy", () => {
     const cot = MODULE_LANDINGS.cot.editorial.paragraphs.flat().map((part) => part.value).join("");
     expect(eia).toContain("Wednesdays at 10:30 AM ET");
     expect(eia).toContain("Thursday after a US federal holiday");
-    expect(cot).toContain("CFTC releases it on Fridays");
+    expect(cot).toContain("CFTC releases it on Wednesday and Friday");
   });
 
   it("stores the weekly EIA recap as a fill-in template", () => {

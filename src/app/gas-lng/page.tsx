@@ -179,7 +179,7 @@ export default async function GasLngPage() {
         <SubscribeCTA
           location="gas_lng"
           heading="Track Henry Hub, EU Gas Storage & UKCS Gas Supply"
-          body="Receive daily Henry Hub prints, GIE AGSI+ European storage levels, and monthly UKCS domestic gas updates in the Morning Brief."
+          body="Receive daily Henry Hub prints and monthly UKCS domestic gas updates in the Morning Brief. GIE AGSI+ European storage is currently unavailable."
         />
         <DisclaimerBlock />
       </div>

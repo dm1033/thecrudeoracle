@@ -64,7 +64,7 @@ const PILLAR_HUBS = [
     href: "/eia-weekly",
   },
   {
-    eyebrow: "Fridays · 7 Benchmarks",
+    eyebrow: "CFTC Wed/Fri · ICE weekly",
     title: "Dual CFTC & ICE COT Z-Scores",
     body: "52-week managed-money crowding for NYMEX WTI and ICE Brent, the same print as the tape.",
     href: "/tools/positioning",
@@ -108,7 +108,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How often are prices, positioning, inventories and UKCS data updated?",
-    a: "EIA spot benchmarks and WPSR stocks follow EIA's weekly release. Dual CFTC and ICE COT Z-scores follow the weekly reports. JODI stocks and UK NSTA PPRS production follow the monthly files, with the field count and month shown on the card.",
+    a: "EIA spot benchmarks and WPSR stocks follow EIA's weekly release. CFTC COT follows the Wednesday and Friday reports; ICE COT remains weekly. JODI stocks and UK NSTA PPRS production follow the monthly files, with the field count and month shown on the card.",
   },
   {
     q: "How can I add The Crude Oracle as a preferred source on Google?",
@@ -160,7 +160,7 @@ export default async function HomePage() {
     item.q.startsWith("How often")
       ? {
           ...item,
-          a: `EIA spot benchmarks and WPSR stocks follow EIA's weekly release (Wednesday, or Thursday when a US holiday moves it). Dual CFTC and ICE COT Z-scores follow the weekly reports. JODI stocks and UK NSTA PPRS production follow the monthly files: ${nsta.summary.active_fields} fields and ${nsta.summary.total_kboed.toFixed(1)} kboe/d in ${monthLabel(nsta.summary.period || nsta.as_of)}, alongside the 25-company watchlist and 12 company dossiers.`,
+          a: `EIA spot benchmarks and WPSR stocks follow EIA's weekly release (Wednesday, or Thursday when a US holiday moves it). CFTC COT follows the Wednesday and Friday reports; ICE COT remains weekly. JODI stocks and UK NSTA PPRS production follow the monthly files: ${nsta.summary.active_fields} fields and ${nsta.summary.total_kboed.toFixed(1)} kboe/d in ${monthLabel(nsta.summary.period || nsta.as_of)}, alongside the 25-company watchlist and 12 company dossiers.`,
         }
       : item
   );
@@ -294,7 +294,7 @@ export default async function HomePage() {
 
           <Link href="/tools/positioning" className="card card-hover block p-3.5">
             <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
-              WTI vs ICE Brent COT ({wtiCot?.report_date ?? positioning.as_of})
+              WTI vs ICE Brent COT (WTI {wtiCot?.report_date ?? positioning.as_of} · Brent {brentCot?.report_date ?? "—"})
             </span>
             <span className="num mt-1 block text-lg font-bold text-ink-primary">
               {wtiCot?.zscore_52w != null ? `${wtiCot.zscore_52w.toFixed(2)}σ` : "—"} vs{" "}
@@ -303,7 +303,7 @@ export default async function HomePage() {
             <span className="mt-0.5 block font-mono text-xs text-brass">
               {crowdingSpreadAllowed(brentCot?.report_date, wtiCot?.report_date)
                 ? `WTI ${wtiCot?.managed_money_net.toLocaleString("en-GB")} · Brent ${brentCot?.managed_money_net.toLocaleString("en-GB")} net →`
-                : `ICE Brent report ${brentCot?.report_date ?? "—"} is a stale ICE cycle vs NYMEX ${wtiCot?.report_date ?? "—"} →`}
+                : `ICE Brent ${brentCot?.report_date ?? "—"} and NYMEX WTI ${wtiCot?.report_date ?? "—"} are different report dates, so the crowding spread is withheld →`}
             </span>
           </Link>
 
