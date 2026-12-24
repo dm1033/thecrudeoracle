@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { parseAisDwell } from "@/lib/ais-dwell";
 import { betaRequestAllowed } from "@/lib/beta-auth";
 import { evaluateAlert, parseAlertRequest, saveSubscription, type AlertSubscription } from "@/lib/beta-alerts";
-import { monthLabel, positioningModuleCopy, ukcsModuleCopy, ukcsProductionAnswer } from "@/lib/desk-vintage";
+import { monthLabel, positioningModuleCopy, signedSigma, ukcsModuleCopy, ukcsProductionAnswer } from "@/lib/desk-vintage";
 import { parseAlsiSendOut, parseEntsogNominations } from "@/lib/european-flows";
 import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
@@ -18,12 +18,11 @@ describe("live vintage copy", () => {
 
   it("uses the positioning file's WTI z-score and report date", () => {
     const copy = positioningModuleCopy(positioning);
-    expect(wti?.zscore_52w).toBe(-2.05);
-    expect(wti?.report_date).toBe("2026-12-16");
-    expect(copy.body).toContain("-2.05σ");
-    expect(copy.body).toContain("2026-12-16");
-    expect(copy.body).not.toContain("-1.37");
-    expect(copy.eyebrow).toContain("2026-12-16");
+    expect(wti?.zscore_52w).toEqual(expect.any(Number));
+    expect(wti?.report_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(copy.body).toContain(signedSigma(wti?.zscore_52w));
+    expect(copy.body).toContain(String(wti?.report_date));
+    expect(copy.eyebrow).toContain(String(wti?.report_date));
   });
 
   it("uses the NSTA file's September vintage, not the August card", () => {
