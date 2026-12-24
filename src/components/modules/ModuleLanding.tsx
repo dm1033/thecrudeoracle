@@ -8,6 +8,13 @@ function EditorialFragment({ part }: { part: EditorialPart }) {
     case "text":
       return part.value;
     case "link":
+      if (part.href.startsWith("http://") || part.href.startsWith("https://")) {
+        return (
+          <a href={part.href} target="_blank" rel="noopener noreferrer">
+            {part.value}
+          </a>
+        );
+      }
       return <Link href={part.href}>{part.value}</Link>;
     default: {
       const unreachable: never = part;
@@ -27,8 +34,16 @@ export function ChartPending({ title }: { title: string }) {
   );
 }
 
-/** Chart first, then the indexable note. The note stays under the chart. */
-export default function ModuleLanding({ page, chart }: { page: ModuleLandingCopy; chart: ReactNode }) {
+/** Optional lead, then the chart, then the indexable note. The note stays under the chart. */
+export default function ModuleLanding({
+  page,
+  chart,
+  lead,
+}: {
+  page: ModuleLandingCopy;
+  chart: ReactNode;
+  lead?: ReactNode;
+}) {
   const headingId = `${page.path.replaceAll("/", "")}-note`;
   return (
     <>
@@ -39,6 +54,7 @@ export default function ModuleLanding({ page, chart }: { page: ModuleLandingCopy
         </div>
       </div>
       <div className="container-site space-y-10 py-8">
+        {lead}
         <section aria-label={page.h1}>{chart}</section>
         <article className="prose-dark max-w-3xl border-t border-ink-700 pt-8" aria-labelledby={headingId} data-module-editorial="">
           <h2 id={headingId}>{page.editorial.heading}</h2>

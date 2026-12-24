@@ -11,8 +11,11 @@ import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import MarketCard from "@/components/MarketCard";
 import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
 import { HenryHubChart } from "@/components/charts/Charts";
 import UnlicensedMarks from "@/components/UnlicensedMarks";
+import { EIA_SERIES } from "@/lib/eia";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "Henry Hub, LNG & UKCS Gas Monitor",
@@ -61,9 +64,45 @@ export default async function GasLngPage() {
     },
     FAQ_REST[1],
   ];
+  const hhHistory = feed.henryHubHistory;
+  const hhStart = hhHistory[0]?.date ?? null;
+  const hhEnd = hhHistory.at(-1)?.date ?? hhShown?.last_updated.slice(0, 10) ?? null;
+  const hhTemporal = hhStart && hhEnd ? `${hhStart}/${hhEnd}` : hhEnd;
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Dataset",
+          name: "Henry Hub natural gas spot, CFTC positioning and UKCS gas output",
+          description:
+            "Delayed U.S. EIA Henry Hub daily natural gas spot (RNGWHHD) with the trade date, CFTC Henry Hub managed-money positioning, and UK NSTA PPRS domestic gas output. GIE AGSI+ European storage is currently unavailable until a free GIE API key is configured; no storage figure is invented. UK NBP and Dutch TTF futures are not shown. Informational research only, not financial advice.",
+          url: `${SITE.url}/gas-lng`,
+          ...(hhShown?.last_updated || hhEnd ? { dateModified: hhShown?.last_updated ?? hhEnd } : {}),
+          ...(hhTemporal ? { temporalCoverage: hhTemporal } : {}),
+          isAccessibleForFree: true,
+          creator: {
+            "@type": "Organization",
+            name: "U.S. Energy Information Administration",
+            url: "https://www.eia.gov/",
+          },
+          publisher: { "@id": `${SITE.url}/#organization` },
+          license: `${SITE.url}/data-sources`,
+          isBasedOn: "https://www.eia.gov/opendata/",
+          citation: [EIA_SERIES.HENRY_HUB_SPOT.sourcePageUrl, "https://www.eia.gov/opendata/"],
+          variableMeasured: [
+            {
+              "@type": "PropertyValue",
+              name: "Henry Hub natural gas spot price",
+              propertyID: "RNGWHHD",
+              unitText: "USD/MMBtu",
+              measurementTechnique: "EIA Open Data API v2 (natural-gas/pri/fut)",
+              ...(hhShown ? { value: hhShown.price } : {}),
+            },
+          ],
+        }}
+      />
       <PageHeader
         eyebrow="U.S. EIA · CFTC COT · UK NSTA PPRS"
         title="Natural Gas, LNG Feedgas & UKCS Gas Monitor"

@@ -204,6 +204,7 @@ describe("CrudeOracle Desk Bot — master system prompt and reply engine", () =>
           },
         ],
         history: [],
+        latestBrentWti: null,
         futures: null,
         futuresLastDate: null,
         asOf: "2026-11-11",
