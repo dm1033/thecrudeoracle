@@ -49,7 +49,7 @@ All market content lives in `/data/*.json` and renders automatically:
 - `chart-data.json` — chart series (Brent/WTI, gas, inventories, rigs, OPEC, heatmap)
 - `research-library.json` — research note index (free/premium, draft/published)
 
-Dashboard cards, the Balance Engine, the Curve page, What Changed, the Public Data Monitor and the Desk Bot are not in these files: they read public feeds (EIA, CFTC, FRED, GDELT) when the site is built.
+Dashboard cards, the Balance Engine, the Curve page, What Changed, the Public Data Monitor and the Desk Bot are not in these files: they read public feeds (EIA, CFTC, FRED, GDELT) when the site is built. The Balance Engine also reads `public/data/steo.json`, a delayed snapshot of the EIA Short-Term Energy Outlook workbook.
 
 **Daily update:** edit JSON → commit → push → auto-deploy.
 Full instructions: [`docs/DAILY_UPDATE_GUIDE.md`](docs/DAILY_UPDATE_GUIDE.md) and `/admin`.
@@ -102,6 +102,7 @@ Scheduled data jobs open pull requests on `bot/*` branches. They do not push to 
 The `data/market_snapshot.json` file is updated automatically via GitHub Actions following official U.S. government release schedules:
 * **U.S. Commercial Crude Oil Inventories, excluding the SPR (Wednesdays, 10:30 AM ET):** Pulled directly from the U.S. Energy Information Administration (EIA API v2, Series `WCESTUS1`). Needs the `EIA_API_KEY` repository secret; without it this section is skipped and the CFTC section is still written. The job opens a pull request. It does not commit to `main`.
 * **Hedge Fund / Managed Money Positioning (Wednesday and Friday, 3:30 PM ET from mid-December 2026; later when the CFTC release schedule says a holiday delay):** Pulled from the CFTC Disaggregated Futures-Only Commitments of Traders (COT) Socrata endpoint (`72hh-3qpy`, NYMEX WTI Physical contract `067651`). Each print is as of the CFTC report date.
+* **EIA Short-Term Energy Outlook (monthly, on the date EIA prints on the STEO homepage):** `scripts/fetch_steo.py` downloads `https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx` and the STEO release dates, then rewrites `public/data/steo.json` only when the published figures or release date change. The job needs no EIA API key. Last verified on the balance page is the STEO release date, not the first of the latest estimate month.
 
 ## Curated Energy Trading & Media Directory
 

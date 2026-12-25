@@ -1,7 +1,7 @@
 import { num, type MonitorFeed } from "@/lib/oracle-intelligence";
 import { EIA_SPOT_STALE_AFTER_HOURS } from "@/lib/price-stamp";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
-import { formatSteoMonth, getSteoFeed, type SteoFeed, type SteoRow } from "@/lib/steo";
+import { formatSteoMonth, getSteoFeed, steoVerifiedAt, type SteoFeed, type SteoRow } from "@/lib/steo";
 import { SIZE_LABEL, whatChanged, type ChangeItem } from "@/lib/what-changed";
 import { fiveYearFromSuite, type FiveYearContext } from "@/lib/five-year";
 import { getEiaSeasonalSuite, type SeasonalSuite } from "@/lib/eia-seasonal";
@@ -76,7 +76,7 @@ function fromChange(item: ChangeItem, staleAfterHours: number): DataCard {
   };
 }
 
-function fromSteo(row: SteoRow, fetchedAt?: string): DataCard {
+function fromSteo(row: SteoRow, steo: SteoFeed): DataCard {
   const year =
     row.yearAgo && row.changeOnYear != null
       ? ` A year earlier: ${amount(row.yearAgo.value)} (${signed(row.changeOnYear)}).`
@@ -93,11 +93,11 @@ function fromSteo(row: SteoRow, fetchedAt?: string): DataCard {
     detail: `EIA estimate for ${formatSteoMonth(row.latest.period)}.${year}${forecast}${context}`,
     sourceName: "EIA Short-Term Energy Outlook",
     sourceUrl: STEO_URL,
-    // asOf is when we last verified against EIA, not the estimate month:
-    // showing the 1st of the estimate month as "updated" misled readers.
-    asOf: fetchedAt ?? `${row.latest.period}-01T00:00:00Z`,
+    // asOf is the EIA STEO release date when known, otherwise the fetch time.
+    // Showing the 1st of the estimate month as "updated" misled readers.
+    asOf: steoVerifiedAt(steo),
     dataDate: formatSteoMonth(row.latest.period),
-    nextRelease: "next monthly EIA STEO release",
+    nextRelease: steo.nextReleaseDate ? `EIA STEO ${steo.nextReleaseDate}` : "next monthly EIA STEO release",
     dataType: "delayed",
     staleAfterHours: MONTHLY_STALE,
     href: "/tools/balance-engine",
@@ -160,7 +160,7 @@ export function buildDashboardCards(feed: MonitorFeed, steo: SteoFeed | null): D
   const steoCards = (ids: string[]) =>
     ids.flatMap((id) => {
       const row = steo?.rows.find((entry) => entry.id === id);
-      return row ? [fromSteo(row, steo?.fetchedAt)] : [];
+      return row && steo ? [fromSteo(row, steo)] : [];
     });
   const present = (card: DataCard | null) => (card ? [card] : []);
 

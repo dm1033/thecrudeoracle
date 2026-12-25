@@ -7,6 +7,7 @@ import positioning from "../../data/positioning-engine.json";
 import globalPositioning from "../../public/data/global_positioning.json";
 import globalInventories from "../../public/data/global_inventories.json";
 import nstaUkcs from "../../public/data/nsta_ukcs.json";
+import steoSnapshot from "../../public/data/steo.json";
 import { monitorLastData } from "@/lib/oracle-intelligence";
 import hypothesis from "../../data/hypothesis-builder.json";
 import portfolio from "../../data/virtual-portfolio.json";
@@ -42,13 +43,14 @@ const news = newsToBarrels.meta.last_published;
 const cotAt = latest(globalPositioning.fetched_utc, positioning.meta.last_published);
 const jodiAt = globalInventories.fetched_utc;
 const nstaAt = nstaUkcs.fetched_utc;
+const steoAt = typeof steoSnapshot.release_date === "string" ? `${steoSnapshot.release_date}T00:00:00Z` : steoSnapshot.fetched_utc;
 const hypothesisAt = hypothesis.meta.last_published;
 const fund = portfolio.meta.last_published;
 const watch = watchlist.meta.last_published;
 const companies = companyIntel.meta.last_published;
 const notes = research.meta.last_published;
 const monitorAt = monitorLastData();
-const tools = latest(flows, news, cotAt, jodiAt, nstaAt, hypothesisAt, monitorAt ?? undefined);
+const tools = latest(flows, news, cotAt, jodiAt, nstaAt, steoAt, hypothesisAt, monitorAt ?? undefined);
 
 /**
  * Content timestamps for sitemap lastmod. Uses real fetched timestamps from
@@ -59,11 +61,11 @@ export const ROUTE_LASTMOD: Record<string, string> = {
   "/": latest(prices, charts, fund, monitorAt ?? undefined)!,
   "/dashboard": latest(prices, charts, watch, monitorAt ?? undefined)!,
   "/desk-bot": latest(prices, cotAt, nstaAt, monitorAt ?? undefined)!,
-  "/daily-briefing": latest(briefing, prices, cotAt, monitorAt ?? undefined) ?? briefing,
+  "/daily-briefing": latest(briefing, prices, cotAt, steoAt, monitorAt ?? undefined) ?? briefing,
   "/watchlist": watch,
   "/company-intelligence": companies,
   "/tools": tools!,
-  "/tools/balance-engine": latest(charts, monitorAt ?? undefined)!,
+  "/tools/balance-engine": latest(steoAt, charts, monitorAt ?? undefined)!,
   "/tools/curve-monitor": latest(prices, monitorAt ?? undefined)!,
   "/tools/event-study": latest(prices, monitorAt ?? undefined)!,
   "/tools/flow-map": flows!,
@@ -81,12 +83,12 @@ export const ROUTE_LASTMOD: Record<string, string> = {
   "/cftc-cot-crude-oil": cotAt!,
   "/jodi-oil-global-supply-demand": jodiAt,
   "/gas-lng": latest(prices, charts, cotAt, nstaAt, monitorAt ?? undefined)!,
-  "/opec-supply-risk": latest(charts, monitorAt ?? undefined)!,
+  "/opec-supply-risk": latest(steoAt, charts, monitorAt ?? undefined)!,
   "/uk-energy-security": latest(nstaAt, jodiAt)!,
   "/north-sea": nstaAt,
   "/oil-truth": notes,
   "/research-library": notes,
-  "/chartbook": latest(notes, cotAt, jodiAt, nstaAt, monitorAt ?? undefined)!,
+  "/chartbook": latest(notes, cotAt, jodiAt, nstaAt, steoAt, monitorAt ?? undefined)!,
   "/about": "2026-12-11T00:00:00Z",
   "/methodology": "2026-12-21T22:20:10Z",
   "/beta": "2026-12-11T00:00:00Z",
@@ -102,5 +104,5 @@ export const ROUTE_LASTMOD: Record<string, string> = {
   "/financial-disclaimer": "2026-12-11T00:00:00Z",
   "/data-disclaimer": "2026-12-11T00:00:00Z",
   "/editorial-policy": "2026-12-11T00:00:00Z",
-  "/data-sources": latest(nstaAt, jodiAt, cotAt, monitorAt ?? undefined) ?? "2026-12-11T00:00:00Z",
+  "/data-sources": latest(nstaAt, jodiAt, cotAt, steoAt, monitorAt ?? undefined) ?? "2026-12-11T00:00:00Z",
 };

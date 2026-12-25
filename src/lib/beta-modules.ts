@@ -63,6 +63,7 @@ export async function betaModulePayload(id: string): Promise<Record<string, unkn
         note: NOTE,
         source: "U.S. Energy Information Administration, Short-Term Energy Outlook",
         as_of: feed.asOf,
+        release_date: feed.releaseDate ?? null,
         fetched_at: feed.fetchedAt,
         balance: feed.balance,
         rows: feed.rows.map((row) => ({

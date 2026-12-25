@@ -93,8 +93,8 @@ describe("buildDashboardCards", () => {
     expect(spare.detail).toContain("EIA estimate for Oct 2026. A year earlier: 3.00 (−2.99). EIA forecast for Jan 2027: 0.50.");
     expect(spare.detail).toContain("not the same as maximum sustainable capacity");
     expect(spare.dataDate).toBe("Oct 2026");
-    // asOf is when we last verified against EIA (the feed fetch time), not
-    // the 1st of the estimate month.
+    // asOf is when we last verified against EIA (the feed fetch time when no
+    // release date is on the fixture), not the 1st of the estimate month.
     expect(spare.asOf).toBe("2026-11-13T12:00:00Z");
 
     expect(cards.demand[0].detail).toBe("EIA estimate for Oct 2026.");

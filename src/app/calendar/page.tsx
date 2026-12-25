@@ -4,6 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import { calendarReleases } from "@/lib/release-calendar";
 import { pageMeta } from "@/lib/seo";
+import { readSteoSnapshot } from "@/lib/steo";
 
 export const revalidate = 7200;
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = pageMeta(
 
 export default function CalendarPage() {
   const releases = calendarReleases(new Date());
+  const steo = readSteoSnapshot();
   return (
     <>
       <PageHeader
@@ -70,7 +72,15 @@ export default function CalendarPage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-steel-400">
             STEO is published once a month. This page does not assign it a clock time, because EIA sets that date on
-            its own calendar and a guessed Tuesday would be a figure this site does not have. The world balance on{" "}
+            its own calendar and a guessed Tuesday would be a figure this site does not have.
+            {steo ? (
+              <>
+                {" "}
+                The snapshot on this site is the STEO released {steo.releaseDate}
+                {steo.nextReleaseDate ? `, and EIA lists the next release as ${steo.nextReleaseDate}` : ""}.
+              </>
+            ) : null}{" "}
+            The world balance on{" "}
             <Link href="/tools/balance-engine" className="text-gold-400 underline hover:text-gold-300">
               the balance page
             </Link>{" "}

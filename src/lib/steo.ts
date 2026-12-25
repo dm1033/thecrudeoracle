@@ -1,15 +1,19 @@
+import steoSnapshotJson from "../../public/data/steo.json";
 import { cachedFeed } from "@/lib/cached-feed";
 import { DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_MS, EIA_API_BASE, fetchWithRetry, readEiaApiKey, redactApiKey } from "@/lib/eia";
 
 /**
- * World oil balance from the EIA Short-Term Energy Outlook (STEO), read
- * through the EIA Open Data API. STEO is EIA's own monthly publication: past
- * months are EIA estimates, the current and later months are EIA forecasts.
- * Nothing here is measured or forecast by The Crude Oracle.
+ * World oil balance from the EIA Short-Term Energy Outlook (STEO).
+ * The site reads the EIA Open Data API when a key is set, and otherwise the
+ * committed snapshot in public/data/steo.json, which is rebuilt from EIA's
+ * published STEO workbook. STEO is EIA's own monthly publication: months
+ * through the workbook's last historical month are EIA estimates, later
+ * months are EIA forecasts. Nothing here is measured or forecast by The
+ * Crude Oracle.
  *
- * Series labels and units shown on the site are the ones EIA returns with
- * the data, not ones typed here, so a wrong series id cannot be mislabelled:
- * it simply does not load.
+ * Series labels and units shown on the site come from EIA, not from labels
+ * typed here, so a wrong series id cannot be mislabelled: it simply does
+ * not load.
  */
 
 /** STEO series requested. `role` only decides where a series is used on the page. */
@@ -80,11 +84,25 @@ export interface SteoFeed {
   /** Newest estimated month across the rows, YYYY-MM. */
   asOf: string;
   fetchedAt: string;
+  /** EIA STEO release date, YYYY-MM-DD, when the published snapshot names it. */
+  releaseDate?: string | null;
+  /** Next STEO release date printed by EIA, YYYY-MM-DD. */
+  nextReleaseDate?: string | null;
+  /** Workbook last historical month, YYYY-MM. Months after this are forecasts. */
+  lastHistoricalMonth?: string | null;
   /**
    * Full monthly points behind the rows, oldest first per series.
    * Older fixtures omit it; the balance chart uses it when present.
    */
   series?: SteoSeries[];
+}
+
+export interface SteoSnapshot {
+  series: SteoSeries[];
+  releaseDate: string;
+  nextReleaseDate: string | null;
+  lastHistoricalMonth: string;
+  fetchedAt: string;
 }
 
 const PERIOD = /^\d{4}-\d{2}$/;
@@ -123,15 +141,75 @@ export function parseSteoResponse(json: unknown): SteoSeries[] {
     .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 }
 
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+function parseSnapshotSeries(value: unknown): SteoSeries[] {
+  if (!Array.isArray(value)) return [];
+  const byId = new Map<string, SteoSeries>();
+  for (const row of value) {
+    if (!isRecord(row)) continue;
+    const wanted = STEO_SERIES.find((series) => series.id === row.id);
+    if (!wanted || typeof row.description !== "string" || !row.description.trim()) continue;
+    if (typeof row.unit !== "string" || !row.unit.trim() || !Array.isArray(row.points)) continue;
+    const points: SteoPoint[] = [];
+    for (const point of row.points) {
+      if (!isRecord(point) || typeof point.period !== "string" || !PERIOD.test(point.period)) continue;
+      const amount = typeof point.value === "number" ? point.value : NaN;
+      if (!Number.isFinite(amount) || points.some((item) => item.period === point.period)) continue;
+      points.push({ period: point.period, value: amount });
+    }
+    if (!points.length) continue;
+    byId.set(wanted.id, {
+      id: wanted.id,
+      role: wanted.role,
+      description: row.description.trim(),
+      unit: row.unit.trim(),
+      points: points.sort((a, b) => a.period.localeCompare(b.period)),
+    });
+  }
+  const order = STEO_SERIES.map((series) => series.id as string);
+  return Array.from(byId.values()).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+}
+
+/** Reads the committed EIA STEO snapshot. Malformed files return null. */
+export function parseSteoSnapshot(json: unknown): SteoSnapshot | null {
+  if (!isRecord(json)) return null;
+  const releaseDate = typeof json.release_date === "string" && ISO_DAY.test(json.release_date) ? json.release_date : null;
+  const lastHistoricalMonth =
+    typeof json.last_historical_month === "string" && PERIOD.test(json.last_historical_month) ? json.last_historical_month : null;
+  const fetchedAt = typeof json.fetched_utc === "string" && json.fetched_utc.trim() ? json.fetched_utc.trim() : null;
+  const series = parseSnapshotSeries(json.series);
+  if (!releaseDate || !lastHistoricalMonth || !fetchedAt || !series.length) return null;
+  const nextReleaseDate =
+    typeof json.next_release_date === "string" && ISO_DAY.test(json.next_release_date) ? json.next_release_date : null;
+  return { series, releaseDate, nextReleaseDate, lastHistoricalMonth, fetchedAt };
+}
+
+export function readSteoSnapshot(): SteoSnapshot | null {
+  return parseSteoSnapshot(steoSnapshotJson);
+}
+
+/** Last verified stamp: the EIA release date when known, otherwise the fetch time. */
+export function steoVerifiedAt(feed: SteoFeed): string {
+  return feed.releaseDate ? `${feed.releaseDate}T00:00:00Z` : feed.fetchedAt;
+}
+
 /**
  * Builds the rows for the page. `currentPeriod` is the current calendar month
  * (YYYY-MM): months before it are treated as EIA estimates, the rest as EIA
- * forecasts, which is how STEO itself is laid out.
+ * forecasts. When EIA's last historical month is known, that month is the
+ * latest estimate even if the calendar has already moved on.
  */
-export function buildSteoFeed(series: SteoSeries[], currentPeriod: string, fetchedAt: string): SteoFeed | null {
+export function buildSteoFeed(
+  series: SteoSeries[],
+  currentPeriod: string,
+  fetchedAt: string,
+  lastHistoricalMonth?: string | null
+): SteoFeed | null {
+  const cutoff = lastHistoricalMonth && PERIOD.test(lastHistoricalMonth) ? shiftMonth(lastHistoricalMonth, 1) : currentPeriod;
   const rows: SteoRow[] = [];
   for (const item of series) {
-    const estimated = item.points.filter((point) => point.period < currentPeriod);
+    const estimated = item.points.filter((point) => point.period < cutoff);
     const latest = estimated.at(-1);
     if (!latest) continue;
     const find = (period: string) => item.points.find((point) => point.period === period) ?? null;
@@ -167,6 +245,7 @@ export function buildSteoFeed(series: SteoSeries[], currentPeriod: string, fetch
     balance,
     asOf: rows.map((row) => row.latest.period).sort().at(-1)!,
     fetchedAt,
+    lastHistoricalMonth: lastHistoricalMonth && PERIOD.test(lastHistoricalMonth) ? lastHistoricalMonth : null,
     series,
   };
 }
@@ -188,18 +267,48 @@ export function buildSteoUrl(apiKey: string, start: string, end: string): string
 
 const RENDER = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
 
-async function loadSteo(now: Date): Promise<SteoFeed> {
+function attachSnapshotMeta(feed: SteoFeed, snapshot: SteoSnapshot | null): SteoFeed {
+  if (!snapshot || snapshot.lastHistoricalMonth !== feed.asOf) return feed;
+  return {
+    ...feed,
+    releaseDate: snapshot.releaseDate,
+    nextReleaseDate: snapshot.nextReleaseDate,
+    lastHistoricalMonth: snapshot.lastHistoricalMonth,
+  };
+}
+
+async function loadApiSeries(now: Date): Promise<SteoSeries[] | null> {
   const apiKey = readEiaApiKey();
-  if (!apiKey) throw new Error("EIA API key is not set");
+  if (!apiKey) return null;
   const current = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
   const json = await fetchWithRetry(buildSteoUrl(apiKey, shiftMonth(current, -15), shiftMonth(current, 6)), RENDER);
-  const feed = buildSteoFeed(parseSteoResponse(json), current, now.toISOString());
+  const series = parseSteoResponse(json);
+  return series.length ? series : null;
+}
+
+async function loadSteo(now: Date): Promise<SteoFeed> {
+  const snapshot = readSteoSnapshot();
+  const current = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+  let series: SteoSeries[] | null = null;
+  let fetchedAt = now.toISOString();
+  try {
+    series = await loadApiSeries(now);
+  } catch (error) {
+    console.warn(`[steo] API not loaded: ${redactApiKey(error instanceof Error ? error.message : String(error))}`);
+  }
+  if (!series?.length && snapshot) {
+    series = snapshot.series;
+    fetchedAt = snapshot.fetchedAt;
+  }
+  if (!series?.length) throw new Error("STEO feed was empty");
+  const lastHistorical = snapshot?.lastHistoricalMonth ?? null;
+  const feed = buildSteoFeed(series, current, fetchedAt, lastHistorical);
   if (!feed) throw new Error("STEO feed was empty");
-  return feed;
+  return attachSnapshotMeta(feed, snapshot);
 }
 
 const steoCache = cachedFeed({
-  key: "eia-steo-v1",
+  key: "eia-steo-v2",
   tags: ["eia-spot"],
   load: async () => {
     try {
@@ -215,9 +324,8 @@ function sameUtcDay(now: Date): boolean {
   return now.toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10);
 }
 
-/** The STEO world balance, or null when the site has no EIA key or the read fails. Never throws. */
+/** The STEO world balance, or null when neither the API nor the snapshot loads. Never throws. */
 export async function getSteoFeed(now = new Date()): Promise<SteoFeed | null> {
-  if (!readEiaApiKey()) return null;
   if (!sameUtcDay(now)) {
     try {
       return await loadSteo(now);

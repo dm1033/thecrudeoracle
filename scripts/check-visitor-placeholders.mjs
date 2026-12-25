@@ -19,6 +19,7 @@ const FILES = [
   "public/data/global_positioning.json",
   "public/data/global_inventories.json",
   "public/data/nsta_ukcs.json",
+  "public/data/steo.json",
 ];
 
 const PATTERN = /api placeholder|\bplaceholder\b|\(sample\b|\bSMPL-[A-Z0-9]+/i;
