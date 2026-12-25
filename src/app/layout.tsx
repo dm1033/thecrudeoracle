@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import Footer from "@/components/Footer";
+import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import AdvertisingScripts from "@/components/AdvertisingScripts";
 import TerminalChrome, { type TapeCell } from "@/components/shell/TerminalChrome";
@@ -116,6 +116,11 @@ export const metadata: Metadata = {
   },
   ...(googleVerification ? { verification: { google: googleVerification } } : {}),
   manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "Crude Oracle",
+    statusBarStyle: "black-translucent",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -124,6 +129,13 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#090b0e",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 const orgId = `${SITE.url}/#organization`;
@@ -276,7 +288,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {children}
           </main>
         </TerminalChrome>
-        <Footer />
+        <SiteFooter />
         <JsonLd data={siteSchema} />
         <Script src={SITE.googlePreferredSourceScript} strategy="afterInteractive" />
         <Analytics />

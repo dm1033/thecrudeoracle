@@ -26,6 +26,7 @@ export interface TapeCell {
 
 const NAV = [
   { label: "Desk", href: "/" },
+  { label: "Phone Widget", href: "/widget" },
   { label: "Prices", href: "/crude-oil-prices" },
   { label: "EIA Weekly", href: "/eia-weekly" },
   { label: "Positioning", href: "/tools/positioning" },
@@ -38,6 +39,7 @@ const NAV = [
 
 const ROUTES = [
   ...NAV,
+  { label: "Phone Widget", href: "/widget" },
   { label: "Daily Note", href: "/daily" },
   { label: "Daily Briefing", href: "/daily-briefing" },
   { label: "Subscribe", href: "/subscribe" },
@@ -105,6 +107,10 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [pathname]);
+
+  if (pathname === "/widget") {
+    return <>{children}</>;
+  }
 
   function go(href: string) {
     setPalette(false);

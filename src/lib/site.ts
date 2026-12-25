@@ -33,6 +33,7 @@ export interface NavItem {
 }
 
 const NAV_MAIN_ALL: NavItem[] = [
+  { label: "Phone Widget", href: "/widget" },
   { label: "Daily Note", href: "/daily" },
   { label: "EIA Weekly", href: "/eia-weekly" },
   { label: "Dashboard", href: "/dashboard" },
