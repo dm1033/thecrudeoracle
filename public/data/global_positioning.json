@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "fetched_utc": "2026-12-25T02:31:11Z",
+  "fetched_utc": "2026-12-25T14:23:32Z",
   "as_of": "2026-12-21",
   "methodology": "Managed-money futures-only positioning from official CFTC Disaggregated COT (NYMEX WTI, RBOB, ULSD, Henry Hub) and ICE Futures Europe COT (ICE Brent Crude, ICE Gasoil, ICE Dubai 1st Line). CFTC now publishes twice a week; ICE remains weekly. 52-week percentiles and z-scores are computed from every official observation in the trailing 52 calendar weeks, with zero assumed parameters. Delayed public data; not financial advice.",
   "contracts": [
