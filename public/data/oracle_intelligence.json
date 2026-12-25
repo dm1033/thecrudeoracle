@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-24T13:52:08Z",
+  "generated_utc": "2026-12-25T02:04:50Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2026-12-24T13:52:08Z",
+      "fetched_utc": "2026-12-25T02:04:50Z",
       "as_of": "2026-12-22",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -48,7 +48,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2026-12-24T13:52:08Z",
+      "fetched_utc": "2026-12-25T02:04:50Z",
       "as_of": "2026-12-18",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-24T13:52:08Z",
+      "fetched_utc": "2026-12-25T02:04:50Z",
       "as_of": "2026-12-21",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -104,7 +104,7 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-24T13:52:08Z",
+      "fetched_utc": "2026-12-25T02:04:50Z",
       "as_of": "2026-12-22",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
@@ -142,16 +142,16 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-24T13:52:08Z",
-      "as_of": "2026-12-24T01:00:00Z",
+      "fetched_utc": "2026-12-25T02:04:50Z",
+      "as_of": "2026-12-24T16:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.1506,
-        "share_7d_average_pct": 0.1595,
-        "share_last_24h_vs_7d_average": 0.94,
-        "timeline_points": 14,
+        "share_last_24h_pct": 0.1557,
+        "share_7d_average_pct": 0.1596,
+        "share_last_24h_vs_7d_average": 0.98,
+        "timeline_points": 15,
         "timeline": [
           {
             "t": "2026-12-19T01:00:00Z",
@@ -208,6 +208,10 @@
           {
             "t": "2026-12-24T01:00:00Z",
             "share_pct": 0.0471
+          },
+          {
+            "t": "2026-12-24T16:00:00Z",
+            "share_pct": 0.1616
           }
         ],
         "search_terms": [
@@ -220,6 +224,30 @@
         ],
         "headlines": [
           {
+            "title": "Oil Gives Back War Premium After Tanker Attacks Spark Rally",
+            "domain": "oilprice.com",
+            "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
+            "seen_utc": "2026-12-24T16:00:00Z"
+          },
+          {
+            "title": "Oil Prices Drop 3 % After Trump Confirms No Military",
+            "domain": "marinelink.com",
+            "url": "https://www.marinelink.com/news/oil-prices-drop-trump-confirms-military-545327",
+            "seen_utc": "2026-12-23T21:15:00Z"
+          },
+          {
+            "title": "Two more oil tankers catch fire after hitting sea mines in Strait of Hormuz : IRGC Navy",
+            "domain": "presstv.co.uk",
+            "url": "https://www.presstv.co.uk/Detail/2026/12/23/783917/two-more-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-irgc-navy",
+            "seen_utc": "2026-12-23T21:15:00Z"
+          },
+          {
+            "title": "Asia fuel oil faces downside risk in early 2027 as supplies improve",
+            "domain": "hydrocarbonprocessing.com",
+            "url": "https://www.hydrocarbonprocessing.com/news/2026/12/asia-fuel-oil-faces-downside-risk-in-early-2027-as-supplies-improve/",
+            "seen_utc": "2026-12-23T21:15:00Z"
+          },
+          {
             "title": "3 Tankers Carrying Indian Seafarers Hit By Projectiles In Gulf Waters , India Closely Monitors Situation Amid Maritime Security Concerns",
             "domain": "freepressjournal.in",
             "url": "https://www.freepressjournal.in/world/3-tankers-carrying-indian-seafarers-hit-by-projectiles-in-gulf-waters-india-closely-monitors-situation-amid-maritime-security-concerns",
@@ -230,69 +258,32 @@
             "domain": "aa.com.tr",
             "url": "https://aa.com.tr/en/middle-east/iran-s-revolutionary-guard-reports-explosions-on-4-oil-tankers-near-strait-of-hormuz/4167537",
             "seen_utc": "2026-12-22T18:15:00Z"
-          },
-          {
-            "title": "Oil Prices Slip as Saudi Crude Exports Hit an Eight - Month High",
-            "domain": "oilprice.com",
-            "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Saudi-Crude-Exports-Hit-an-Eight-Month-High.html",
-            "seen_utc": "2026-12-22T06:30:00Z"
-          },
-          {
-            "title": "Oil steadies with vessel attacks , Trump - Eisenkot meeting in focus",
-            "domain": "businesstimes.com.sg",
-            "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-steadies-vessel-attacks-trump-eisenkot-meeting-focus",
-            "seen_utc": "2026-12-22T01:15:00Z"
-          },
-          {
-            "title": "Rubio Says US Is Not Closer to Ending Iran War as Strait of Hormuz Tanker Attacks Continue",
-            "domain": "military.com",
-            "url": "https://www.military.com/rubio-says-us-is-not-closer-to-ending-iran-war-as-strait-of-hormuz-tanker-attacks-continue",
-            "seen_utc": "2026-12-22T01:15:00Z"
-          },
-          {
-            "title": "Strait of Hormuz disruptions leave developing economies facing higher costs and slower growth in 2027",
-            "domain": "hellenicshippingnews.com",
-            "url": "https://www.hellenicshippingnews.com/strait-of-hormuz-disruptions-leave-developing-economies-facing-higher-costs-and-slower-growth-in-2027/",
-            "seen_utc": "2026-12-21T23:15:00Z"
-          },
-          {
-            "title": "Two vessels struck , set ablaze in Hormuz",
-            "domain": "surinametimes.com",
-            "url": "https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz",
-            "seen_utc": "2026-12-21T23:15:00Z"
-          },
-          {
-            "title": "Barclays doubts the 2027 oil glut and sees upside risk to its $88 Brent forecast",
-            "domain": "investinglive.com",
-            "url": "https://investinglive.com/commodities/barclays-doubts-the-2027-oil-glut-and-sees-upside-risk-to-its-88-brent-forecast/",
-            "seen_utc": "2026-12-21T23:15:00Z"
           }
         ],
-        "headlines_note": "Headlines are from the previous fetch. A newer article list was not available.",
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-12-24T01:00:00Z",
-            "share_last_24h_pct": 0.1506,
-            "share_7d_average_pct": 0.1524,
-            "share_last_24h_vs_7d_average": 0.99,
-            "fetched_utc": "2026-12-24T13:57:09Z"
+            "as_of": "2026-12-24T16:00:00Z",
+            "share_last_24h_pct": 0.1557,
+            "share_7d_average_pct": 0.153,
+            "share_last_24h_vs_7d_average": 1.02,
+            "fetched_utc": "2026-12-25T02:06:58Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2026-12-24T01:00:00Z",
+            "as_of": "2026-12-24T16:00:00Z",
             "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.008,
+            "share_7d_average_pct": 0.0075,
             "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-24T13:57:09Z"
+            "fetched_utc": "2026-12-25T02:06:58Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2026-12-24T01:00:00Z",
+            "as_of": "2026-12-24T16:00:00Z",
             "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0073,
+            "share_7d_average_pct": 0.0069,
             "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-24T13:57:09Z"
+            "fetched_utc": "2026-12-25T02:06:58Z"
           }
         ],
         "terms_without_figures": [
@@ -302,7 +293,7 @@
           },
           {
             "term": "OPEC quota",
-            "reason": "api.gdeltproject.org answered HTTP 429"
+            "reason": "GDELT returned too few timeline points"
           },
           {
             "term": "Libya oilfield",
