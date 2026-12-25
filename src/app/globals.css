@@ -13,6 +13,30 @@ body {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+.section-jump {
+  top: 7.35rem;
+}
+
+@media (min-width: 1024px) {
+  .section-jump {
+    top: 4.75rem;
+  }
+}
+
+.section-anchor,
+section[id],
+h2[id] {
+  scroll-margin-top: 9.5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-anchor,
+  section[id],
+  h2[id] {
+    scroll-margin-top: 7rem;
+  }
+}
+
 .container-site {
   margin-inline: auto;
   width: 100%;

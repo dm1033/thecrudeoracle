@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { getPublishedPrices } from "@/lib/published-prices";
 import { priceFigureShown } from "@/lib/price-stamp";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
+import { parseUkcsFiscalSearchParams } from "@/lib/ukcs-fiscal-query";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
 import UkcsFiscalCalculator from "@/components/tools/UkcsFiscalCalculator";
@@ -19,11 +20,16 @@ export const metadata: Metadata = pageMeta(
   "/tools/ukcs-fiscal"
 );
 
-export default async function UkcsFiscalToolPage() {
+export default async function UkcsFiscalToolPage({
+  searchParams,
+}: {
+  searchParams?: Record<string, string | string[] | undefined>;
+}) {
   const [feed, nsta] = await Promise.all([getPublishedPrices(), Promise.resolve(getNstaUkcsFeed())]);
   const brentRow = feed.prices.find((p) => p.asset.toLowerCase().includes("brent"));
   const liveBrent = Boolean(brentRow && priceFigureShown(brentRow) && brentRow.price > 0);
   const brentSpot = liveBrent && brentRow ? brentRow.price : 72;
+  const initial = parseUkcsFiscalSearchParams(searchParams ?? {}, brentSpot);
 
   const softwareLd = {
     "@context": "https://schema.org",
@@ -68,7 +74,7 @@ export default async function UkcsFiscalToolPage() {
           </div>
         </div>
 
-        <UkcsFiscalCalculator defaultBrent={brentSpot} />
+        <UkcsFiscalCalculator defaultBrent={brentSpot} initial={initial} />
 
         <section className="card space-y-3 text-sm text-steel-300">
           <h2 className="h3 text-white">Statutory Notes & Institutional Modelling Caveats</h2>

@@ -38,14 +38,15 @@ describe("Google Preferred Sources integration", () => {
     expect(container.querySelector("[google-add-preferred-source-btn]")).not.toBeNull();
   });
 
-  it("loads the Google publisher.js script in the root layout and links Preferred Sources in the footer and terminal chrome", () => {
+  it("loads the Google publisher.js script in the root layout and links Preferred Sources in the footer, not the top bar", () => {
     const layout = readFileSync(resolve(process.cwd(), "src/app/layout.tsx"), "utf8");
     const footer = readFileSync(resolve(process.cwd(), "src/components/Footer.tsx"), "utf8");
     const chrome = readFileSync(resolve(process.cwd(), "src/components/shell/TerminalChrome.tsx"), "utf8");
     expect(layout).toContain("SITE.googlePreferredSourceScript");
     expect(footer).toContain("GooglePreferredSource");
     expect(footer).toContain("SITE.googlePreferredSourceUrl");
-    expect(chrome).toContain("SITE.googlePreferredSourceUrl");
+    expect(chrome).not.toContain("PREFER ON GOOGLE");
+    expect(chrome).not.toContain("SITE.googlePreferredSourceUrl");
   });
 
   it("places GooglePreferredSource across the primary oil price and briefing pages", () => {

@@ -10,8 +10,9 @@ import AdvertisingScripts from "@/components/AdvertisingScripts";
 import TerminalChrome, { type TapeCell } from "@/components/shell/TerminalChrome";
 import { getEiaWeekly } from "@/lib/eia-weekly";
 import { getMarketSnapshot } from "@/lib/market-snapshot";
-import { formatPriceDate, priceFigureShown } from "@/lib/price-stamp";
+import { priceFigureShown } from "@/lib/price-stamp";
 import { getPublishedPrices } from "@/lib/published-prices";
+import { buildTickerTape } from "@/lib/ticker-tape";
 import { FEED_TYPE, FEED_URL, googleSiteVerification } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -182,21 +183,7 @@ const siteSchema = {
   ],
 };
 
-function money(value: number): string {
-  return value.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function signed(value: number, digits = 2): string {
-  const text = value.toFixed(digits);
-  return value > 0 ? `+${text}` : text;
-}
-
 const UNAVAILABLE = "unavailable";
-
-function reading(value: string | null): Pick<TapeCell, "value" | "title"> {
-  if (value == null) return { value: UNAVAILABLE, title: "Data temporarily unavailable" };
-  return { value, title: null };
-}
 
 async function tape(): Promise<TapeCell[]> {
   const [feed, snapshot, weekly] = await Promise.all([
@@ -211,52 +198,28 @@ async function tape(): Promise<TapeCell[]> {
   const brent = quote("BRN");
   const wti = quote("WTI");
   const henry = quote("HH");
-  const brentDay = brent?.last_updated.slice(0, 10) ?? null;
-  const wtiDay = wti?.last_updated.slice(0, 10) ?? null;
-  const sameDay = Boolean(brent && wti && brentDay && brentDay === wtiDay);
   const crude = weekly?.report.lines.find((line) => line.seriesId === "WCESTUS1") ?? null;
   const fileStocks = snapshot.eia.rows[0] ?? null;
   const cot = snapshot.cftc.rows[0] ?? null;
-  const brentRead = reading(brent ? money(brent.price) : null);
-  const wtiRead = reading(wti ? money(wti.price) : null);
-  const spreadRead = reading(sameDay && brent && wti ? money(Math.round((brent.price - wti.price) * 100) / 100) : null);
-  const henryRead = reading(henry ? money(henry.price) : null);
-  const stocksRead = reading(
-    crude ? `${crude.millionBarrels.toFixed(1)} mb` : fileStocks ? `${fileStocks.millionBarrels.toFixed(1)} mb` : null
-  );
-  const cotRead = reading(cot ? cot.net.toLocaleString("en-GB") : null);
-  const cells: TapeCell[] = [
-    { label: "BRN", ...brentRead, delta: brent ? signed(brent.daily_change) : null, asOf: brent ? formatPriceDate(brent.last_updated) : null },
-    { label: "WTI", ...wtiRead, delta: wti ? signed(wti.daily_change) : null, asOf: wti ? formatPriceDate(wti.last_updated) : null },
-    {
-      label: "BRN-WTI",
-      ...spreadRead,
-      delta: null,
-      asOf: sameDay && brent ? formatPriceDate(brent.last_updated) : null,
-    },
-    { label: "HH", ...henryRead, delta: henry ? signed(henry.daily_change) : null, asOf: henry ? formatPriceDate(henry.last_updated) : null },
-    {
-      label: "US CRUDE STKS",
-      ...stocksRead,
-      delta: crude
-        ? crude.changeMillionBarrels == null
-          ? null
-          : signed(crude.changeMillionBarrels, 1)
-        : fileStocks?.changeMillionBarrels == null
-          ? null
-          : signed(fileStocks.changeMillionBarrels, 1),
-      asOf: crude ? formatPriceDate(`${crude.weekEnding}T00:00:00Z`) : fileStocks ? formatPriceDate(`${fileStocks.weekEnding}T00:00:00Z`) : null,
-    },
-    {
-      label: "WTI MM NET",
-      ...cotRead,
-      delta:
-        cot?.netChange == null
-          ? null
-          : `${cot.netChange > 0 ? "+" : ""}${cot.netChange.toLocaleString("en-GB")}`,
-    },
-  ];
-  return cells;
+  return buildTickerTape({
+    brent: brent ? { price: brent.price, daily_change: brent.daily_change, last_updated: brent.last_updated } : null,
+    wti: wti ? { price: wti.price, daily_change: wti.daily_change, last_updated: wti.last_updated } : null,
+    henry: henry ? { price: henry.price, daily_change: henry.daily_change, last_updated: henry.last_updated } : null,
+    stocks: crude
+      ? {
+          millionBarrels: crude.millionBarrels,
+          changeMillionBarrels: crude.changeMillionBarrels,
+          weekEnding: crude.weekEnding,
+        }
+      : fileStocks
+        ? {
+            millionBarrels: fileStocks.millionBarrels,
+            changeMillionBarrels: fileStocks.changeMillionBarrels,
+            weekEnding: fileStocks.weekEnding,
+          }
+        : null,
+    cot: cot ? { net: cot.net, netChange: cot.netChange, reportDate: cot.reportDate } : null,
+  });
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

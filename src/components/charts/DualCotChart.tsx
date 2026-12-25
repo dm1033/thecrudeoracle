@@ -1,17 +1,98 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EChart from "./EChart";
 import ChartExportBar from "./ChartExportBar";
-import type { GlobalCotContract } from "@/lib/cot-positioning";
+import ChartSummaryTable from "./ChartSummaryTable";
+import { summariseSeries } from "@/lib/chart-summary";
+import type { GlobalCotContract, GlobalPositioningFeed } from "@/lib/cot-positioning";
 import { THEME } from "@/lib/theme-tokens";
 
-export default function DualCotChart({ contracts }: { contracts: GlobalCotContract[] }) {
-  const [selectedId, setSelectedId] = useState(contracts[0]?.id ?? "");
+export interface CotChartSeed {
+  id: string;
+  instrument: string;
+  exchange: string;
+  report_date: string;
+  managed_money_net: number;
+  zscore_52w: number | null;
+}
+
+export default function DualCotChart({
+  contracts,
+  seed,
+}: {
+  contracts?: GlobalCotContract[];
+  seed?: CotChartSeed[];
+}) {
+  const [loaded, setLoaded] = useState<GlobalCotContract[]>(contracts ?? []);
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">(
+    contracts && contracts.some((contract) => contract.history.length >= 2) ? "ready" : "loading",
+  );
+  const [selectedId, setSelectedId] = useState(contracts?.[0]?.id ?? seed?.[0]?.id ?? "");
   const chartRef = useRef<HTMLDivElement>(null);
 
-  const active = contracts.find((c) => c.id === selectedId) ?? contracts[0];
-  if (!active || active.history.length < 2) return null;
+  useEffect(() => {
+    if (contracts && contracts.some((contract) => contract.history.length >= 2)) {
+      setLoaded(contracts);
+      setStatus("ready");
+      setSelectedId((current) => current || contracts[0]?.id || "");
+      return;
+    }
+    let cancelled = false;
+    setStatus("loading");
+    fetch("/data/global_positioning.json")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("positioning unavailable");
+        return (await response.json()) as GlobalPositioningFeed;
+      })
+      .then((feed) => {
+        if (cancelled) return;
+        const next = feed.contracts ?? [];
+        if (!next.some((contract) => contract.history.length >= 2)) {
+          setStatus("failed");
+          return;
+        }
+        setLoaded(next);
+        setSelectedId((current) => current || next[0]?.id || "");
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("failed");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [contracts]);
+
+  const buttons = loaded.length
+    ? loaded.map((contract) => ({ id: contract.id, instrument: contract.instrument }))
+    : (seed ?? []).map((item) => ({ id: item.id, instrument: item.instrument }));
+  const active = loaded.find((contract) => contract.id === selectedId) ?? loaded[0];
+  const seedActive = seed?.find((item) => item.id === selectedId) ?? seed?.[0];
+
+  if (status === "loading") {
+    return (
+      <figure className="card">
+        <figcaption className="text-sm font-semibold text-white">Managed-money net positioning</figcaption>
+        {seedActive ? (
+          <p className="mt-2 font-mono text-sm text-white">
+            {seedActive.instrument}: {seedActive.managed_money_net.toLocaleString("en-GB")} lots · report {seedActive.report_date}
+            {seedActive.zscore_52w != null ? ` · Z ${seedActive.zscore_52w.toFixed(2)}` : ""}
+          </p>
+        ) : null}
+        <p className="mt-3 text-sm text-steel-400">Loading delayed CFTC and ICE COT history.</p>
+      </figure>
+    );
+  }
+
+  if (!active || active.history.length < 2) {
+    return (
+      <figure className="card">
+        <figcaption className="text-sm font-semibold text-white">Managed-money net positioning</figcaption>
+        <p className="mt-3 text-sm text-steel-400">COT history is not loaded. No stand-in series is shown.</p>
+      </figure>
+    );
+  }
 
   const columns = [
     { key: "date", label: "Report Date" },
@@ -41,7 +122,7 @@ export default function DualCotChart({ contracts }: { contracts: GlobalCotContra
           </span>
         </div>
         <div className="flex flex-wrap gap-1">
-          {contracts.map((c) => (
+          {buttons.map((c) => (
             <button
               key={c.id}
               type="button"
@@ -94,6 +175,15 @@ export default function DualCotChart({ contracts }: { contracts: GlobalCotContra
           }}
         />
       </div>
+
+      <ChartSummaryTable
+        caption={`${active.instrument} managed-money positioning summary`}
+        rows={summariseSeries(
+          active.history.map((point) => ({ date: point.date, value: point.net })),
+          0,
+          "lots",
+        )}
+      />
 
       <ChartExportBar
         title={`${active.instrument} — Managed-Money COT Positioning`}
