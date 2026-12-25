@@ -6,6 +6,7 @@ import { companyIntel, watchlistCompanies } from "@/lib/data";
 import { isSampleInstrument } from "@/lib/sample-marks";
 import { ukcsProductionAnswer } from "@/lib/desk-vintage";
 import { getNstaUkcsFeed, OPERATOR_LISTING_MAP } from "@/lib/nsta-ukcs";
+import { operatorFiscalHref } from "@/lib/ukcs-fiscal-query";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
 import ChartExportBar from "@/components/charts/ChartExportBar";
@@ -13,6 +14,9 @@ import NstaProductionChart from "@/components/charts/NstaProductionChart";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import FAQ from "@/components/FAQ";
+import SectionJumpBar from "@/components/SectionJumpBar";
+import ChartSummaryTable from "@/components/charts/ChartSummaryTable";
+import { summariseSeries } from "@/lib/chart-summary";
 
 export const revalidate = 7200;
 
@@ -114,6 +118,17 @@ export default function NorthSeaPage() {
         title="North Sea / UKCS Basin Intelligence"
         intro="Quantitative coverage of the UK Continental Shelf: NSTA field, basin and operator production returns, interactive 78% EPL fiscal modelling, decommissioning economics, and listed UKCS operators."
       />
+      <SectionJumpBar
+        items={[
+          { id: "metrics-h", label: "Metrics" },
+          { id: "production-h", label: "Production" },
+          { id: "basins-h", label: "Basins" },
+          { id: "operators-h", label: "Operators" },
+          { id: "fields-h", label: "Fields" },
+          { id: "themes-h", label: "Themes" },
+          { id: "names-h", label: "Names" },
+        ]}
+      />
       <div className="container-site space-y-10 py-10">
         <div
           data-speakable="summary"
@@ -127,7 +142,7 @@ export default function NorthSeaPage() {
         </div>
 
         {/* Live NSTA Headline Strip */}
-        <section aria-label="NSTA UKCS Headline Metrics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section id="metrics-h" aria-label="NSTA UKCS Headline Metrics" className="section-anchor grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="card">
             <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-steel-500">
               UKCS Total Output ({nsta.summary.period})
@@ -184,16 +199,29 @@ export default function NorthSeaPage() {
         </section>
 
         {/* Monthly Production Trajectory Chart */}
-        <NstaProductionChart
-          history={nsta.monthly_history}
-          asOf={nsta.as_of}
-          sourceName={nsta.source_name}
-        />
+        <section id="production-h" className="section-anchor space-y-3">
+          <h2 id="production-heading" className="sr-only">
+            UKCS monthly production trajectory
+          </h2>
+          <ChartSummaryTable
+            caption="UKCS monthly hydrocarbon production summary"
+            rows={summariseSeries(
+              nsta.monthly_history.map((point) => ({ date: point.period, value: point.total_kboed })),
+              1,
+              "kboe/d",
+            )}
+          />
+          <NstaProductionChart
+            asOf={nsta.as_of}
+            sourceName={nsta.source_name}
+            latestKboed={nsta.summary.total_kboed}
+          />
+        </section>
 
         {/* Regional Basin Breakdown & Top Operators */}
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="card lg:col-span-5">
-            <h2 className="h3">Production by UKCS Basin ({nsta.as_of})</h2>
+          <section id="basins-h" className="card section-anchor lg:col-span-5">
+            <h2 id="basins-heading" className="h3">Production by UKCS Basin ({nsta.as_of})</h2>
             <p className="mt-1 text-xs text-steel-400">
               Aggregated from NSTA PPRS field-level returns under UK Open Government Licence v3.0.
             </p>
@@ -223,8 +251,8 @@ export default function NorthSeaPage() {
             </div>
           </section>
 
-          <section className="card lg:col-span-7">
-            <h2 className="h3">Top UKCS Gross Operators & Listed Equity Mapping ({nsta.as_of})</h2>
+          <section id="operators-h" className="card section-anchor lg:col-span-7">
+            <h2 id="operators-heading" className="h3">Top UKCS Gross Operators & Listed Equity Mapping ({nsta.as_of})</h2>
             <p className="mt-1 text-xs text-steel-400">
               Gross operated field volumes reported to NSTA, deep-linked to Company Intelligence dossiers and our 78% EPL model.
             </p>
@@ -256,7 +284,7 @@ export default function NorthSeaPage() {
                               <Link href={dossierHref} className="text-gold-400 underline hover:text-gold-300" title={link.equity_note}>
                                 {link.ticker}
                               </Link>
-                              <Link href="/tools/ukcs-fiscal" className="text-[10px] text-brass hover:underline">
+                              <Link href={operatorFiscalHref(op)} className="text-[10px] text-brass hover:underline">
                                 EPL →
                               </Link>
                             </span>
@@ -281,10 +309,10 @@ export default function NorthSeaPage() {
         </div>
 
         {/* Top 15 Producing UKCS Fields */}
-        <section className="card">
+        <section id="fields-h" className="card section-anchor">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h2 className="h3">Top 15 Producing UKCS Fields ({nsta.as_of})</h2>
+              <h2 id="fields-heading" className="h3">Top 15 Producing UKCS Fields ({nsta.as_of})</h2>
               <p className="mt-0.5 text-xs text-steel-400">
                 Ranked by total hydrocarbon output (kboe/d) from official NSTA PPRS field reports.
               </p>
@@ -337,7 +365,7 @@ export default function NorthSeaPage() {
           </div>
         </section>
 
-        <section aria-labelledby="themes-h">
+        <section id="themes-h" aria-labelledby="themes-h" className="section-anchor">
           <h2 id="themes-h" className="h2">
             The six structural drivers of UKCS equity & asset value
           </h2>
@@ -351,7 +379,7 @@ export default function NorthSeaPage() {
           </div>
         </section>
 
-        <section aria-labelledby="names-h" className="card">
+        <section id="names-h" aria-labelledby="names-h" className="card section-anchor">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="names-h" className="h3">
               UKCS & UK-Listed Energy Companies on the Watchlist

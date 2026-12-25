@@ -9,11 +9,18 @@ export async function GET() {
   if (!history) {
     return NextResponse.json({ error: "EIA spot history is not loaded." }, { status: 503 });
   }
-  return NextResponse.json({
-    brent: history.brent,
-    wti: history.wti,
-    henryHub: history.henryHub,
-    spread: history.spread,
-    fetchedAt: history.fetchedAt,
-  });
+  return NextResponse.json(
+    {
+      brent: history.brent,
+      wti: history.wti,
+      henryHub: history.henryHub,
+      spread: history.spread,
+      fetchedAt: history.fetchedAt,
+    },
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=7200, stale-while-revalidate=86400",
+      },
+    },
+  );
 }

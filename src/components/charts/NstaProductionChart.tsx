@@ -1,22 +1,75 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import EChart from "./EChart";
 import ChartExportBar from "./ChartExportBar";
-import type { NstaMonthlyPoint } from "@/lib/nsta-ukcs";
+import ChartSummaryTable from "./ChartSummaryTable";
+import { summariseSeries } from "@/lib/chart-summary";
+import type { NstaMonthlyPoint, NstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { THEME } from "@/lib/theme-tokens";
 
 export default function NstaProductionChart({
   history,
   asOf,
   sourceName,
+  latestKboed,
 }: {
-  history: NstaMonthlyPoint[];
+  history?: NstaMonthlyPoint[];
   asOf: string;
   sourceName: string;
+  latestKboed?: number | null;
 }) {
+  const [series, setSeries] = useState<NstaMonthlyPoint[]>(history ?? []);
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">(
+    history && history.length >= 2 ? "ready" : "loading",
+  );
   const chartRef = useRef<HTMLDivElement>(null);
-  if (!history || history.length < 2) return null;
+
+  useEffect(() => {
+    if (history && history.length >= 2) {
+      setSeries(history);
+      setStatus("ready");
+      return;
+    }
+    let cancelled = false;
+    setStatus("loading");
+    fetch("/data/nsta_ukcs.json")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("nsta unavailable");
+        return (await response.json()) as NstaUkcsFeed;
+      })
+      .then((feed) => {
+        if (cancelled) return;
+        if (!feed.monthly_history || feed.monthly_history.length < 2) {
+          setStatus("failed");
+          return;
+        }
+        setSeries(feed.monthly_history);
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("failed");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [history]);
+
+  if (status === "loading") {
+    return (
+      <figure className="card">
+        <figcaption className="text-sm font-semibold text-white">UKCS Monthly Hydrocarbon Production Trajectory (kboe/d)</figcaption>
+        {latestKboed != null ? (
+          <p className="mt-2 font-mono text-sm text-white">
+            Latest: {latestKboed.toFixed(1)} kboe/d · {asOf}
+          </p>
+        ) : null}
+        <p className="mt-3 text-sm text-steel-400">Loading official NSTA PPRS monthly history.</p>
+      </figure>
+    );
+  }
+
+  if (!series || series.length < 2) return null;
 
   const columns = [
     { key: "period", label: "Reporting Month" },
@@ -26,7 +79,7 @@ export default function NstaProductionChart({
     { key: "active_fields", label: "Active Reporting Fields" },
   ];
 
-  const rows = history.map((h) => ({
+  const rows = series.map((h) => ({
     period: h.period,
     liquids_kbd: h.liquids_kbd.toFixed(2),
     gas_mmscfd: h.gas_mmscfd.toFixed(2),
@@ -46,7 +99,7 @@ export default function NstaProductionChart({
           </span>
         </div>
         <span className="font-mono text-xs text-brass">
-          Latest: {history[history.length - 1]?.total_kboed.toFixed(1)} kboe/d
+          Latest: {series[series.length - 1]?.total_kboed.toFixed(1)} kboe/d
         </span>
       </div>
 
@@ -63,7 +116,7 @@ export default function NstaProductionChart({
             },
             xAxis: {
               type: "category",
-              data: history.map((h) => h.period),
+              data: series.map((h) => h.period),
               axisLabel: { color: THEME.inkMuted },
             },
             yAxis: [
@@ -86,13 +139,13 @@ export default function NstaProductionChart({
               {
                 type: "bar",
                 name: "Liquids (kb/d)",
-                data: history.map((h) => h.liquids_kbd),
+                data: series.map((h) => h.liquids_kbd),
                 itemStyle: { color: THEME.brent },
               },
               {
                 type: "line",
                 name: "Total UKCS (kboe/d)",
-                data: history.map((h) => h.total_kboed),
+                data: series.map((h) => h.total_kboed),
                 showSymbol: true,
                 lineStyle: { color: THEME.brass, width: 2.5 },
                 itemStyle: { color: THEME.brass },
@@ -101,7 +154,7 @@ export default function NstaProductionChart({
                 type: "line",
                 name: "Gas (MMscf/d, RHS)",
                 yAxisIndex: 1,
-                data: history.map((h) => h.gas_mmscfd),
+                data: series.map((h) => h.gas_mmscfd),
                 showSymbol: false,
                 lineStyle: { color: THEME.bull, width: 1.75, type: "dashed" },
               },
@@ -109,6 +162,15 @@ export default function NstaProductionChart({
           }}
         />
       </div>
+
+      <ChartSummaryTable
+        caption="UKCS monthly hydrocarbon production summary"
+        rows={summariseSeries(
+          series.map((point) => ({ date: point.period, value: point.total_kboed })),
+          1,
+          "kboe/d",
+        )}
+      />
 
       <ChartExportBar
         title="UKCS Monthly Hydrocarbon Production Trajectory (kboe/d)"

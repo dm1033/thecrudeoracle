@@ -314,7 +314,7 @@ export default function DailyNoteView({
       <PageHeader
         eyebrow="Morning note"
         title={headline}
-        intro={`Brent, WTI and Henry Hub from the EIA daily spot, with the change from the previous print, from about a week earlier and from about a month earlier. ${EIA_SPOT_CADENCE}`}
+        intro="Brent, WTI and Henry Hub from the EIA daily spot, with the change from the previous print, from about a week earlier and from about a month earlier."
       />
       <div className="container-site space-y-8 py-10">
         <section className="rounded-lg border border-gold-600/40 bg-ink-900 p-5 text-sm leading-relaxed text-steel-300" aria-label="Latest EIA print">

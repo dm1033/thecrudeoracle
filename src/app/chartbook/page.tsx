@@ -22,6 +22,9 @@ import DualCotChart from "@/components/charts/DualCotChart";
 import NstaProductionChart from "@/components/charts/NstaProductionChart";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import SectionJumpBar from "@/components/SectionJumpBar";
+import ChartSummaryTable from "@/components/charts/ChartSummaryTable";
+import { summariseSeries } from "@/lib/chart-summary";
 
 export const revalidate = 7200;
 
@@ -63,6 +66,14 @@ export default async function MonthlyChartbookPage() {
         title="Monthly Global & UKCS Oil Chartbook"
         intro="Executive multi-agency visual pack synthesizing US EIA benchmarks & SPR reconciliation, CFTC & ICE Futures Europe positioning, JODI-Oil 11-economy stocks, and UK NSTA PPRS field production—built for one-click PDF printing and accredited media reproduction."
       />
+      <SectionJumpBar
+        items={[
+          { id: "cb-prices", label: "Prices" },
+          { id: "cb-cot", label: "COT" },
+          { id: "cb-stocks", label: "Stocks" },
+          { id: "cb-ukcs", label: "UKCS" },
+        ]}
+      />
       <div className="container-site space-y-10 py-10">
         {/* Top Action & Media Attribution Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-brass/50 bg-surface-1 p-5">
@@ -84,9 +95,9 @@ export default async function MonthlyChartbookPage() {
         </div>
 
         {/* Section 1: Crude Benchmarks & Transatlantic Spread */}
-        <section className="space-y-4">
+        <section id="cb-prices" className="section-anchor space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="h2">1 · Global Crude Benchmarks & Brent–WTI Spread</h2>
+            <h2 id="cb-prices-heading" className="h2">1 · Global Crude Benchmarks & Brent–WTI Spread</h2>
             <span className="font-mono text-xs text-steel-400">
               Source: U.S. EIA Open Data API (RBRTE, RWTC)
             </span>
@@ -122,18 +133,46 @@ export default async function MonthlyChartbookPage() {
               </div>
             </div>
           </div>
-          <BrentWtiChart points={prices.brentWtiHistory} />
+          {brentShown && wtiShown && brent && wti ? (
+            <ChartSummaryTable
+              caption="Latest delayed EIA Brent and WTI spot prints"
+              rows={[
+                { label: "Brent latest print", value: `${brent.last_updated.slice(0, 10)} · $${brent.price.toFixed(2)}/bbl` },
+                { label: "WTI latest print", value: `${wti.last_updated.slice(0, 10)} · $${wti.price.toFixed(2)}/bbl` },
+                {
+                  label: "Brent–WTI spread",
+                  value: spread != null ? `$${spread.toFixed(2)}/bbl` : "n/a",
+                },
+              ]}
+            />
+          ) : null}
+          <BrentWtiChart
+            latest={
+              brentShown && wtiShown && brent && wti
+                ? { date: brent.last_updated.slice(0, 10), brent: brent.price, wti: wti.price }
+                : null
+            }
+          />
         </section>
 
         {/* Section 2: Dual CFTC & ICE Speculative Positioning */}
-        <section className="space-y-4">
+        <section id="cb-cot" className="section-anchor space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="h2">2 · Dual CFTC & ICE Futures Europe COT Positioning ({positioning.as_of})</h2>
+            <h2 id="cb-cot-heading" className="h2">2 · Dual CFTC & ICE Futures Europe COT Positioning ({positioning.as_of})</h2>
             <Link href="/tools/positioning" className="font-mono text-xs text-gold-400 underline">
               Full 52-Week Positioning Engine →
             </Link>
           </div>
-          <DualCotChart contracts={positioning.contracts} />
+          <DualCotChart
+            seed={positioning.contracts.map((contract) => ({
+              id: contract.id,
+              instrument: contract.instrument,
+              exchange: contract.exchange,
+              report_date: contract.report_date,
+              managed_money_net: contract.managed_money_net,
+              zscore_52w: contract.zscore_52w,
+            }))}
+          />
           <div className="card overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
@@ -174,9 +213,9 @@ export default async function MonthlyChartbookPage() {
         </section>
 
         {/* Section 3: Global 4-Hub & JODI-Oil Closing Stocks */}
-        <section className="space-y-4">
+        <section id="cb-stocks" className="section-anchor space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="h2">3 · Global Petroleum Stocks & Demand ({jodi.as_of})</h2>
+            <h2 id="cb-stocks-heading" className="h2">3 · Global Petroleum Stocks & Demand ({jodi.as_of})</h2>
             <Link href="/tools/global-inventories" className="font-mono text-xs text-gold-400 underline">
               4-Hub Inventory Tracker →
             </Link>
@@ -241,9 +280,9 @@ export default async function MonthlyChartbookPage() {
         </section>
 
         {/* Section 4: UK Continental Shelf (NSTA PPRS) */}
-        <section className="space-y-4">
+        <section id="cb-ukcs" className="section-anchor space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="h2">4 · UK Continental Shelf Field & Basin Output ({nsta.as_of})</h2>
+            <h2 id="cb-ukcs-heading" className="h2">4 · UK Continental Shelf Field & Basin Output ({nsta.as_of})</h2>
             <div className="flex gap-3">
               <Link href="/north-sea" className="font-mono text-xs text-gold-400 underline">
                 UKCS Hub →
@@ -253,10 +292,18 @@ export default async function MonthlyChartbookPage() {
               </Link>
             </div>
           </div>
+          <ChartSummaryTable
+            caption="UKCS monthly hydrocarbon production summary"
+            rows={summariseSeries(
+              nsta.monthly_history.map((point) => ({ date: point.period, value: point.total_kboed })),
+              1,
+              "kboe/d",
+            )}
+          />
           <NstaProductionChart
-            history={nsta.monthly_history}
             asOf={nsta.as_of}
             sourceName={nsta.source_name}
+            latestKboed={nsta.summary.total_kboed}
           />
         </section>
 

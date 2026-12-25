@@ -1,7 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { computeUkcsFiscalScenario, type UkcsFiscalInput } from "@/lib/nsta-ukcs";
+import {
+  defaultUkcsFiscalInput,
+  serializeUkcsFiscalSearchParams,
+  type UkcsFiscalQueryState,
+} from "@/lib/ukcs-fiscal-query";
 import { buildAttributedCsv } from "@/components/charts/ChartExportBar";
 import { downloadText } from "@/lib/artifact-export";
 
@@ -79,11 +84,17 @@ function fmtUsdM(v: number): string {
   return v < 0 ? `-$${abs}m` : `$${abs}m`;
 }
 
-export default function UkcsFiscalCalculator({ defaultBrent = 72 }: { defaultBrent?: number }) {
-  const [input, setInput] = useState<UkcsFiscalInput>({
-    ...PRESETS[0].input,
-    brentUsdBbl: Math.round(defaultBrent * 10) / 10,
-  });
+export default function UkcsFiscalCalculator({
+  defaultBrent = 72,
+  initial,
+}: {
+  defaultBrent?: number;
+  initial?: UkcsFiscalQueryState;
+}) {
+  const [input, setInput] = useState<UkcsFiscalInput>(initial?.input ?? defaultUkcsFiscalInput(defaultBrent));
+  const [operator, setOperator] = useState<string | null>(initial?.operator ?? null);
+  const [fromNsta, setFromNsta] = useState(Boolean(initial?.fromNsta));
+  const [copied, setCopied] = useState(false);
 
   const result = useMemo(() => computeUkcsFiscalScenario(input), [input]);
 
@@ -102,8 +113,34 @@ export default function UkcsFiscalCalculator({ defaultBrent = 72 }: { defaultBre
     });
   }, [input]);
 
+  useEffect(() => {
+    const query = serializeUkcsFiscalSearchParams(input, { operator, fromNsta });
+    const next = `${window.location.pathname}?${query}`;
+    if (`${window.location.pathname}${window.location.search}` !== next) {
+      window.history.replaceState(null, "", next);
+    }
+  }, [input, operator, fromNsta]);
+
   const setField = <K extends keyof UkcsFiscalInput>(key: K, val: number) => {
     setInput((prev) => ({ ...prev, [key]: Number.isFinite(val) ? val : 0 }));
+  };
+
+  const applyPreset = (preset: UkcsFiscalInput) => {
+    setInput(preset);
+    setOperator(null);
+    setFromNsta(false);
+  };
+
+  const copyScenarioLink = async () => {
+    const query = serializeUkcsFiscalSearchParams(input, { operator, fromNsta });
+    const href = `${window.location.origin}${window.location.pathname}?${query}`;
+    try {
+      await navigator.clipboard.writeText(href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   const handleDownloadCsv = () => {
@@ -126,6 +163,16 @@ export default function UkcsFiscalCalculator({ defaultBrent = 72 }: { defaultBre
 
   return (
     <div className="space-y-6">
+      {fromNsta && operator ? (
+        <div
+          role="status"
+          className="rounded-lg border border-brass/60 bg-brass/10 px-4 py-3 text-sm leading-relaxed text-steel-200"
+        >
+          <strong className="text-white">Pre-filled from delayed NSTA PPRS gross operated output</strong> for{" "}
+          <strong className="text-white">{operator}</strong>. These figures are gross operated volumes, not net working
+          interest — adjust production to your net WI. Informational model only, not financial or tax advice.
+        </div>
+      ) : null}
       {/* Preset Scenario Selector */}
       <div className="card">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -135,20 +182,29 @@ export default function UkcsFiscalCalculator({ defaultBrent = 72 }: { defaultBre
               Interactive institutional scenario engine — adjust inputs below to stress-test UKCS operator cash flows.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={handleDownloadCsv}
-            className="rounded border border-brass/50 bg-brass/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-brass hover:bg-brass/20"
-          >
-            Export Sensitivity CSV
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleDownloadCsv}
+              className="whitespace-nowrap rounded border border-brass/50 bg-brass/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-brass hover:bg-brass/20"
+            >
+              Export Sensitivity CSV
+            </button>
+            <button
+              type="button"
+              onClick={() => void copyScenarioLink()}
+              className="whitespace-nowrap rounded border border-border-strong bg-surface-2 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-primary hover:border-brass hover:text-brass"
+            >
+              {copied ? "Scenario link copied" : "Copy scenario link"}
+            </button>
+          </div>
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {PRESETS.map((p) => (
             <button
               key={p.label}
               type="button"
-              onClick={() => setInput(p.input)}
+              onClick={() => applyPreset(p.input)}
               className="rounded border border-border-hairline bg-surface-2 p-3 text-left transition hover:border-brass/60"
             >
               <div className="text-xs font-semibold text-white">{p.label}</div>

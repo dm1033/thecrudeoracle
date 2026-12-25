@@ -8,6 +8,19 @@ const nextConfig = {
     // got selected against. Nothing on the site is a 4K source.
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
   },
+  async headers() {
+    return [
+      {
+        source: "/data/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=7200, stale-while-revalidate=86400",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/premium-dashboard", destination: "/dashboard", permanent: true },

@@ -59,21 +59,40 @@ function Print({ label, point, unit, digits }: { label: string; point: { date: s
 }
 
 /** Latest delayed prints, with the chart library loaded on a desktop or on request. */
-export function DeferredSpotChart({ data }: { data: SpotSpreadPayload | null }) {
+export function DeferredSpotChart({
+  data,
+  latest,
+}: {
+  data?: SpotSpreadPayload | null;
+  latest?: {
+    brent: { date: string; value: number } | null;
+    wti: { date: string; value: number } | null;
+    spread: { date: string; value: number } | null;
+    henryHub: { date: string; value: number } | null;
+  } | null;
+}) {
   const [open, setOpen] = useState(false);
   const desktop = useDesktopCharts();
+  const prints = latest ?? (data
+    ? {
+        brent: last(data.brent),
+        wti: last(data.wti),
+        spread: last(data.spread),
+        henryHub: last(data.henryHub),
+      }
+    : null);
   return (
     <div className="lg:min-h-[460px]">
       {open || desktop ? (
         <SpotView data={data} />
       ) : (
     <div className="p-4">
-      {data ? (
+      {prints ? (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <Print label="Brent" point={last(data.brent)} unit="$/bbl" digits={2} />
-          <Print label="WTI" point={last(data.wti)} unit="$/bbl" digits={2} />
-          <Print label="Brent − WTI" point={last(data.spread)} unit="$/bbl" digits={2} />
-          <Print label="Henry Hub" point={last(data.henryHub)} unit="$/MMBtu" digits={2} />
+          <Print label="Brent" point={prints.brent} unit="$/bbl" digits={2} />
+          <Print label="WTI" point={prints.wti} unit="$/bbl" digits={2} />
+          <Print label="Brent − WTI" point={prints.spread} unit="$/bbl" digits={2} />
+          <Print label="Henry Hub" point={prints.henryHub} unit="$/MMBtu" digits={2} />
         </div>
       ) : (
         <p className="text-sm text-ink-secondary">The delayed EIA spot history is not loaded. No chart is drawn in its place.</p>
@@ -89,20 +108,33 @@ export function DeferredSpotChart({ data }: { data: SpotSpreadPayload | null }) 
 }
 
 /** Five-year EIA stock band. The chart bundle stays off a phone until it is opened. */
-export function DeferredSeasonalChart({ suite }: { suite: SeasonalSuite | null }) {
+export function DeferredSeasonalChart({
+  suite,
+  latest,
+}: {
+  suite?: SeasonalSuite | null;
+  latest?: { name: string; value: number; date: string; change: number | null } | null;
+}) {
   const [open, setOpen] = useState(false);
   const desktop = useDesktopCharts();
   const series = suite?.series[0] ?? null;
-  const point = series?.points[series.points.length - 1] ?? null;
+  const point = latest ?? (series?.points[series.points.length - 1]
+    ? {
+        name: series.name,
+        value: series.points[series.points.length - 1].value,
+        date: series.points[series.points.length - 1].date,
+        change: series.points[series.points.length - 1].change,
+      }
+    : null);
   return (
     <div className="lg:min-h-[640px]">
       {open || desktop ? (
-        <SeasonalView suite={suite} />
+        <SeasonalView suite={suite} latest={point} />
       ) : (
     <div className="p-4">
-      {series && point ? (
+      {point ? (
         <p className="text-sm text-ink-secondary">
-          <span className="text-ink-primary">{series.name}</span> {figure(point.value, 1)} million barrels, week ending {point.date}.
+          <span className="text-ink-primary">{point.name}</span> {figure(point.value, 1)} million barrels, week ending {point.date}.
           {point.change == null ? " No week-on-week change is shown." : ` Week on week ${point.change > 0 ? "+" : ""}${figure(point.change, 1)}.`}
         </p>
       ) : (

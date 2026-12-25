@@ -112,7 +112,7 @@ export default async function DailyBriefingPage() {
       label: "1 · Oil Benchmark Summary (EIA Spot)",
       body:
         brent && wti && feed.eia
-          ? `EIA Spot Europe Brent (RBRTE) printed $${brent.price.toFixed(2)}/bbl (${brent.daily_change >= 0 ? "+" : ""}${brent.daily_change.toFixed(2)}%) and Cushing WTI (RWTC) printed $${wti.price.toFixed(2)}/bbl (${wti.daily_change >= 0 ? "+" : ""}${wti.daily_change.toFixed(2)}%) as of ${liveDate}. The transatlantic Brent–WTI spread stands at $${(spread ?? 0).toFixed(2)}/bbl.`
+          ? `EIA Spot Europe Brent (RBRTE) printed $${brent.price.toFixed(2)}/bbl (${brent.daily_change >= 0 ? "+" : ""}${brent.daily_change.toFixed(2)}%) and Cushing WTI (RWTC) printed $${wti.price.toFixed(2)}/bbl (${wti.daily_change >= 0 ? "+" : ""}${wti.daily_change.toFixed(2)}%) as of ${headlineDate}. The transatlantic Brent–WTI spread stands at $${(spread ?? 0).toFixed(2)}/bbl.`
           : `EIA spot figures temporarily unavailable. Latest scheduled public monitor and positioning feeds remain active (${positioning.as_of}). Visit /crude-oil-prices for benchmark series.`,
     },
     {
@@ -218,19 +218,25 @@ export default async function DailyBriefingPage() {
     <>
       <JsonLd data={liveJsonLd} />
       <PageHeader
-        eyebrow={`Multi-Agency Edition · Data as of ${liveDate}`}
+        eyebrow={`Multi-Agency Edition · Data as of ${headlineDate}`}
         title="The Crude Oracle Daily Briefing"
         intro={`Automated 11-part institutional morning note synthesized directly from official US EIA, CFTC, ICE Futures Europe, ${gasFeedPhrase}, JODI-Oil and UK NSTA public feeds—every figure dated, sourced and reproducible.`}
       />
       <div className="container-site space-y-10 py-10">
         <BottomLineCard feed={feed} />
-        <BrentWtiChart points={feed.brentWtiHistory} />
+        <BrentWtiChart
+          latest={
+            brent && wti
+              ? { date: (feed.eiaUpdated ?? brent.last_updated).slice(0, 10), brent: brent.price, wti: wti.price }
+              : null
+          }
+        />
 
         {/* 11-Part Multi-Agency Briefing */}
         <article className="card p-6 sm:p-8">
           <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink-700 pb-5">
             <div>
-              <p className="eyebrow">Automated Desk Note — {liveDate}</p>
+              <p className="eyebrow">Automated Desk Note — {headlineDate}</p>
               <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">
                 Global Crude Benchmarks, Dual CFTC/ICE Positioning, 4-Hub Stocks & UKCS Field Output
               </h2>

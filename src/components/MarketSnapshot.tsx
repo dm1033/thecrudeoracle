@@ -138,7 +138,7 @@ export function EiaCrudeStocksSnapshot({
   const stampedAt = rows && rows.length > 0 ? fetchedAt ?? null : eia.fetchedAt;
 
   return (
-    <section aria-labelledby="eia-snapshot-h">
+    <section id="eia-snapshot-h" aria-labelledby="eia-snapshot-h" className="section-anchor">
       <h2 id="eia-snapshot-h" className="h2">
         Commercial crude stocks: recent weeks
       </h2>

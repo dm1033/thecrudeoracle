@@ -22,9 +22,11 @@ import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
 import { fiveYearForTicker } from "@/lib/five-year";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
 import { storedReleaseDates } from "@/lib/release-status";
-import { compactSeasonalSuite, DASHBOARD_CHART_POINTS, tailPoints, trimSpotHistory } from "@/lib/chart-payload";
+import { priceFigureShown } from "@/lib/price-stamp";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import EiaPreviewLink from "@/components/EiaPreviewLink";
+import SectionJumpBar from "@/components/SectionJumpBar";
+import ChartSummaryTable from "@/components/charts/ChartSummaryTable";
 
 export const revalidate = 7200;
 
@@ -63,13 +65,27 @@ export default async function DashboardPage() {
     getEiaSeasonalSuite(),
   ]);
   const stored = storedReleaseDates();
-  const chartHistory = trimSpotHistory(history);
-  const seasonalChart = compactSeasonalSuite(seasonal);
-  const brentWtiChart = tailPoints(feed.brentWtiHistory, DASHBOARD_CHART_POINTS);
-  const henryHubChart = tailPoints(
-    feed.henryHubHistory.map((point) => ({ date: point.date, hh: point.value })),
-    DASHBOARD_CHART_POINTS,
-  );
+  const brent = feed.prices.find((price) => price.ticker === "BRN");
+  const wti = feed.prices.find((price) => price.ticker === "WTI");
+  const henry = feed.prices.find((price) => price.ticker === "HH");
+  const latestBrentWti =
+    brent && wti && priceFigureShown(brent) && priceFigureShown(wti)
+      ? { date: brent.last_updated.slice(0, 10), brent: brent.price, wti: wti.price }
+      : feed.brentWtiHistory.at(-1) ?? null;
+  const latestHenry =
+    henry && priceFigureShown(henry)
+      ? { date: henry.last_updated.slice(0, 10), hh: henry.price }
+      : feed.henryHubHistory.at(-1)
+        ? { date: feed.henryHubHistory.at(-1)!.date, hh: feed.henryHubHistory.at(-1)!.value }
+        : null;
+  const seasonalLatest = seasonal?.series[0]
+    ? {
+        name: seasonal.series[0].name,
+        value: seasonal.series[0].points.at(-1)?.value ?? 0,
+        date: seasonal.series[0].points.at(-1)?.date ?? seasonal.series[0].asOf ?? "",
+        change: seasonal.series[0].points.at(-1)?.change ?? null,
+      }
+    : null;
   const intelRows = INTEL_GROUPS.flatMap((group) => {
     const company = watchlistCompanies.find(
       (row) =>
@@ -108,9 +124,20 @@ export default async function DashboardPage() {
         title="Daily Oil Dashboard"
         intro="Brent, WTI and Henry Hub from the EIA daily spot, plus supply, demand, news and positioning figures from public data. Dubai, NBP and TTF are not on this board."
       />
+      <SectionJumpBar
+        items={[
+          { id: "mp-h", label: "Prices" },
+          { id: "supply-h", label: "Supply" },
+          { id: "demand-h", label: "Demand" },
+          { id: "context-h", label: "News" },
+          { id: "charts-h", label: "Charts" },
+          { id: "intel-h", label: "Intel" },
+          { id: "bl-h", label: "Bottom line" },
+        ]}
+      />
       <div className="container-site space-y-10 py-10">
         <ReleaseStatusStrip eiaWeekEnding={stored.eiaWeekEnding} cotReportDate={stored.cotReportDate} />
-        <section aria-labelledby="mp-h">
+        <section id="mp-h" aria-labelledby="mp-h" className="section-anchor">
           <h2 id="mp-h" className="h2">
             Market prices
           </h2>
@@ -126,7 +153,7 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <section aria-labelledby="supply-h">
+        <section id="supply-h" aria-labelledby="supply-h" className="section-anchor">
           <h2 id="supply-h" className="h2">
             Supply
           </h2>
@@ -136,7 +163,7 @@ export default async function DashboardPage() {
           <DataCardGrid cards={cards.supply} empty="Supply figures: not loaded. No stored figure is shown in their place." />
         </section>
 
-        <section aria-labelledby="demand-h">
+        <section id="demand-h" aria-labelledby="demand-h" className="section-anchor">
           <h2 id="demand-h" className="h2">
             Demand
           </h2>
@@ -146,7 +173,7 @@ export default async function DashboardPage() {
           <DataCardGrid cards={cards.demand} empty="Demand figures: not loaded. No stored figure is shown in their place." />
         </section>
 
-        <section aria-labelledby="context-h">
+        <section id="context-h" aria-labelledby="context-h" className="section-anchor">
           <h2 id="context-h" className="h2">
             News, positioning and macro
           </h2>
@@ -156,27 +183,49 @@ export default async function DashboardPage() {
           <DataCardGrid cards={cards.context} empty="News, positioning and macro figures: not loaded." />
         </section>
 
-        <section aria-labelledby="charts-h">
+        <section id="charts-h" aria-labelledby="charts-h" className="section-anchor">
           <h2 id="charts-h" className="h2">
             Chart pack
           </h2>
           <div className="mt-4 border border-border-hairline">
-            <SpotSpreadTerminal data={chartHistory} deepHistory />
+            <SpotSpreadTerminal deepHistory />
           </div>
           <p className="mt-2 text-xs text-steel-500">
-            The first chart window is the latest year of delayed EIA spots. Longer ranges load on request. Headline
+            Delayed EIA spot history loads after the headline prints. Longer ranges stay on this chart. Headline
             prices above stay on the page without the chart library.
           </p>
+          <ChartSummaryTable
+            caption="Dashboard delayed EIA spot summary"
+            rows={[
+              ...(latestBrentWti
+                ? [
+                    { label: "Brent latest print", value: `${latestBrentWti.date} · $${latestBrentWti.brent.toFixed(2)}/bbl` },
+                    { label: "WTI latest print", value: `${latestBrentWti.date} · $${latestBrentWti.wti.toFixed(2)}/bbl` },
+                  ]
+                : []),
+              ...(latestHenry
+                ? [{ label: "Henry Hub latest print", value: `${latestHenry.date} · $${latestHenry.hh.toFixed(2)}/MMBtu` }]
+                : []),
+              ...(seasonalLatest
+                ? [
+                    {
+                      label: `${seasonalLatest.name} latest print`,
+                      value: `${seasonalLatest.date} · ${seasonalLatest.value.toFixed(1)} million barrels`,
+                    },
+                  ]
+                : []),
+            ]}
+          />
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <BrentWtiChart points={brentWtiChart} />
-            <HenryHubChart points={henryHubChart} />
+            <BrentWtiChart latest={latestBrentWti} />
+            <HenryHubChart latest={latestHenry} />
           </div>
           <div className="mt-4 border border-border-hairline">
-            <SeasonalChart suite={seasonalChart} />
+            <SeasonalChart latest={seasonalLatest} />
           </div>
         </section>
 
-        <section aria-labelledby="intel-h">
+        <section id="intel-h" aria-labelledby="intel-h" className="section-anchor">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="intel-h" className="h2">
               Investment intelligence
@@ -223,7 +272,7 @@ export default async function DashboardPage() {
           )}
         </section>
 
-        <section aria-labelledby="bl-h">
+        <section id="bl-h" aria-labelledby="bl-h" className="section-anchor">
           <h2 id="bl-h" className="sr-only">
             Daily bottom line
           </h2>

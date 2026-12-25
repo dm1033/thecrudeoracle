@@ -17,9 +17,10 @@ import {
   type WeeklyStockLine,
 } from "@/lib/eia-weekly";
 import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
-import { compactSeasonalSuite } from "@/lib/chart-payload";
 import EiaPreviewLink from "@/components/EiaPreviewLink";
 import SeasonalChart from "@/components/viz/SeasonalChart";
+import SectionJumpBar from "@/components/SectionJumpBar";
+import ChartSummaryTable from "@/components/charts/ChartSummaryTable";
 import { formatLongDate } from "@/lib/daily-note";
 import { formatLondonTimestamp } from "@/lib/release-calendar";
 import { pageMeta } from "@/lib/seo";
@@ -161,7 +162,7 @@ function FlowTable({ flows }: { flows: WeeklyFlowLine[] }) {
       : null;
 
   return (
-    <section aria-labelledby="flows-h">
+    <section id="flows-h" aria-labelledby="flows-h" className="section-anchor">
       <h2 id="flows-h" className="h2">
         Refinery runs, U.S. production, crude trade &amp; adjustment
       </h2>
@@ -233,7 +234,7 @@ function FlowTable({ flows }: { flows: WeeklyFlowLine[] }) {
 
 function AdjustmentSection({ adj }: { adj: AdjustmentForensics }) {
   return (
-    <section aria-labelledby="adj-h" className="card">
+    <section id="adj-h" aria-labelledby="adj-h" className="card section-anchor">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="adj-h" className="h3">
           EIA Weekly Adjustment Factor Forensics (WCRNTUS2)
@@ -276,7 +277,26 @@ function AdjustmentSection({ adj }: { adj: AdjustmentForensics }) {
 
 export default async function EiaWeeklyPage() {
   const [feed, seasonal] = await Promise.all([getEiaWeekly(), getEiaSeasonalSuite()]);
-  const seasonalChart = compactSeasonalSuite(seasonal);
+  const seasonalLatest = seasonal?.series[0]
+    ? {
+        name: seasonal.series[0].name,
+        value: seasonal.series[0].points.at(-1)?.value ?? 0,
+        date: seasonal.series[0].points.at(-1)?.date ?? seasonal.series[0].asOf ?? "",
+        change: seasonal.series[0].points.at(-1)?.change ?? null,
+      }
+    : null;
+  const jumpItems = [
+    { id: "seasonal-h", label: "Seasonal" },
+    { id: "latest-h", label: "Latest" },
+    ...(feed
+      ? [
+          { id: "stocks-h", label: "Stocks" },
+          ...(feed.report.flows.length > 0 ? [{ id: "flows-h", label: "Flows" }] : []),
+          ...(feed.report.adjustmentForensics ? [{ id: "adj-h", label: "Adjustment" }] : []),
+          ...(feed.report.crudeHistory.length > 0 ? [{ id: "eia-snapshot-h", label: "Recent weeks" }] : []),
+        ]
+      : []),
+  ];
   return (
     <>
       <PageHeader
@@ -284,6 +304,7 @@ export default async function EiaWeeklyPage() {
         title="EIA weekly petroleum stocks & balance"
         intro="US commercial crude, Strategic Petroleum Reserve (SPR), Cushing, gasoline and distillate stocks, plus refinery runs, crude trade flows and adjustment-factor forensics from the EIA Weekly Petroleum Status Report."
       />
+      <SectionJumpBar items={jumpItems} />
       <div className="container-site space-y-8 py-10">
         <p
           data-speakable="summary"
@@ -294,13 +315,34 @@ export default async function EiaWeeklyPage() {
 
         {feed?.report.sprReconciliation ? <SprReconciliationCard rec={feed.report.sprReconciliation} /> : null}
 
-        <section className="border border-border-hairline" aria-label="Five-year seasonal band">
-          <SeasonalChart suite={seasonalChart} />
+        <section id="seasonal-h" className="section-anchor border border-border-hairline" aria-label="Five-year seasonal band">
+          <h2 id="seasonal-heading" className="sr-only">
+            Five-year seasonal band
+          </h2>
+          {seasonalLatest ? (
+            <ChartSummaryTable
+              caption="Latest delayed EIA weekly stock print for the seasonal band"
+              rows={[
+                {
+                  label: `${seasonalLatest.name} latest print`,
+                  value: `${seasonalLatest.date} · ${seasonalLatest.value.toFixed(1)} million barrels`,
+                },
+                {
+                  label: "Week on week",
+                  value:
+                    seasonalLatest.change == null
+                      ? "n/a"
+                      : `${seasonalLatest.change > 0 ? "+" : ""}${seasonalLatest.change.toFixed(1)} million barrels`,
+                },
+              ]}
+            />
+          ) : null}
+          <SeasonalChart latest={seasonalLatest} />
         </section>
 
         {feed ? (
           <>
-            <section className="rounded-lg border border-ink-700 bg-ink-900 p-4 text-sm leading-relaxed text-steel-300" aria-label="Latest EIA print">
+            <section id="latest-h" className="section-anchor rounded-lg border border-ink-700 bg-ink-900 p-4 text-sm leading-relaxed text-steel-300" aria-label="Latest EIA print">
               <p className="text-lg font-semibold text-white">Latest EIA print: {formatLongDate(feed.report.weekEnding)}</p>
               <p className="mt-2">
                 The Weekly Petroleum Status Report is released on Wednesday at 10:30 a.m. US Eastern, for the week
@@ -313,7 +355,7 @@ export default async function EiaWeeklyPage() {
                 {feed.fallback ? " This is the last successful read. A newer read did not succeed." : ""}
               </p>
             </section>
-            <section aria-labelledby="stocks-h">
+            <section id="stocks-h" aria-labelledby="stocks-h" className="section-anchor">
               <h2 id="stocks-h" className="h2">
                 Stocks (Commercial &amp; SPR)
               </h2>
@@ -370,7 +412,7 @@ export default async function EiaWeeklyPage() {
             ) : null}
           </>
         ) : (
-          <section className="max-w-3xl" aria-label="Latest EIA print">
+          <section id="latest-h" className="section-anchor max-w-3xl" aria-label="Latest EIA print">
             <p className="text-lg font-semibold text-white">Latest EIA print</p>
             <p className="mt-2 text-sm leading-relaxed text-steel-300">
               Data temporarily unavailable. No figure is shown until a print loads.

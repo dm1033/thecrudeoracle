@@ -1,18 +1,78 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EChart from "@/components/charts/EChart";
 import ChartExportBar from "@/components/charts/ChartExportBar";
+import ChartSummaryTable from "@/components/charts/ChartSummaryTable";
+import { summariseSeries } from "@/lib/chart-summary";
 import type { SeasonalBand, SeasonalSeries, SeasonalSuite } from "@/lib/eia-seasonal";
 import { THEME } from "@/lib/theme-tokens";
 
-export default function SeasonalChart({ suite }: { suite: SeasonalSuite | null }) {
+export default function SeasonalChart({
+  suite,
+  latest,
+}: {
+  suite?: SeasonalSuite | null;
+  latest?: { name: string; value: number; date: string; change: number | null } | null;
+}) {
+  const [loaded, setLoaded] = useState<SeasonalSuite | null>(suite ?? null);
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">(
+    suite?.series.length ? "ready" : "loading",
+  );
   const [id, setId] = useState(suite?.series[0]?.id ?? "");
   const [excludeCovid, setExcludeCovid] = useState(true);
   const chartRef = useRef<HTMLDivElement>(null);
 
-  const series = suite?.series.find((item) => item.id === id) ?? suite?.series[0] ?? null;
-  if (!suite || !series) {
+  useEffect(() => {
+    if (suite?.series.length) {
+      setLoaded(suite);
+      setStatus("ready");
+      setId((current) => current || suite.series[0]?.id || "");
+      return;
+    }
+    let cancelled = false;
+    setStatus("loading");
+    fetch("/api/eia-seasonal")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("seasonal unavailable");
+        return (await response.json()) as SeasonalSuite;
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        if (!payload?.series?.length) {
+          setStatus("failed");
+          return;
+        }
+        setLoaded(payload);
+        setId(payload.series[0]?.id ?? "");
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("failed");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [suite]);
+
+  const series = loaded?.series.find((item) => item.id === id) ?? loaded?.series[0] ?? null;
+  if (status === "loading") {
+    return (
+      <div className="p-4 text-sm text-ink-secondary">
+        {latest ? (
+          <p>
+            <span className="text-ink-primary">{latest.name}</span> {latest.value.toFixed(1)} million barrels, week ending{" "}
+            {latest.date}.
+            {latest.change == null
+              ? " No week-on-week change is shown."
+              : ` Week on week ${latest.change > 0 ? "+" : ""}${latest.change.toFixed(1)}.`}
+          </p>
+        ) : null}
+        <p className="mt-2">Loading the delayed EIA five-year stock band.</p>
+      </div>
+    );
+  }
+  if (!loaded || !series) {
     return (
       <p className="p-4 text-sm text-ink-secondary">
         The five-year EIA stock band is not loaded. No range is drawn from memory.
@@ -41,12 +101,13 @@ export default function SeasonalChart({ suite }: { suite: SeasonalSuite | null }
     min: b.min ?? "",
     max: b.max ?? "",
   }));
+  const latestPoint = series.points[series.points.length - 1] ?? null;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline px-3 py-2">
         <div className="flex flex-wrap gap-1">
-          {suite.series.map((item) => (
+          {loaded.series.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -76,6 +137,19 @@ export default function SeasonalChart({ suite }: { suite: SeasonalSuite | null }
         <Band series={series} bands={activeBands} excludeCovid={excludeCovid} />
       </div>
       <div className="border-t border-border-hairline px-3 pb-2.5 pt-2">
+        <ChartSummaryTable
+          caption={`${series.name} EIA seasonal stock summary`}
+          rows={summariseSeries(
+            series.points.map((point) => ({ date: point.date, value: point.value })),
+            1,
+            "mb",
+          )}
+        />
+        {latestPoint ? (
+          <p className="mt-2 text-xs text-steel-400">
+            Latest {series.name}: {latestPoint.value.toFixed(1)} mb, week ending {latestPoint.date}. Full weekly history is in the CSV download.
+          </p>
+        ) : null}
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
           EIA weekly · million barrels ·{" "}
           {excludeCovid

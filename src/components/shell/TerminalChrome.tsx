@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import BrandMark from "@/components/BrandMark";
 import { CHOKEPOINTS } from "@/lib/chokepoints";
-import { SITE } from "@/lib/site";
+import { TICKER_DELAYED_BADGE } from "@/lib/ticker-tape";
 
 const DeskTerminal = dynamic(() => import("@/components/desk-bot/DeskTerminal"), {
   ssr: false,
@@ -25,7 +25,7 @@ export interface TapeCell {
 }
 
 const NAV = [
-  { label: "Desk", href: "/" },
+  { label: "Desk", href: "/dashboard" },
   { label: "Prices", href: "/crude-oil-prices" },
   { label: "EIA Weekly", href: "/eia-weekly" },
   { label: "Positioning", href: "/tools/positioning" },
@@ -126,17 +126,17 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
       <div className="no-print sticky top-0 z-40 border-b border-border-hairline bg-canvas">
         <div className="flex h-8 items-stretch overflow-x-auto border-b border-border-hairline">
           {tape.map((cell) => (
-            <div key={cell.label} className="flex min-w-[8.5rem] items-center gap-2 border-r border-border-hairline px-3">
-              <span className="font-mono text-xs tracking-[0.08em] text-ink-muted">{cell.label}</span>{" "}
+            <div key={cell.label} className="flex shrink-0 items-center gap-2 whitespace-nowrap border-r border-border-hairline px-3">
+              <span className="font-mono text-xs tracking-[0.08em] text-ink-muted">{cell.label}</span>
               <span className="num text-xs text-ink-primary" title={cell.title ?? undefined}>{cell.value}</span>
-              {cell.delta && <>{" "}<span className="num text-xs text-ink-secondary">{cell.delta}</span></>}
-              {cell.asOf && <>{" "}<span className="num text-xs text-ink-muted">{cell.asOf}</span></>}
+              {cell.delta ? <span className="num text-xs text-ink-secondary">{cell.delta}</span> : null}
+              {cell.asOf ? <span className="num text-xs text-ink-muted">{cell.asOf}</span> : null}
             </div>
           ))}
-          <div className="ml-auto flex items-center gap-3 px-3">
+          <div className="ml-auto flex shrink-0 items-center gap-3 px-3">
             {" "}
             <span className={`whitespace-nowrap font-mono text-xs tracking-[0.08em] ${notice ? "text-ink-muted" : "text-brass"}`}>
-              {notice ?? "DELAYED EIA SPOT"}
+              {notice ?? TICKER_DELAYED_BADGE}
             </span>
             <div className="hidden min-w-[23rem] items-center justify-end gap-3 xl:flex">
               {now &&
@@ -170,15 +170,6 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <a
-              href={SITE.googlePreferredSourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Add The Crude Oracle as a preferred source on Google Search & AI Overviews"
-              className="hidden border border-brass/50 px-2 py-1 font-mono text-xs tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary md:inline-flex"
-            >
-              ★ PREFER ON GOOGLE
-            </a>
             <button
               type="button"
               aria-label="Search routes, series and tools"
