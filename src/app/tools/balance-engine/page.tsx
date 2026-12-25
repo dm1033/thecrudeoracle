@@ -10,6 +10,7 @@ import {
   STEO_SPARE_CAPACITY_METHODOLOGY_NOTE,
   formatSteoMonth,
   getSteoFeed,
+  steoVerifiedAt,
   type SteoRow,
 } from "@/lib/steo";
 
@@ -212,7 +213,7 @@ export default async function BalanceEnginePage() {
                   </div>
                 </dl>
                 <p className="mt-3 text-[11px] text-steel-500">
-                  In {balance.unit}. Computed strictly on completed calendar months before the publication month so
+                  In {balance.unit}. Computed strictly on EIA estimate months through the STEO last historical month so
                   EIA projections never distort historical supply-demand gauges.
                 </p>
               </section>
@@ -227,14 +228,16 @@ export default async function BalanceEnginePage() {
               <DataMeta
                 source="EIA Short-Term Energy Outlook"
                 sourceUrl={STEO_URL}
-                lastUpdated={`${feed.asOf}-01T00:00:00Z`}
+                lastUpdated={steoVerifiedAt(feed)}
+                dataDate={formatSteoMonth(feed.asOf)}
+                nextRelease={feed.nextReleaseDate ? `EIA STEO ${feed.nextReleaseDate}` : "next monthly EIA STEO release"}
                 dataType="delayed"
                 staleAfterHours={STALE_AFTER_HOURS}
               />
               <ChartExportBar
                 title={`Global Oil Balance Engine — EIA STEO (${feed.asOf})`}
-                sourceLine="U.S. Energy Information Administration (STEO API v2)"
-                asOf={feed.asOf}
+                sourceLine="U.S. Energy Information Administration, Short-Term Energy Outlook"
+                asOf={feed.releaseDate ?? feed.asOf}
                 slug="eia-steo-global-oil-balance"
                 columns={csvColumns}
                 rows={csvRows}
@@ -245,7 +248,7 @@ export default async function BalanceEnginePage() {
           <section className="max-w-3xl rounded-lg border border-ink-700 bg-ink-900 p-5 text-sm leading-relaxed text-steel-300">
             <p className="text-lg font-semibold text-white">EIA STEO figures temporarily unavailable</p>
             <p className="mt-2 text-steel-400">
-              Live EIA Short-Term Energy Outlook series are not loaded on this read. No synthetic or sample balance
+              EIA Short-Term Energy Outlook series are not loaded on this read. No synthetic or sample balance
               numbers are substituted. For national production, refinery
               intake and closing stocks across 11 major economies today, open the{" "}
               <Link href="/tools/global-inventories" className="text-gold-400 underline hover:text-gold-300">

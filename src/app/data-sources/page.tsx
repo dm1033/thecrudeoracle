@@ -30,9 +30,9 @@ const ROWS: { dataset: string; source: string; terms: string; frequency: string 
   },
   {
     dataset: "EIA Short-Term Energy Outlook (COPC_OPEC, PADI_OPEC, PAPR_WORLD, PATC_WORLD)",
-    source: "U.S. EIA Open Data API v2 (steo) powering /opec-supply-risk and /tools/balance-engine.",
+    source: "U.S. EIA Short-Term Energy Outlook workbook (STEO_m.xlsx) and Open Data API v2 (steo), powering /opec-supply-risk and /tools/balance-engine.",
     terms: "U.S. government work — Public domain.",
-    frequency: "Monthly on the Tuesday STEO release schedule.",
+    frequency: "Monthly on EIA's published STEO release date. The scheduled public-data job rewrites public/data/steo.json when a new workbook is published.",
   },
   {
     dataset: "CFTC Disaggregated Commitments of Traders (NYMEX WTI 067651, RBOB, ULSD, Henry Hub)",

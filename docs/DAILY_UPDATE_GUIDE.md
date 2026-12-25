@@ -24,7 +24,7 @@ Rules:
 - Keep `source` and `source_url` pointing at where you actually took the number.
 
 ### 2. Dashboard cards — nothing to edit
-The dashboard cards, Global Balance Engine, Curve page, What Changed, Public Data Monitor and the Desk Bot are no longer edited by hand. They read public feeds (EIA, CFTC, FRED, GDELT) when the site is built and show nothing for a feed that fails. The old files `dashboard-signals.json`, `balance-engine.json` and `curve-monitor.json` have been deleted. News-to-Barrels, Flow Map and Hypothesis Builder are a July 2026 archive and are marked as such on the site.
+The dashboard cards, Global Balance Engine, Curve page, What Changed, Public Data Monitor and the Desk Bot are no longer edited by hand. They read public feeds (EIA, CFTC, FRED, GDELT) when the site is built and show nothing for a feed that fails. The Global Balance Engine also reads `public/data/steo.json`, rewritten by `scripts/fetch_steo.py` from EIA's published STEO workbook when a new monthly release appears. The old files `dashboard-signals.json`, `balance-engine.json` and `curve-monitor.json` have been deleted. News-to-Barrels, Flow Map and Hypothesis Builder are a July 2026 archive and are marked as such on the site.
 
 ### 3. Daily briefing — `data/daily-briefing.json`
 Add a **new object at the TOP of the `briefings` array** (copy yesterday's as a

@@ -1,5 +1,15 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildSteoFeed, buildSteoUrl, formatSteoMonth, parseSteoResponse } from "@/lib/steo";
+import {
+  buildSteoFeed,
+  buildSteoUrl,
+  formatSteoMonth,
+  parseSteoResponse,
+  parseSteoSnapshot,
+  readSteoSnapshot,
+  steoVerifiedAt,
+} from "@/lib/steo";
 
 const row = (seriesId: string, period: string, value: unknown, extra: Record<string, unknown> = {}) => ({
   seriesId,
@@ -133,5 +143,65 @@ describe("helpers", () => {
 
   it("formats a month", () => {
     expect(formatSteoMonth("2026-10")).toBe("Oct 2026");
+  });
+});
+
+describe("STEO last historical month", () => {
+  it("keeps the workbook last historical month as the latest estimate after the calendar moves on", () => {
+    const series = parseSteoResponse({
+      response: {
+        data: [
+          row("PAPR_WORLD", "2026-11", 104.47),
+          row("PAPR_WORLD", "2026-12", 105.1),
+          row("PATC_WORLD", "2026-11", 103.76),
+          row("PATC_WORLD", "2026-12", 104.2),
+        ],
+      },
+    });
+    const feed = buildSteoFeed(series, "2027-01", "2027-01-05T00:00:00Z", "2026-11");
+    expect(feed?.asOf).toBe("2026-11");
+    expect(feed?.rows.find((item) => item.id === "PAPR_WORLD")?.latest).toEqual({ period: "2026-11", value: 104.47 });
+    expect(feed?.balance?.period).toBe("2026-11");
+  });
+});
+
+describe("public/data/steo.json", () => {
+  const file = JSON.parse(readFileSync(path.resolve(__dirname, "../../public/data/steo.json"), "utf-8"));
+  const snapshot = parseSteoSnapshot(file);
+
+  it("is the EIA STEO release dated 8 December 2026, with November 2026 as the last historical month", () => {
+    expect(snapshot).not.toBeNull();
+    expect(file.release_date).toBe("2026-12-08");
+    expect(file.forecast_completed).toBe("2026-12-03");
+    expect(file.next_release_date).toBe("2027-01-12");
+    expect(file.last_historical_month).toBe("2026-11");
+    expect(file.forecast_month_label).toBe("December 2026");
+    expect(file.data_type).toBe("delayed");
+    expect(readSteoSnapshot()?.releaseDate).toBe("2026-12-08");
+  });
+
+  it("carries the official November 2026 workbook figures for the series the site reads", () => {
+    const latest = (id: string) => snapshot?.series.find((item) => item.id === id)?.points.find((point) => point.period === "2026-11")?.value;
+    expect(latest("PAPR_WORLD")).toBe(104.4650398);
+    expect(latest("PATC_WORLD")).toBe(103.75835926);
+    expect(latest("PAPR_OPEC")).toBe(25.922466375);
+    expect(latest("PAPR_NONOPEC")).toBe(78.54257343);
+    expect(latest("COPR_OPEC")).toBe(22.405);
+    expect(latest("COPRPUS")).toBe(14.111538203);
+    expect(latest("COPS_OPEC")).toBe(0.02);
+    expect(latest("PADI_OPEC")).toBe(5.496);
+    expect(latest("PADI_NONOPEC")).toBe(2.464);
+    expect(latest("PATC_OECD")).toBe(45.77728531);
+    expect(latest("PATC_NON_OECD")).toBe(57.98107395);
+    expect(latest("PASC_OECD_T3")).toBe(2801.4842663);
+  });
+
+  it("builds a feed whose last verified stamp is the STEO release date", () => {
+    const feed = buildSteoFeed(snapshot!.series, "2026-12", snapshot!.fetchedAt, snapshot!.lastHistoricalMonth);
+    expect(feed?.asOf).toBe("2026-11");
+    expect(feed?.balance?.supply).toBe(104.4650398);
+    expect(feed?.balance?.demand).toBe(103.75835926);
+    const verified = steoVerifiedAt({ ...feed!, releaseDate: snapshot!.releaseDate });
+    expect(verified).toBe("2026-12-08T00:00:00Z");
   });
 });
