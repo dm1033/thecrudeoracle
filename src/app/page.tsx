@@ -272,6 +272,14 @@ export default async function HomePage() {
         >
           Auditable U.S. EIA Brent (RBRTE) and WTI (RWTC) spot benchmarks, Wednesday WPSR commercial + SPR stock and WCRNTUS2 adjustment forensics, Dual CFTC and ICE 52-week crowding Z-scores, JODI 11-economy stocks, and UK Continental Shelf NSTA field economics — timestamped to primary agencies.
         </p>
+        <p className="mt-3">
+          <Link
+            href="/widget"
+            className="inline-flex min-h-11 items-center border border-brass/50 px-3 py-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary"
+          >
+            Phone Widget
+          </Link>
+        </p>
 
         {/* 4-Card Above-the-Fold Telemetry Strip */}
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

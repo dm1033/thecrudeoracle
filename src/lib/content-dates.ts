@@ -59,6 +59,7 @@ const tools = latest(flows, news, cotAt, jodiAt, nstaAt, steoAt, hypothesisAt, m
  */
 export const ROUTE_LASTMOD: Record<string, string> = {
   "/": latest(prices, charts, fund, monitorAt ?? undefined)!,
+  "/widget": latest(prices, cotAt, steoAt, monitorAt ?? undefined)!,
   "/dashboard": latest(prices, charts, watch, monitorAt ?? undefined)!,
   "/desk-bot": latest(prices, cotAt, nstaAt, monitorAt ?? undefined)!,
   "/daily-briefing": latest(briefing, prices, cotAt, steoAt, monitorAt ?? undefined) ?? briefing,
