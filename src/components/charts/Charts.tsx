@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { useSpotHistory } from "./useSpotHistory";
+import type { SpotSpreadPayload } from "@/components/viz/spot-spread-view";
 import type { EChartsCoreOption } from "echarts/core";
 import EChart from "./EChart";
 import ChartSummaryTable from "./ChartSummaryTable";
@@ -17,12 +19,6 @@ const base = {
   grid: { left: 48, right: 16, top: 28, bottom: 28 },
   tooltip: { trigger: "axis" as const, backgroundColor: THEME.surface1, borderColor: THEME.hairline, textStyle: { color: THEME.ink } },
 };
-
-interface SpotHistoryPayload {
-  brent: { date: string; value: number }[];
-  wti: { date: string; value: number }[];
-  henryHub: { date: string; value: number }[];
-}
 
 function ChartFrame({
   title,
@@ -81,36 +77,7 @@ function UnavailableChart({ title }: { title: string }) {
   );
 }
 
-function useSpotHistory(enabled: boolean): { payload: SpotHistoryPayload | null; status: "idle" | "loading" | "ready" | "failed" } {
-  const [payload, setPayload] = useState<SpotHistoryPayload | null>(null);
-  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">(enabled ? "loading" : "idle");
-
-  useEffect(() => {
-    if (!enabled) return;
-    let cancelled = false;
-    setStatus("loading");
-    fetch("/api/eia-spot-history")
-      .then(async (response) => {
-        if (!response.ok) throw new Error("history unavailable");
-        return (await response.json()) as SpotHistoryPayload;
-      })
-      .then((data) => {
-        if (cancelled) return;
-        setPayload(data);
-        setStatus("ready");
-      })
-      .catch(() => {
-        if (!cancelled) setStatus("failed");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [enabled]);
-
-  return { payload, status };
-}
-
-function brentWtiFromHistory(payload: SpotHistoryPayload): BrentWtiPoint[] {
+function brentWtiFromHistory(payload: SpotSpreadPayload): BrentWtiPoint[] {
   const wtiByDate = new Map(payload.wti.map((point) => [point.date, point.value]));
   const points: BrentWtiPoint[] = [];
   for (const row of payload.brent) {

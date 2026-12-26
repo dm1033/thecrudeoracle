@@ -39,7 +39,13 @@ export default function SeasonalChart({
       })
       .then((payload) => {
         if (cancelled) return;
-        if (!payload?.series?.length) {
+        if (!Array.isArray(payload?.series) || !payload.series.length ||
+            !payload.series.every((item) => typeof item?.id === "string" && typeof item.name === "string" &&
+              Array.isArray(item.points) && item.points.length &&
+              item.points.every((p) => typeof p?.date === "string" && Number.isFinite(p.value)) &&
+              Array.isArray(item.bands) && item.bands.length &&
+              [...item.bands, ...(item.bandsExCovid ?? [])].every((band) => Number.isInteger(band?.isoWeek) &&
+                [band.min, band.max, band.mean, band.current, band.prior].every((n) => n === null || Number.isFinite(n))))) {
           setStatus("failed");
           return;
         }
@@ -72,7 +78,7 @@ export default function SeasonalChart({
       </div>
     );
   }
-  if (!loaded || !series) {
+  if (status === "failed" || !loaded || !series) {
     return (
       <p className="p-4 text-sm text-ink-secondary">
         The five-year EIA stock band is not loaded. No range is drawn from memory.
@@ -147,7 +153,7 @@ export default function SeasonalChart({
         />
         {latestPoint ? (
           <p className="mt-2 text-xs text-steel-400">
-            Latest {series.name}: {latestPoint.value.toFixed(1)} mb, week ending {latestPoint.date}. Full weekly history is in the CSV download.
+            Latest {series.name}: {latestPoint.value.toFixed(1)} mb, week ending {latestPoint.date}. The CSV contains the displayed seasonal bands by ISO week.
           </p>
         ) : null}
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">

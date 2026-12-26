@@ -40,7 +40,11 @@ export default function NstaProductionChart({
       })
       .then((feed) => {
         if (cancelled) return;
-        if (!feed.monthly_history || feed.monthly_history.length < 2) {
+        const rows = feed.monthly_history;
+        if (!Array.isArray(rows) || rows.length < 2 || feed.as_of !== asOf ||
+            rows.at(-1)?.period !== asOf || (latestKboed != null && rows.at(-1)?.total_kboed !== latestKboed) ||
+            !rows.every((row) => typeof row?.period === "string" &&
+              [row.total_kboed, row.gas_mmscfd, row.liquids_kbd, row.active_fields].every(Number.isFinite))) {
           setStatus("failed");
           return;
         }
@@ -53,7 +57,7 @@ export default function NstaProductionChart({
     return () => {
       cancelled = true;
     };
-  }, [history]);
+  }, [history, asOf, latestKboed]);
 
   if (status === "loading") {
     return (
@@ -69,7 +73,9 @@ export default function NstaProductionChart({
     );
   }
 
-  if (!series || series.length < 2) return null;
+  if (status === "failed" || series.length < 2) {
+    return <p className="p-4 text-sm text-steel-400">NSTA history matching this report is unavailable.</p>;
+  }
 
   const columns = [
     { key: "period", label: "Reporting Month" },

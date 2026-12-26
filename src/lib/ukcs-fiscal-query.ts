@@ -38,12 +38,12 @@ export interface UkcsFiscalQueryState {
 const OPERATOR_MAX = 80;
 
 function firstValue(value: string | string[] | undefined): string | null {
-  if (Array.isArray(value)) return value[0] ?? null;
+  if (Array.isArray(value)) return value.length === 1 ? value[0] : null;
   return value ?? null;
 }
 
 function parseFinite(raw: string | null, min: number, max: number): number | null {
-  if (raw == null || raw.trim() === "") return null;
+  if (raw == null || !/^([0-9]+(\.[0-9]*)?|\.[0-9]+)$/.test(raw.trim())) return null;
   const value = Number(raw);
   if (!Number.isFinite(value) || value < min || value > max) return null;
   return value;
@@ -90,7 +90,7 @@ export function parseUkcsFiscalSearchParams(
   defaultBrent = 72,
 ): UkcsFiscalQueryState {
   const get = (key: string): string | null => {
-    if (raw instanceof URLSearchParams) return raw.get(key);
+    if (raw instanceof URLSearchParams) return firstValue(raw.getAll(key));
     return firstValue(raw[key]);
   };
 
@@ -131,20 +131,23 @@ export function serializeUkcsFiscalSearchParams(
 ): string {
   const params = new URLSearchParams();
   if (extras.operator) params.set("operator", extras.operator);
-  params.set("kboed", String(round(input.productionKboed, 2)));
-  params.set("liquids", String(round(input.liquidsShare, 3)));
-  params.set("brent", String(round(input.brentUsdBbl, 1)));
-  params.set("gas", String(round(input.gasUsdBoe, 1)));
-  params.set("opex", String(round(input.opexUsdBoe, 1)));
-  params.set("capex", String(round(input.capexUsdM, 1)));
-  params.set("decom", String(round(input.decomUsdM, 1)));
-  params.set("epl", String(round(input.eplRate, 2)));
-  params.set("uplift", String(round(input.eplUpliftRate, 2)));
+  params.set("kboed", String(input.productionKboed));
+  params.set("liquids", String(input.liquidsShare));
+  params.set("brent", String(input.brentUsdBbl));
+  params.set("gas", String(input.gasUsdBoe));
+  params.set("opex", String(input.opexUsdBoe));
+  params.set("capex", String(input.capexUsdM));
+  params.set("decom", String(input.decomUsdM));
+  params.set("epl", String(input.eplRate));
+  params.set("uplift", String(input.eplUpliftRate));
   if (extras.fromNsta) params.set("src", "nsta");
   return params.toString();
 }
 
-function round(value: number, digits: number): number {
-  const factor = 10 ** digits;
-  return Math.round(value * factor) / factor;
+/** A shared link can be edited. Only attribute unchanged current operator figures to NSTA. */
+export function matchesOperator(state: UkcsFiscalQueryState, operators: NstaOperatorRow[]) {
+  const op = operators.find((row) => row.operator_group === state.operator);
+  return Boolean(op && state.fromNsta &&
+    Number(op.total_kboed.toFixed(2)) === state.input.productionKboed &&
+    Number(operatorLiquidsShare(op).toFixed(3)) === state.input.liquidsShare);
 }

@@ -365,8 +365,8 @@ export default function NorthSeaPage() {
           </div>
         </section>
 
-        <section id="themes-h" aria-labelledby="themes-h" className="section-anchor">
-          <h2 id="themes-h" className="h2">
+        <section id="themes-h" aria-labelledby="themes-h-heading" className="section-anchor">
+          <h2 id="themes-h-heading" className="h2">
             The six structural drivers of UKCS equity & asset value
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -379,9 +379,9 @@ export default function NorthSeaPage() {
           </div>
         </section>
 
-        <section id="names-h" aria-labelledby="names-h" className="card section-anchor">
+        <section id="names-h" aria-labelledby="names-h-heading" className="card section-anchor">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="names-h" className="h3">
+            <h2 id="names-h-heading" className="h3">
               UKCS & UK-Listed Energy Companies on the Watchlist
             </h2>
             <Link href="/company-intelligence" className="font-mono text-xs text-gold-400 underline">

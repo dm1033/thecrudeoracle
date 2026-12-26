@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 import { getPublishedPrices } from "@/lib/published-prices";
 import { priceFigureShown } from "@/lib/price-stamp";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
-import { parseUkcsFiscalSearchParams } from "@/lib/ukcs-fiscal-query";
+import { matchesOperator, parseUkcsFiscalSearchParams } from "@/lib/ukcs-fiscal-query";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
 import UkcsFiscalCalculator from "@/components/tools/UkcsFiscalCalculator";
@@ -74,7 +74,12 @@ export default async function UkcsFiscalToolPage({
           </div>
         </div>
 
-        <UkcsFiscalCalculator defaultBrent={brentSpot} initial={initial} />
+        <UkcsFiscalCalculator
+          key={JSON.stringify(initial)}
+          defaultBrent={brentSpot}
+          initial={initial}
+          verifiedOperator={matchesOperator(initial, nsta.top_operators)}
+        />
 
         <section className="card space-y-3 text-sm text-steel-300">
           <h2 className="h3 text-white">Statutory Notes & Institutional Modelling Caveats</h2>

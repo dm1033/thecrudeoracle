@@ -148,7 +148,7 @@ export default async function MonthlyChartbookPage() {
           ) : null}
           <BrentWtiChart
             latest={
-              brentShown && wtiShown && brent && wti
+              sameDay && brent && wti
                 ? { date: brent.last_updated.slice(0, 10), brent: brent.price, wti: wti.price }
                 : null
             }

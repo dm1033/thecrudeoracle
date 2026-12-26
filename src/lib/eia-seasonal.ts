@@ -43,6 +43,14 @@ export interface SeasonalSuite {
   fetchedAt: string;
 }
 
+/** A missing weekly observation is never a zero stock print. */
+export function latestSeasonalPrint(suite: SeasonalSuite | null) {
+  const series = suite?.series[0];
+  const point = series?.points.at(-1);
+  if (!series || !point?.date || !Number.isFinite(point.value)) return null;
+  return { name: series.name, date: point.date, value: point.value, change: point.change };
+}
+
 const COVID_DISTORTION_YEARS = new Set([2020, 2021]);
 
 /** ISO week of a YYYY-MM-DD date. Week 1 is the week of the year's first Thursday. */

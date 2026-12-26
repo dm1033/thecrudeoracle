@@ -15,7 +15,7 @@ import { DeferredSeasonalChart, DeferredSpotChart } from "@/components/viz/Defer
 import { getDashboardCards, pickCards } from "@/lib/dashboard-cards";
 import { loadDailyNote } from "@/lib/daily-feed";
 import { formatLongDate } from "@/lib/daily-note";
-import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
+import { getEiaSeasonalSuite, latestSeasonalPrint } from "@/lib/eia-seasonal";
 import { fiveYearForTicker } from "@/lib/five-year";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
 import { storedReleaseDates } from "@/lib/release-status";
@@ -137,14 +137,7 @@ export default async function HomePage() {
         henryHub: lastPoint(rawHistory.henryHub),
       }
     : null;
-  const seasonalLatest = rawSeasonal?.series[0]
-    ? {
-        name: rawSeasonal.series[0].name,
-        value: rawSeasonal.series[0].points.at(-1)?.value ?? 0,
-        date: rawSeasonal.series[0].points.at(-1)?.date ?? rawSeasonal.series[0].asOf ?? "",
-        change: rawSeasonal.series[0].points.at(-1)?.change ?? null,
-      }
-    : null;
+  const seasonalLatest = latestSeasonalPrint(rawSeasonal);
 
   const positioning = getGlobalPositioningFeed();
   const nsta = getNstaUkcsFeed();
@@ -270,6 +263,14 @@ export default async function HomePage() {
           className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-secondary"
         >
           Auditable U.S. EIA Brent (RBRTE) and WTI (RWTC) spot benchmarks, Wednesday WPSR commercial + SPR stock and WCRNTUS2 adjustment forensics, Dual CFTC and ICE 52-week crowding Z-scores, JODI 11-economy stocks, and UK Continental Shelf NSTA field economics — timestamped to primary agencies.
+        </p>
+        <p className="mt-3">
+          <Link
+            href="/widget"
+            className="inline-flex min-h-11 items-center border border-brass/50 px-3 py-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary"
+          >
+            Phone Widget
+          </Link>
         </p>
 
         {/* 4-Card Above-the-Fold Telemetry Strip */}

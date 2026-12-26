@@ -16,7 +16,7 @@ import {
   type WeeklyFlowLine,
   type WeeklyStockLine,
 } from "@/lib/eia-weekly";
-import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
+import { getEiaSeasonalSuite, latestSeasonalPrint } from "@/lib/eia-seasonal";
 import EiaPreviewLink from "@/components/EiaPreviewLink";
 import SeasonalChart from "@/components/viz/SeasonalChart";
 import SectionJumpBar from "@/components/SectionJumpBar";
@@ -162,8 +162,8 @@ function FlowTable({ flows }: { flows: WeeklyFlowLine[] }) {
       : null;
 
   return (
-    <section id="flows-h" aria-labelledby="flows-h" className="section-anchor">
-      <h2 id="flows-h" className="h2">
+    <section id="flows-h" aria-labelledby="flows-h-heading" className="section-anchor">
+      <h2 id="flows-h-heading" className="h2">
         Refinery runs, U.S. production, crude trade &amp; adjustment
       </h2>
       <p className="mt-2 max-w-3xl text-sm text-steel-400">
@@ -234,9 +234,9 @@ function FlowTable({ flows }: { flows: WeeklyFlowLine[] }) {
 
 function AdjustmentSection({ adj }: { adj: AdjustmentForensics }) {
   return (
-    <section id="adj-h" aria-labelledby="adj-h" className="card section-anchor">
+    <section id="adj-h" aria-labelledby="adj-h-heading" className="card section-anchor">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="adj-h" className="h3">
+        <h2 id="adj-h-heading" className="h3">
           EIA Weekly Adjustment Factor Forensics (WCRNTUS2)
         </h2>
         <span className="font-mono text-xs text-gold-400">
@@ -277,14 +277,7 @@ function AdjustmentSection({ adj }: { adj: AdjustmentForensics }) {
 
 export default async function EiaWeeklyPage() {
   const [feed, seasonal] = await Promise.all([getEiaWeekly(), getEiaSeasonalSuite()]);
-  const seasonalLatest = seasonal?.series[0]
-    ? {
-        name: seasonal.series[0].name,
-        value: seasonal.series[0].points.at(-1)?.value ?? 0,
-        date: seasonal.series[0].points.at(-1)?.date ?? seasonal.series[0].asOf ?? "",
-        change: seasonal.series[0].points.at(-1)?.change ?? null,
-      }
-    : null;
+  const seasonalLatest = latestSeasonalPrint(seasonal);
   const jumpItems = [
     { id: "seasonal-h", label: "Seasonal" },
     { id: "latest-h", label: "Latest" },
@@ -355,8 +348,8 @@ export default async function EiaWeeklyPage() {
                 {feed.fallback ? " This is the last successful read. A newer read did not succeed." : ""}
               </p>
             </section>
-            <section id="stocks-h" aria-labelledby="stocks-h" className="section-anchor">
-              <h2 id="stocks-h" className="h2">
+            <section id="stocks-h" aria-labelledby="stocks-h-heading" className="section-anchor">
+              <h2 id="stocks-h-heading" className="h2">
                 Stocks (Commercial &amp; SPR)
               </h2>
               <p className="mt-2 max-w-3xl text-sm text-steel-400">

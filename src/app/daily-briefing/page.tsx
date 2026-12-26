@@ -24,6 +24,7 @@ import { getGlobalInventoriesFeed } from "@/lib/global-inventories";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { num } from "@/lib/oracle-intelligence";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
+import { priceFigureShown, priceSourceLabel } from "@/lib/price-stamp";
 import { briefingHeadlineDate } from "@/lib/briefing-date";
 
 export const revalidate = 7200;
@@ -82,10 +83,12 @@ export default async function DailyBriefingPage() {
   const nsta = getNstaUkcsFeed();
   const monitor = await getMonitorFeedWithLiveEia();
 
-  const brent = feed.prices.find((p) => p.ticker === "BRN");
-  const wti = feed.prices.find((p) => p.ticker === "WTI");
-  const hh = feed.prices.find((p) => p.ticker === "HH");
-  const spread = brent && wti ? brent.price - wti.price : null;
+  const brent = feed.prices.find((p) => p.ticker === "BRN" && priceFigureShown(p) && priceSourceLabel(p) === "EIA");
+  const wti = feed.prices.find((p) => p.ticker === "WTI" && priceFigureShown(p) && priceSourceLabel(p) === "EIA");
+  const hh = feed.prices.find((p) => p.ticker === "HH" && priceFigureShown(p) && priceSourceLabel(p) === "EIA");
+  const paired = brent && wti && brent.last_updated.slice(0, 10) === wti.last_updated.slice(0, 10)
+    ? { date: brent.last_updated.slice(0, 10), brent: brent.price, wti: wti.price }
+    : null;
 
   const wtiCot = positioning.contracts.find((c) => c.id === "cftc-wti");
   const brentCot = positioning.contracts.find((c) => c.id === "ice-brent");
@@ -111,8 +114,8 @@ export default async function DailyBriefingPage() {
     {
       label: "1 · Oil Benchmark Summary (EIA Spot)",
       body:
-        brent && wti && feed.eia
-          ? `EIA Spot Europe Brent (RBRTE) printed $${brent.price.toFixed(2)}/bbl (${brent.daily_change >= 0 ? "+" : ""}${brent.daily_change.toFixed(2)}%) and Cushing WTI (RWTC) printed $${wti.price.toFixed(2)}/bbl (${wti.daily_change >= 0 ? "+" : ""}${wti.daily_change.toFixed(2)}%) as of ${headlineDate}. The transatlantic Brent–WTI spread stands at $${(spread ?? 0).toFixed(2)}/bbl.`
+        brent && wti && paired && feed.eia
+          ? `EIA Spot Europe Brent (RBRTE) printed $${brent.price.toFixed(2)}/bbl (${brent.daily_change >= 0 ? "+" : ""}${brent.daily_change.toFixed(2)}%) and Cushing WTI (RWTC) printed $${wti.price.toFixed(2)}/bbl (${wti.daily_change >= 0 ? "+" : ""}${wti.daily_change.toFixed(2)}%) as of ${briefingHeadlineDate(paired.date)}. The transatlantic Brent–WTI spread stands at $${(paired.brent - paired.wti).toFixed(2)}/bbl.`
           : `EIA spot figures temporarily unavailable. Latest scheduled public monitor and positioning feeds remain active (${positioning.as_of}). Visit /crude-oil-prices for benchmark series.`,
     },
     {
@@ -224,13 +227,7 @@ export default async function DailyBriefingPage() {
       />
       <div className="container-site space-y-10 py-10">
         <BottomLineCard feed={feed} />
-        <BrentWtiChart
-          latest={
-            brent && wti
-              ? { date: (feed.eiaUpdated ?? brent.last_updated).slice(0, 10), brent: brent.price, wti: wti.price }
-              : null
-          }
-        />
+        <BrentWtiChart latest={paired} />
 
         {/* 11-Part Multi-Agency Briefing */}
         <article className="card p-6 sm:p-8">

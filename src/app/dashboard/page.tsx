@@ -18,7 +18,7 @@ import { isSampleInstrument } from "@/lib/sample-marks";
 import { BrentWtiChart, HenryHubChart } from "@/components/charts/Charts";
 import SeasonalChart from "@/components/viz/SeasonalChart";
 import SpotSpreadTerminal from "@/components/viz/SpotSpreadTerminal";
-import { getEiaSeasonalSuite } from "@/lib/eia-seasonal";
+import { getEiaSeasonalSuite, latestSeasonalPrint } from "@/lib/eia-seasonal";
 import { fiveYearForTicker } from "@/lib/five-year";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
 import { storedReleaseDates } from "@/lib/release-status";
@@ -69,23 +69,15 @@ export default async function DashboardPage() {
   const wti = feed.prices.find((price) => price.ticker === "WTI");
   const henry = feed.prices.find((price) => price.ticker === "HH");
   const latestBrentWti =
-    brent && wti && priceFigureShown(brent) && priceFigureShown(wti)
+    brent && wti && priceFigureShown(brent) && priceFigureShown(wti) &&
+    brent.last_updated.slice(0, 10) === wti.last_updated.slice(0, 10)
       ? { date: brent.last_updated.slice(0, 10), brent: brent.price, wti: wti.price }
-      : feed.brentWtiHistory.at(-1) ?? null;
+      : null;
   const latestHenry =
     henry && priceFigureShown(henry)
       ? { date: henry.last_updated.slice(0, 10), hh: henry.price }
-      : feed.henryHubHistory.at(-1)
-        ? { date: feed.henryHubHistory.at(-1)!.date, hh: feed.henryHubHistory.at(-1)!.value }
-        : null;
-  const seasonalLatest = seasonal?.series[0]
-    ? {
-        name: seasonal.series[0].name,
-        value: seasonal.series[0].points.at(-1)?.value ?? 0,
-        date: seasonal.series[0].points.at(-1)?.date ?? seasonal.series[0].asOf ?? "",
-        change: seasonal.series[0].points.at(-1)?.change ?? null,
-      }
-    : null;
+      : null;
+  const seasonalLatest = latestSeasonalPrint(seasonal);
   const intelRows = INTEL_GROUPS.flatMap((group) => {
     const company = watchlistCompanies.find(
       (row) =>
@@ -137,8 +129,8 @@ export default async function DashboardPage() {
       />
       <div className="container-site space-y-10 py-10">
         <ReleaseStatusStrip eiaWeekEnding={stored.eiaWeekEnding} cotReportDate={stored.cotReportDate} />
-        <section id="mp-h" aria-labelledby="mp-h" className="section-anchor">
-          <h2 id="mp-h" className="h2">
+        <section id="mp-h" aria-labelledby="mp-h-heading" className="section-anchor">
+          <h2 id="mp-h-heading" className="h2">
             Market prices
           </h2>
           <PriceFreshness feed={feed} />
@@ -153,8 +145,8 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <section id="supply-h" aria-labelledby="supply-h" className="section-anchor">
-          <h2 id="supply-h" className="h2">
+        <section id="supply-h" aria-labelledby="supply-h-heading" className="section-anchor">
+          <h2 id="supply-h-heading" className="h2">
             Supply
           </h2>
           <p className="mt-1 text-sm text-steel-500">
@@ -163,8 +155,8 @@ export default async function DashboardPage() {
           <DataCardGrid cards={cards.supply} empty="Supply figures: not loaded. No stored figure is shown in their place." />
         </section>
 
-        <section id="demand-h" aria-labelledby="demand-h" className="section-anchor">
-          <h2 id="demand-h" className="h2">
+        <section id="demand-h" aria-labelledby="demand-h-heading" className="section-anchor">
+          <h2 id="demand-h-heading" className="h2">
             Demand
           </h2>
           <p className="mt-1 text-sm text-steel-500">
@@ -173,8 +165,8 @@ export default async function DashboardPage() {
           <DataCardGrid cards={cards.demand} empty="Demand figures: not loaded. No stored figure is shown in their place." />
         </section>
 
-        <section id="context-h" aria-labelledby="context-h" className="section-anchor">
-          <h2 id="context-h" className="h2">
+        <section id="context-h" aria-labelledby="context-h-heading" className="section-anchor">
+          <h2 id="context-h-heading" className="h2">
             News, positioning and macro
           </h2>
           <p className="mt-1 text-sm text-steel-500">
@@ -183,12 +175,12 @@ export default async function DashboardPage() {
           <DataCardGrid cards={cards.context} empty="News, positioning and macro figures: not loaded." />
         </section>
 
-        <section id="charts-h" aria-labelledby="charts-h" className="section-anchor">
-          <h2 id="charts-h" className="h2">
+        <section id="charts-h" aria-labelledby="charts-h-heading" className="section-anchor">
+          <h2 id="charts-h-heading" className="h2">
             Chart pack
           </h2>
           <div className="mt-4 border border-border-hairline">
-            <SpotSpreadTerminal deepHistory />
+            <SpotSpreadTerminal />
           </div>
           <p className="mt-2 text-xs text-steel-500">
             Delayed EIA spot history loads after the headline prints. Longer ranges stay on this chart. Headline
@@ -225,9 +217,9 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <section id="intel-h" aria-labelledby="intel-h" className="section-anchor">
+        <section id="intel-h" aria-labelledby="intel-h-heading" className="section-anchor">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="intel-h" className="h2">
+            <h2 id="intel-h-heading" className="h2">
               Investment intelligence
             </h2>
             <Link href="/watchlist" className="text-sm font-semibold text-gold-400 hover:text-gold-300">
@@ -272,8 +264,8 @@ export default async function DashboardPage() {
           )}
         </section>
 
-        <section id="bl-h" aria-labelledby="bl-h" className="section-anchor">
-          <h2 id="bl-h" className="sr-only">
+        <section id="bl-h" aria-labelledby="bl-h-heading" className="section-anchor">
+          <h2 id="bl-h-heading" className="sr-only">
             Daily bottom line
           </h2>
           <BottomLineCard feed={feed} />

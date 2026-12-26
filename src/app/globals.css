@@ -14,7 +14,7 @@ body {
 }
 
 .section-jump {
-  top: 7.35rem;
+  top: 6.875rem;
 }
 
 @media (min-width: 1024px) {
@@ -26,14 +26,14 @@ body {
 .section-anchor,
 section[id],
 h2[id] {
-  scroll-margin-top: 9.5rem;
+  scroll-margin-top: 10rem;
 }
 
 @media (min-width: 1024px) {
   .section-anchor,
   section[id],
   h2[id] {
-    scroll-margin-top: 7rem;
+    scroll-margin-top: 8rem;
   }
 }
 

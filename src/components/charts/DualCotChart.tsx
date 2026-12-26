@@ -47,8 +47,18 @@ export default function DualCotChart({
       })
       .then((feed) => {
         if (cancelled) return;
-        const next = feed.contracts ?? [];
-        if (!next.some((contract) => contract.history.length >= 2)) {
+        const next = feed.contracts.filter((contract) => {
+          const expected = seed?.find((item) => item.id === contract.id);
+          const rows = contract.history;
+          return (!seed || (expected && expected.report_date === contract.report_date &&
+            expected.managed_money_net === contract.managed_money_net)) &&
+            typeof contract.instrument === "string" && Array.isArray(rows) && rows.length >= 2 &&
+            rows.at(-1)?.date === contract.report_date && rows.at(-1)?.net === contract.managed_money_net &&
+            (contract.zscore_52w == null || Number.isFinite(contract.zscore_52w)) &&
+            rows.every((row) => typeof row?.date === "string" &&
+              [row.net, row.long, row.short].every(Number.isFinite));
+        });
+        if (!next.length) {
           setStatus("failed");
           return;
         }
@@ -62,7 +72,7 @@ export default function DualCotChart({
     return () => {
       cancelled = true;
     };
-  }, [contracts]);
+  }, [contracts, seed]);
 
   const buttons = loaded.length
     ? loaded.map((contract) => ({ id: contract.id, instrument: contract.instrument }))
@@ -85,7 +95,7 @@ export default function DualCotChart({
     );
   }
 
-  if (!active || active.history.length < 2) {
+  if (status === "failed" || !active || active.history.length < 2) {
     return (
       <figure className="card">
         <figcaption className="text-sm font-semibold text-white">Managed-money net positioning</figcaption>
@@ -114,7 +124,7 @@ export default function DualCotChart({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline pb-3">
         <div>
           <span className="text-sm font-semibold text-white">
-            {active.instrument} — Managed-Money Net Positioning (26-Week History)
+            {active.instrument} — Managed-Money Net Positioning ({active.history.length} reports)
           </span>
           <span className="mt-0.5 block font-mono text-xs text-steel-500">
             {active.exchange} · Report date {active.report_date} · 52w Z-Score:{" "}

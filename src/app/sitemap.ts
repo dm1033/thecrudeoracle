@@ -8,10 +8,11 @@ import { SITE } from "@/lib/site";
 /** Same window as the daily note. Dated note URLs refresh with that read. */
 export const revalidate = 7200;
 
-const REFRESH_WITH_TODAY = new Set(["/daily", "/eia-weekly", "/eia-weekly-petroleum-status"]);
+const REFRESH_WITH_TODAY = new Set(["/daily", "/widget", "/eia-weekly", "/eia-weekly-petroleum-status"]);
 
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"] }[] = [
   { path: "/", priority: 1.0, changeFrequency: "daily" },
+  { path: "/widget", priority: 0.9, changeFrequency: "daily" },
   { path: "/daily", priority: 0.9, changeFrequency: "daily" },
   { path: "/eia-weekly", priority: 0.9, changeFrequency: "weekly" },
   { path: "/eia-weekly-petroleum-status", priority: 0.9, changeFrequency: "weekly" },

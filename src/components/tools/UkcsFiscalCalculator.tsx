@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { computeUkcsFiscalScenario, type UkcsFiscalInput } from "@/lib/nsta-ukcs";
 import {
   defaultUkcsFiscalInput,
+  parseUkcsFiscalSearchParams,
+  UKCS_FISCAL_PARAM_KEYS,
   serializeUkcsFiscalSearchParams,
   type UkcsFiscalQueryState,
 } from "@/lib/ukcs-fiscal-query";
@@ -87,14 +89,22 @@ function fmtUsdM(v: number): string {
 export default function UkcsFiscalCalculator({
   defaultBrent = 72,
   initial,
+  verifiedOperator = false,
 }: {
   defaultBrent?: number;
   initial?: UkcsFiscalQueryState;
+  verifiedOperator?: boolean;
 }) {
   const [input, setInput] = useState<UkcsFiscalInput>(initial?.input ?? defaultUkcsFiscalInput(defaultBrent));
   const [operator, setOperator] = useState<string | null>(initial?.operator ?? null);
   const [fromNsta, setFromNsta] = useState(Boolean(initial?.fromNsta));
   const [copied, setCopied] = useState(false);
+  const [manualLink, setManualLink] = useState("");
+  const verified = verifiedOperator && initial?.input.productionKboed === input.productionKboed &&
+    initial.input.liquidsShare === input.liquidsShare;
+  const query = serializeUkcsFiscalSearchParams(input, { operator, fromNsta });
+  const parsed = parseUkcsFiscalSearchParams(new URLSearchParams(query), defaultBrent);
+  const valid = (Object.keys(input) as (keyof UkcsFiscalInput)[]).every((key) => parsed.input[key] === input[key]);
 
   const result = useMemo(() => computeUkcsFiscalScenario(input), [input]);
 
@@ -114,12 +124,14 @@ export default function UkcsFiscalCalculator({
   }, [input]);
 
   useEffect(() => {
-    const query = serializeUkcsFiscalSearchParams(input, { operator, fromNsta });
-    const next = `${window.location.pathname}?${query}`;
-    if (`${window.location.pathname}${window.location.search}` !== next) {
-      window.history.replaceState(null, "", next);
-    }
-  }, [input, operator, fromNsta]);
+    setManualLink("");
+    setCopied(false);
+    if (!valid) return;
+    const url = new URL(window.location.href);
+    for (const key of UKCS_FISCAL_PARAM_KEYS) url.searchParams.delete(key);
+    new URLSearchParams(query).forEach((value, key) => url.searchParams.set(key, value));
+    if (window.location.href !== url.href) window.history.replaceState(null, "", url.href);
+  }, [query, valid]);
 
   const setField = <K extends keyof UkcsFiscalInput>(key: K, val: number) => {
     setInput((prev) => ({ ...prev, [key]: Number.isFinite(val) ? val : 0 }));
@@ -132,13 +144,15 @@ export default function UkcsFiscalCalculator({
   };
 
   const copyScenarioLink = async () => {
-    const query = serializeUkcsFiscalSearchParams(input, { operator, fromNsta });
+    if (!valid) return;
     const href = `${window.location.origin}${window.location.pathname}?${query}`;
     try {
       await navigator.clipboard.writeText(href);
+      setManualLink("");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
+      setManualLink(href);
       setCopied(false);
     }
   };
@@ -168,9 +182,12 @@ export default function UkcsFiscalCalculator({
           role="status"
           className="rounded-lg border border-brass/60 bg-brass/10 px-4 py-3 text-sm leading-relaxed text-steel-200"
         >
-          <strong className="text-white">Pre-filled from delayed NSTA PPRS gross operated output</strong> for{" "}
-          <strong className="text-white">{operator}</strong>. These figures are gross operated volumes, not net working
-          interest — adjust production to your net WI. Informational model only, not financial or tax advice.
+          <strong className="text-white">
+            {verified ? "Pre-filled from delayed NSTA PPRS gross operated output" :
+              "Edited or unverified scenario based on a delayed NSTA PPRS gross operated output link"}
+          </strong>{" "}for{" "}
+          <strong className="text-white">{operator}</strong>. NSTA reports gross operated volumes, not net working
+          interest. Check the inputs and adjust production to your net WI. Informational model only, not financial or tax advice.
         </div>
       ) : null}
       {/* Preset Scenario Selector */}
@@ -192,6 +209,7 @@ export default function UkcsFiscalCalculator({
             </button>
             <button
               type="button"
+              disabled={!valid}
               onClick={() => void copyScenarioLink()}
               className="whitespace-nowrap rounded border border-border-strong bg-surface-2 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-primary hover:border-brass hover:text-brass"
             >
@@ -199,6 +217,8 @@ export default function UkcsFiscalCalculator({
             </button>
           </div>
         </div>
+        {!valid && <p role="alert">Enter values within the stated limits before sharing this scenario.</p>}
+        {manualLink && <input className="mt-2 w-full" aria-label="Copy link manually" readOnly value={manualLink} onFocus={(e) => e.target.select()} />}
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {PRESETS.map((p) => (
             <button
@@ -223,7 +243,7 @@ export default function UkcsFiscalCalculator({
               Net Production (kboe/d)
               <input
                 type="number"
-                step="1"
+                step="0.01"
                 min="1"
                 max="500"
                 value={input.productionKboed}
@@ -235,7 +255,7 @@ export default function UkcsFiscalCalculator({
               Liquids Share (0.0 – 1.0)
               <input
                 type="number"
-                step="0.05"
+                step="0.001"
                 min="0"
                 max="1"
                 value={input.liquidsShare}
@@ -247,7 +267,7 @@ export default function UkcsFiscalCalculator({
               Realised Brent ($/bbl)
               <input
                 type="number"
-                step="1"
+                step="0.1"
                 min="20"
                 max="150"
                 value={input.brentUsdBbl}

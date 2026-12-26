@@ -26,6 +26,7 @@ export interface TapeCell {
 
 const NAV = [
   { label: "Desk", href: "/dashboard" },
+  { label: "Phone Widget", href: "/widget" },
   { label: "Prices", href: "/crude-oil-prices" },
   { label: "EIA Weekly", href: "/eia-weekly" },
   { label: "Positioning", href: "/tools/positioning" },
@@ -38,10 +39,10 @@ const NAV = [
 
 const ROUTES = [
   ...NAV,
+  { label: "Home", href: "/" },
   { label: "Daily Note", href: "/daily" },
   { label: "Daily Briefing", href: "/daily-briefing" },
   { label: "Subscribe", href: "/subscribe" },
-  { label: "Dashboard", href: "/dashboard" },
   { label: "Company Intelligence", href: "/company-intelligence" },
   { label: "Gas / LNG", href: "/gas-lng" },
   { label: "OPEC supply", href: "/opec-supply-risk" },
@@ -106,6 +107,10 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
     return () => window.removeEventListener("keydown", onKey);
   }, [pathname]);
 
+  if (pathname === "/widget") {
+    return <>{children}</>;
+  }
+
   function go(href: string) {
     setPalette(false);
     router.push(href);
@@ -134,7 +139,6 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
             </div>
           ))}
           <div className="ml-auto flex shrink-0 items-center gap-3 px-3">
-            {" "}
             <span className={`whitespace-nowrap font-mono text-xs tracking-[0.08em] ${notice ? "text-ink-muted" : "text-brass"}`}>
               {notice ?? TICKER_DELAYED_BADGE}
             </span>
@@ -150,12 +154,12 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
           </div>
         </div>
         <header className="flex h-11 items-center gap-4 px-4">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" aria-label="Crude Oracle home" className="flex min-w-0 items-center gap-2 lg:shrink-0">
             <BrandMark alt="" priority className="h-7 w-auto" sizes="32px" />
-            <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-primary">Crude Oracle</span>
+            <span className="hidden font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-primary min-[410px]:inline">Crude Oracle</span>
           </Link>
-          <nav aria-label="Main navigation" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+          <nav aria-label="Main navigation" className="hidden min-w-0 overflow-x-auto lg:block">
+            <ul className="flex items-center gap-1 whitespace-nowrap">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -169,7 +173,7 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               ))}
             </ul>
           </nav>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap">
             <button
               type="button"
               aria-label="Search routes, series and tools"

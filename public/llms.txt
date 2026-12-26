@@ -11,6 +11,7 @@ The Crude Oracle provides market commentary, quantitative tools, educational con
 ## Key pages
 
 - [Home](https://www.thecrudeoracle.com/): Primary crude oil terminal, Brent & WTI benchmarks, Dual COT, and delayed public multi-agency data
+- [Phone desk widget](https://www.thecrudeoracle.com/widget): Compact home-screen desk with delayed public EIA Brent, WTI, Henry Hub, US crude stocks, CFTC WTI managed money and STEO implied balance, each with its as-of date
 - [Daily morning note](https://www.thecrudeoracle.com/daily): Latest EIA Brent (`RBRTE`), WTI (`RWTC`) and Henry Hub (`RNGWHHD`) spot prints, changes, Brent–WTI spread, and release calendar
 - [Daily Briefing](https://www.thecrudeoracle.com/daily-briefing): Automated 11-part multi-agency morning note across EIA, CFTC/ICE, JODI and NSTA feeds
 - [Monthly Global & UKCS Oil Chartbook](https://www.thecrudeoracle.com/chartbook): Printable executive PDF chartbook with CSV and watermarked PNG media exports

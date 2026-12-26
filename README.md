@@ -23,6 +23,7 @@ npm run build      # production build
 | Area | Route(s) |
 |---|---|
 | Home (hero, dashboard preview, pricing, FAQ) | `/` |
+| Phone desk widget (home-screen PWA) | `/widget` |
 | Dashboard (prices, supply, demand, risk, charts, intel, bottom line) | `/dashboard` |
 | Daily briefing (11-section template + archive) | `/daily-briefing` |
 | Investment watchlist (12 segments) | `/watchlist` |
@@ -36,7 +37,7 @@ npm run build      # production build
 | Company | `/about`, `/contact` |
 | Legal | `/privacy-policy`, `/terms-of-use`, `/financial-disclaimer`, `/data-disclaimer` |
 | Admin instructions | `/admin` (noindex, not linked publicly) |
-| SEO | `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/manifest.json` |
+| SEO | `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/manifest.json`, `/widget.webmanifest` |
 
 ## Data-driven content
 
