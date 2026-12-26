@@ -46,6 +46,13 @@ const SECTIONS: { title: string; body: string[] }[] = [
     ],
   },
   {
+    title: "Homepage barrel reading: a scored direction, not a price target",
+    body: [
+      "The homepage shows the latest delayed EIA Brent and WTI spot prints, then a rules-based reading for the next weekly Brent move. The reading is dated to the latest EIA commercial-crude stock week. Five votes are counted, and each uses only prints dated on or before that week: US commercial crude against its five-year same-week average, Cushing crude against its five-year same-week average, Brent over the prior 20 prints, WTI over the prior 20 prints, and the week-on-week change in US commercial crude. Stocks below the average, a price rise, and a stock draw each vote higher. The majority decides. A tie is no call.",
+      "The same rule is then scored on earlier stock weeks. A week counts only when Brent moved between that week and the next stock week. The homepage shows how many of those weeks the reading matched and how many it missed. The record is whatever that count is. It is not adjusted to force a winning rate. The reading is not a dollar forecast, not a certainty, and not investment advice.",
+    ],
+  },
+  {
     title: "Positioning: 52-week COT Z-scores",
     body: [
       "For each Commitments of Traders contract we take managed-money net position (long minus short) from the CFTC or ICE report and express it as a Z-score against its own trailing 52-week mean and standard deviation. CFTC now publishes twice a week; ICE remains weekly. A reading of −2σ means positioning is two standard deviations below its one-year average — unusually short by recent standards, not a forecast.",
@@ -94,7 +101,7 @@ export default function MethodologyPage() {
           description:
             "How COT Z-scores, ex-COVID stock bands, the EIA adjustment factor and OPEC spare capacity are calculated from named public sources.",
           url: `${SITE.url}/methodology`,
-          dateModified: "2026-12-21",
+          dateModified: "2026-12-26",
           isAccessibleForFree: true,
           creator: { "@id": `${SITE.url}/#organization` },
           license: `${SITE.url}/data-sources`,

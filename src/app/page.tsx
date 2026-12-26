@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import BarrelReading from "@/components/BarrelReading";
 import DataCardView from "@/components/DataCardView";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import FAQ from "@/components/FAQ";
@@ -12,7 +13,10 @@ import PresentedBy from "@/components/PresentedBy";
 import EiaPreviewLink from "@/components/EiaPreviewLink";
 import SeaborneTerminalMap from "@/components/viz/SeaborneTerminalMap";
 import { DeferredSeasonalChart, DeferredSpotChart } from "@/components/viz/DeferredCharts";
+import { buildBarrelReading } from "@/lib/barrel-reading";
 import { getDashboardCards, pickCards } from "@/lib/dashboard-cards";
+import { priceFigureShown } from "@/lib/price-stamp";
+import { getPublishedPrices } from "@/lib/published-prices";
 import { loadDailyNote } from "@/lib/daily-feed";
 import { formatLongDate } from "@/lib/daily-note";
 import { getEiaSeasonalSuite, latestSeasonalPrint } from "@/lib/eia-seasonal";
@@ -122,11 +126,12 @@ function lastPoint(points: { date: string; value: number }[] | undefined): { dat
 }
 
 export default async function HomePage() {
-  const [cards, rawHistory, rawSeasonal, noteResult] = await Promise.all([
+  const [cards, rawHistory, rawSeasonal, noteResult, published] = await Promise.all([
     getDashboardCards(),
     getHistoricalSpotSeries(),
     getEiaSeasonalSuite(),
     loadDailyNote("latest"),
+    getPublishedPrices(),
   ]);
 
   const latestSpot = rawHistory
@@ -165,6 +170,83 @@ export default async function HomePage() {
   const signals = pickCards(cards, ["us-crude", "steo-cops_opec", "wti-positioning", "supply-news", "cushing"], 5);
   const releases = upcomingReleases(new Date()).slice(0, 3);
   const latestNote = noteResult.status === "ready" ? noteResult.note : null;
+  const loadedReading = buildBarrelReading(rawHistory, rawSeasonal);
+  const quote = (ticker: string) => {
+    const price = published.prices.find((item) => item.ticker === ticker);
+    if (!price || !priceFigureShown(price)) return null;
+    if (price.data_type !== "delayed" || !/EIA/i.test(price.source)) return null;
+    return price;
+  };
+  const fromTape = (label: string, series: string, key: "brent" | "wti") => {
+    const latest = published.brentWtiHistory.at(-1);
+    if (!latest) return null;
+    const previous = published.brentWtiHistory.at(-2);
+    return {
+      label,
+      series,
+      value: latest[key],
+      date: latest.date,
+      change: previous ? Math.round((latest[key] - previous[key]) * 100) / 100 : null,
+      previousDate: previous?.date ?? null,
+    };
+  };
+  const fromQuote = (label: string, series: string, ticker: string) => {
+    const price = quote(ticker);
+    if (!price) return null;
+    const previous = price.daily_change === -100 ? null : price.price / (1 + price.daily_change / 100);
+    return {
+      label,
+      series,
+      value: price.price,
+      date: price.last_updated.slice(0, 10),
+      change: previous == null ? null : Math.round((price.price - previous) * 100) / 100,
+      previousDate: null,
+    };
+  };
+  const brentQuote = quote("BRN");
+  const wtiQuote = quote("WTI");
+  const tapeLatest = published.brentWtiHistory.at(-1) ?? null;
+  const barrelReading = {
+    ...loadedReading,
+    brent:
+      loadedReading.brent ??
+      fromTape("Brent", "RBRTE", "brent") ??
+      (latestNote
+        ? {
+            label: "Brent",
+            series: "RBRTE",
+            value: latestNote.brent.window.latest.value,
+            date: latestNote.brent.window.latest.date,
+            change: latestNote.brent.window.day.absolute,
+            previousDate: latestNote.brent.window.day.versusDate,
+          }
+        : fromQuote("Brent", "RBRTE", "BRN")),
+    wti:
+      loadedReading.wti ??
+      fromTape("WTI", "RWTC", "wti") ??
+      (latestNote
+        ? {
+            label: "WTI",
+            series: "RWTC",
+            value: latestNote.wti.window.latest.value,
+            date: latestNote.wti.window.latest.date,
+            change: latestNote.wti.window.day.absolute,
+            previousDate: latestNote.wti.window.day.versusDate,
+          }
+        : fromQuote("WTI", "RWTC", "WTI")),
+    spread:
+      loadedReading.spread ??
+      (tapeLatest ? Math.round((tapeLatest.brent - tapeLatest.wti) * 100) / 100 : null) ??
+      latestNote?.spread?.value ??
+      (brentQuote && wtiQuote ? Math.round((brentQuote.price - wtiQuote.price) * 100) / 100 : null),
+    spreadDate:
+      loadedReading.spreadDate ??
+      tapeLatest?.date ??
+      latestNote?.spread?.date ??
+      (brentQuote && wtiQuote && brentQuote.last_updated.slice(0, 10) === wtiQuote.last_updated.slice(0, 10)
+        ? brentQuote.last_updated.slice(0, 10)
+        : null),
+  };
 
   const homeSchema = {
     "@context": "https://schema.org",
@@ -332,6 +414,8 @@ export default async function HomePage() {
           </Link>
         </div>
       </header>
+
+      <BarrelReading reading={barrelReading} />
 
       <div className="container-site py-4">
         <ReleaseStatusStrip eiaWeekEnding={stored.eiaWeekEnding} cotReportDate={stored.cotReportDate} />
