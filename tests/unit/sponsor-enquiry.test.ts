@@ -32,7 +32,8 @@ describe("sponsor enquiry", () => {
     expect(href).toContain("Sponsorship enquiry: Site sponsorship");
     expect(href).toContain("site-sponsor");
     expect(href).toContain("£100/month");
-    expect(href).toContain("Homepage, crude oil prices");
+    expect(href).toContain("Homepage, Crude oil prices");
+    expect(href).toContain("Phone Widget");
   });
 
   it("ignores a placeholder access key and posts when a real one is set", async () => {

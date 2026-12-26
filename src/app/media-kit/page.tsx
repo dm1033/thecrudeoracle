@@ -7,10 +7,11 @@ import SavePdfButton from "@/components/SavePdfButton";
 import { SPONSOR_OFFER, sponsorBooking } from "@/lib/sponsor-slots";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { WIDGET_PATH, WIDGET_URL } from "@/lib/widget-meta";
 
 export const metadata: Metadata = pageMeta(
   "Media kit and chart reproduction license",
-  "Chart reproduction license and the £100/month sponsorship for The Crude Oracle.",
+  `Chart reproduction license and ${SPONSOR_OFFER.price} site sponsorship including the Phone Widget.`,
   "/media-kit",
 );
 
@@ -29,29 +30,29 @@ export default function MediaKitPage() {
         <div className="container-site space-y-10 py-10">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl text-sm text-steel-400">
-              Use <strong className="text-white">Save one-page PDF</strong> for a one-page sheet: the public data, the chart license, and the sponsorship.
+              Use <strong className="text-white">Save one-page PDF</strong> for a summary of the data, chart licence and sponsorship.
             </p>
             <SavePdfButton />
           </div>
 
           <section className="prose-dark max-w-3xl" aria-labelledby="what-h">
-            <h2 id="what-h">Platform Scope & Official Multi-Agency Cadence</h2>
+            <h2 id="what-h">Research and public data sources</h2>
             <p>
               {SITE.name} is an open-access crude oil, natural gas, positioning, and UK Continental Shelf (UKCS) research site founded by{" "}
               <Link href="/about">David John Miller CEng</Link>.
             </p>
             <p>
-              Every dataset on the platform follows the exact release schedule of its primary public statistical authority—never synthetic estimates or unlicensed exchange scrapes:
+              Publication dates vary by series. Check the source and date on each figure.
             </p>
             <ul>
               <li>
-                <strong>US EIA Open Data API v2 (Weekly & Monthly):</strong> Spot benchmark series for Europe Brent (<code>RBRTE</code>), Cushing WTI (<code>RWTC</code>), NY Harbor cracks, and Henry Hub (<code>RNGWHHD</code>) are published weekly by the EIA alongside the Wednesday 10:30 ET Weekly Petroleum Status Report (WPSR, covering commercial crude, SPR <code>WCSSTUS1</code>, refinery runs, imports/exports, and unaccounted-for crude adjustment <code>WCRNTUS2</code>), supplemented monthly by the Short-Term Energy Outlook (STEO).
+                <strong>US Energy Information Administration (EIA)</strong> publishes Brent, WTI and Henry Hub spot series, weekly petroleum stocks and the monthly Short-Term Energy Outlook (STEO).
               </li>
               <li>
-                <strong>Dual CFTC & ICE Futures Europe COT:</strong> 52-week disaggregated managed-money and producer/merchant positioning across NYMEX WTI, ICE Brent, ICE Gasoil, RBOB, ULSD, Henry Hub, and ICE Dubai 1st Line. CFTC publishes Wednesday and Friday; ICE remains weekly.
+                <strong>CFTC and ICE Futures Europe</strong> publish positioning reports covering contracts including WTI, Brent and gasoil.
               </li>
               <li>
-                <strong>JODI-Oil & UK NSTA Open Data (Monthly):</strong> Closing crude and product stocks, refinery intake, and demand across 11 major global economies (JODI-Oil) plus field-by-field UKCS hydrocarbon production returns (NSTA PPRS) paired with an interactive 78% EPL fiscal calculator.
+                <strong>JODI-Oil and the UK NSTA</strong> supply oil inventory, demand and UK field production data. The site also offers a UKCS fiscal calculator.
               </li>
             </ul>
             <p>
@@ -83,11 +84,11 @@ export default function MediaKitPage() {
 
           <section aria-labelledby="audience-h">
             <h2 id="audience-h" className="h2">
-              Reader Profile & Verified Onboarding Segmentation
+              Who the site is designed for
             </h2>
             <div className="prose-dark mt-3 max-w-3xl">
               <p>
-                {SITE.name} is built for physical and paper commodity traders, hedge fund / CTA analysts, long-only energy equity PMs, UKCS corporate finance & tax advisers, and energy journalists. Subscriber onboarding captures institutional desk role and primary coverage focus directly. Unverified audience estimates are never published; verified metrics render automatically below once audited.
+                We design the tools for commodity traders, energy analysts, portfolio managers, UKCS advisers and energy journalists. We publish audience figures only when verified.
               </p>
             </div>
             <AudienceMetrics />
@@ -98,15 +99,34 @@ export default function MediaKitPage() {
               Sponsorship
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
-              One placement at {SPONSOR_OFFER.price}, labelled Presented by, on the {SPONSOR_OFFER.placement.toLowerCase()}.
-              Booking is on the{" "}
+              One Presented by placement costs {SPONSOR_OFFER.price} and runs for a calendar month.
+              It includes your name, HTTPS link and short tagline across these pages — {SPONSOR_OFFER.placement}.
+            </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
+              Readers can pin the <Link href={WIDGET_PATH} className="text-gold-400 underline">Phone Widget</Link> to
+              an iPhone or Android home screen. The advert appears inside the page below the share and pin controls.
+              Figures are delayed and dated. Missing values show as Unavailable.
+            </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
+              We label the strip Advertisement and mark the link as sponsored. Sponsors cannot preview or influence
+              research, data or publication timing. Sponsorship implies no endorsement.{" "}
+              <Link href="/editorial-policy" className="text-gold-400 underline">Editorial policy</Link>
+            </p>
+            <p className="mt-3 text-sm">
+              <a className="text-gold-400 underline" href="/Crude-Oracle-Sponsor-Kit.pdf" download>
+                Download the sponsor kit (PDF)
+              </a>
+            </p>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-steel-300">
+              Module and briefing tiers are separate.{" "}
+              Check availability on the{" "}
               <Link href="/advertise" className="text-gold-400 underline">
                 advertise page
               </Link>
               {booking.kind === "checkout" ? (
                 <>
                   {" "}
-                  or with the Stripe checkout below.
+                  or book with the Stripe checkout below.
                 </>
               ) : (
                 "."
@@ -157,17 +177,31 @@ export default function MediaKitPage() {
 
         <h2>Public data</h2>
         <p>
-          US EIA WPSR/SPR/STEO (Wednesdays and monthly), CFTC COT across NYMEX contracts (Wednesday and Friday) and ICE Futures Europe COT across Brent, Gasoil and Dubai (weekly), JODI-Oil stocks and demand (monthly), UK NSTA field production and the EPL fiscal calculator, and 25 listed energy issuers. Figures are delayed public data.
+          EIA spot prices, weekly stocks and the monthly outlook, CFTC and ICE positioning, JODI-Oil inventories and UK NSTA production. Public figures are delayed. Some data may be indicative or manually updated. Check dates and primary sources. We withhold figures requiring a licence.
         </p>
 
-        <h2>Sponsorship</h2>
+        <h2>Chart reproduction licence</h2>
         <p>
-          One Presented by placement at {SPONSOR_OFFER.price} on the {SPONSOR_OFFER.placement.toLowerCase()}. {SITE.url}/advertise
+          Financial journalists, wire services, sell-side research desks and academic publications may reproduce charts and derived forensic tables royalty-free. Credit The Crude Oracle (thecrudeoracle.com) and the source agency. For digital articles, link to the original tool or {SITE.url}/chartbook. Keep data and timestamps unchanged and imply no trading advice. Full terms at {SITE.url}/media-kit.
+        </p>
+
+        <h2>Monthly sponsorship</h2>
+        <p>
+          One Presented by placement at {SPONSOR_OFFER.price} includes a name, HTTPS link and short tagline.
+          Included pages — {SPONSOR_OFFER.placement}. Module and briefing tiers are separate.
+        </p>
+        <p>
+          Readers can pin {WIDGET_URL} on iPhone or Android. The advert appears inside the page below
+          the sharing and pinning controls. Figures are dated. Missing values show as Unavailable.
+          For availability visit {SITE.url}/advertise.
         </p>
 
         <h2>Editorial independence</h2>
         <p>
-          The placement is labelled Advertisement and the link uses rel=&quot;sponsored&quot;. A sponsor does not preview or change data or research before publication. Contact: {SITE.contactEmail}
+          The placement is labelled Advertisement and the link uses rel=&quot;sponsored&quot;. Sponsors cannot preview or influence data, research or publication timing. Sponsorship implies no endorsement.
+        </p>
+        <p>
+          {SITE.name} is not authorised or regulated by the UK Financial Conduct Authority (FCA). For information only. No financial, investment or tax advice. Capital at risk. Contact {SITE.contactEmail}.
         </p>
       </article>
     </>

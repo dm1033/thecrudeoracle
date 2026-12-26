@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { AUDIENCE_METRICS, filledAudienceMetrics } from "@/lib/audience";
 import { EIA_SERIES, isThousandBarrelUnits, type EiaSeriesDef } from "@/lib/eia";
-import { SPONSOR_OFFER, sponsorOfferJsonLd } from "@/lib/sponsor-slots";
+import { SPONSOR_OFFER, SPONSOR_PAGES, SPONSOR_SLOTS, sponsorOfferJsonLd } from "@/lib/sponsor-slots";
 import { SITE } from "@/lib/site";
 
 describe("EIA series mapping", () => {
@@ -64,12 +64,32 @@ describe("sponsorship offer", () => {
     expect(SPONSOR_OFFER.price).toBe("£100/month");
   });
 
-  it("keeps the placement on four pages and off the chrome", () => {
+  it("includes the widget in the existing offer, enquiry copy and structured data", () => {
+    expect(SPONSOR_SLOTS).toEqual([SPONSOR_OFFER]);
+    expect(SPONSOR_PAGES.map(({ href }) => href)).toEqual([
+      "/", "/crude-oil-prices", "/eia-weekly", "/tools/positioning", "/widget",
+    ]);
+    const offer = sponsorOfferJsonLd();
+    for (const { label } of SPONSOR_PAGES) {
+      expect(SPONSOR_OFFER.placement).toContain(label);
+      expect(offer.description).toContain(label);
+    }
+    const read = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
+    expect(read("src/app/widget/page.tsx")).toContain("<DeskWidget");
+    expect(read("src/components/widget/DeskWidget.tsx")).toContain('<PresentedBy location="widget"');
+    expect(read("src/components/SponsorEnquiryForm.tsx")).toContain("SPONSOR_OFFER.placement");
+    expect(read("src/app/advertise/page.tsx")).toContain("SPONSOR_PAGES.map");
+    expect(read("public/llms.txt").split("\n").find(line => line.includes("/advertise"))).toContain("/widget");
+    expect(readFileSync(resolve(process.cwd(), "public/Crude-Oracle-Sponsor-Kit.pdf")).subarray(0, 5).toString()).toBe("%PDF-");
+  });
+
+  it("keeps the placement on the advertised pages and off the chrome", () => {
     const shown = [
       "src/app/page.tsx",
       "src/app/crude-oil-prices/page.tsx",
       "src/app/eia-weekly/page.tsx",
       "src/app/tools/positioning/page.tsx",
+      "src/components/widget/DeskWidget.tsx",
     ];
     const hidden = [
       "src/app/calendar/page.tsx",

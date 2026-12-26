@@ -7,6 +7,7 @@ import SponsorEnquiryForm from "@/components/SponsorEnquiryForm";
 import JsonLd from "@/components/JsonLd";
 import {
   SPONSOR_OFFER,
+  SPONSOR_PAGES,
   formatSponsorDay,
   sponsorBooking,
   sponsorOfferJsonLd,
@@ -20,16 +21,9 @@ export const revalidate = 7200;
 
 export const metadata: Metadata = pageMeta(
   "Advertise and sponsor The Crude Oracle",
-  "One sponsorship on The Crude Oracle: £100 a month, shown as Presented by on the homepage, crude oil prices, EIA weekly stocks, and positioning.",
+  `One Presented by placement at ${SPONSOR_OFFER.price}. Included pages — ${SPONSOR_OFFER.placement}.`,
   "/advertise",
 );
-
-const PAGES = [
-  { href: "/", label: "Homepage" },
-  { href: "/crude-oil-prices", label: "Crude oil prices" },
-  { href: "/eia-weekly", label: "EIA weekly stocks" },
-  { href: "/tools/positioning", label: "Positioning" },
-] as const;
 
 const TIERS = [
   {
@@ -76,7 +70,7 @@ export default function AdvertisePage() {
       <PageHeader
         eyebrow="Sponsorship"
         title="Advertise"
-        intro="One placement. £100 a month. Your name, link and a short line appear as Presented by. The prices and the notes are written without the sponsor."
+        intro={`One Presented by placement at ${SPONSOR_OFFER.price} includes the Phone Widget. Your name, link and short tagline appear together. Sponsors have no say over market data or editorial coverage.`}
       />
       <div className="container-site max-w-3xl space-y-10 py-10">
         <section aria-labelledby="tiers-h">
@@ -117,9 +111,9 @@ export default function AdvertisePage() {
             It runs for a calendar month. You can cancel by emailing {SITE.contactEmail}; the placement continues
             to the end of the month already paid for. The terms of use set that out.
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-steel-300">It is on these pages:</p>
+          <p className="mt-4 text-sm leading-relaxed text-steel-300">The monthly placement covers these pages.</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-steel-200">
-            {PAGES.map((page) => (
+            {SPONSOR_PAGES.map((page) => (
               <li key={page.href}>
                 <Link href={page.href} className="text-gold-400 underline">
                   {page.label}
@@ -127,6 +121,14 @@ export default function AdvertisePage() {
               </li>
             ))}
           </ul>
+          <p className="mt-3 text-sm leading-relaxed text-steel-300">
+            Readers can pin the Phone Widget to an iPhone or Android home screen. The advert appears inside
+            the page below the sharing and pinning controls. Figures are delayed and dated. Missing values
+            show as Unavailable.
+          </p>
+          <a className="mt-4 inline-block text-sm text-gold-400 underline" href="/Crude-Oracle-Sponsor-Kit.pdf" download>
+            Download the sponsor kit (PDF)
+          </a>
         </section>
 
         <section aria-labelledby="book-h" className="card border-brass/40">
