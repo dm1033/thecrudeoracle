@@ -1,5 +1,17 @@
 import slotsFile from "../../data/sponsor-slots.json";
 import { SITE } from "@/lib/site";
+import { WIDGET_PATH } from "@/lib/widget-meta";
+
+export const SPONSOR_PAGES = [
+  { href: "/", label: "Homepage" },
+  { href: "/crude-oil-prices", label: "Crude oil prices" },
+  { href: "/eia-weekly", label: "EIA weekly stocks" },
+  { href: "/tools/positioning", label: "Positioning" },
+  { href: WIDGET_PATH, label: "Phone Widget" },
+] as const;
+
+const pageLabels = SPONSOR_PAGES.map(({ label }) => label);
+const placement = new Intl.ListFormat("en-GB", { type: "conjunction" }).format(pageLabels);
 
 /**
  * One sponsorship. The public price is £100/month, matching the GBP
@@ -12,7 +24,7 @@ export const SPONSOR_OFFER = {
   id: "site-sponsor",
   name: "Site sponsorship",
   description: "Sponsor name, link and a short tagline, labelled as an advertisement.",
-  placement: "Homepage, crude oil prices, EIA weekly stocks, and positioning",
+  placement,
   price: "£100/month",
   priceAmount: 100,
   priceCurrency: "GBP",
