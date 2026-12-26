@@ -1,9 +1,9 @@
 {
   "source": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "license": "CC-BY-4.0",
-  "updated_at_utc": "2026-12-23T20:53:12Z",
+  "updated_at_utc": "2026-12-26T00:35:58Z",
   "eia_us_crude_stocks": {
-    "updated_at_utc": "2026-12-23T20:53:12Z",
+    "updated_at_utc": "2026-12-26T00:35:58Z",
     "rows": [
       {
         "period": "2026-12-18",
@@ -1882,12 +1882,6 @@
         "series": "WCESTUS1",
         "value_thousand_bbl": 493469.0,
         "units": "MBBL"
-      },
-      {
-        "period": "2020-12-18",
-        "series": "WCESTUS1",
-        "value_thousand_bbl": 499534.0,
-        "units": "MBBL"
       }
     ],
     "series": "WCESTUS1",
@@ -1895,7 +1889,7 @@
     "origin": "U.S. Energy Information Administration, API v2"
   },
   "cftc_wti_managed_money": {
-    "updated_at_utc": "2026-12-23T20:53:12Z",
+    "updated_at_utc": "2026-12-26T00:35:58Z",
     "rows": [
       {
         "report_date": "2026-12-21",
