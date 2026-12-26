@@ -74,6 +74,29 @@ function sessionOpen(zone: string, now: Date): boolean {
   return hour >= 8 && hour < 17;
 }
 
+function deltaTone(delta: string): string {
+  if (delta.startsWith("-") || delta.startsWith("−")) return "news-tape-down";
+  if (delta.startsWith("+")) return "news-tape-up";
+  return "news-tape-flat";
+}
+
+function TapeRun({ tape, copy }: { tape: TapeCell[]; copy: "lead" | "repeat" }) {
+  return (
+    <div className="news-tape-run" aria-hidden={copy === "repeat" ? true : undefined}>
+      {tape.map((cell) => (
+        <span key={`${copy}-${cell.label}`} className="news-tape-item">
+          <span className="news-tape-label">{cell.label}</span>
+          <span className="news-tape-value num" title={cell.title ?? undefined}>
+            {cell.value}
+          </span>
+          {cell.delta ? <span className={`num ${deltaTone(cell.delta)}`}>{cell.delta}</span> : null}
+          {cell.asOf ? <span className="news-tape-asof num">{cell.asOf}</span> : null}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default function TerminalChrome({ tape, notice, children }: { tape: TapeCell[]; notice?: string | null; children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -129,28 +152,32 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
   return (
     <>
       <div className="no-print sticky top-0 z-40 border-b border-border-hairline bg-canvas">
-        <div className="flex h-8 items-stretch overflow-x-auto border-b border-border-hairline">
-          {tape.map((cell) => (
-            <div key={cell.label} className="flex shrink-0 items-center gap-2 whitespace-nowrap border-r border-border-hairline px-3">
-              <span className="font-mono text-xs tracking-[0.08em] text-ink-muted">{cell.label}</span>
-              <span className="num text-xs text-ink-primary" title={cell.title ?? undefined}>{cell.value}</span>
-              {cell.delta ? <span className="num text-xs text-ink-secondary">{cell.delta}</span> : null}
-              {cell.asOf ? <span className="num text-xs text-ink-muted">{cell.asOf}</span> : null}
+        <div className="news-tape" role="region" aria-label="Delayed market tape">
+          <span className={`news-tape-bug ${notice ? "news-tape-bug-down" : ""}`}>
+            {notice ? "NO DATA" : TICKER_DELAYED_BADGE}
+          </span>
+          <div className="news-tape-viewport">
+            <div className="news-tape-track">
+              {notice ? (
+                <div className="news-tape-run">
+                  <span className="news-tape-item">{notice}</span>
+                </div>
+              ) : (
+                <>
+                  <TapeRun tape={tape} copy="lead" />
+                  <TapeRun tape={tape} copy="repeat" />
+                </>
+              )}
             </div>
-          ))}
-          <div className="ml-auto flex shrink-0 items-center gap-3 px-3">
-            <span className={`whitespace-nowrap font-mono text-xs tracking-[0.08em] ${notice ? "text-ink-muted" : "text-brass"}`}>
-              {notice ?? TICKER_DELAYED_BADGE}
-            </span>
-            <div className="hidden min-w-[23rem] items-center justify-end gap-3 xl:flex">
-              {now &&
-                ZONES.map((item) => (
-                  <span key={item.id} className="flex items-center gap-1 font-mono text-xs text-ink-secondary">
-                    <span className={`inline-block h-1.5 w-1.5 ${sessionOpen(item.zone, now) ? "bg-bull" : "bg-ink-muted"}`} />
-                    {item.label} {clock(item.zone, now)}
-                  </span>
-                ))}
-            </div>
+          </div>
+          <div className="news-tape-clocks">
+            {now &&
+              ZONES.map((item) => (
+                <span key={item.id} className="news-tape-clock">
+                  <span className={`news-tape-dot ${sessionOpen(item.zone, now) ? "news-tape-dot-open" : ""}`} />
+                  {item.label} {clock(item.zone, now)}
+                </span>
+              ))}
           </div>
         </div>
         <header className="flex h-11 items-center gap-4 px-4">
