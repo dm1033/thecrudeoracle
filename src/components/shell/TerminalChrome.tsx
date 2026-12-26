@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import BrandMark from "@/components/BrandMark";
 import { CHOKEPOINTS } from "@/lib/chokepoints";
-import { SITE } from "@/lib/site";
+import { TICKER_DELAYED_BADGE } from "@/lib/ticker-tape";
 
 const DeskTerminal = dynamic(() => import("@/components/desk-bot/DeskTerminal"), {
   ssr: false,
@@ -25,7 +25,7 @@ export interface TapeCell {
 }
 
 const NAV = [
-  { label: "Desk", href: "/" },
+  { label: "Desk", href: "/dashboard" },
   { label: "Phone Widget", href: "/widget" },
   { label: "Prices", href: "/crude-oil-prices" },
   { label: "EIA Weekly", href: "/eia-weekly" },
@@ -39,11 +39,10 @@ const NAV = [
 
 const ROUTES = [
   ...NAV,
-  { label: "Phone Widget", href: "/widget" },
+  { label: "Home", href: "/" },
   { label: "Daily Note", href: "/daily" },
   { label: "Daily Briefing", href: "/daily-briefing" },
   { label: "Subscribe", href: "/subscribe" },
-  { label: "Dashboard", href: "/dashboard" },
   { label: "Company Intelligence", href: "/company-intelligence" },
   { label: "Gas / LNG", href: "/gas-lng" },
   { label: "OPEC supply", href: "/opec-supply-risk" },
@@ -155,7 +154,7 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
       <div className="no-print sticky top-0 z-40 border-b border-border-hairline bg-canvas">
         <div className="news-tape" role="region" aria-label="Delayed market tape">
           <span className={`news-tape-bug ${notice ? "news-tape-bug-down" : ""}`}>
-            {notice ? "NO DATA" : "DELAYED"}
+            {notice ? "NO DATA" : TICKER_DELAYED_BADGE}
           </span>
           <div className="news-tape-viewport">
             <div className="news-tape-track">
@@ -182,12 +181,12 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
           </div>
         </div>
         <header className="flex h-11 items-center gap-4 px-4">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" aria-label="Crude Oracle home" className="flex min-w-0 items-center gap-2 lg:shrink-0">
             <BrandMark alt="" priority className="h-7 w-auto" sizes="32px" />
-            <span className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-primary">Crude Oracle</span>
+            <span className="hidden font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-primary min-[410px]:inline">Crude Oracle</span>
           </Link>
-          <nav aria-label="Main navigation" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+          <nav aria-label="Main navigation" className="hidden min-w-0 overflow-x-auto lg:block">
+            <ul className="flex items-center gap-1 whitespace-nowrap">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -201,16 +200,7 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               ))}
             </ul>
           </nav>
-          <div className="ml-auto flex items-center gap-2">
-            <a
-              href={SITE.googlePreferredSourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Add The Crude Oracle as a preferred source on Google Search & AI Overviews"
-              className="hidden border border-brass/50 px-2 py-1 font-mono text-xs tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary md:inline-flex"
-            >
-              ★ PREFER ON GOOGLE
-            </a>
+          <div className="ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap">
             <button
               type="button"
               aria-label="Search routes, series and tools"

@@ -419,7 +419,16 @@ export default function PositioningPage() {
           </div>
         </section>
 
-        <DualCotChart contracts={contracts} />
+        <DualCotChart
+          seed={contracts.map((contract) => ({
+            id: contract.id,
+            instrument: contract.instrument,
+            exchange: contract.exchange,
+            report_date: contract.report_date,
+            managed_money_net: contract.managed_money_net,
+            zscore_52w: contract.zscore_52w,
+          }))}
+        />
 
         <section aria-labelledby="diag-h">
           <h2 id="diag-h" className="h2">

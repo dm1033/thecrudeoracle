@@ -15,7 +15,7 @@ import { DeferredSeasonalChart, DeferredSpotChart } from "@/components/viz/Defer
 import { getDashboardCards, pickCards } from "@/lib/dashboard-cards";
 import { loadDailyNote } from "@/lib/daily-feed";
 import { formatLongDate } from "@/lib/daily-note";
-import { getEiaSeasonalSuite, type SeasonalSuite } from "@/lib/eia-seasonal";
+import { getEiaSeasonalSuite, latestSeasonalPrint } from "@/lib/eia-seasonal";
 import { fiveYearForTicker } from "@/lib/five-year";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
 import { storedReleaseDates } from "@/lib/release-status";
@@ -116,16 +116,9 @@ const FAQ_ITEMS = [
   },
 ];
 
-/** Trim multi-year RSC payloads to the active display window so initial `/` HTML stays fast and lean. */
-function trimSeasonalSuite(suite: SeasonalSuite | null): SeasonalSuite | null {
-  if (!suite) return null;
-  return {
-    ...suite,
-    series: suite.series.slice(0, 3).map((s) => ({
-      ...s,
-      points: s.points.slice(-65),
-    })),
-  };
+function lastPoint(points: { date: string; value: number }[] | undefined): { date: string; value: number } | null {
+  if (!points || points.length === 0) return null;
+  return points[points.length - 1];
 }
 
 export default async function HomePage() {
@@ -136,16 +129,15 @@ export default async function HomePage() {
     loadDailyNote("latest"),
   ]);
 
-  const history = rawHistory
+  const latestSpot = rawHistory
     ? {
-        ...rawHistory,
-        brent: rawHistory.brent.slice(-260),
-        wti: rawHistory.wti.slice(-260),
-        spread: rawHistory.spread.slice(-260),
-        henryHub: rawHistory.henryHub.slice(-260),
+        brent: lastPoint(rawHistory.brent),
+        wti: lastPoint(rawHistory.wti),
+        spread: lastPoint(rawHistory.spread),
+        henryHub: lastPoint(rawHistory.henryHub),
       }
     : null;
-  const seasonal = trimSeasonalSuite(rawSeasonal);
+  const seasonalLatest = latestSeasonalPrint(rawSeasonal);
 
   const positioning = getGlobalPositioningFeed();
   const nsta = getNstaUkcsFeed();
@@ -409,7 +401,7 @@ export default async function HomePage() {
                 Open Prices & Spreads →
               </Link>
             </header>
-            <DeferredSpotChart data={history} />
+            <DeferredSpotChart latest={latestSpot} />
           </section>
           <aside className="bg-surface-1 p-4 lg:col-span-4">
             {noteResult.status === "ready" ? (
@@ -496,7 +488,7 @@ export default async function HomePage() {
                 Open WPSR & SPR Forensics →
               </Link>
             </header>
-            <DeferredSeasonalChart suite={seasonal} />
+            <DeferredSeasonalChart latest={seasonalLatest} />
           </section>
           <section className="bg-surface-1 p-4 lg:col-span-5">
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
