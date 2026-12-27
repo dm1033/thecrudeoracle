@@ -34,6 +34,9 @@ export const SPONSOR_OFFER = {
 /** Public Payment Link for the single placement. Override with NEXT_PUBLIC_STRIPE_SPONSOR_URL. */
 export const DEFAULT_STRIPE_SPONSOR_URL = "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b";
 
+/** Founding pilot (£100/month) booking window closes on this day. */
+export const FOUNDING_PILOT_ENDS = "31 January 2027";
+
 export const SPONSOR_SLOTS = [SPONSOR_OFFER];
 
 export const SPONSOR_CONTACT_PATH = "/contact" as const;
