@@ -15,7 +15,10 @@ describe("pre-EIA one-pager 2026-12-23", () => {
     expect(page).toContain("Reuters poll");
     expect(page).toContain("five-year seasonal");
     expect(page).toContain("422.5");
-    expect(page).toContain("awaited — due 15:30 GMT today");
+    expect(page).not.toContain("awaited — due 15:30 GMT today");
+    expect(page).toContain("+0.828, to 423.3");
+    expect(page).toContain("Corrections note, 27 December 2026");
+    expect(page).toContain("−0.764");
   });
 
   it("carries no live prices and no advice language", () => {

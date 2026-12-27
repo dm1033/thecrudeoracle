@@ -15,8 +15,8 @@ export interface AudienceMetric {
  * The page hides every empty row.
  */
 export const AUDIENCE_METRICS: AudienceMetric[] = [
-  { id: "readers", label: "Readers", value: null, asOf: null },
-  { id: "subscribers", label: "Newsletter subscribers", value: null, asOf: null },
+  { id: "readers", label: "Unique visitors, 22 Nov–22 Dec 2026 (Vercel Analytics; some traffic may be automated)", value: "743 visitors · 901 pageviews", asOf: "2026-12-22" },
+  { id: "subscribers", label: "Newsletter subscribers (pre-launch, no sends yet, checked 27 Dec 2026)", value: "3 — launching", asOf: "2026-12-27" },
   { id: "open-rate", label: "Email open rate", value: null, asOf: null },
 ];
 
