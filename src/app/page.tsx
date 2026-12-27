@@ -336,15 +336,15 @@ export default async function HomePage() {
 
       {/* 1. Above-the-Fold Institutional Header + 4-Card Live Telemetry Strip */}
       <header className="container-site border-b border-border-hairline px-4 py-7 sm:py-9">
-        <p className="eyebrow">Official EIA · CFTC & ICE COT · JODI · UK NSTA · 100% Open Access</p>
+        <p className="eyebrow">Free data from EIA, CFTC, ICE, JODI and the UK NSTA</p>
         <h1 className="mt-2 max-w-4xl font-serif text-3xl text-ink-primary sm:text-5xl">
-          Institutional Crude Oil, Storage & Positioning Intelligence
+          Oil prices, inventories and trader positions
         </h1>
         <p
           data-speakable="home-summary"
           className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-secondary"
         >
-          Auditable U.S. EIA Brent (RBRTE) and WTI (RWTC) spot benchmarks, Wednesday WPSR commercial + SPR stock and WCRNTUS2 adjustment forensics, Dual CFTC and ICE 52-week crowding Z-scores, JODI 11-economy stocks, and UK Continental Shelf NSTA field economics — timestamped to primary agencies.
+          Track Brent and WTI prices, oil and gas inventories, and North Sea production for free. See how traders are positioned, with the official source and date shown for every figure.
         </p>
         <p className="mt-3">
           <Link
