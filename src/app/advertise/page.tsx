@@ -6,6 +6,7 @@ import { AdvertiseCtaLink, SponsoredLink, TrackOnMount } from "@/components/anal
 import SponsorEnquiryForm from "@/components/SponsorEnquiryForm";
 import JsonLd from "@/components/JsonLd";
 import {
+  FOUNDING_PILOT_ENDS,
   SPONSOR_OFFER,
   SPONSOR_PAGES,
   formatSponsorDay,
@@ -79,7 +80,7 @@ export default function AdvertisePage() {
             Sponsorship tiers
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-steel-300">
-            Founding rates, sold directly, one sponsor per category. Ask about a custom tier in the form below, or email {SITE.contactEmail}. The £100/month placement further down is a time-boxed founding pilot, not the headline rate.
+            Founding rates, sold directly, one sponsor per category. Ask about a custom tier in the form below, or email {SITE.contactEmail}. The £100/month placement further down is a time-boxed founding pilot ending {FOUNDING_PILOT_ENDS}, not the headline rate.
           </p>
           <div className="mt-5 grid gap-4 lg:grid-cols-3">
             {TIERS.map((tier) => (
@@ -112,11 +113,11 @@ export default function AdvertisePage() {
 
         <section aria-labelledby="offer-h">
           <h2 id="offer-h" className="h2">
-            Founding pilot placement (£100/month, time-boxed)
+            Founding pilot placement (£100/month, ends {FOUNDING_PILOT_ENDS})
           </h2>
           <p className="mt-3 font-mono text-xl text-brass">{SPONSOR_OFFER.price}</p>
           <p className="mt-3 text-sm leading-relaxed text-steel-300">
-            This pilot runs for a calendar month and is time-boxed while founding packages are sold; it is not the standard rate. You can cancel by emailing {SITE.contactEmail}; the placement continues
+            This pilot runs for a calendar month, is time-boxed while founding packages are sold, and ends {FOUNDING_PILOT_ENDS}; it is not the standard rate. You can cancel by emailing {SITE.contactEmail}; the placement continues
             to the end of the month already paid for. The terms of use set that out.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-steel-300">The monthly placement covers these pages.</p>

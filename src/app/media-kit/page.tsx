@@ -4,7 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import AudienceMetrics from "@/components/AudienceMetrics";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SavePdfButton from "@/components/SavePdfButton";
-import { SPONSOR_OFFER, sponsorBooking } from "@/lib/sponsor-slots";
+import { FOUNDING_PILOT_ENDS, SPONSOR_OFFER, sponsorBooking } from "@/lib/sponsor-slots";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { WIDGET_PATH, WIDGET_URL } from "@/lib/widget-meta";
@@ -99,7 +99,7 @@ export default function MediaKitPage() {
               Sponsorship
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
-              Founding packages: Founding / Category-Exclusive $2,000/month, Module Partner $1,000/month (two available), Newsletter Primary $500/month from launch — $4,500/month across all founding inventory. A time-boxed founding pilot placement costs {SPONSOR_OFFER.price} and runs for a calendar month.
+              Founding packages: Founding / Category-Exclusive $2,000/month, Module Partner $1,000/month (two available), Newsletter Primary $500/month from launch — $4,500/month across all founding inventory. A time-boxed founding pilot placement costs {SPONSOR_OFFER.price}, runs for a calendar month, and ends {FOUNDING_PILOT_ENDS}.
               It includes your name, HTTPS link and short tagline across these pages — {SPONSOR_OFFER.placement}.
             </p>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
@@ -187,7 +187,7 @@ export default function MediaKitPage() {
 
         <h2>Monthly sponsorship</h2>
         <p>
-          Founding packages $500–$2,000/month (see /advertise). Time-boxed founding pilot at {SPONSOR_OFFER.price} includes a name, HTTPS link and short tagline. Audience proof (verified, dated): 743 visitors / 901 pageviews 22 Nov–22 Dec 2026, some traffic may be automated; newsletter pre-launch, 3 subscribers, no sends yet.
+          Founding packages $500–$2,000/month (see /advertise). Time-boxed founding pilot at {SPONSOR_OFFER.price} (ends {FOUNDING_PILOT_ENDS}) includes a name, HTTPS link and short tagline. Audience proof (verified, dated): 743 visitors / 901 pageviews 22 Nov–22 Dec 2026, some traffic may be automated; newsletter pre-launch, 3 subscribers, no sends yet.
           Included pages — {SPONSOR_OFFER.placement}. Module and briefing tiers are separate.
         </p>
         <p>
