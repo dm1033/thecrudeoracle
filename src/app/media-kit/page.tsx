@@ -88,7 +88,7 @@ export default function MediaKitPage() {
             </h2>
             <div className="prose-dark mt-3 max-w-3xl">
               <p>
-                We design the tools for commodity traders, energy analysts, portfolio managers, UKCS advisers and energy journalists. We publish audience figures only when verified.
+                We design the tools for commodity traders, energy analysts, portfolio managers, UKCS advisers and energy journalists. We publish audience figures only when verified: 743 unique visitors / 901 pageviews, 22 Nov–22 Dec 2026 (Vercel Analytics; some traffic may be automated). Newsletter is pre-launch — 3 subscribers, no sends yet (checked 27 Dec 2026) — and is not sold as current reach.
               </p>
             </div>
             <AudienceMetrics />
@@ -99,7 +99,7 @@ export default function MediaKitPage() {
               Sponsorship
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
-              One Presented by placement costs {SPONSOR_OFFER.price} and runs for a calendar month.
+              Founding packages: Founding / Category-Exclusive $2,000/month, Module Partner $1,000/month (two available), Newsletter Primary $500/month from launch — $4,500/month across all founding inventory. A time-boxed founding pilot placement costs {SPONSOR_OFFER.price} and runs for a calendar month.
               It includes your name, HTTPS link and short tagline across these pages — {SPONSOR_OFFER.placement}.
             </p>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
@@ -187,7 +187,7 @@ export default function MediaKitPage() {
 
         <h2>Monthly sponsorship</h2>
         <p>
-          One Presented by placement at {SPONSOR_OFFER.price} includes a name, HTTPS link and short tagline.
+          Founding packages $500–$2,000/month (see /advertise). Time-boxed founding pilot at {SPONSOR_OFFER.price} includes a name, HTTPS link and short tagline. Audience proof (verified, dated): 743 visitors / 901 pageviews 22 Nov–22 Dec 2026, some traffic may be automated; newsletter pre-launch, 3 subscribers, no sends yet.
           Included pages — {SPONSOR_OFFER.placement}. Module and briefing tiers are separate.
         </p>
         <p>

@@ -41,7 +41,9 @@ describe("EIA series mapping", () => {
 
 describe("audience metrics", () => {
   it("hides empty metrics and shows only a filled value", () => {
-    expect(filledAudienceMetrics(AUDIENCE_METRICS)).toEqual([]);
+    expect(filledAudienceMetrics(AUDIENCE_METRICS).map((m) => m.id)).toEqual(["readers", "subscribers"]);
+    expect(AUDIENCE_METRICS.find((m) => m.id === "readers")?.value).toContain("743");
+    expect(AUDIENCE_METRICS.find((m) => m.id === "open-rate")?.value).toBeNull();
     expect(
       filledAudienceMetrics([
         { id: "readers", label: "Readers", value: null, asOf: null },

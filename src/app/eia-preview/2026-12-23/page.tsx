@@ -58,6 +58,7 @@ type Row = {
   consensus: string;
   seasonal: string;
   lastEiaLevel: string;
+  actual: string;
 };
 
 const ROWS: Row[] = [
@@ -67,6 +68,7 @@ const ROWS: Row[] = [
     consensus: "−1.0 (WSJ survey avg); −0.3 (Reuters poll)",
     seasonal: "−2.3",
     lastEiaLevel: "422.5 (11 Dec)",
+    actual: "+0.828, to 423.3",
   },
   {
     series: "Gasoline",
@@ -74,6 +76,7 @@ const ROWS: Row[] = [
     consensus: "+1.6 (WSJ survey avg)",
     seasonal: "+3.1",
     lastEiaLevel: "226.3 (11 Dec)",
+    actual: "+0.9, to 227.2",
   },
   {
     series: "Distillate",
@@ -81,6 +84,7 @@ const ROWS: Row[] = [
     consensus: "+1.0 (WSJ survey avg)",
     seasonal: "0.0",
     lastEiaLevel: "113.3 (11 Dec)",
+    actual: "+1.7, to 115.0",
   },
   {
     series: "Cushing, Oklahoma",
@@ -88,6 +92,7 @@ const ROWS: Row[] = [
     consensus: "not surveyed in sources checked",
     seasonal: "+0.9",
     lastEiaLevel: "24.2 (11 Dec)",
+    actual: "+1.2, to 25.5",
   },
   {
     series: "Strategic Petroleum Reserve",
@@ -95,6 +100,7 @@ const ROWS: Row[] = [
     consensus: "not surveyed in sources checked",
     seasonal: "n/a — policy-driven, no seasonal norm",
     lastEiaLevel: "263.1 (11 Dec)",
+    actual: "−3.7, to 259.4",
   },
 ];
 
@@ -110,9 +116,9 @@ export default function PreEiaOnePagerPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Pre-EIA one-pager · 23 December 2026"
-        title="Before the EIA print: API vs consensus vs seasonal"
-        intro="The EIA Weekly Petroleum Status Report for the week ending 18 December 2026 is due today, 23 December, at 15:30 London time (10:30 a.m. US Eastern). This page reconciles what is known before the release — an industry estimate, two analyst surveys and the five-year seasonal pattern — against the last official EIA levels. Prepared 23 December 2026, before the release. No live prices. Not trading advice."
+        eyebrow="EIA one-pager · 23 December 2026 · updated 27 December 2026"
+        title="After the EIA print: API vs consensus vs seasonal vs actual"
+        intro="The EIA Weekly Petroleum Status Report for the week ending 18 December 2026 was released 23 December at 15:30 London time. This page keeps the original pre-release reconciliation intact and adds the official actuals, scored against consensus and seasonal. Preview prepared 23 December 2026; actuals and corrections added 27 December 2026. No live prices. Not trading advice."
       />
       <div className="container-site py-10">
         <PresentedBy location="pre-eia-one-pager-2026-12-23" />
@@ -128,8 +134,36 @@ export default function PreEiaOnePagerPage() {
           </p>
         </section>
 
+        <section aria-labelledby="actuals-h" className="mt-8 rounded-lg border border-brass/40 p-5">
+          <h2 id="actuals-h" className="h2">What actually printed — added 27 December 2026</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
+            EIA reported commercial crude (ex-SPR) up 0.828 million barrels to 423.3 million in the week ending
+            18 December 2026 — a +1.59 million surprise versus the corrected Reuters poll (−0.764 million; see
+            corrections note below), +1.83 million versus the WSJ survey average (−1.0 million) and +3.13 million
+            versus the five-year seasonal change (−2.3 million). Gasoline rose 0.9 million to 227.2 million and
+            distillate 1.7 million to 115.0 million, well below the API product builds. Cushing rose 1.2 million to
+            25.5 million. Refinery utilisation was 98.2% and crude production 14.194 million barrels per day.
+            Source: EIA Weekly Petroleum Status Report, week ending 18 December 2026, released 23 December 2026
+            15:30 GMT — <a href="https://ir.eia.gov/wpsr/overview.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold-400">ir.eia.gov/wpsr/overview.pdf</a>.
+          </p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-steel-300">
+            SPR reconciliation: the SPR fell 3.7 million to 259.4 million, so total crude stocks (commercial + SPR)
+            fell 2.8 million to 682.8 million despite the commercial build. Headline build ≠ total-stock build —
+            partly a transfer between tanks. Stocks moved back above the 422.5 million key level below. Neither
+            preview scenario held cleanly: API had the crude direction right but overshot, and products did not
+            confirm its bearish build.
+          </p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-steel-300">
+            <strong className="text-white">Corrections note, 27 December 2026:</strong> the preview below printed the
+            Reuters poll crude expectation as −0.3 million barrels. Reuters&apos; own post-release report put its poll
+            at −0.764 million. The preview figures are left unedited, as promised; use −0.764 million for any
+            surprise calculation. We should have cross-checked the poll figure against a second source before
+            publication.
+          </p>
+        </section>
+
         <section aria-labelledby="table-h" className="mt-10">
-          <h2 id="table-h" className="h2">Week ending 18 December 2026 — expected changes, million barrels</h2>
+          <h2 id="table-h" className="h2">Week ending 18 December 2026 — expected vs actual changes, million barrels</h2>
           <div className="mt-4 overflow-x-auto rounded-lg border border-ink-700">
             <table className="table-dark min-w-[760px]">
               <caption className="sr-only">
@@ -154,7 +188,7 @@ export default function PreEiaOnePagerPage() {
                     <td>{row.consensus}</td>
                     <td className="num whitespace-nowrap">{row.seasonal}</td>
                     <td className="num whitespace-nowrap">{row.lastEiaLevel}</td>
-                    <td className="text-steel-400">awaited — due 15:30 GMT today</td>
+                    <td className="num whitespace-nowrap text-white">{row.actual}</td>
                   </tr>
                 ))}
               </tbody>
@@ -226,13 +260,13 @@ export default function PreEiaOnePagerPage() {
         <section aria-labelledby="unknowns-h" className="mt-10">
           <h2 id="unknowns-h" className="h2">What we do not know</h2>
           <ul className="mt-2 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-steel-300">
-            <li>The EIA actuals themselves — due 15:30 GMT today. This page will be updated after the release; the preview figures above will not be edited retrospectively.</li>
+            <li>How much of the SPR draw reflects transfers versus releases, and whether product builds follow in the next print — not stated in the release checked.</li>
             <li>Whether API&apos;s sample this week matches EIA&apos;s survey. The two methodologies differ and weekly direction has flipped before.</li>
             <li>Attack damage and any actual flow disruption behind recent Middle East shipping headlines — unconfirmed at the time of writing, and not quantified here.</li>
             <li>Holiday-shifted release timing for the next CFTC report — calendars conflict; labelled unconfirmed.</li>
           </ul>
           <p className="mt-3 max-w-3xl text-xs text-steel-400">
-            Next update: after the EIA release today, 23 December 2026. Standing weekly detail:{" "}
+            Actuals added 27 December 2026; preview figures left unedited except through the corrections note above. Standing weekly detail:{" "}
             <Link href="/eia-weekly" className="underline hover:text-gold-400">EIA weekly</Link>,{" "}
             <Link href="/cftc-cot-crude-oil" className="underline hover:text-gold-400">CFTC positioning</Link>,{" "}
             <Link href="/methodology" className="underline hover:text-gold-400">methodology</Link>.

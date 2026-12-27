@@ -27,35 +27,36 @@ export const metadata: Metadata = pageMeta(
 
 const TIERS = [
   {
-    name: "Tier 1",
-    title: "Module / Briefing Sponsor",
-    term: "4-week pilot",
+    name: "Founding partner",
+    title: "Founding / Category-Exclusive",
+    term: "$2,000/month · founding rate",
     points: [
-      "1 core module plus weekly EIA recaps",
-      "Clearly labeled Partner placement",
-      "UTM link",
+      "Homepage + core modules, category exclusivity",
+      "Newsletter primary placement once the brief launches",
+      "Chartbook page presence",
+      "Right of first refusal on renewal",
+      "Sponsors never preview or influence data or editorial",
+    ],
+  },
+  {
+    name: "Module partner ×2",
+    title: "Module Partner (two available)",
+    term: "$1,000/month each · founding rate",
+    points: [
+      "One core module each (e.g. EIA Weekly, COT, UKCS)",
+      "Weekly recap mention",
+      "Clearly labelled Partner placement with UTM link",
       "Monthly readout",
     ],
   },
   {
-    name: "Tier 2",
-    title: "Multi-Module Partner",
-    term: "Quarterly",
+    name: "Newsletter",
+    title: "Newsletter Primary",
+    term: "$500/month · from launch",
     points: [
-      "2 core modules plus weekly recaps",
-      "Priority slot",
-      "1 sponsored market note",
-      "Mid-quarter and end-of-quarter readouts",
-    ],
-  },
-  {
-    name: "Tier 3",
-    title: "Founding / Category-Exclusive",
-    term: "6–12 months",
-    points: [
-      "Category exclusivity across core modules and recaps",
-      "Custom chart or methodology callout",
-      "Right of first refusal on renewal",
+      "Top slot in the weekday brief once sending begins",
+      "Newsletter is pre-launch (see verified proof below) — priced as founding upside, not current reach",
+      "Clearly labelled Sponsored",
     ],
   },
 ] as const;
@@ -70,7 +71,7 @@ export default function AdvertisePage() {
       <PageHeader
         eyebrow="Sponsorship"
         title="Advertise"
-        intro={`One Presented by placement at ${SPONSOR_OFFER.price} includes the Phone Widget. Your name, link and short tagline appear together. Sponsors have no say over market data or editorial coverage.`}
+        intro="Founding sponsorship for a free, auditable oil-data reference. Independence pledge: sponsors never see, preview or influence data or editorial before publication — that independence is the product. Packages below total $4,500/month across all founding inventory."
       />
       <div className="container-site max-w-3xl space-y-10 py-10">
         <section aria-labelledby="tiers-h">
@@ -78,9 +79,7 @@ export default function AdvertisePage() {
             Sponsorship tiers
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-steel-300">
-            Three ways to sponsor a module or the weekly EIA recap. Ask about a multi-module or custom tier in the
-            form below, or email {SITE.contactEmail}. These tiers sit alongside the monthly placement further down
-            the page.
+            Founding rates, sold directly, one sponsor per category. Ask about a custom tier in the form below, or email {SITE.contactEmail}. The £100/month placement further down is a time-boxed founding pilot, not the headline rate.
           </p>
           <div className="mt-5 grid gap-4 lg:grid-cols-3">
             {TIERS.map((tier) => (
@@ -102,13 +101,22 @@ export default function AdvertisePage() {
           </p>
         </section>
 
+        <section aria-labelledby="proof-h">
+          <h2 id="proof-h" className="h2">Verified audience proof — honest, dated</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-steel-300">
+            <li>Website: 743 unique visitors and 901 pageviews, 22 November–22 December 2026 (Vercel Analytics, checked 22 December 2026). Top pages: homepage, crude oil prices, gas/LNG, EIA weekly. Caveat: some traffic (notably a block of single-pageview visits) may be automated, so treat this as an upper bound, not a guarantee.</li>
+            <li>Newsletter: pre-launch. 3 active subscribers and no sends yet (Beehiiv, checked 27 December 2026). We will not sell it as current reach; founding sponsors get the upside as the weekday brief starts sending.</li>
+            <li>What you are buying at founding stage: category exclusivity and association with a sourced, timestamped, corrections-publishing data reference — not bought reach. Figures will be updated here as they are verified.</li>
+          </ul>
+        </section>
+
         <section aria-labelledby="offer-h">
           <h2 id="offer-h" className="h2">
-            The placement
+            Founding pilot placement (£100/month, time-boxed)
           </h2>
           <p className="mt-3 font-mono text-xl text-brass">{SPONSOR_OFFER.price}</p>
           <p className="mt-3 text-sm leading-relaxed text-steel-300">
-            It runs for a calendar month. You can cancel by emailing {SITE.contactEmail}; the placement continues
+            This pilot runs for a calendar month and is time-boxed while founding packages are sold; it is not the standard rate. You can cancel by emailing {SITE.contactEmail}; the placement continues
             to the end of the month already paid for. The terms of use set that out.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-steel-300">The monthly placement covers these pages.</p>
