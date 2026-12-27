@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-26T13:01:30Z",
+  "generated_utc": "2026-12-27T01:09:02Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2026-12-26T13:01:30Z",
+      "fetched_utc": "2026-12-27T01:09:02Z",
       "as_of": "2026-12-22",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -48,7 +48,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2026-12-26T13:01:30Z",
+      "fetched_utc": "2026-12-27T01:09:02Z",
       "as_of": "2026-12-18",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-26T13:01:30Z",
+      "fetched_utc": "2026-12-27T01:09:02Z",
       "as_of": "2026-12-21",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -104,7 +104,7 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-26T13:01:30Z",
+      "fetched_utc": "2026-12-27T01:09:02Z",
       "as_of": "2026-12-22",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
@@ -142,16 +142,16 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-26T13:01:30Z",
-      "as_of": "2026-12-26T06:00:00Z",
+      "fetched_utc": "2026-12-27T01:09:02Z",
+      "as_of": "2026-12-26T23:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.16,
-        "share_7d_average_pct": 0.1734,
-        "share_last_24h_vs_7d_average": 0.92,
-        "timeline_points": 16,
+        "share_last_24h_pct": 0.0,
+        "share_7d_average_pct": 0.1542,
+        "share_last_24h_vs_7d_average": 0.0,
+        "timeline_points": 18,
         "timeline": [
           {
             "t": "2026-12-20T12:00:00Z",
@@ -216,6 +216,14 @@
           {
             "t": "2026-12-26T06:00:00Z",
             "share_pct": 0.0
+          },
+          {
+            "t": "2026-12-26T22:00:00Z",
+            "share_pct": 0.0
+          },
+          {
+            "t": "2026-12-26T23:00:00Z",
+            "share_pct": 0.0
           }
         ],
         "search_terms": [
@@ -232,50 +240,32 @@
             "domain": "oilprice.com",
             "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
             "seen_utc": "2026-12-24T16:00:00Z"
-          },
-          {
-            "title": "Oil Prices Drop 3 % After Trump Confirms No Military",
-            "domain": "marinelink.com",
-            "url": "https://www.marinelink.com/news/oil-prices-drop-trump-confirms-military-545327",
-            "seen_utc": "2026-12-23T21:15:00Z"
-          },
-          {
-            "title": "Two more oil tankers catch fire after hitting sea mines in Strait of Hormuz : IRGC Navy",
-            "domain": "presstv.co.uk",
-            "url": "https://www.presstv.co.uk/Detail/2026/12/23/783917/two-more-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-irgc-navy",
-            "seen_utc": "2026-12-23T21:15:00Z"
-          },
-          {
-            "title": "Asia fuel oil faces downside risk in early 2027 as supplies improve",
-            "domain": "hydrocarbonprocessing.com",
-            "url": "https://www.hydrocarbonprocessing.com/news/2026/12/asia-fuel-oil-faces-downside-risk-in-early-2027-as-supplies-improve/",
-            "seen_utc": "2026-12-23T21:15:00Z"
           }
         ],
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-12-26T06:00:00Z",
-            "share_last_24h_pct": 0.16,
-            "share_7d_average_pct": 0.1672,
-            "share_last_24h_vs_7d_average": 0.96,
-            "fetched_utc": "2026-12-26T13:05:13Z"
+            "as_of": "2026-12-26T23:00:00Z",
+            "share_last_24h_pct": 0.0,
+            "share_7d_average_pct": 0.1487,
+            "share_last_24h_vs_7d_average": 0.0,
+            "fetched_utc": "2026-12-27T01:16:44Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2026-12-26T06:00:00Z",
+            "as_of": "2026-12-26T23:00:00Z",
             "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.007,
+            "share_7d_average_pct": 0.0062,
             "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-26T13:05:13Z"
+            "fetched_utc": "2026-12-27T01:16:44Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2026-12-26T06:00:00Z",
+            "as_of": "2026-12-26T23:00:00Z",
             "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0064,
+            "share_7d_average_pct": 0.0057,
             "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-26T13:05:13Z"
+            "fetched_utc": "2026-12-27T01:16:44Z"
           }
         ],
         "terms_without_figures": [
