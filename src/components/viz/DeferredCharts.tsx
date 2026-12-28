@@ -24,7 +24,7 @@ function useDesktopCharts(): boolean {
     let timer = 0;
     const arm = () => {
       if (!media.matches || connection?.saveData) return;
-      const start = () => setReady(true);
+      const start = () => { if (media.matches && !connection?.saveData) setReady(true); };
       if (typeof window.requestIdleCallback === "function") idle = window.requestIdleCallback(start, { timeout: 1600 });
       else timer = window.setTimeout(start, 500);
     };
@@ -51,9 +51,9 @@ function figure(value: number, digits: number): string {
 function Print({ label, point, unit, digits }: { label: string; point: { date: string; value: number } | null; unit: string; digits: number }) {
   return (
     <div>
-      <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">{label}</p>
+      <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">{label}</p>
       <p className="num mt-1 text-lg text-ink-primary">{point ? figure(point.value, digits) : "—"}</p>
-      <p className="font-mono text-[10px] text-ink-muted">{point ? `${point.date} · ${unit}` : unit}</p>
+      <p className="font-mono text-xs text-ink-muted">{point ? `${point.date} · ${unit}` : unit}</p>
     </div>
   );
 }
@@ -61,9 +61,13 @@ function Print({ label, point, unit, digits }: { label: string; point: { date: s
 /** Latest delayed prints, with the chart library loaded on a desktop or on request. */
 export function DeferredSpotChart({
   data,
+  steoRelease,
+  preview,
   latest,
 }: {
   data?: SpotSpreadPayload | null;
+  steoRelease?: string;
+  preview?: React.ReactNode;
   latest?: {
     brent: { date: string; value: number } | null;
     wti: { date: string; value: number } | null;
@@ -82,12 +86,12 @@ export function DeferredSpotChart({
       }
     : null);
   return (
-    <div className="lg:min-h-[460px]">
+    <div id="spot-replay" className="section-anchor">
       {open || desktop ? (
-        <SpotView data={data} />
+        <SpotView data={data} steoRelease={steoRelease} embedded fallback={preview} />
       ) : (
-    <div className="p-4">
-      {prints ? (
+    <div className={preview ? "spot-poster" : "p-4"}>
+      {preview ?? (prints ? (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <Print label="Brent" point={prints.brent} unit="$/bbl" digits={2} />
           <Print label="WTI" point={prints.wti} unit="$/bbl" digits={2} />
@@ -96,8 +100,8 @@ export function DeferredSpotChart({
         </div>
       ) : (
         <p className="text-sm text-ink-secondary">The delayed EIA spot history is not loaded. No chart is drawn in its place.</p>
-      )}
-      <p className="mt-3 text-xs leading-relaxed text-ink-muted">Delayed EIA daily spots. The date is the trade date of the print.</p>
+      ))}
+      {!preview && <p className="mt-3 text-xs leading-relaxed text-ink-muted">Delayed EIA daily spots. The date is the trade date of the print.</p>}
       <button type="button" className="btn-secondary mt-4" onClick={() => setOpen(true)}>
         Show the chart
       </button>
