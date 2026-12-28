@@ -113,7 +113,7 @@ export default function NorthSeaPage() {
   return (
     <>
       <JsonLd data={datasetLd} />
-      <PageHeader
+      <PageHeader artwork="north-sea"
         eyebrow="Basin Coverage · Official NSTA PPRS Data"
         title="North Sea / UKCS Basin Intelligence"
         intro="Quantitative coverage of the UK Continental Shelf: NSTA field, basin and operator production returns, interactive 78% EPL fiscal modelling, decommissioning economics, and listed UKCS operators."

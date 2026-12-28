@@ -1,55 +1,55 @@
 @import "tailwindcss";
 
 @theme {
-  /* Refinery Obsidian surfaces */
-  --color-canvas: #090b0e;
-  --color-ocean: #07090c;
-  --color-surface-1: #101318;
-  --color-surface-2: #151921;
-  --color-surface-3: #1a202b;
-  --color-land: #11161f;
+  /* North Sea surfaces */
+  --color-canvas: #071521;
+  --color-ocean: #05101a;
+  --color-surface-1: #102636;
+  --color-surface-2: #153144;
+  --color-surface-3: #1c3c52;
+  --color-land: #193d54;
 
   /* Hairline borders */
-  --color-border-hairline: #1e2430;
-  --color-border-strong: #2b3445;
-  --color-border-chokepoint: #1f2937;
+  --color-border-hairline: #213b4e;
+  --color-border-strong: #39586d;
+  --color-border-chokepoint: #263f54;
 
   /* Ink */
-  --color-ink-primary: #eceef2;
-  --color-ink-secondary: #8a94a6;
-  --color-ink-muted: #7d8799;
+  --color-ink-primary: #f4f8fb;
+  --color-ink-secondary: #aec3d1;
+  --color-ink-muted: #95afc1;
 
   /* Brass and data accents */
-  --color-brass: #c89b3c;
-  --color-brass-muted: #8c6b27;
-  --color-brent: #d97724;
-  --color-wti: #1f9d8b;
-  --color-gas: #38bdf8;
-  --color-bull: #10b981;
-  --color-bear: #ef4444;
-  --color-warn: #d97706;
+  --color-brass: #ffbf5b;
+  --color-brass-muted: #cf9540;
+  --color-brent: #ffbf5b;
+  --color-wti: #65c9ff;
+  --color-gas: #c3a4ff;
+  --color-bull: #5be0b3;
+  --color-bear: #ff858a;
+  --color-warn: #ffac66;
 
   /* Existing utility names, remapped onto the same sheet so older pages follow it */
-  --color-ink-950: #090b0e;
-  --color-ink-900: #07090c;
-  --color-ink-850: #101318;
-  --color-ink-800: #151921;
-  --color-ink-700: #1e2430;
-  --color-ink-600: #2b3445;
-  --color-navy-900: #0a1018;
-  --color-navy-800: #11161f;
-  --color-navy-700: #1a202b;
-  --color-steel-500: #8a94a6;
-  --color-steel-400: #c5ccd6;
-  --color-steel-300: #eceef2;
-  --color-steel-200: #eceef2;
-  --color-gold-600: #8c6b27;
-  --color-gold-500: #c89b3c;
-  --color-gold-400: #d7b15a;
-  --color-gold-300: #e4c98a;
-  --color-gain: #10b981;
-  --color-loss: #ef4444;
-  --color-risk: #d97706;
+  --color-ink-950: #071521;
+  --color-ink-900: #05101a;
+  --color-ink-850: #102636;
+  --color-ink-800: #153144;
+  --color-ink-700: #213b4e;
+  --color-ink-600: #39586d;
+  --color-navy-900: #081a29;
+  --color-navy-800: #193d54;
+  --color-navy-700: #1c3c52;
+  --color-steel-500: #aec3d1;
+  --color-steel-400: #d4e0e9;
+  --color-steel-300: #f4f8fb;
+  --color-steel-200: #f4f8fb;
+  --color-gold-600: #cf9540;
+  --color-gold-500: #ffbf5b;
+  --color-gold-400: #ffc673;
+  --color-gold-300: #f9d597;
+  --color-gain: #5be0b3;
+  --color-loss: #ff858a;
+  --color-risk: #ffac66;
 
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
@@ -86,10 +86,10 @@
   --spacing-tape: 2rem;
   --spacing-header: 2.75rem;
   --container-8xl: 88rem;
-  --container-terminal: 96rem;
+  --container-terminal: 86rem;
 }
 
 :root {
   color-scheme: dark;
-  --grid-hairline: 1px solid #1e2430;
+  --grid-hairline: 1px solid #213b4e;
 }

@@ -39,6 +39,7 @@ describe("PR 65 on the phone widget release", () => {
   it("keeps both navigation routes and removes site chrome and footer on the widget", () => {
     const shell = () => <><TerminalChrome tape={[]}><main>Contents</main></TerminalChrome><SiteFooter /></>;
     const page = render(shell());
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
     for (const name of ["Main navigation", "Mobile"]) {
       const nav = within(screen.getByRole("navigation", { name }));
       expect(nav.getByRole("link", { name: "Desk" }).getAttribute("href")).toBe("/dashboard");

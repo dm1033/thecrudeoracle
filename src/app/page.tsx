@@ -18,13 +18,16 @@ import { getDashboardCards, pickCards } from "@/lib/dashboard-cards";
 import { priceFigureShown } from "@/lib/price-stamp";
 import { getPublishedPrices } from "@/lib/published-prices";
 import { loadDailyNote } from "@/lib/daily-feed";
-import { formatLongDate } from "@/lib/daily-note";
+import { WeeklyPreview, PricePreview } from "@/components/MarketPreview";
+import { MarketHero, marketLead, Quotes } from "@/components/MarketLead";
+import { formatPriceDate } from "@/lib/price-stamp";
+import steo from "../../public/data/steo.json";
 import { getEiaSeasonalSuite, latestSeasonalPrint } from "@/lib/eia-seasonal";
 import { fiveYearForTicker } from "@/lib/five-year";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
 import { storedReleaseDates } from "@/lib/release-status";
 import { newsletterFormReady } from "@/lib/newsletter";
-import { crowdingSpreadAllowed, getGlobalPositioningFeed } from "@/lib/cot-positioning";
+import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
 import { monthLabel, positioningModuleCopy, ukcsModuleCopy } from "@/lib/desk-vintage";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { pageMeta } from "@/lib/seo";
@@ -161,8 +164,6 @@ export default async function HomePage() {
         }
       : item
   );
-  const wtiCot = positioning.contracts.find((c) => c.id === "cftc-wti");
-  const brentCot = positioning.contracts.find((c) => c.id === "ice-brent");
   const stored = storedReleaseDates();
   const brentFiveYear = fiveYearForTicker("BRN", rawHistory);
   const wtiFiveYear = fiveYearForTicker("WTI", rawHistory);
@@ -238,7 +239,7 @@ export default async function HomePage() {
       loadedReading.spread ??
       (tapeLatest ? Math.round((tapeLatest.brent - tapeLatest.wti) * 100) / 100 : null) ??
       latestNote?.spread?.value ??
-      (brentQuote && wtiQuote ? Math.round((brentQuote.price - wtiQuote.price) * 100) / 100 : null),
+      (brentQuote && wtiQuote && brentQuote.last_updated.slice(0, 10) === wtiQuote.last_updated.slice(0, 10) ? Math.round((brentQuote.price - wtiQuote.price) * 100) / 100 : null),
     spreadDate:
       loadedReading.spreadDate ??
       tapeLatest?.date ??
@@ -248,6 +249,12 @@ export default async function HomePage() {
         : null),
   };
 
+  const lead = marketLead(barrelReading);
+  const trend = rawHistory ?? {
+    brent: published.brentWtiHistory.map(p => ({ date:p.date, value:p.brent })),
+    wti: published.brentWtiHistory.map(p => ({ date:p.date, value:p.wti })),
+    spread: published.brentWtiHistory.map(p => ({ date:p.date, value:p.brent - p.wti })),
+  };
   const homeSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -334,131 +341,157 @@ export default async function HomePage() {
     <>
       <JsonLd data={homeSchema} />
 
-      {/* 1. Above-the-Fold Institutional Header + 4-Card Live Telemetry Strip */}
-      <header className="container-site border-b border-border-hairline px-4 py-7 sm:py-9">
-        <p className="eyebrow">Free data from EIA, CFTC, ICE, JODI and the UK NSTA</p>
-        <h1 className="mt-2 max-w-4xl font-serif text-3xl text-ink-primary sm:text-5xl">
-          Oil prices, inventories and trader positions
-        </h1>
-        <p
-          data-speakable="home-summary"
-          className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-secondary"
-        >
-          Track Brent and WTI prices, oil and gas inventories, and North Sea production for free. See how traders are positioned, with the official source and date shown for every figure.
+      <MarketHero>
+        <p className="issue-line">
+          <span>Oil market brief</span>
+          {lead.day && <time dateTime={lead.day}>{formatPriceDate(lead.day)}</time>}
+          {lead.stale && <strong>Stale</strong>}
         </p>
-        <p className="mt-3">
-          <Link
-            href="/widget"
-            className="inline-flex min-h-11 items-center border border-brass/50 px-3 py-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-brass hover:border-brass hover:text-ink-primary"
-          >
-            Phone Widget
-          </Link>
+        <h1>{lead.title} <em>{lead.figure}</em></h1>
+        <p className="lead-summary" data-speakable="home-summary">{lead.summary}</p>
+        <Quotes lead={lead} series={trend} />
+        <p className="lead-source">
+          <Link prefetch={false} href="/data-sources">EIA spot</Link> · Delayed · USD per barrel · Daily changes
         </p>
+      </MarketHero>
 
-        {/* 4-Card Above-the-Fold Telemetry Strip */}
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href="/crude-oil-prices" className="card card-hover block p-3.5">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
-              Brent vs WTI Spot (EIA)
-            </span>
-            <span className="num mt-1 block text-lg font-bold text-ink-primary">
-              {latestNote
-                ? `$${latestNote.brent.window.latest.value.toFixed(2)} / $${latestNote.wti.window.latest.value.toFixed(2)}`
-                : "See Spot Board →"}
-            </span>
-            <span className="mt-0.5 block font-mono text-xs text-brass">
-              {latestNote?.spread
-                ? `Spread ${latestNote.spread.value >= 0 ? "+" : ""}$${latestNote.spread.value.toFixed(2)}/bbl · ${latestNote.date}`
-                : "Series RBRTE & RWTC →"}
-            </span>
-            {wtiFiveYear ? <FiveYearRange context={wtiFiveYear} /> : brentFiveYear ? <FiveYearRange context={brentFiveYear} /> : null}
+      {releases[0] && <div className="next-band">
+        <div className="container-site">
+          <Link prefetch={false} href="/calendar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v6m8-6v6"/>
+            </svg>
+            <span>Next release</span>
+            <strong>{releases[0].title}</strong>
+            <time>{releases[0].whenUk}</time>
           </Link>
-
-          <Link href="/tools/positioning" className="card card-hover block p-3.5">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
-              WTI vs ICE Brent COT (WTI {wtiCot?.report_date ?? positioning.as_of} · Brent {brentCot?.report_date ?? "—"})
-            </span>
-            <span className="num mt-1 block text-lg font-bold text-ink-primary">
-              {wtiCot?.zscore_52w != null ? `${wtiCot.zscore_52w.toFixed(2)}σ` : "—"} vs{" "}
-              {brentCot?.zscore_52w != null ? `${brentCot.zscore_52w.toFixed(2)}σ` : "—"}
-            </span>
-            <span className="mt-0.5 block font-mono text-xs text-brass">
-              {crowdingSpreadAllowed(brentCot?.report_date, wtiCot?.report_date)
-                ? `WTI ${wtiCot?.managed_money_net.toLocaleString("en-GB")} · Brent ${brentCot?.managed_money_net.toLocaleString("en-GB")} net →`
-                : `ICE Brent ${brentCot?.report_date ?? "—"} and NYMEX WTI ${wtiCot?.report_date ?? "—"} are different report dates, so the crowding spread is withheld →`}
-            </span>
-          </Link>
-
-          <Link href="/north-sea" className="card card-hover block p-3.5">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
-              UKCS NSTA Output ({nsta.as_of})
-            </span>
-            <span className="num mt-1 block text-lg font-bold text-ink-primary">
-              {nsta.summary.total_kboed.toFixed(1)} kboe/d
-            </span>
-            <span className="mt-0.5 block font-mono text-xs text-bear">
-              {nsta.summary.yoy_total_pct_change}% YoY · {nsta.summary.active_fields} fields · 78% EPL →
-            </span>
-          </Link>
-
-          <Link href="/chartbook" className="card card-hover block border-brass/50 p-3.5">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">
-              Executive Briefing Pack
-            </span>
-            <span className="mt-1 block text-base font-bold text-ink-primary">
-              Monthly Oil Chartbook →
-            </span>
-            <span className="mt-0.5 block font-mono text-xs text-ink-secondary">
-              Printable PDF · CSV & Press PNGs
-            </span>
+          <Link prefetch={false} className="widget-link" href="/widget">
+            <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="1" width="12" height="18" rx="2"/><path d="M6 16h4"/></svg>
+            Phone widget
           </Link>
         </div>
-      </header>
+      </div>}
 
-      <BarrelReading reading={barrelReading} />
+      <div className="container-site edition">
+        <div className="lead-grid">
+          <section aria-labelledby="prices-h" className="preview-panel">
+            <header className="panel-heading">
+              <h2 id="prices-h">Price history</h2>
+              <Link prefetch={false} href="/crude-oil-prices">Price desk →</Link>
+            </header>
+            <DeferredSpotChart latest={latestSpot} steoRelease={steo.release_date}
+              preview={<PricePreview brent={trend.brent} wti={trend.wti} a={lead.a} b={lead.b} />} />
+            {(wtiFiveYear || brentFiveYear) && <div className="px-4 py-2">
+              {wtiFiveYear ? <FiveYearRange context={wtiFiveYear} /> : brentFiveYear && <FiveYearRange context={brentFiveYear} />}
+            </div>}
+          </section>
+          <aside className="release-rail">
+            <ReleaseStatusStrip eiaWeekEnding={stored.eiaWeekEnding} cotReportDate={stored.cotReportDate} />
+            <div className="desk-reading">
+              <h2 className="h2">Market research</h2>
+              <Link prefetch={false} href="/daily-briefing">Daily briefing <span>→</span></Link>
+              <Link prefetch={false} href="/chartbook">Monthly chartbook <span>→</span></Link>
+              <Link prefetch={false} href="/dashboard#my-desk">Customise my desk <span>→</span></Link>
+              {noteResult.status === "ready" && noteResult.fallback && <p>Last successful note. A newer note did not load.</p>}
+            </div>
+          </aside>
+        </div>
 
-      <div className="container-site py-4">
-        <ReleaseStatusStrip eiaWeekEnding={stored.eiaWeekEnding} cotReportDate={stored.cotReportDate} />
+        <div className="lead-grid">
+          <section className="preview-panel" aria-labelledby="stocks-h">
+            <header className="panel-heading">
+              <h2 id="stocks-h">US crude inventories</h2>
+              <Link prefetch={false} href="/eia-weekly">EIA Weekly →</Link>
+            </header>
+            {seasonalLatest ? <DeferredSeasonalChart latest={seasonalLatest} /> : <WeeklyPreview />}
+            <BarrelReading reading={barrelReading} />
+          </section>
+          <section className="signal-rail">
+            <h2 className="h2">Supply and positioning</h2>
+            {signals.map(card => (
+              <details key={card.id}>
+                <summary><span>{card.label}</span><strong>{card.value}</strong></summary>
+                <DataCardView card={card} />
+              </details>
+            ))}
+          </section>
+        </div>
+
+        <section aria-labelledby="physical-h">
+          <h2 className="h2 mb-5" id="physical-h">Production and shipping</h2>
+          <div className="editorial-links">
+            <Link prefetch={false} href="/north-sea">
+              <picture>
+                <source media="(max-width: 740px)" srcSet="/images/north-sea-sm.webp" />
+                <img src="/images/north-sea.webp" alt="" width="1100" height="550" loading="lazy" />
+              </picture>
+              <span className="eyebrow">North Sea · {ukcsCopy.month}</span>
+              <h3>{nsta.summary.total_kboed.toFixed(1)} kboe/d across {nsta.summary.active_fields} fields</h3>
+              <span>Explore field production →</span>
+            </Link>
+            <Link prefetch={false} href="/tools/flow-map">
+              <picture>
+                <source media="(max-width: 740px)" srcSet="/images/tanker-wake-sm.webp" />
+                <img src="/images/tanker-wake.webp" alt="" width="1200" height="500" loading="lazy" />
+              </picture>
+              <span className="eyebrow">Maritime routes · Delayed AIS</span>
+              <h3>Follow tankers through major chokepoints</h3>
+              <span>Open the flow map →</span>
+            </Link>
+          </div>
+        </section>
+        <div>
+          <SeaborneTerminalMap load="desktop" />
+          <p className="pt-3 text-xs leading-relaxed">
+            The tanker layer shows delayed AIS at one knot or faster and excludes anchored, moored and drifting vessels.
+            For port dwell counts, see the <Link className="text-brass underline" href="/tools/flow-map">physical flow map</Link>.
+          </p>
+        </div>
+        <section aria-labelledby="pillar-hubs-h" className="tool-index">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="pillar-hubs-h" className="h2">
+              More ways to explore
+            </h2>
+            <Link prefetch={false} href="/tools" className="font-mono text-xs text-brass underline">
+              All 9 tools →
+            </Link>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {hubs.map((hub) => (
+              <Link key={hub.href} href={hub.href} className="card card-hover block p-4">
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">{hub.eyebrow}</span>
+                <h3 className="mt-1 text-base font-semibold text-ink-primary">{hub.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">{hub.body}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
       </div>
-
-      {/* Start here: plain-English bottom line for new readers */}
-      <section aria-labelledby="start-here-h" className="container-site py-6">
-        <h2 id="start-here-h" className="font-serif text-2xl text-ink-primary">
-          Start here — today&apos;s bottom line in plain English
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-secondary">
-          {latestNote
-            ? latestNote.summary[0]
-            : "The latest daily note is being prepared from the most recent official releases."}{" "}
-          Every number below is a delayed official print with its source and date attached — free to read, export
-          and cite, and never dressed up as a live price.
-        </p>
-        <ol className="mt-4 grid gap-3 sm:grid-cols-3">
-          <li className="card p-4">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">1 · What changed</span>
-            <p className="mt-1 text-sm text-ink-secondary">
-              Read the <Link href="/daily" className="text-gold-400 underline">daily note</Link> for what moved in
-              prices, stocks and positioning since the last official release.
-            </p>
-          </li>
-          <li className="card p-4">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">2 · Check the receipts</span>
-            <p className="mt-1 text-sm text-ink-secondary">
-              Every module shows its source, data date and freshness status. How each figure is worked out is on the{" "}
-              <Link href="/methodology" className="text-gold-400 underline">methodology page</Link>.
-            </p>
-          </li>
-          <li className="card p-4">
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">3 · Know what&apos;s next</span>
-            <p className="mt-1 text-sm text-ink-secondary">
-              The <Link href="/calendar" className="text-gold-400 underline">release calendar</Link> lists the next
-              EIA, COT and agency prints, so you know when each number will move.
-            </p>
-          </li>
-        </ol>
+      {/* 7. Desk Bot Quick Queries (nofollow on parameterized links to protect crawl budget) */}
+      <section aria-labelledby="desk-queries-h" className="container-site py-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="desk-queries-h" className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
+            Ask Desk · Export answers as CSV
+          </h2>
+          <Link prefetch={false} href="/desk-bot" className="font-mono text-xs text-brass underline">
+            Open Full Desk Terminal →
+          </Link>
+        </div>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {["/cot-global", "/ukcs-fields", "/global-stocks", "/eia-summary", "/spread brent-wti", "/chokepoint hormuz"].map((command) => (
+            <Link
+              key={command}
+              href={`/desk-bot?cmd=${encodeURIComponent(command)}`}
+              rel="nofollow"
+              className="inline-flex min-h-11 items-center rounded border border-border-strong px-3 py-1.5 font-mono text-xs text-brass hover:border-brass"
+            >
+              {command}
+            </Link>
+          ))}
+        </div>
       </section>
 
-      {/* 2. Above-the-Fold 1-Step Morning Brief Capture */}
       <div className="container-site py-5">
         <NewsletterSignup
           configured={newsletterFormReady()}
@@ -469,163 +502,6 @@ export default async function HomePage() {
           buttonLabel="Get the weekday brief"
         />
       </div>
-
-      {/* 3. Primary Benchmark Chart + Daily Note & Release Countdown (Above Map!) */}
-      <div className="container-site space-y-px bg-border-hairline py-px">
-        <div className="hairline-grid lg:grid-cols-12">
-          <section className="bg-canvas lg:col-span-8">
-            <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline px-4 py-3">
-              <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
-                Brent, WTI, Spread & Henry Hub (EIA Spot)
-              </h2>
-              <Link
-                href="/crude-oil-prices"
-                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-xs tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
-              >
-                Open Prices & Spreads →
-              </Link>
-            </header>
-            <DeferredSpotChart latest={latestSpot} />
-          </section>
-          <aside className="bg-surface-1 p-4 lg:col-span-4">
-            {noteResult.status === "ready" ? (
-              <>
-                <p className="eyebrow">Daily note · {formatLongDate(noteResult.note.date)}</p>
-                <h2 className="mt-2 font-serif text-2xl text-ink-primary">Daily note</h2>
-                <div className="mt-3 space-y-2 text-sm leading-relaxed text-ink-secondary">
-                  {noteResult.note.summary.slice(0, 3).map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
-                </div>
-                {noteResult.fallback ? (
-                  <p className="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
-                    Last successful read. A newer note did not load.
-                  </p>
-                ) : null}
-              </>
-            ) : (
-              <>
-                <p className="eyebrow">Daily note</p>
-                <h2 className="mt-2 font-serif text-2xl text-ink-primary">Daily Briefing</h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                  Read our 11-part multi-agency synthesis across EIA WPSR, Dual CFTC+ICE COT, JODI global stocks, and UK NSTA field returns.
-                </p>
-              </>
-            )}
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link
-                href="/daily"
-                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-xs tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
-              >
-                Read Morning Note →
-              </Link>
-              <Link
-                href="/daily-briefing"
-                className="inline-flex min-h-[32px] items-center rounded border border-border-strong px-3 py-1 font-mono text-xs tracking-[0.06em] text-ink-secondary hover:text-ink-primary"
-              >
-                11-Part Briefing →
-              </Link>
-            </div>
-            <ul className="mt-6 space-y-2 border-t border-border-hairline pt-4">
-              {releases.map((item) => (
-                <li key={item.id} className="flex justify-between gap-3 font-mono text-xs text-ink-secondary">
-                  <span>{item.title}</span>
-                  <span className="num text-ink-muted">{item.whenUk}</span>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        </div>
-
-        {/* 4. Crawlable 6-Card Institutional Pillar Hub Grid */}
-        <section aria-labelledby="pillar-hubs-h" className="bg-surface-1 p-4 sm:p-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="pillar-hubs-h" className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
-              Core Data Monitors & Quantitative Models
-            </h2>
-            <Link href="/tools" className="font-mono text-xs text-brass underline">
-              All 9 tools →
-            </Link>
-          </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {hubs.map((hub) => (
-              <Link key={hub.href} href={hub.href} className="card card-hover block p-4">
-                <span className="font-mono text-xs uppercase tracking-[0.08em] text-brass">{hub.eyebrow}</span>
-                <h3 className="mt-1 text-base font-semibold text-ink-primary">{hub.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{hub.body}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* 5. EIA Ex-COVID 5-Year Stock Band + Supply & Demand Cards */}
-        <div className="hairline-grid lg:grid-cols-12">
-          <section className="flex flex-col bg-canvas lg:col-span-7">
-            <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline px-4 py-3">
-              <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
-                EIA Five-Year Stock Band (Ex-COVID Toggle)
-              </h2>
-              <Link
-                href="/eia-weekly"
-                className="inline-flex min-h-[32px] items-center rounded border border-brass/50 px-3 py-1 font-mono text-xs tracking-[0.06em] text-brass hover:border-brass hover:text-ink-primary"
-              >
-                Open WPSR & SPR Forensics →
-              </Link>
-            </header>
-            <DeferredSeasonalChart latest={seasonalLatest} />
-          </section>
-          <section className="bg-surface-1 p-4 lg:col-span-5">
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink-secondary">
-              Supply, Positioning & Physical Signals
-            </h2>
-            <div className="mt-3 space-y-3">
-              {signals.map((card) => (
-                <DataCardView key={card.id} card={card} />
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
-
-      {/* 6. Maritime Chokepoint Map (Desktop live; Mobile collapsible to prevent 850px scroll wall) */}
-      <div className="hidden lg:block">
-        <SeaborneTerminalMap load="desktop" />
-      </div>
-      <details className="container-site my-4 border border-border-hairline bg-surface-1 p-4 lg:hidden">
-        <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.08em] text-brass">
-          Expand Global Maritime Chokepoint Map (Hormuz, Bab el-Mandeb, Suez, Malacca)
-        </summary>
-        <div className="mt-3">
-          <SeaborneTerminalMap load="desktop" />
-        </div>
-      </details>
-      <p className="container-site mt-2 font-mono text-xs leading-relaxed text-ink-muted">
-        The tanker layer is delayed AIS for hulls at or above 1 knot. It leaves out anchored, moored and drifting hulls, so it cannot detect floating storage. A separate dwell count for Fujairah, Singapore, Rotterdam and the US Gulf Coast is on the physical flow map.
-      </p>
-
-      {/* 7. Desk Bot Quick Queries (nofollow on parameterized links to protect crawl budget) */}
-      <section aria-labelledby="desk-queries-h" className="container-site py-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="desk-queries-h" className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
-            Instant Desk Bot Slash Queries (CSV Exportable):
-          </h2>
-          <Link href="/desk-bot" className="font-mono text-xs text-brass underline">
-            Open Full Desk Terminal →
-          </Link>
-        </div>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {["/cot-global", "/ukcs-fields", "/global-stocks", "/eia-summary", "/spread brent-wti", "/chokepoint hormuz"].map((command) => (
-            <Link
-              key={command}
-              href={`/desk-bot?cmd=${encodeURIComponent(command)}`}
-              rel="nofollow"
-              className="min-h-[32px] border border-border-strong px-3 py-1.5 font-mono text-xs text-brass hover:border-brass"
-            >
-              {command}
-            </Link>
-          ))}
-        </div>
-      </section>
 
       <div className="container-site space-y-10 pb-16">
         <EiaPreviewLink location="home" />

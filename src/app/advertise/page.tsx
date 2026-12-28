@@ -69,7 +69,7 @@ export default function AdvertisePage() {
     <>
       <TrackOnMount name="advertise_view" />
       <JsonLd data={sponsorOfferJsonLd()} />
-      <PageHeader
+      <PageHeader artwork="platform-dusk-sm"
         eyebrow="Sponsorship"
         title="Advertise"
         intro="Founding sponsorship for a free, auditable oil-data reference. Independence pledge: sponsors never see, preview or influence data or editorial before publication — that independence is the product. Packages below total $4,500/month across all founding inventory."
