@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { watchlistCompanies } from "@/lib/data";
 import MarketCard from "@/components/MarketCard";
+import MyDesk from "@/components/MyDesk";
 import ReleaseStatusStrip from "@/components/ReleaseStatusStrip";
 import { DataCardGrid } from "@/components/DataCardView";
 import { getDashboardCards } from "@/lib/dashboard-cards";
@@ -112,12 +113,13 @@ export default async function DashboardPage() {
         }}
       />
       <PageHeader
-        eyebrow="Full Dashboard · Free For Everyone"
-        title="Daily Oil Dashboard"
+        eyebrow="Free market data"
+        title="Daily oil dashboard"
         intro="Brent, WTI and Henry Hub from the EIA daily spot, plus supply, demand, news and positioning figures from public data. Dubai, NBP and TTF are not on this board."
       />
       <SectionJumpBar
         items={[
+          { id: "my-desk", label: "My Desk" },
           { id: "mp-h", label: "Prices" },
           { id: "supply-h", label: "Supply" },
           { id: "demand-h", label: "Demand" },
@@ -128,6 +130,7 @@ export default async function DashboardPage() {
         ]}
       />
       <div className="container-site space-y-10 py-10">
+        <MyDesk />
         <ReleaseStatusStrip eiaWeekEnding={stored.eiaWeekEnding} cotReportDate={stored.cotReportDate} />
         <section id="mp-h" aria-labelledby="mp-h-heading" className="section-anchor">
           <h2 id="mp-h-heading" className="h2">

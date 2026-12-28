@@ -1,4 +1,5 @@
 import { resolveDeskCommand, type DeskCommandResult } from "@/lib/desk-bot-artifacts";
+import { getEiaWeekly } from "@/lib/eia-weekly";
 import { getMarketSnapshot } from "@/lib/market-snapshot";
 import { getMonitorFeed, newsTimeline, num } from "@/lib/oracle-intelligence";
 import { priceFigureShown } from "@/lib/price-stamp";
@@ -11,13 +12,16 @@ const EMPTY: DeskCommandResult = { command: null, trace: [], citations: [], arti
 export async function deskCommandFor(message: string): Promise<DeskCommandResult> {
   if (!message.trim().startsWith("/")) return EMPTY;
   try {
-    const [feed, steo] = await Promise.all([getPublishedPrices(), getSteoFeed()]);
+    const [feed, steo, weekly] = await Promise.all([
+      getPublishedPrices(), getSteoFeed(), message.trim().toLowerCase().startsWith("/eia") ? getEiaWeekly() : null,
+    ]);
     const snapshot = getMarketSnapshot();
     const monitor = getMonitorFeed();
     const row = snapshot.cftc.rows[0] ?? null;
     const positioning = monitor.positioning.status === "ok" ? monitor.positioning.values : {};
     const newsValues = monitor.news.status === "ok" ? monitor.news.values : {};
     return resolveDeskCommand(message, {
+      weekly,
       prices: feed.prices.filter((item) => priceFigureShown(item)).map((item) => ({
         ticker: item.ticker,
         price: item.price,

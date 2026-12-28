@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ReleaseLinks from "@/components/ReleaseLinks";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import { calendarReleases } from "@/lib/release-calendar";
@@ -22,48 +23,32 @@ export default function CalendarPage() {
       <PageHeader
         eyebrow="Schedules"
         title="Release calendar"
-        intro="When the public oil releases this site follows are due. Times are the publisher's clock, shown in US Eastern and UK time. Nothing here is a price."
+        intro="Check the next publication time in London and New York. Open a chart to see the latest published figures or follow the source to verify the schedule."
       />
       <div className="container-site space-y-10 py-10">
         <section aria-labelledby="upcoming-h">
           <h2 id="upcoming-h" className="h2">
             Next five weeks
           </h2>
-          <p className="mt-2 max-w-3xl text-sm text-steel-400">
-            The Weekly Petroleum Status Report is Wednesday 10:30 a.m. US Eastern, or Thursday when a US federal holiday
-            falls on the Monday or the Wednesday of that week. From mid-December 2026 the CFTC Commitments of Traders
-            report is Wednesday and Friday at 3:30 p.m. US Eastern: the Wednesday report is the previous Monday, and
-            the Friday report is the previous Wednesday. CFTC&apos;s published schedule moves some reports for a
-            federal holiday. The Baker Hughes rig count is usually Friday 1:00 p.m. US Eastern (noon Central), and on
-            the earlier day Baker Hughes has posted for a holiday week. Where Baker Hughes has not posted that day, the
-            row says it may shift. Rig counts are a link only. This site does not republish them.
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-secondary">
+            The US Energy Information Administration (EIA) reports stocks and flows. The Commodity Futures Trading
+            Commission (CFTC) reports trader positions. Baker Hughes publishes rig counts on its own site.
           </p>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-ink-700">
-            <table className="table-dark min-w-[720px]">
-              <caption className="sr-only">Upcoming EIA, CFTC and Baker Hughes releases</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Release</th>
-                  <th scope="col">US Eastern</th>
-                  <th scope="col">UK</th>
-                </tr>
-              </thead>
-              <tbody>
-                {releases.map((release) => (
-                  <tr key={`${release.id}-${release.at}`}>
-                    <th scope="row" className="font-medium text-steel-200">
-                      <a href={release.href} className="hover:text-gold-400" target="_blank" rel="noopener noreferrer">
-                        {release.title}
-                      </a>
-                      <span className="mt-1 block text-xs font-normal text-steel-500">{release.detail}</span>
-                    </th>
-                    <td className="whitespace-nowrap">{release.whenEt}</td>
-                    <td className="whitespace-nowrap">{release.whenUk}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ol className="mt-5 divide-y divide-border-hairline border-y border-border-strong">
+            {releases.map((release) => (
+              <li key={`${release.id}-${release.at}`} className="grid gap-x-6 py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center xl:grid-cols-[minmax(0,1fr)_16rem_17rem]">
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-ink-primary">{release.title}</h3>
+                  <p className="mt-1 max-w-xl text-xs leading-relaxed text-ink-secondary">{release.detail}</p>
+                </div>
+                <div className="num mt-3 text-sm md:mt-0">
+                  <p className="text-brass">{release.whenUk}</p>
+                  {release.whenEt !== release.whenUk && <p className="text-xs text-ink-secondary">{release.whenEt}</p>}
+                </div>
+                <ReleaseLinks id={release.id} href={release.href} />
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section aria-labelledby="steo-h" className="card max-w-3xl">
@@ -93,8 +78,11 @@ export default function CalendarPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              EIA Short-Term Energy Outlook
+              EIA Short-Term Energy Outlook ↗
             </a>
+            <Link href="/desk-bot?cmd=%2Fbalance-global" rel="nofollow" prefetch={false} className="ml-4 inline-flex min-h-11 items-center text-brass">
+              Desk Bot balance
+            </Link>
           </p>
         </section>
 
