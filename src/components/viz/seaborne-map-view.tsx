@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import * as maplibregl from "maplibre-gl";
+import { webgl2Adapter, type WebGLDevice } from "@luma.gl/webgl";
 import { MapboxOverlay } from "@deck.gl/mapbox";
 import { GeoJsonLayer, IconLayer, PathLayer, ScatterplotLayer } from "@deck.gl/layers";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -31,12 +32,12 @@ type Selection =
 const CLASS_ORDER: TankerClass[] = ["crude", "products", "chemical", "lng"];
 const NO_TANKERS: MovingTanker[] = [];
 
-const SWATCH: Record<TankerClass, string> = {
-  crude: "bg-brent",
-  products: "bg-brass",
-  chemical: "bg-wti",
-  lng: "bg-gas",
-};
+function VesselKey({ id }: { id: TankerClass }) {
+  return (
+    <span aria-hidden className="inline-block h-2.5 w-2.5"
+      style={{ backgroundColor: `rgb(${TANKER_CLASSES[id].color.join(",")})` }} />
+  );
+}
 
 const SHIP_ATLAS =
   "data:image/svg+xml;charset=utf-8," +
@@ -56,18 +57,26 @@ const land = {
   })),
 };
 
+function releaseDevice(device: WebGLDevice) {
+  // This canvas is ours. Luma's device.destroy() does not disconnect its
+  // CanvasContext resize observer, and Deck only finalizes owned canvases.
+  try { device.canvasContext?.destroy(); } catch { /* lost context */ }
+  try { device.destroy(); } catch { /* lost context */ }
+}
+
 function formatObserved(iso: string): string {
   if (!iso.includes("T")) return iso;
   const [date, time] = iso.split("T");
   return `${date} ${time.slice(0, 5)} UTC`;
 }
 
-export default function SeaborneMapView() {
+export default function SeaborneMapView({ onFailure }: { onFailure: () => void }) {
   const [node, setNode] = useState<HTMLDivElement | null>(null);
   const [feed, setFeed] = useState<MovingTankerFeed | null>(null);
   const [layersOn, setLayersOn] = useState({ crude: true, lng: true, ais: true, rigs: true, choke: true });
   const [classOn, setClassOn] = useState<Record<TankerClass, boolean>>({ crude: true, products: true, chemical: true, lng: true });
   const [basemap, setBasemap] = useState<Basemap>("day");
+  const [tilesFailed, setTilesFailed] = useState(false);
   const [selected, setSelected] = useState<Selection | null>(null);
   const [globe, setGlobe] = useState(false);
   const [mapReady, setMapReady] = useState(false);
@@ -76,17 +85,17 @@ export default function SeaborneMapView() {
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let cancelled = false;
-    fetch("/api/moving-tankers")
+    const controller = new AbortController();
+    fetch("/api/moving-tankers", { signal: controller.signal })
       .then((res) => res.json())
       .then((body: MovingTankerFeed) => {
-        if (!cancelled) setFeed(body);
+        if (!controller.signal.aborted) setFeed(body);
       })
       .catch(() => {
-        if (!cancelled) setFeed(unavailableMovingTankerFeed(new Date().toISOString()));
+        if (!controller.signal.aborted) setFeed(unavailableMovingTankerFeed(new Date().toISOString()));
       });
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, []);
 
@@ -95,20 +104,20 @@ export default function SeaborneMapView() {
   const virtualizer = useVirtualizer({
     count: visible.length,
     getScrollElement: () => listRef.current,
-    estimateSize: () => 28,
+    estimateSize: () => 44,
     overscan: 12,
   });
 
   const deckLayers = useMemo(() => {
     const lanes = LANES.filter((lane) => (lane.kind === "lng" ? layersOn.lng : layersOn.crude)).map((lane) => ({
       id: lane.id,
-      color: lane.kind === "lng" ? [56, 189, 248] : [217, 119, 36],
+      color: lane.kind === "lng" ? [101, 201, 255] : [255, 191, 91],
       path: lane.waypoints.map(([lat, lon]) => [lon, lat]),
     }));
     const shown = layersOn.ais ? visible : [];
     return [
       basemap === "schematic"
-        ? new GeoJsonLayer({ id: "land", data: land, filled: true, stroked: false, getFillColor: [17, 22, 31, 255] })
+        ? new GeoJsonLayer({ id: "land", data: land, filled: true, stroked: false, getFillColor: [35, 70, 91, 255] })
         : null,
       new PathLayer({ id: "lanes", data: lanes, getPath: (d) => d.path, getColor: (d) => d.color as [number, number, number], getWidth: 2, widthUnits: "pixels" }),
       layersOn.choke
@@ -124,8 +133,8 @@ export default function SeaborneMapView() {
             },
             filled: true,
             stroked: true,
-            getFillColor: [200, 155, 60, 40],
-            getLineColor: [200, 155, 60, 180],
+            getFillColor: [255, 191, 91, 40],
+            getLineColor: [255, 191, 91, 180],
             lineWidthMinPixels: 1,
             pickable: true,
             onClick: (info: { object?: { properties?: { id?: string } } }) => {
@@ -171,36 +180,102 @@ export default function SeaborneMapView() {
   }, [basemap, layersOn, selected, visible]);
 
   useEffect(() => {
-    if (!node || mapRef.current) return;
-    maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
-    const map = new maplibregl.Map({
-      container: node,
-      style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": THEME.ocean } }] },
-      center: [40, 18],
-      zoom: 1.4,
-      attributionControl: false,
-    });
-    const overlay = new MapboxOverlay({ interleaved: false, layers: [] });
-    map.addControl(overlay);
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-    map.on("load", () => {
-      map.resize();
+    if (!node) return;
+    const container = node;
+    let disposed = false;
+    let map: maplibregl.Map | undefined;
+    let device: WebGLDevice | undefined;
+    let observer: ResizeObserver | undefined;
+    let overlay: MapboxOverlay | undefined;
+    let attached = false;
+    let failed = false;
+    const fail = () => {
+      if (disposed || failed) return;
+      failed = true;
+      onFailure();
+    };
+    const resize = () => {
+      if (disposed) return;
+      try { map?.resize(); } catch { fail(); }
+    };
+    const ready = () => {
+      if (disposed) return;
+      resize();
       setMapReady(true);
-    });
-    const observer = new ResizeObserver(() => map.resize());
-    observer.observe(node);
-    mapRef.current = map;
-    overlayRef.current = overlay;
+    };
+    const mapError = (event: { error: unknown; sourceId?: string; tile?: unknown }) => {
+      // A missing NASA tile should not disable the underlying map.
+      if (event.tile || event.sourceId?.startsWith("sat-")) {
+        setTilesFailed(true);
+        setBasemap("schematic");
+      } else {
+        fail();
+      }
+    };
+
+    async function initialise() {
+      // Own the promise. Deck's internal animation loop otherwise rethrows
+      // rejected adapter creation after invoking its onError callback.
+      const created = await webgl2Adapter.create({
+        createCanvasContext: {
+          canvas: document.createElement("canvas"), autoResize: true,
+          pixelSizeSource: "css-dpr", alphaMode: "premultiplied",
+        },
+        _cacheShaders: true, _cachePipelines: true,
+      });
+      if (disposed) {
+        releaseDevice(created);
+        return;
+      }
+      device = created;
+      maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
+      map = new maplibregl.Map({
+        container,
+        style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": THEME.ocean } }] },
+        center: [40, 18],
+        zoom: 1.4,
+        attributionControl: false,
+      });
+      map.on("error", mapError);
+      map.on("webglcontextlost", fail);
+      map.on("load", ready);
+      overlay = new MapboxOverlay({ interleaved: false, device, layers: [], onError: fail });
+      map.addControl(overlay);
+      attached = true;
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+      observer = new ResizeObserver(resize);
+      observer.observe(container);
+      mapRef.current = map;
+      overlayRef.current = overlay;
+    }
+
+    // WebGL loss doesn't bubble. Capture on the container for both canvases.
+    node.addEventListener("webglcontextlost", fail, true);
+    void initialise().catch(fail);
     return () => {
-      observer.disconnect();
-      map.remove();
+      disposed = true;
+      node.removeEventListener("webglcontextlost", fail, true);
+      observer?.disconnect();
       mapRef.current = null;
       overlayRef.current = null;
-      setMapReady(false);
+      // Each resource may be only partly initialised or already lost.
+      if (!attached) {
+        try { overlay?.onRemove(); } catch { /* partial control */ }
+      }
+      if (map) {
+        try {
+          map.off("load", ready);
+          map.off("error", mapError);
+          map.off("webglcontextlost", fail);
+          map.remove();
+        } catch { /* unavailable GL context */ }
+      }
+      if (device) releaseDevice(device);
     };
-  }, [node]);
+  }, [node, onFailure]);
 
   useEffect(() => {
+    if (!mapReady) return;
     overlayRef.current?.setProps({
       layers: deckLayers,
       getTooltip: ({ object }: { object?: { name?: string; speedKn?: number; tankerClass?: TankerClass; basin?: string } }) => {
@@ -222,7 +297,7 @@ export default function SeaborneMapView() {
         };
       },
     });
-  }, [deckLayers]);
+  }, [deckLayers, mapReady]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -254,22 +329,24 @@ export default function SeaborneMapView() {
     setSelected({ kind: "ship", item: tanker });
     const map = mapRef.current;
     if (!map) return;
-    map.flyTo({ center: [tanker.lon, tanker.lat], zoom: Math.max(map.getZoom(), 3.2) });
+    try {
+      map.flyTo({ center: [tanker.lon, tanker.lat], zoom: Math.max(map.getZoom(), 3.2) });
+    } catch { onFailure(); }
   }
 
   const satellite = basemap === "schematic" ? null : SATELLITE_BASEMAPS[basemap];
   const counts = feed?.counts;
 
   return (
-    <div className="grid min-h-[520px] lg:grid-cols-[340px_1fr_360px]">
+    <div className="grid min-h-[520px] min-w-0 grid-cols-[minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)_240px] xl:grid-cols-[320px_minmax(0,1fr)_280px]">
       <aside className="border-b border-border-hairline bg-surface-1 p-4 lg:border-b-0 lg:border-r">
         <p className="eyebrow">Seaborne desk</p>
-        <h2 className="mt-2 font-serif text-2xl text-ink-primary">Physical barrels, delayed marks</h2>
+        <h2 className="mt-2 font-serif text-2xl text-ink-primary">Oil and gas shipping lanes</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-          Lanes and rigs are schematic. Moving tankers are delayed TankerMap positions at 1 knot or faster. Satellite layers are NASA mosaics, not a live picture of those hulls.
+          Lanes and rigs are schematic. Moving tankers are delayed TankerMap positions at 1 knot or faster. Satellite layers are NASA mosaics. Not for navigation.
         </p>
         <fieldset className="mt-4">
-          <legend className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">Basemap</legend>
+          <legend className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">Basemap</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {(
               [
@@ -282,14 +359,19 @@ export default function SeaborneMapView() {
                 key={id}
                 type="button"
                 aria-pressed={basemap === id}
-                className={`border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] ${basemap === id ? "border-brass text-brass" : "border-border-hairline text-ink-secondary"}`}
-                onClick={() => setBasemap(id)}
+                className={`min-h-11 border px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] ${basemap === id ? "border-brass text-brass" : "border-border-hairline text-ink-secondary"}`}
+                onClick={() => { setTilesFailed(false); setBasemap(id); }}
               >
                 {label}
               </button>
             ))}
           </div>
         </fieldset>
+        {tilesFailed && (
+          <p role="status" className="mt-2 text-sm text-ink-secondary">
+            Satellite imagery unavailable. Showing schematic coastlines.
+          </p>
+        )}
         <ul className="mt-4 space-y-1 text-xs">
           {(
             [
@@ -301,7 +383,7 @@ export default function SeaborneMapView() {
             ] as const
           ).map(([key, label]) => (
             <li key={key}>
-              <label className="flex items-center gap-2 font-mono uppercase tracking-[0.08em] text-ink-secondary">
+              <label className="flex min-h-11 items-center gap-2 font-mono uppercase tracking-[0.08em] text-ink-secondary">
                 <input type="checkbox" checked={layersOn[key]} onChange={() => setLayersOn((state) => ({ ...state, [key]: !state[key] }))} />
                 {label}
               </label>
@@ -309,18 +391,18 @@ export default function SeaborneMapView() {
           ))}
         </ul>
         <div className="mt-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">Key · moving tankers</p>
-          <p className="mt-1 font-mono text-[10px] text-ink-muted">{feed?.rule ?? "At least 1 knot."}</p>
-          <p className="mt-1 font-mono text-[10px] leading-snug text-ink-muted">
+          <p className="font-mono text-xs uppercase tracking-[0.08em] text-brass">Key · moving tankers</p>
+          <p className="mt-1 font-mono text-xs text-ink-muted">{feed?.rule ?? "At least 1 knot."}</p>
+          <p className="mt-1 font-mono text-xs leading-snug text-ink-muted">
             Hulls under 1 knot are excluded, including anchored, moored and drifting hulls, so this layer cannot detect floating storage.
           </p>
           <ul className="mt-2 space-y-1">
             {CLASS_ORDER.map((id) => (
               <li key={id}>
-                <label className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-secondary">
+                <label className="flex min-h-11 items-center justify-between gap-2 font-mono text-xs uppercase tracking-[0.06em] text-ink-secondary">
                   <span className="flex items-center gap-2">
                     <input type="checkbox" checked={classOn[id]} onChange={() => setClassOn((state) => ({ ...state, [id]: !state[id] }))} />
-                    <span className={`inline-block h-2 w-2 ${SWATCH[id]}`} />
+                    <VesselKey id={id} />
                     {TANKER_CLASSES[id].label}
                   </span>
                   <span className="num text-ink-primary">{counts ? counts[id].toLocaleString("en-GB") : "—"}</span>
@@ -345,7 +427,7 @@ export default function SeaborneMapView() {
                   <button
                     key={tanker.imo}
                     type="button"
-                    className={`absolute left-0 top-0 flex w-full items-baseline justify-between gap-2 px-2 text-left font-mono text-[11px] ${active ? "text-brass" : "text-ink-primary"}`}
+                    className={`absolute left-0 top-0 flex w-full items-baseline justify-between gap-2 px-2 text-left font-mono text-xs ${active ? "text-brass" : "text-ink-primary"}`}
                     style={{ height: row.size, transform: `translateY(${row.start}px)` }}
                     onClick={() => focusTanker(tanker)}
                   >
@@ -357,20 +439,20 @@ export default function SeaborneMapView() {
             </div>
           )}
         </div>
-        <button type="button" className="mt-4 font-mono text-[10px] uppercase tracking-[0.08em] text-brass" onClick={() => setGlobe((value) => !value)}>
+        <button type="button" className="mt-4 min-h-11 font-mono text-xs uppercase tracking-[0.08em] text-brass" onClick={() => setGlobe((value) => !value)}>
           Projection: {globe ? "Globe" : "Mercator"}
         </button>
       </aside>
-      <div className="relative h-[520px] min-h-[520px] w-full lg:h-full">
-        <div ref={setNode} className="h-full w-full" />
-        <span className="pointer-events-none absolute left-2 top-2 z-10 font-mono text-[10px] text-ink-muted">LAT / LON</span>
+      <div className="relative order-first h-[420px] w-full lg:order-none lg:h-full lg:min-h-[520px]">
+        <div ref={setNode} className="h-full w-full" style={{ position: "absolute", inset: 0 }} />
+        <span className="pointer-events-none absolute left-2 top-2 z-10 font-mono text-xs text-ink-muted">LAT / LON</span>
         <div className="pointer-events-none absolute bottom-2 left-2 z-10 border border-border-hairline bg-surface-1 px-2 py-1.5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-brass">Moving · ≥ 1 kn</p>
+          <p className="font-mono text-xs uppercase tracking-[0.08em] text-brass">Moving · ≥ 1 kn</p>
           <ul className="mt-1 space-y-0.5">
             {CLASS_ORDER.map((id) => (
-              <li key={id} className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-secondary">
+              <li key={id} className="flex items-center justify-between gap-3 font-mono text-xs uppercase tracking-[0.06em] text-ink-secondary">
                 <span className="flex items-center gap-1.5">
-                  <span className={`inline-block h-1.5 w-1.5 ${SWATCH[id]}`} />
+                  <VesselKey id={id} />
                   {TANKER_CLASSES[id].label}
                 </span>
                 <span className="num text-ink-primary">{counts ? counts[id].toLocaleString("en-GB") : "—"}</span>
@@ -378,7 +460,7 @@ export default function SeaborneMapView() {
             ))}
           </ul>
         </div>
-        <p className="pointer-events-none absolute bottom-2 right-2 z-10 max-w-[240px] border border-border-hairline bg-surface-1 px-2 py-1 text-right font-mono text-[10px] leading-snug text-ink-secondary">
+        <p className="pointer-events-none absolute top-2 right-12 z-10 max-w-[min(65%,240px)] border border-border-hairline bg-surface-1 px-2 py-1 text-right font-mono text-xs leading-snug text-ink-secondary">
           {satellite ? (
             <>
               {satellite.attribution}. {satellite.note}{" "}
@@ -408,7 +490,7 @@ export default function SeaborneMapView() {
         {selected?.kind === "ship" && (
           <div className="mt-3">
             <h3 className="font-serif text-xl text-ink-primary">{selected.item.name}</h3>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-brass">{TANKER_CLASSES[selected.item.tankerClass].label}</p>
+            <p className="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-brass">{TANKER_CLASSES[selected.item.tankerClass].label}</p>
             <p className="mt-2 font-mono text-xs text-ink-secondary">
               IMO {selected.item.imo} · {selected.item.lat.toFixed(3)}, {selected.item.lon.toFixed(3)}
               {selected.item.cogDeg != null ? ` · COG ${selected.item.cogDeg}°` : ""}
@@ -423,7 +505,7 @@ export default function SeaborneMapView() {
             </a>
           </div>
         )}
-        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+        <p className="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
           {feed?.status === "ok" ? `${visible.length.toLocaleString("en-GB")} moving in view · TankerMap` : "Moving tanker feed withheld until TankerMap answers"}
         </p>
       </aside>
