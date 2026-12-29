@@ -70,7 +70,7 @@ describe("editor line and homepage heading", () => {
     expect(home).toContain("<h1");
     const presented = readFileSync(resolve(process.cwd(), "src/components/PresentedBy.tsx"), "utf8");
     expect(presented).toContain("Presented by");
-    expect(presented).toContain("Advertisement");
+    expect(presented).toContain("Sponsored");
     expect(presented).not.toContain("Your brand here");
   });
 });

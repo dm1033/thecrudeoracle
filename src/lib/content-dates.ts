@@ -1,4 +1,5 @@
 import marketPrices from "../../data/market-prices.json";
+import marketSnapshot from "../../data/market_snapshot.json";
 import dailyBriefing from "../../data/daily-briefing.json";
 import chartData from "../../data/chart-data.json";
 import flowMap from "../../data/flow-map.json";
@@ -35,7 +36,16 @@ function latest(...values: Array<string | undefined>): string | undefined {
   return iso;
 }
 
+const priceRows = Array.isArray(marketPrices.prices) ? marketPrices.prices : [];
+const brentPrint = priceRows.find((row) => row.ticker === "BRN")?.last_updated;
+const wtiPrint = priceRows.find((row) => row.ticker === "WTI")?.last_updated;
+const snapshotWeek =
+  marketSnapshot.eia_us_crude_stocks?.rows?.[0] &&
+  typeof marketSnapshot.eia_us_crude_stocks.rows[0].period === "string"
+    ? `${marketSnapshot.eia_us_crude_stocks.rows[0].period}T00:00:00Z`
+    : undefined;
 const prices = marketPrices.meta.last_published;
+const latestEiaPrint = latest(brentPrint, wtiPrint);
 const briefing = dailyBriefing.briefings[0]?.last_updated;
 const charts = chartData.meta.last_published;
 const flows = latest(flowMap.meta.last_published, vesselAttachments.meta.last_published);
@@ -59,7 +69,10 @@ const tools = latest(flows, news, cotAt, jodiAt, nstaAt, steoAt, hypothesisAt, m
  */
 export const ROUTE_LASTMOD: Record<string, string> = {
   "/": latest(prices, charts, fund, monitorAt ?? undefined)!,
-  "/widget": latest(prices, cotAt, steoAt, monitorAt ?? undefined)!,
+  "/widget": latest(latestEiaPrint, snapshotWeek, cotAt, steoAt, monitorAt ?? undefined)!,
+  "/daily": latestEiaPrint ?? prices,
+  "/eia-weekly": snapshotWeek ?? prices,
+  "/eia-weekly-petroleum-status": snapshotWeek ?? prices,
   "/dashboard": latest(prices, charts, watch, monitorAt ?? undefined)!,
   "/desk-bot": latest(prices, cotAt, nstaAt, monitorAt ?? undefined)!,
   "/daily-briefing": latest(briefing, prices, cotAt, steoAt, monitorAt ?? undefined) ?? briefing,

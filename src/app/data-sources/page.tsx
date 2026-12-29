@@ -61,8 +61,8 @@ const ROWS: { dataset: string; source: string; terms: string; frequency: string 
   {
     dataset: "Macro Dollar & Real Yields (FRED DTWEXBGS, DFII10), EU Gas Storage (GIE AGSI+), ENTSOG Nominations, GIE ALSI Send-out & News Velocity (GDELT)",
     source: "Federal Reserve Board via FRED, Gas Infrastructure Europe AGSI+ and ALSI, the ENTSOG Transparency Platform, and The GDELT Project DOC 2.0.",
-    terms: "Public statistical & open-research series credited per card on /tools/public-data-monitor. GIE AGSI+ and ALSI need a free key from https://agsi.gie.eu/account; until AGSI_API_KEY is set, those cards stay blank.",
-    frequency: "Scheduled 4x daily automated workflow refresh. GIE storage and LNG send-out stay unavailable without the free GIE key.",
+    terms: "Public statistical & open-research series credited per card on /tools/public-data-monitor. EU gas storage (GIE AGSI+) and EU LNG send-out (GIE ALSI) are currently unavailable.",
+    frequency: "Scheduled 4x daily automated workflow refresh. GIE storage and LNG send-out are currently unavailable.",
   },
   {
     dataset: "25-Company Watchlist & 12 Company Intelligence Dossiers",

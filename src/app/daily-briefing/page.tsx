@@ -13,6 +13,7 @@ import { BrentWtiChart } from "@/components/charts/Charts";
 import { SITE } from "@/lib/site";
 import { getPublishedPrices } from "@/lib/published-prices";
 import { getEiaWeekly } from "@/lib/eia-weekly";
+import { getMarketSnapshot } from "@/lib/market-snapshot";
 import { getSteoFeed } from "@/lib/steo";
 import {
   crowdingSpreadAllowed,
@@ -26,6 +27,9 @@ import { num } from "@/lib/oracle-intelligence";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
 import { priceFigureShown, priceSourceLabel } from "@/lib/price-stamp";
 import { briefingHeadlineDate } from "@/lib/briefing-date";
+import BriefingBody from "@/components/BriefingBody";
+import { GIE_STORAGE_UNAVAILABLE } from "@/lib/gie-access";
+import { formatLongDate } from "@/lib/daily-note";
 
 export const revalidate = 7200;
 
@@ -127,7 +131,7 @@ export default async function DailyBriefingPage() {
       } ${
         euGasPct != null
           ? `GIE AGSI+ European Union underground gas storage stands at ${euGasPct.toFixed(1)}% full (as of ${euGasDate}).`
-          : "GIE AGSI+ EU gas storage is currently unavailable until a free GIE API key from https://agsi.gie.eu/account is added as AGSI_API_KEY. European TTF and UK NBP exchange futures are not displayed without a redistribution licence."
+          : `${GIE_STORAGE_UNAVAILABLE} European TTF and UK NBP exchange futures are not displayed without a redistribution licence.`
       }`,
     },
     {
@@ -200,12 +204,24 @@ export default async function DailyBriefingPage() {
     },
   ];
 
+  const generatedAt = new Date().toISOString();
+  const sourceCitations = [
+    "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
+    "https://www.eia.gov/petroleum/supply/weekly/",
+    "https://www.eia.gov/outlooks/steo/",
+    "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+    "https://www.ice.com/report/122",
+    "https://www.jodidata.org/oil/",
+    "https://www.nstauthority.co.uk/data-and-insights/",
+    "https://fred.stlouisfed.org/",
+  ];
   const liveJsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: `The Crude Oracle Automated Multi-Agency Energy Briefing (${headlineDate})`,
-    datePublished: `${liveDate.slice(0, 10)}T00:00:00Z`,
+    datePublished: generatedAt,
     dateModified: positioning.fetched_utc,
+    temporalCoverage: liveDate.slice(0, 10),
     image: [`${SITE.url}/og-logo.jpg`],
     description:
       "Daily institutional crude oil, natural gas, COT positioning, JODI inventory, and NSTA UKCS market briefing.",
@@ -215,7 +231,62 @@ export default async function DailyBriefingPage() {
     author: { "@type": "Person", name: "David John Miller CEng", url: `${SITE.url}/about` },
     publisher: { "@id": `${SITE.url}/#organization` },
     mainEntityOfPage: `${SITE.url}/daily-briefing`,
+    isBasedOn: sourceCitations,
+    citation: sourceCitations,
   };
+
+  const sourceDateLabel = (value: string | null): string => {
+    if (!value) return "date not loaded";
+    if (/^\d{4}-\d{2}-\d{2}/.test(value)) return formatLongDate(value);
+    if (/^\d{4}-\d{2}$/.test(value)) {
+      return new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(
+        new Date(`${value}-01T00:00:00Z`),
+      );
+    }
+    return value;
+  };
+  const sourceRows = [
+    {
+      label: "EIA daily spot prices",
+      href: "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
+      date: paired?.date ?? feed.eiaUpdated?.slice(0, 10) ?? null,
+    },
+    {
+      label: "EIA Weekly Petroleum Status Report",
+      href: "https://www.eia.gov/petroleum/supply/weekly/",
+      date: weekly?.report.weekEnding ?? getMarketSnapshot().eia.rows[0]?.weekEnding ?? null,
+    },
+    {
+      label: "EIA Short-Term Energy Outlook",
+      href: "https://www.eia.gov/outlooks/steo/",
+      date: steo?.releaseDate ?? null,
+    },
+    {
+      label: "CFTC Commitments of Traders",
+      href: "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+      date: wtiCot?.report_date ?? positioning.as_of,
+    },
+    {
+      label: "ICE Futures Europe Commitments of Traders",
+      href: "https://www.ice.com/report/122",
+      date: brentCot?.report_date ?? null,
+    },
+    {
+      label: "JODI-Oil",
+      href: "https://www.jodidata.org/oil/",
+      date: jodi.as_of,
+    },
+    {
+      label: "UK NSTA",
+      href: "https://www.nstauthority.co.uk/data-and-insights/",
+      date: nsta.summary.period || nsta.as_of,
+    },
+    {
+      label: "FRED",
+      href: "https://fred.stlouisfed.org/",
+      date: monitor.macro.status === "ok" ? monitor.macro.asOf : null,
+    },
+  ];
 
   return (
     <>
@@ -226,6 +297,14 @@ export default async function DailyBriefingPage() {
         intro={`Automated 11-part institutional morning note synthesized directly from official US EIA, CFTC, ICE Futures Europe, ${gasFeedPhrase}, JODI-Oil and UK NSTA public feeds—every figure dated, sourced and reproducible.`}
       />
       <div className="container-site space-y-10 py-10">
+        <p className="max-w-3xl text-sm leading-relaxed text-steel-300">
+          This page is the full multi-source briefing. EIA daily spot notes are on{" "}
+          <Link href="/daily" className="font-semibold text-gold-400 hover:text-gold-300">
+            /daily
+          </Link>
+          .
+        </p>
+        <p className="text-lg font-semibold text-white">Data as of {headlineDate}</p>
         <BottomLineCard feed={feed} />
         <BrentWtiChart latest={paired} />
 
@@ -247,7 +326,7 @@ export default async function DailyBriefingPage() {
             {liveSections.map((sec) => (
               <section key={sec.label}>
                 <h3 className="text-xs font-bold uppercase tracking-widest text-gold-500">{sec.label}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-steel-200">{sec.body}</p>
+                <BriefingBody text={sec.body} />
               </section>
             ))}
 
@@ -261,6 +340,28 @@ export default async function DailyBriefingPage() {
             </section>
           </div>
         </article>
+
+        <section aria-labelledby="briefing-sources-h" className="card p-6">
+          <h2 id="briefing-sources-h" className="text-base font-semibold text-white">
+            Sources & data dates
+          </h2>
+          <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-steel-300">
+            {sourceRows.map((row) => (
+              <li key={row.href}>
+                <a
+                  href={row.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-gold-400 underline hover:text-gold-300"
+                >
+                  {row.label}
+                </a>
+                {` — ${sourceDateLabel(row.date)}`}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm font-medium text-steel-200">Delayed public data. Not financial advice.</p>
+        </section>
 
         <GooglePreferredSource location="daily_briefing" />
         <NewsletterSignup configured={newsletterFormReady()} location="daily_briefing" />

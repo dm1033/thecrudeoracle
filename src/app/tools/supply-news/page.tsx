@@ -8,6 +8,8 @@ import CoverageChart from "@/components/charts/CoverageChart";
 import { formatLondonTimestamp } from "@/lib/release-calendar";
 import { getMonitorFeed, headlineNote, headlines, newsTermStatuses, newsTimeline, num } from "@/lib/oracle-intelligence";
 import { visitorModuleReason } from "@/components/PublicDataMonitor";
+import JsonLd from "@/components/JsonLd";
+import { webApplicationLd } from "@/lib/tool-jsonld";
 
 export const metadata: Metadata = pageMeta(
   "Oil supply-route news coverage monitor",
@@ -45,6 +47,14 @@ export default function SupplyNewsPage() {
 
   return (
     <>
+      <JsonLd
+        data={webApplicationLd({
+          name: "Oil supply-route news coverage monitor",
+          path: "/tools/supply-news",
+          description:
+            "Share of online news mentioning Hormuz, the Red Sea, Suez, OPEC quotas and Libyan oilfields versus the last seven days. GDELT coverage, not a risk rating.",
+        })}
+      />
       <PageHeader
         eyebrow="Trader Toolkit · Module 7"
         title="Supply-Route News Monitor"

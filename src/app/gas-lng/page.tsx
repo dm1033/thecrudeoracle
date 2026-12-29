@@ -77,7 +77,7 @@ export default async function GasLngPage() {
           "@type": "Dataset",
           name: "Henry Hub natural gas spot, CFTC positioning and UKCS gas output",
           description:
-            "Delayed U.S. EIA Henry Hub daily natural gas spot (RNGWHHD) with the trade date, CFTC Henry Hub managed-money positioning, and UK NSTA PPRS domestic gas output. GIE AGSI+ European storage is currently unavailable until a free GIE API key is configured; no storage figure is invented. UK NBP and Dutch TTF futures are not shown. Informational research only, not financial advice.",
+            "Delayed U.S. EIA Henry Hub daily natural gas spot (RNGWHHD) with the trade date, CFTC Henry Hub managed-money positioning, and UK NSTA PPRS domestic gas output. EU gas storage (GIE AGSI+) is currently unavailable; no storage figure is invented. UK NBP and Dutch TTF futures are not shown. Informational research only, not financial advice.",
           url: `${SITE.url}/gas-lng`,
           ...(hhShown?.last_updated || hhEnd ? { dateModified: hhShown?.last_updated ?? hhEnd } : {}),
           ...(hhTemporal ? { temporalCoverage: hhTemporal } : {}),

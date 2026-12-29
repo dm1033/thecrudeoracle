@@ -10,6 +10,7 @@ import {
   type MonitorFeed,
   type MonitorModule,
 } from "@/lib/oracle-intelligence";
+import { visitorGieReason } from "@/lib/gie-access";
 
 /**
  * Cards for the public-data monitor. Each card is one module of
@@ -31,9 +32,9 @@ function whole(value: number): string {
   return value.toLocaleString("en-GB");
 }
 
-/** Visitor copy for a module that did not load. Credential names stay; secret values never appear here. */
+/** Visitor copy for a module that did not load. Credential names and setup steps stay off the page. */
 export function visitorModuleReason(reason: string): string {
-  return reason;
+  return visitorGieReason(reason);
 }
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
@@ -272,7 +273,7 @@ export default function PublicDataMonitor({ feed }: { feed: MonitorFeed }) {
       <Card
         id="pdm-gas"
         title="EU gas storage"
-        about="How full European Union gas storage is, from the operators' transparency platform. The daily change is in percentage points. GIE AGSI+ needs a free API key; without it this card stays blank and no figure is invented."
+        about="How full European Union gas storage is, from the operators' transparency platform. The daily change is in percentage points. EU gas storage (GIE AGSI+) is currently unavailable when the feed has no figure; no figure is invented."
         module={feed.gas_storage}
         staleAfterHours={96}
       >

@@ -9,7 +9,7 @@ export default function PresentedBy({ location }: { location: string }) {
   const state = sponsorState();
   return (
     <aside aria-label="Sponsored placement" className="border border-border-strong px-4 py-3">
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">Advertisement</p>
+      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">Sponsored</p>
       <PresentedLine state={state} location={location} />
     </aside>
   );
@@ -30,7 +30,7 @@ function PresentedLine({ state, location }: { state: SponsorState; location: str
     case "available":
       return (
         <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-          This slot is available.{" "}
+          This slot is available. Founding sponsors buy a labelled association, not bought reach.{" "}
           <AdvertiseCtaLink
             href={sponsorAdvertiseHref(location)}
             location={location}

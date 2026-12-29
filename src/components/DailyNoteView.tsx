@@ -148,7 +148,8 @@ export function DailyNoteUnavailable({
   feedDown?: boolean;
 }) {
   const dated = Boolean(date && /^\d{4}-\d{2}-\d{2}$/.test(date));
-  const title = dated && date ? `Daily note, ${formatLongDate(date)}` : "Daily note";
+  const isHub = !dated;
+  const title = dated && date ? `Daily note, ${formatLongDate(date)}` : "Daily morning notes";
   const releases = upcomingReleases(new Date());
   const nextSpot = nextEiaSpotUpdate(new Date());
   const gap = !feedDown && dated && date;
@@ -160,6 +161,27 @@ export function DailyNoteUnavailable({
         intro="EIA daily spot only. When EIA has not published a print, this page does not fill in a price."
       />
       <div className="container-site space-y-8 py-10">
+        {isHub ? (
+          <p className="max-w-3xl text-sm leading-relaxed text-steel-300">
+            This page is the EIA daily spot note. The full multi-source briefing is on{" "}
+            <Link href="/daily-briefing" className="font-semibold text-gold-400 hover:text-gold-300">
+              /daily-briefing
+            </Link>
+            .
+          </p>
+        ) : (
+          <p className="max-w-3xl text-sm leading-relaxed text-steel-300">
+            This archive is one EIA daily spot note. The latest notes are on{" "}
+            <Link href="/daily" className="font-semibold text-gold-400 hover:text-gold-300">
+              /daily
+            </Link>
+            . The full multi-source briefing is on{" "}
+            <Link href="/daily-briefing" className="font-semibold text-gold-400 hover:text-gold-300">
+              /daily-briefing
+            </Link>
+            .
+          </p>
+        )}
         <section className="max-w-3xl space-y-4">
           <p className="text-lg font-semibold text-white">{gap ? "No EIA print for this date" : "Latest EIA print: not loaded"}</p>
           <p className="text-sm leading-relaxed text-steel-300">
@@ -271,6 +293,8 @@ export default function DailyNoteView({
     isBasedOn: "https://www.eia.gov/opendata/",
   };
   const latestPrint = archiveDates[0] ?? note.date;
+  const isHub = canonicalPath === "/daily";
+  const summaryLines = note.summary.filter((line) => !line.includes(EIA_SPOT_CADENCE));
   const dataset = {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -313,10 +337,33 @@ export default function DailyNoteView({
     <>
       <PageHeader
         eyebrow="Morning note"
-        title={headline}
+        title={isHub ? "Daily morning notes" : headline}
         intro="Brent, WTI and Henry Hub from the EIA daily spot, with the change from the previous print, from about a week earlier and from about a month earlier."
       />
       <div className="container-site space-y-8 py-10">
+        <p className="max-w-3xl text-sm leading-relaxed text-steel-300">
+          {isHub ? (
+            <>
+              This page is the EIA daily spot note. The full multi-source briefing is on{" "}
+              <Link href="/daily-briefing" className="font-semibold text-gold-400 hover:text-gold-300">
+                /daily-briefing
+              </Link>
+              .
+            </>
+          ) : (
+            <>
+              This archive is one EIA daily spot note. The latest notes are on{" "}
+              <Link href="/daily" className="font-semibold text-gold-400 hover:text-gold-300">
+                /daily
+              </Link>
+              . The full multi-source briefing is on{" "}
+              <Link href="/daily-briefing" className="font-semibold text-gold-400 hover:text-gold-300">
+                /daily-briefing
+              </Link>
+              .
+            </>
+          )}
+        </p>
         <section className="rounded-lg border border-gold-600/40 bg-ink-900 p-5 text-sm leading-relaxed text-steel-300" aria-label="Latest EIA print">
           <p className="text-lg font-semibold text-white sm:text-xl">Latest EIA print: {formatLongDate(latestPrint)}</p>
           <p className="mt-2">
@@ -405,7 +452,7 @@ export default function DailyNoteView({
             Summary
           </h2>
           <div className="prose-dark mt-4">
-            {note.summary.map((line) => (
+            {summaryLines.map((line) => (
               <p key={line}>{line}</p>
             ))}
           </div>

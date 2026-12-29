@@ -7,7 +7,7 @@ import {
   type EiaObservation,
 } from "@/lib/eia";
 import { getSharedDailySpots, resetSharedDailySpotsCache } from "@/lib/eia-daily-spots";
-import { buildDailyNote, noteDates, type DailyNote, type PricePoint } from "@/lib/daily-note";
+import { buildDailyNote, isNoteDate, noteDates, type DailyNote, type PricePoint } from "@/lib/daily-note";
 
 /** Same age cap as the homepage overlay. Older last-good prints are not shown as a morning note. */
 const MAX_AGE_DAYS = 21;
@@ -45,6 +45,8 @@ interface MemoryEntry {
 let memory: MemoryEntry | null = null;
 let pending: Promise<SpotHistory> | null = null;
 let refreshFailed = false;
+/** Last successful sitemap archive list. A later failed read must not drop these dates. */
+let lastSitemapNoteDates: string[] = [];
 
 function toPoints(rows: readonly EiaObservation[]): PricePoint[] {
   return rows.map((row) => ({ date: row.date.slice(0, 10), value: row.value }));
@@ -170,14 +172,50 @@ export async function loadDailyNote(date: string): Promise<DailyNoteResult> {
   };
 }
 
+function publishedNoteDates(history: SpotHistory): string[] {
+  return noteDates(history.brent).filter((date) => {
+    if (!isNoteDate(date)) return false;
+    return Boolean(
+      buildDailyNote({
+        asOf: date,
+        brent: history.brent,
+        wti: history.wti,
+        henryHub: history.henryHub,
+        exact: true,
+      }),
+    );
+  });
+}
+
 export async function listDailyNoteDates(): Promise<string[]> {
   try {
     const feed = await getDailyFeed();
     if (!feed) return [];
-    return noteDates(feed.history.brent);
+    return publishedNoteDates(feed.history);
   } catch {
     return [];
   }
+}
+
+/**
+ * Dates for sitemap.xml. A transient EIA miss must not publish an archive-less
+ * sitemap: reuse the last successful list, or throw so ISR can keep the
+ * previous sitemap. With no EIA key (CI builds) an empty list is honest.
+ */
+export async function listDailyNoteDatesForSitemap(): Promise<string[]> {
+  const dates = await listDailyNoteDates();
+  if (dates.length > 0) {
+    lastSitemapNoteDates = dates;
+    return dates;
+  }
+  if (lastSitemapNoteDates.length > 0) return lastSitemapNoteDates;
+  if (!readEiaApiKey()) return [];
+  throw new Error("Daily note archive dates unavailable");
+}
+
+/** Test helper: seed or clear the last successful sitemap archive list. */
+export function setLastSitemapNoteDates(dates: readonly string[]): void {
+  lastSitemapNoteDates = [...dates];
 }
 
 /** Drops the in-process snapshot. Used by tests. */
@@ -185,6 +223,7 @@ export function resetDailyFeedCache(): void {
   memory = null;
   pending = null;
   refreshFailed = false;
+  lastSitemapNoteDates = [];
   resetSharedDailySpotsCache();
   resetEiaTransport();
 }

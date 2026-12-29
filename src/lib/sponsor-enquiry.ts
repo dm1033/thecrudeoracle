@@ -3,6 +3,15 @@ import { SPONSOR_SLOTS, type SponsorSlot } from "@/lib/sponsor-slots";
 
 export const GENERAL_ENQUIRY_ID = "general";
 
+/** Enquiry-only packages. Only the £100 founding pilot uses Stripe checkout. */
+export const SPONSOR_ENQUIRY_PACKAGES = [
+  { id: "site-sponsor", name: "Founding pilot (£100/month)", price: "£100/month" },
+  { id: "founding-partner", name: "Founding / Category-Exclusive ($2,000/month)", price: "$2,000/month" },
+  { id: "module-partner", name: "Module Partner ($1,000/month)", price: "$1,000/month" },
+  { id: "newsletter-primary", name: "Newsletter Primary ($500/month)", price: "$500/month" },
+  { id: GENERAL_ENQUIRY_ID, name: "Not sure yet", price: "—" },
+] as const;
+
 export interface SponsorEnquiry {
   name: string;
   email: string;
@@ -33,7 +42,10 @@ export function parseSponsorEnquiry(
   if (name.length < 2) return { ok: false, error: "Name is required." };
   if (!isValidEmail(email)) return { ok: false, error: "A valid email is required." };
   if (message.length < 2) return { ok: false, error: "Message is required." };
-  const known = slotId === GENERAL_ENQUIRY_ID || slots.some((slot) => slot.id === slotId);
+  const known =
+    slotId === GENERAL_ENQUIRY_ID ||
+    slots.some((slot) => slot.id === slotId) ||
+    SPONSOR_ENQUIRY_PACKAGES.some((pack) => pack.id === slotId);
   if (!known) return { ok: false, error: "Choose a slot." };
   if (!MONTHS.has(months)) return { ok: false, error: "Choose a period of 1, 3, 6 or 12 months." };
   return { ok: true, value: { name, email, organisation, slotId, months, message } };
@@ -46,15 +58,16 @@ export function sponsorEnquirySlot(slotId: string, slots: readonly SponsorSlot[]
 /** Mailto fallback. The slot name is already in the subject and the body. */
 export function sponsorEnquiryMailto(value: SponsorEnquiry, contactEmail: string, slots: readonly SponsorSlot[] = SPONSOR_SLOTS): string {
   const slot = sponsorEnquirySlot(value.slotId, slots);
-  const slotName = slot?.name ?? "General enquiry";
+  const enquiry = SPONSOR_ENQUIRY_PACKAGES.find((pack) => pack.id === value.slotId);
+  const slotName = slot?.name ?? enquiry?.name ?? "General enquiry";
   const subject = `Sponsorship enquiry: ${slotName}`;
   const body = [
     `Name: ${value.name}`,
     `Email: ${value.email}`,
     `Organisation: ${value.organisation || "—"}`,
-    `Slot: ${slotName}${slot ? ` (${slot.id})` : ""}`,
+    `Slot: ${slotName}${slot ? ` (${slot.id})` : enquiry ? ` (${enquiry.id})` : ""}`,
     `Placement: ${slot?.placement ?? "—"}`,
-    `Price: ${slot?.price ?? "—"}`,
+    `Price: ${slot?.price ?? enquiry?.price ?? "—"}`,
     `Months: ${value.months || "—"}`,
     "",
     value.message,

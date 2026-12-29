@@ -8,6 +8,9 @@ import EuropeanFlowCards from "@/components/EuropeanFlowCards";
 import { loadEuropeanFlows } from "@/lib/european-flows";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
 import SubscribeCTA from "@/components/SubscribeCTA";
+import JsonLd from "@/components/JsonLd";
+import { webApplicationLd } from "@/lib/tool-jsonld";
+import { GIE_ALSI_UNAVAILABLE, GIE_STORAGE_UNAVAILABLE } from "@/lib/gie-access";
 
 export const revalidate = 7200;
 
@@ -36,7 +39,7 @@ const SOURCES = [
   {
     name: "Gas Infrastructure Europe, AGSI+",
     url: "https://agsi.gie.eu/",
-    what: "Aggregate EU gas storage, reported by storage operators. The API needs a free GIE key from https://agsi.gie.eu/account. Until AGSI_API_KEY is set, the card stays blank.",
+    what: `${GIE_STORAGE_UNAVAILABLE} The card stays blank and no figure is invented.`,
   },
   {
     name: "ENTSOG Transparency Platform",
@@ -46,7 +49,7 @@ const SOURCES = [
   {
     name: "Gas Infrastructure Europe, ALSI",
     url: "https://alsi.gie.eu/",
-    what: "EU LNG terminal send-out. The API needs the same free GIE key as AGSI+. Until ALSI_API_KEY or AGSI_API_KEY is set, the card stays blank.",
+    what: `${GIE_ALSI_UNAVAILABLE} The card stays blank and no figure is invented.`,
   },
   {
     name: "The GDELT Project",
@@ -59,6 +62,14 @@ export default async function PublicDataMonitorPage() {
   const [feed, flows] = await Promise.all([getMonitorFeedWithLiveEia(), loadEuropeanFlows()]);
   return (
     <>
+      <JsonLd
+        data={webApplicationLd({
+          name: "Public oil market data monitor",
+          path: "/tools/public-data-monitor",
+          description:
+            "EIA spot prices and stocks, CFTC positioning, the Fed dollar index and real yields, EU gas storage and news volume. Delayed data.",
+        })}
+      />
       <PageHeader
         eyebrow="Trader Toolkit · Module 11"
         title="Public Data Monitor"
