@@ -6,7 +6,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import BrandMark from "@/components/BrandMark";
+import { AdvertiseCtaLink } from "@/components/analytics-events";
 import { CHOKEPOINTS } from "@/lib/chokepoints";
+import { sponsorAdvertiseHref } from "@/lib/sponsor-slots";
 import { TICKER_DELAYED_BADGE } from "@/lib/ticker-tape";
 
 const DeskTerminal = dynamic(() => import("@/components/desk-bot/DeskTerminal"), {
@@ -53,6 +55,7 @@ const ROUTES = [
   { label: "Balance engine", href: "/tools/balance-engine" },
   { label: "Desk Bot", href: "/desk-bot" },
   { label: "Data sources", href: "/data-sources" },
+  { label: "Advertise", href: "/advertise" },
 ];
 
 const ZONES = [
@@ -219,6 +222,13 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
                 ASK DESK ⌘J
               </button>
             )}
+            <AdvertiseCtaLink
+              href={sponsorAdvertiseHref("header")}
+              location="header"
+              className="hidden border border-border-strong px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink-primary hover:text-brass sm:inline-block"
+            >
+              ADVERTISE
+            </AdvertiseCtaLink>
             <Link
               href="/daily-briefing"
               className="hidden border border-border-strong px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink-primary hover:text-brass sm:inline-block"
@@ -234,7 +244,7 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
           </div>
         </header>
         <nav aria-label="Mobile" className="flex gap-3 overflow-x-auto border-t border-border-hairline px-3 py-2 lg:hidden">
-          {[{ label: "Subscribe", href: "/subscribe" }, { label: "Briefing", href: "/daily-briefing" }, ...NAV].map((item) => (
+          {[{ label: "Subscribe", href: "/subscribe" }, { label: "Briefing", href: "/daily-briefing" }, { label: "Advertise", href: "/advertise" }, ...NAV].map((item) => (
             <Link
               key={item.href}
               href={item.href}

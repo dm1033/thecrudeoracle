@@ -1,5 +1,5 @@
 import { AdvertiseCtaLink, SponsoredLink } from "@/components/analytics-events";
-import { SPONSOR_OFFER, sponsorState, type SponsorState } from "@/lib/sponsor-slots";
+import { sponsorAdvertiseHref, sponsorState, type SponsorState } from "@/lib/sponsor-slots";
 
 /**
  * One advertisement strip. A booked window shows the sponsor.
@@ -30,9 +30,13 @@ function PresentedLine({ state, location }: { state: SponsorState; location: str
     case "available":
       return (
         <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-          Presented by{" "}
-          <AdvertiseCtaLink href="/advertise" location={location} className="font-semibold text-brass underline">
-            Sponsor this desk · £100/mo — Reach oil traders & energy analysts →
+          This slot is available.{" "}
+          <AdvertiseCtaLink
+            href={sponsorAdvertiseHref(location)}
+            location={location}
+            className="font-semibold text-brass underline"
+          >
+            Sponsor this page
           </AdvertiseCtaLink>
         </p>
       );

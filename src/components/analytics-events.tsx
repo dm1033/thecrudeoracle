@@ -6,7 +6,18 @@ import { useEffect } from "react";
 
 export function TrackOnMount({ name, location }: { name: string; location?: string }) {
   useEffect(() => {
-    track(name, location ? { location } : undefined);
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get("utm_source");
+    const utmMedium = params.get("utm_medium");
+    const utmCampaign = params.get("utm_campaign");
+    const utmContent = params.get("utm_content");
+    track(name, {
+      ...(location ? { location } : {}),
+      ...(utmSource ? { utm_source: utmSource } : {}),
+      ...(utmMedium ? { utm_medium: utmMedium } : {}),
+      ...(utmCampaign ? { utm_campaign: utmCampaign } : {}),
+      ...(utmContent ? { utm_content: utmContent } : {}),
+    });
   }, [name, location]);
   return null;
 }

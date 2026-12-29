@@ -99,7 +99,7 @@ export default function MediaKitPage() {
               Sponsorship
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
-              Founding packages: Founding / Category-Exclusive $2,000/month, Module Partner $1,000/month (two available), Newsletter Primary $500/month from launch — $4,500/month across all founding inventory. A time-boxed founding pilot placement costs {SPONSOR_OFFER.price}, runs for a calendar month, and ends {FOUNDING_PILOT_ENDS}.
+              Founding packages: Founding / Category-Exclusive $2,000/month, Module Partner $1,000/month (two available), Newsletter Primary $500/month from launch — $4,500/month across all founding inventory, quoted in US dollars. A time-boxed founding pilot placement costs {SPONSOR_OFFER.price} in pounds sterling, runs for a calendar month, and ends {FOUNDING_PILOT_ENDS}. Dollar and pound figures are shown as published; they have not been converted.
               It includes your name, HTTPS link and short tagline across these pages — {SPONSOR_OFFER.placement}.
             </p>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
