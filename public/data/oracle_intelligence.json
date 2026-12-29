@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-29T04:06:04Z",
+  "generated_utc": "2026-12-29T14:59:40Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2026-12-29T04:06:04Z",
+      "fetched_utc": "2026-12-29T14:59:40Z",
       "as_of": "2026-12-22",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -48,7 +48,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2026-12-29T04:06:04Z",
+      "fetched_utc": "2026-12-29T14:59:40Z",
       "as_of": "2026-12-18",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-29T04:06:04Z",
+      "fetched_utc": "2026-12-29T14:59:40Z",
       "as_of": "2026-12-21",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -104,7 +104,7 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-29T04:06:04Z",
+      "fetched_utc": "2026-12-29T14:59:40Z",
       "as_of": "2026-12-24",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
@@ -142,21 +142,17 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-29T04:06:04Z",
-      "as_of": "2026-12-29T04:00:00Z",
+      "fetched_utc": "2026-12-29T14:59:40Z",
+      "as_of": "2026-12-29T14:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.214,
-        "share_7d_average_pct": 0.1823,
-        "share_last_24h_vs_7d_average": 1.17,
-        "timeline_points": 62,
+        "share_last_24h_pct": 0.2529,
+        "share_7d_average_pct": 0.1938,
+        "share_last_24h_vs_7d_average": 1.3,
+        "timeline_points": 71,
         "timeline": [
-          {
-            "t": "2026-12-22T06:00:00Z",
-            "share_pct": 0.1193
-          },
           {
             "t": "2026-12-22T18:00:00Z",
             "share_pct": 0.3016
@@ -399,7 +395,47 @@
           },
           {
             "t": "2026-12-29T04:00:00Z",
-            "share_pct": 0.2458
+            "share_pct": 0.2887
+          },
+          {
+            "t": "2026-12-29T05:00:00Z",
+            "share_pct": 0.3664
+          },
+          {
+            "t": "2026-12-29T06:00:00Z",
+            "share_pct": 0.2506
+          },
+          {
+            "t": "2026-12-29T07:00:00Z",
+            "share_pct": 0.117
+          },
+          {
+            "t": "2026-12-29T08:00:00Z",
+            "share_pct": 0.2109
+          },
+          {
+            "t": "2026-12-29T09:00:00Z",
+            "share_pct": 0.2552
+          },
+          {
+            "t": "2026-12-29T10:00:00Z",
+            "share_pct": 0.2605
+          },
+          {
+            "t": "2026-12-29T11:00:00Z",
+            "share_pct": 0.2922
+          },
+          {
+            "t": "2026-12-29T12:00:00Z",
+            "share_pct": 0.1721
+          },
+          {
+            "t": "2026-12-29T13:00:00Z",
+            "share_pct": 0.2198
+          },
+          {
+            "t": "2026-12-29T14:00:00Z",
+            "share_pct": 0.3903
           }
         ],
         "search_terms": [
@@ -466,44 +502,45 @@
             "seen_utc": "2026-12-28T23:00:00Z"
           }
         ],
+        "headlines_note": "Headlines are from the previous fetch. A newer article list was not available.",
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-12-29T04:00:00Z",
-            "share_last_24h_pct": 0.2081,
-            "share_7d_average_pct": 0.1783,
-            "share_last_24h_vs_7d_average": 1.17,
-            "fetched_utc": "2026-12-29T04:11:56Z"
+            "as_of": "2026-12-29T14:00:00Z",
+            "share_last_24h_pct": 0.2474,
+            "share_7d_average_pct": 0.1899,
+            "share_last_24h_vs_7d_average": 1.3,
+            "fetched_utc": "2026-12-29T15:07:37Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2026-12-28T15:00:00Z",
-            "share_last_24h_pct": 0.0082,
-            "share_7d_average_pct": 0.006,
-            "share_last_24h_vs_7d_average": 1.37,
-            "fetched_utc": "2026-12-28T16:48:13Z"
+            "as_of": "2026-12-29T14:00:00Z",
+            "share_last_24h_pct": 0.0076,
+            "share_7d_average_pct": 0.0059,
+            "share_last_24h_vs_7d_average": 1.28,
+            "fetched_utc": "2026-12-29T15:07:37Z"
           },
           {
             "term": "OPEC quota",
-            "as_of": "2026-12-29T04:00:00Z",
+            "as_of": "2026-12-29T14:00:00Z",
             "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0012,
+            "share_7d_average_pct": 0.001,
             "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-29T04:11:56Z"
+            "fetched_utc": "2026-12-29T15:07:37Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2026-12-29T04:00:00Z",
-            "share_last_24h_pct": 0.0045,
-            "share_7d_average_pct": 0.0024,
-            "share_last_24h_vs_7d_average": 1.9,
-            "fetched_utc": "2026-12-29T04:11:56Z"
+            "as_of": "2026-12-29T14:00:00Z",
+            "share_last_24h_pct": 0.0031,
+            "share_7d_average_pct": 0.0022,
+            "share_last_24h_vs_7d_average": 1.4,
+            "fetched_utc": "2026-12-29T15:07:37Z"
           }
         ],
         "terms_without_figures": [
           {
             "term": "Red Sea tanker",
-            "reason": "GDELT returned too few timeline points"
+            "reason": "api.gdeltproject.org answered HTTP 429"
           },
           {
             "term": "Libya oilfield",
