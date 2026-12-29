@@ -108,7 +108,7 @@ export default function MediaKitPage() {
               Figures are delayed and dated. Missing values show as Unavailable.
             </p>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
-              We label the strip Advertisement and mark the link as sponsored. Sponsors cannot preview or influence
+              We label the strip Sponsored and mark the link as sponsored. Sponsors cannot preview or influence
               research, data or publication timing. Sponsorship implies no endorsement.{" "}
               <Link href="/editorial-policy" className="text-gold-400 underline">Editorial policy</Link>
             </p>
@@ -118,19 +118,12 @@ export default function MediaKitPage() {
               </a>
             </p>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-steel-300">
-              Module and briefing tiers are separate.{" "}
-              Check availability on the{" "}
+              Only the £100/month founding pilot uses the Stripe checkout. The $2,000, $1,000 and $500 founding packages
+              are booked by enquiry on the{" "}
               <Link href="/advertise" className="text-gold-400 underline">
                 advertise page
               </Link>
-              {booking.kind === "checkout" ? (
-                <>
-                  {" "}
-                  or book with the Stripe checkout below.
-                </>
-              ) : (
-                "."
-              )}
+              {booking.kind === "checkout" ? ", or with the Stripe checkout below for the £100 pilot." : "."}
             </p>
             {booking.kind === "checkout" ? (
               <p className="mt-4">
@@ -198,7 +191,7 @@ export default function MediaKitPage() {
 
         <h2>Editorial independence</h2>
         <p>
-          The placement is labelled Advertisement and the link uses rel=&quot;sponsored&quot;. Sponsors cannot preview or influence data, research or publication timing. Sponsorship implies no endorsement.
+          The placement is labelled Sponsored and the link uses rel=&quot;sponsored&quot;. Sponsors cannot preview or influence data, research or publication timing. Sponsorship implies no endorsement.
         </p>
         <p>
           {SITE.name} is not authorised or regulated by the UK Financial Conduct Authority (FCA). For information only. No financial, investment or tax advice. Capital at risk. Contact {SITE.contactEmail}.

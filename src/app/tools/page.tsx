@@ -4,10 +4,16 @@ import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SubscribeCTA from "@/components/SubscribeCTA";
+import JsonLd from "@/components/JsonLd";
+import { toolsCollectionLd } from "@/lib/tool-jsonld";
+import { GIE_STORAGE_UNAVAILABLE } from "@/lib/gie-access";
+
+const TOOLS_META =
+  "9 automated oil & gas tools built on EIA, CFTC, ICE Futures Europe, JODI-Oil, UK NSTA, FRED and GDELT data—with CSV/PNG export and UKCS 78% EPL modelling.";
 
 export const metadata: Metadata = pageMeta(
   "Quantitative Crude Oil & Gas Data Tools",
-  "9 automated oil & gas tools built on EIA, CFTC, ICE Futures Europe, JODI-Oil, UK NSTA, FRED and GDELT data—with CSV/PNG export and UKCS 78% EPL modelling. GIE AGSI+ storage stays blank until a free GIE key is configured.",
+  TOOLS_META,
   "/tools"
 );
 
@@ -57,7 +63,7 @@ const LIVE_MODULES = [
     title: "Public Data & Macro Correlation Monitor",
     approach: "Cross-asset macro desks",
     description:
-      "EIA spot benchmarks and stocks, CFTC/ICE positioning, Federal Reserve dollar and real-yield correlations, ENTSOG nominations, and GDELT news volume. GIE AGSI+ storage and GIE ALSI LNG send-out stay blank until a free GIE API key is configured.",
+      "EIA spot benchmarks and stocks, CFTC/ICE positioning, Federal Reserve dollar and real-yield correlations, ENTSOG nominations, and GDELT news volume. EU gas storage (GIE AGSI+) and EU LNG send-out (GIE ALSI) are currently unavailable.",
     href: "/tools/public-data-monitor",
   },
   {
@@ -116,28 +122,33 @@ const SANDBOX_MODULES = [
 export default function ToolsPage() {
   return (
     <>
+      <JsonLd
+        data={toolsCollectionLd(
+          LIVE_MODULES.map((module) => ({ name: module.title, path: module.href })),
+        )}
+      />
       <PageHeader
-        eyebrow="Institutional Analytics Suite · 9 Live Modules"
+        eyebrow="Institutional Analytics Suite · 9 tools"
         title="Quantitative Oil & Gas Toolkit"
-        intro="9 analytical modules updated on official release cadences powered by official EIA, CFTC, ICE Futures Europe, FRED, JODI-Oil, GDELT and UK NSTA public feeds—each featuring verifiable timestamps and CSV/PNG data export. GIE AGSI+ EU gas storage is a supported feed, but it stays blank until a free GIE API key is configured."
+        intro={`9 tools updated on official release cadences from delayed official EIA, CFTC, ICE Futures Europe, FRED, JODI-Oil, GDELT and UK NSTA public feeds—each featuring verifiable timestamps and CSV/PNG data export. ${GIE_STORAGE_UNAVAILABLE}`}
       />
       <div className="container-site space-y-12 py-10">
         <section aria-labelledby="live-tools-h">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="live-tools-h" className="h2">
-              Live Automated Modules
+              Automated tools
             </h2>
             <Link href="/chartbook" className="font-mono text-xs text-gold-400 underline">
               Printable Monthly Chartbook →
             </Link>
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {LIVE_MODULES.map((m) => (
-              <div key={m.id} className="card flex flex-col border-gold-600/50">
+            {LIVE_MODULES.map((m, index) => (
+              <div key={m.href} className="card flex flex-col border-gold-600/50">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="eyebrow">Module {m.id}</span>
+                  <span className="eyebrow">Tool {index + 1}</span>
                   <span className="rounded bg-gain/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gain">
-                    Live Public Feed
+                    Delayed official data
                   </span>
                 </div>
                 <h3 className="mt-2 text-base font-bold text-white">{m.title}</h3>
@@ -146,7 +157,7 @@ export default function ToolsPage() {
                 </p>
                 <p className="mt-3 flex-1 text-xs leading-relaxed text-steel-400">{m.description}</p>
                 <Link href={m.href} className="btn-primary mt-5 w-full text-xs">
-                  Launch Module {m.id} →
+                  Open tool →
                 </Link>
               </div>
             ))}
@@ -159,7 +170,7 @@ export default function ToolsPage() {
               Methodology Sandbox (Static Reference Schemas)
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-steel-500">
-              The three reference templates below preserve July 2026 taxonomy schemas for AIS vessel tracking, outage sizing, and hypothesis falsification where commercial redistribution feeds are not attached. They are separated from live tools so archived examples never mix with current market data.
+              The three reference templates below preserve July 2026 taxonomy schemas for AIS vessel tracking, outage sizing, and hypothesis falsification where commercial redistribution feeds are not attached. They are separated from the delayed official-data tools so archived examples never mix with current market data.
             </p>
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
@@ -183,7 +194,7 @@ export default function ToolsPage() {
 
         <SubscribeCTA
           heading="Open-Access Institutional Tools & 25-Company Coverage"
-          body="All 9 data modules, CSV/PNG chart exports, the 25-company equity watchlist, and the daily multi-agency briefing are free to access."
+          body="All 9 data tools, CSV/PNG chart exports, the 25-company equity watchlist, and the daily multi-agency briefing are free to access."
         />
         <DisclaimerBlock />
       </div>

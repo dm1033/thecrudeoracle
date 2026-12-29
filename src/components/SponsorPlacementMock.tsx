@@ -2,7 +2,7 @@ import { SPONSOR_PAGES } from "@/lib/sponsor-slots";
 
 /**
  * Static layout sketch of the labelled strip on the pages the pilot covers.
- * Uses the same Advertisement / Presented by wording as the site chrome.
+ * Uses the same Sponsored / Presented by wording as the site chrome.
  * No sponsor name is shown while the slot is empty.
  */
 export default function SponsorPlacementMock() {
@@ -31,14 +31,15 @@ export default function SponsorPlacementMock() {
           ))}
         </div>
         <aside aria-label="Example sponsored placement" className="mt-4 border border-border-strong px-4 py-3">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">Advertisement</p>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">Sponsored</p>
           <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-            This slot is available. <span className="font-semibold text-brass">Sponsor this page</span>
+            This slot is available. Founding sponsors buy a labelled association, not bought reach.{" "}
+            <span className="font-semibold text-brass">Sponsor this page</span>
           </p>
         </aside>
       </div>
       <p className="border-t border-border-hairline px-4 py-2 text-xs leading-relaxed text-ink-muted">
-        One strip per page, labelled Advertisement. Included pages: {SPONSOR_PAGES.map((page) => page.label).join(", ")}.
+        One strip per page, labelled Sponsored. Included pages: {SPONSOR_PAGES.map((page) => page.label).join(", ")}.
         Figures on the site are delayed and dated.
       </p>
     </figure>

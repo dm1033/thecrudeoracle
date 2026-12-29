@@ -68,7 +68,7 @@ const WHAT_YOU_GET = [
   "Your name, an HTTPS link, and a short tagline under Presented by",
   `The same labelled strip on ${SPONSOR_OFFER.placement}`,
   "A calendar-month run after payment, set once the desk has the name, link and line",
-  "A clearly labelled Advertisement, with rel=\"sponsored\" on the outbound link",
+  "A clearly labelled Sponsored strip, with rel=\"sponsored\" on the outbound link",
   "No preview of data or editorial, and no say over publication",
 ] as const;
 
@@ -79,7 +79,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What does the founding pilot include?",
-    a: `A labelled Advertisement strip with your name, HTTPS link and short tagline on ${SPONSOR_OFFER.placement}. The run is a calendar month. You can cancel by email; the placement continues to the end of the month already paid for.`,
+    a: `A labelled Sponsored strip with your name, HTTPS link and short tagline on ${SPONSOR_OFFER.placement}. The run is a calendar month. You can cancel by email; the placement continues to the end of the month already paid for.`,
   },
   {
     q: "Who is the site written for?",
@@ -181,7 +181,7 @@ export default function AdvertisePage({
             Where the placement appears
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-steel-300">
-            One strip per page, below the page content. The sketch uses the same Advertisement label and empty-slot
+            One strip per page, below the page content. The sketch uses the same Sponsored label and empty-slot
             wording as the site. It is a layout guide, not a promise of a named sponsor.
           </p>
           <SponsorPlacementMock />
@@ -237,7 +237,7 @@ export default function AdvertisePage({
         <section className="prose-dark" aria-labelledby="firewall-h">
           <h2 id="firewall-h">Label and independence</h2>
           <p>
-            The strip is labelled Advertisement. The sponsor link uses <code>rel=&quot;sponsored&quot;</code>. A
+            The strip is labelled Sponsored. The sponsor link uses <code>rel=&quot;sponsored&quot;</code>. A
             sponsor does not see or change the data or the writing before publication. That split is in the{" "}
             <Link href="/editorial-policy">editorial policy</Link>. The Crude Oracle is not authorised or regulated by
             the UK Financial Conduct Authority (FCA). This is not financial advice.

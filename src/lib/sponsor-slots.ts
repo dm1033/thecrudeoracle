@@ -23,7 +23,7 @@ const placement = new Intl.ListFormat("en-GB", { type: "conjunction" }).format(p
 export const SPONSOR_OFFER = {
   id: "site-sponsor",
   name: "Site sponsorship",
-  description: "Sponsor name, link and a short tagline, labelled as an advertisement.",
+  description: "Sponsor name, link and a short tagline, labelled Sponsored.",
   placement,
   price: "£100/month",
   priceAmount: 100,

@@ -49,6 +49,9 @@ describe("buildWidgetDesk", () => {
     expect(desk.steoBalance.asOf).toBeTruthy();
     expect(desk.delayedNotice).toBe(WIDGET_DELAYED_NOTICE);
     expect(desk.delayedNotice.toLowerCase()).toContain("delayed public data");
+    expect(desk.brent.change).toMatch(/%$/);
+    expect(desk.wti.change).toMatch(/%$/);
+    expect(desk.henryHub.change == null || /%$/.test(desk.henryHub.change)).toBe(true);
     expect(desk.brent.asOf).toBeTruthy();
     expect(desk.crudeStocks.asOf).toBeTruthy();
     expect(desk.wtiManagedMoney.asOf).toBeTruthy();

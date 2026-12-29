@@ -9,6 +9,8 @@ import { EIA_SPOT_STALE_AFTER_HOURS } from "@/lib/price-stamp";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
 import { num } from "@/lib/oracle-intelligence";
 import { SIZE_LABEL, whatChanged, type ChangeItem, type ChangeSize } from "@/lib/what-changed";
+import JsonLd from "@/components/JsonLd";
+import { webApplicationLd } from "@/lib/tool-jsonld";
 
 export const revalidate = 7200;
 
@@ -103,6 +105,14 @@ export default async function WhatChangedPage() {
 
   return (
     <>
+      <JsonLd
+        data={webApplicationLd({
+          name: "What changed in the oil market data",
+          path: "/tools/what-changed",
+          description:
+            "Latest moves in oil prices, US crude stocks, COT positioning, the dollar and real yields, ranked against each series' own history.",
+        })}
+      />
       <PageHeader
         eyebrow="Trader Toolkit · Module 8"
         title="What Changed"

@@ -125,7 +125,7 @@ function FlowContent({ watch }: { watch: Awaited<ReturnType<typeof loadWatchedVe
   return (
     <div className="space-y-10">
       <div className="rounded-lg border border-gold-600/40 bg-gradient-to-r from-navy-900 to-ink-900 p-5">
-        <p className="eyebrow">Flow Read of the Day</p>
+        <p className="eyebrow">Sample flow read (archive, 4 Jul 2026)</p>
         <h2 className="mt-1 text-lg font-bold text-white">{summary.headline}</h2>
         <p className="mt-2 text-sm leading-relaxed text-steel-400">{summary.comment}</p>
         <p className="mt-3 border-t border-ink-700 pt-2 text-[11px] text-steel-500">

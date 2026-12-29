@@ -11,6 +11,8 @@ import { EIA_SPOT_STALE_AFTER_HOURS } from "@/lib/price-stamp";
 import { formatLondonTimestamp, nextEiaSpotUpdate } from "@/lib/release-calendar";
 import { getCurveFeed, type CurvePoint } from "@/lib/curve";
 import { getLicensedFuturesFeed } from "@/lib/futures-provider";
+import JsonLd from "@/components/JsonLd";
+import { webApplicationLd } from "@/lib/tool-jsonld";
 
 export const revalidate = 7200;
 
@@ -82,6 +84,14 @@ export default async function CurveMonitorPage() {
 
   return (
     <>
+      <JsonLd
+        data={webApplicationLd({
+          name: "Oil curve, Brent-WTI spreads and cracks",
+          path: "/tools/curve-monitor",
+          description:
+            "Brent and WTI spot differentials, NY Harbor gasoline, diesel and 3-2-1 refining cracks, forward curve structure and physical-to-paper basis linkage.",
+        })}
+      />
       <PageHeader
         eyebrow="Trader Toolkit · Module 3"
         title="Spreads, Refining Cracks & Curve Monitor"
