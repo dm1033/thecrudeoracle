@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { useId, useState } from "react";
 import { SPONSOR_OFFER } from "@/lib/sponsor-slots";
 import { SITE } from "@/lib/site";
@@ -35,6 +36,7 @@ export default function SponsorEnquiryForm({ source }: { source: string }) {
     };
     setStatus("sending");
     setError("");
+    track("sponsor_enquiry_submit", { source });
     try {
       const response = await fetch("/api/sponsor-enquiry", {
         method: "POST",

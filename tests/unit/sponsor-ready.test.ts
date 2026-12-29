@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { AUDIENCE_METRICS, filledAudienceMetrics } from "@/lib/audience";
 import { EIA_SERIES, isThousandBarrelUnits, type EiaSeriesDef } from "@/lib/eia";
-import { SPONSOR_OFFER, SPONSOR_PAGES, SPONSOR_SLOTS, sponsorOfferJsonLd } from "@/lib/sponsor-slots";
+import { SPONSOR_OFFER, SPONSOR_PAGES, SPONSOR_SLOTS, sponsorAdvertiseHref, sponsorOfferJsonLd } from "@/lib/sponsor-slots";
 import { SITE } from "@/lib/site";
 
 describe("EIA series mapping", () => {
@@ -131,5 +131,25 @@ describe("sponsorship offer", () => {
     const sponsorLine = llms.split("\n").find((line) => line.includes("/advertise"));
     expect(sponsorLine).toContain("£100/month");
     expect(sponsorLine).not.toMatch(/Custom B2B Quote|Barter|\blive\b|real-time/i);
+  });
+
+  it("tags empty-slot advertise links and keeps the header route discoverable", () => {
+    expect(sponsorAdvertiseHref("home_sponsor")).toBe(
+      "/advertise?utm_source=thecrudeoracle&utm_medium=sponsor_slot&utm_campaign=founding_pilot&utm_content=home_sponsor",
+    );
+    const presented = readFileSync(resolve(process.cwd(), "src/components/PresentedBy.tsx"), "utf8");
+    expect(presented).toContain("This slot is available.");
+    expect(presented).toContain("Sponsor this page");
+    expect(presented).toContain("sponsorAdvertiseHref");
+    expect(presented).not.toMatch(/Reach oil traders/i);
+    const chrome = readFileSync(resolve(process.cwd(), "src/components/shell/TerminalChrome.tsx"), "utf8");
+    expect(chrome).toContain("ADVERTISE");
+    expect(chrome).toContain('{ label: "Advertise", href: "/advertise" }');
+    const advertise = readFileSync(resolve(process.cwd(), "src/app/advertise/page.tsx"), "utf8");
+    expect(advertise).toContain("$2,000/month");
+    expect(advertise).toContain("$1,000/month");
+    expect(advertise).toContain("$500/month");
+    expect(advertise).toContain("£100/month");
+    expect(advertise).toContain("they have not been converted");
   });
 });
