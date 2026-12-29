@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-28T16:38:21Z",
+  "generated_utc": "2026-12-29T04:06:04Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2026-12-28T16:38:21Z",
+      "fetched_utc": "2026-12-29T04:06:04Z",
       "as_of": "2026-12-22",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -48,7 +48,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2026-12-28T16:38:21Z",
+      "fetched_utc": "2026-12-29T04:06:04Z",
       "as_of": "2026-12-18",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-28T16:38:21Z",
+      "fetched_utc": "2026-12-29T04:06:04Z",
       "as_of": "2026-12-21",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -104,29 +104,29 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-28T16:38:21Z",
-      "as_of": "2026-12-22",
+      "fetched_utc": "2026-12-29T04:06:04Z",
+      "as_of": "2026-12-24",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
       "data_type": "delayed",
       "values": {
-        "broad_dollar_index": 125.88,
-        "broad_dollar_date": "2026-12-18",
-        "real_yield_10y_pct": 2.86,
-        "real_yield_date": "2026-12-22",
+        "broad_dollar_index": 125.37,
+        "broad_dollar_date": "2026-12-24",
+        "real_yield_10y_pct": 2.87,
+        "real_yield_date": "2026-12-24",
         "broad_dollar_change": {
-          "change": 0.1,
-          "previous_date": "2026-12-17",
-          "vs_usual": 0.35,
+          "change": -0.33,
+          "previous_date": "2026-12-23",
+          "vs_usual": -1.2,
           "changes_compared": 78
         },
         "real_yield_10y_change": {
-          "change": -0.01,
-          "previous_date": "2026-12-21",
-          "vs_usual": -0.21,
+          "change": 0.01,
+          "previous_date": "2026-12-23",
+          "vs_usual": 0.21,
           "changes_compared": 78
         },
-        "wti_vs_broad_dollar_correlation": -0.1,
+        "wti_vs_broad_dollar_correlation": -0.15,
         "wti_vs_broad_dollar_days": 30,
         "wti_vs_broad_dollar_60d_correlation": 0.12,
         "wti_vs_broad_dollar_60d_days": 60,
@@ -134,7 +134,7 @@
         "wti_vs_real_yield_10y_days": 30,
         "wti_vs_real_yield_10y_60d_correlation": 0.07,
         "wti_vs_real_yield_10y_60d_days": 60,
-        "brent_vs_broad_dollar_60d_correlation": 0.13,
+        "brent_vs_broad_dollar_60d_correlation": 0.09,
         "brent_vs_broad_dollar_60d_days": 60,
         "brent_vs_real_yield_10y_60d_correlation": 0.09,
         "brent_vs_real_yield_10y_60d_days": 60
@@ -142,29 +142,17 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-28T16:38:21Z",
-      "as_of": "2026-12-28T15:00:00Z",
+      "fetched_utc": "2026-12-29T04:06:04Z",
+      "as_of": "2026-12-29T04:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.2103,
-        "share_7d_average_pct": 0.1631,
-        "share_last_24h_vs_7d_average": 1.29,
-        "timeline_points": 52,
+        "share_last_24h_pct": 0.214,
+        "share_7d_average_pct": 0.1823,
+        "share_last_24h_vs_7d_average": 1.17,
+        "timeline_points": 62,
         "timeline": [
-          {
-            "t": "2026-12-21T23:00:00Z",
-            "share_pct": 0.1527
-          },
-          {
-            "t": "2026-12-22T01:00:00Z",
-            "share_pct": 0.1738
-          },
-          {
-            "t": "2026-12-22T04:00:00Z",
-            "share_pct": 0.1625
-          },
           {
             "t": "2026-12-22T06:00:00Z",
             "share_pct": 0.1193
@@ -360,6 +348,58 @@
           {
             "t": "2026-12-28T15:00:00Z",
             "share_pct": 0.182
+          },
+          {
+            "t": "2026-12-28T16:00:00Z",
+            "share_pct": 0.1877
+          },
+          {
+            "t": "2026-12-28T17:00:00Z",
+            "share_pct": 0.0939
+          },
+          {
+            "t": "2026-12-28T18:00:00Z",
+            "share_pct": 0.1298
+          },
+          {
+            "t": "2026-12-28T19:00:00Z",
+            "share_pct": 0.1112
+          },
+          {
+            "t": "2026-12-28T20:00:00Z",
+            "share_pct": 0.1776
+          },
+          {
+            "t": "2026-12-28T21:00:00Z",
+            "share_pct": 0.2166
+          },
+          {
+            "t": "2026-12-28T22:00:00Z",
+            "share_pct": 0.2952
+          },
+          {
+            "t": "2026-12-28T23:00:00Z",
+            "share_pct": 0.497
+          },
+          {
+            "t": "2026-12-29T00:00:00Z",
+            "share_pct": 0.0907
+          },
+          {
+            "t": "2026-12-29T01:00:00Z",
+            "share_pct": 0.4529
+          },
+          {
+            "t": "2026-12-29T02:00:00Z",
+            "share_pct": 0.4848
+          },
+          {
+            "t": "2026-12-29T03:00:00Z",
+            "share_pct": 0.3268
+          },
+          {
+            "t": "2026-12-29T04:00:00Z",
+            "share_pct": 0.2458
           }
         ],
         "search_terms": [
@@ -372,68 +412,68 @@
         ],
         "headlines": [
           {
-            "title": "Brent futures edge lower as hopes of US - Iran talks offset tanker attacks",
-            "domain": "thefrontierpost.com",
-            "url": "https://thefrontierpost.com/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks/",
-            "seen_utc": "2026-12-28T16:15:00Z"
+            "title": "Markets likely to open flat as Hormuz tanker attacks lift crude above $91",
+            "domain": "thehindubusinessline.com",
+            "url": "https://www.thehindubusinessline.com/markets/markets-likely-to-open-flat-as-hormuz-tanker-attacks-lift-crude-above-91/article71867316.ece",
+            "seen_utc": "2026-12-29T04:00:00Z"
           },
           {
-            "title": "Iran reports two oil tankers hit mines in Strait of Hormuz",
-            "domain": "azernews.az",
-            "url": "https://www.azernews.az/region/270053.html",
-            "seen_utc": "2026-12-28T15:00:00Z"
-          },
-          {
-            "title": "Asia Bargains for Better Term Oil Supply Deals for 2027",
-            "domain": "oilprice.com",
-            "url": "https://oilprice.com/Latest-Energy-News/World-News/Asia-Bargains-for-Better-Term-Oil-Supply-Deals-for-2027.html",
-            "seen_utc": "2026-12-28T15:00:00Z"
-          },
-          {
-            "title": "Oil to trade lower on supply surplus | Hellenic Shipping News Worldwide",
-            "domain": "hellenicshippingnews.com",
-            "url": "https://www.hellenicshippingnews.com/oil-to-trade-lower-on-supply-surplus/",
-            "seen_utc": "2026-12-28T14:15:00Z"
-          },
-          {
-            "title": "Hormuz proved that a port is only as strong as its network",
-            "domain": "gulfnews.com",
-            "url": "https://gulfnews.com/business/analysis/hormuz-proved-that-a-port-is-only-as-strong-as-its-network-1.500798067",
-            "seen_utc": "2026-12-28T13:45:00Z"
-          },
-          {
-            "title": "Oil PSUs eased cost burden of jet fuel on airlines by Rs 5 , 323 crore : Govt",
-            "domain": "prokerala.com",
-            "url": "https://www.prokerala.com/news/articles/a1854592.html",
-            "seen_utc": "2026-12-28T13:45:00Z"
-          },
-          {
-            "title": "12 Predictions for Global Energy Markets in 2027 | Peak Oil News and Message Boards",
-            "domain": "peakoil.com",
-            "url": "https://peakoil.com/business/12-predictions-for-global-energy-markets-in-2027",
-            "seen_utc": "2026-12-28T13:15:00Z"
-          },
-          {
-            "title": "Iran reports two oil tankers hit naval mines in Strait of Hormuz",
+            "title": "CENTCOM reports destruction of Iranian drone in Strait of Hormuz",
             "domain": "trend.az",
-            "url": "https://www.trend.az/iran/4262268.html",
-            "seen_utc": "2026-12-28T11:15:00Z"
+            "url": "https://www.trend.az/world/us/4262402.html",
+            "seen_utc": "2026-12-29T04:00:00Z"
           },
           {
-            "title": "Three tankers catch fire after striking sea mines in eastern Strait of Hormuz : Iran Navy",
-            "domain": "presstv.co.uk",
-            "url": "https://www.presstv.co.uk/Detail/2026/12/28/784254/three-tankers-catch-fire-after-striking-sea-mines-in-eastern-strait-of-hormuz-irans-navy",
-            "seen_utc": "2026-12-28T11:15:00Z"
+            "title": "Oil prices edge higher as Hormuz shipping attacks stoke supply concern",
+            "domain": "business-standard.com",
+            "url": "https://www.business-standard.com/markets/commodities/oil-prices-edge-higher-as-hormuz-shipping-attacks-stoke-supply-concern-126122900056_1.html",
+            "seen_utc": "2026-12-29T03:15:00Z"
+          },
+          {
+            "title": "Oil Price Today ( December 29 ): Brent above $91 as attacks rise amid no breakthrough on talks . What are experts saying ?",
+            "domain": "economictimes.indiatimes.com",
+            "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-price-today-december-29-brent-above-91-as-attacks-rise-amid-no-breakthrough-on-talks-what-are-experts-saying/articleshow/137125676.cms",
+            "seen_utc": "2026-12-29T03:00:00Z"
+          },
+          {
+            "title": "Two tankers struck near Oman in Strait of Hormuz , testing oil market calm",
+            "domain": "investinglive.com",
+            "url": "https://investinglive.com/commodities/two-tankers-struck-near-oman-in-strait-of-hormuz-testing-oil-market-s-calm/",
+            "seen_utc": "2026-12-29T01:15:00Z"
+          },
+          {
+            "title": "Why Iraq Wont Leave OPEC in 2027",
+            "domain": "oilprice.com",
+            "url": "https://oilprice.com/Energy/Crude-Oil/Why-Iraq-Wont-Leave-OPEC-in-2027.html",
+            "seen_utc": "2026-12-29T01:00:00Z"
+          },
+          {
+            "title": "Crude Falls as Stronger Dollar Limits Gains",
+            "domain": "rigzone.com",
+            "url": "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/",
+            "seen_utc": "2026-12-28T23:45:00Z"
+          },
+          {
+            "title": "U . S . Bombing Of Cuba And Further Middle East Hostilities Fail To Ignite Oil Prices Ship & Bunker",
+            "domain": "shipandbunker.com",
+            "url": "https://shipandbunker.com/news/world/308245-us-bombing-of-cuba-and-further-middle-east-hostilities-fail-to-ignite-oil-prices",
+            "seen_utc": "2026-12-28T23:30:00Z"
+          },
+          {
+            "title": "From $75 To $140 : Bank Maps Every Oil Scenario For The Iran Standoff",
+            "domain": "zerohedge.com",
+            "url": "https://www.zerohedge.com/energy/75-140-bank-maps-every-oil-scenario-iran-standoff",
+            "seen_utc": "2026-12-28T23:00:00Z"
           }
         ],
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-12-28T15:00:00Z",
-            "share_last_24h_pct": 0.2054,
-            "share_7d_average_pct": 0.1591,
-            "share_last_24h_vs_7d_average": 1.29,
-            "fetched_utc": "2026-12-28T16:48:13Z"
+            "as_of": "2026-12-29T04:00:00Z",
+            "share_last_24h_pct": 0.2081,
+            "share_7d_average_pct": 0.1783,
+            "share_last_24h_vs_7d_average": 1.17,
+            "fetched_utc": "2026-12-29T04:11:56Z"
           },
           {
             "term": "Bab el-Mandeb",
@@ -445,19 +485,19 @@
           },
           {
             "term": "OPEC quota",
-            "as_of": "2026-12-28T15:00:00Z",
-            "share_last_24h_pct": 0.003,
-            "share_7d_average_pct": 0.0014,
-            "share_last_24h_vs_7d_average": 2.17,
-            "fetched_utc": "2026-12-28T16:48:13Z"
+            "as_of": "2026-12-29T04:00:00Z",
+            "share_last_24h_pct": 0.0,
+            "share_7d_average_pct": 0.0012,
+            "share_last_24h_vs_7d_average": 0.0,
+            "fetched_utc": "2026-12-29T04:11:56Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2026-12-28T15:00:00Z",
-            "share_last_24h_pct": 0.0039,
-            "share_7d_average_pct": 0.0018,
-            "share_last_24h_vs_7d_average": 2.17,
-            "fetched_utc": "2026-12-28T16:48:13Z"
+            "as_of": "2026-12-29T04:00:00Z",
+            "share_last_24h_pct": 0.0045,
+            "share_7d_average_pct": 0.0024,
+            "share_last_24h_vs_7d_average": 1.9,
+            "fetched_utc": "2026-12-29T04:11:56Z"
           }
         ],
         "terms_without_figures": [
