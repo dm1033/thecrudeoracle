@@ -198,7 +198,11 @@ export function DailyNoteUnavailable({
           ) : null}
           <p className="text-sm text-steel-400">
             Series used when the feed is up: Brent RBRTE, WTI RWTC, Henry Hub RNGWHHD. {EIA_SPOT_CADENCE} Next EIA
-            update: {nextSpot.label}.
+            update: {nextSpot.whenUk}.{" "}
+            <Link href="/calendar" className="font-semibold text-gold-400 hover:text-gold-300">
+              Release calendar
+            </Link>
+            .
           </p>
           <p className="text-sm font-medium text-steel-200">Information only, not investment advice.</p>
           <Link href="/data-sources" className="text-sm font-semibold text-gold-400 hover:text-gold-300">
@@ -367,7 +371,11 @@ export default function DailyNoteView({
         <section className="rounded-lg border border-gold-600/40 bg-ink-900 p-5 text-sm leading-relaxed text-steel-300" aria-label="Latest EIA print">
           <p className="text-lg font-semibold text-white sm:text-xl">Latest EIA print: {formatLongDate(latestPrint)}</p>
           <p className="mt-2">
-            {EIA_SPOT_CADENCE} Next EIA update: {nextSpot.label}. The print date is the trade date, which is often
+            {EIA_SPOT_CADENCE} Next EIA update: {nextSpot.whenUk}.{" "}
+            <Link href="/calendar" className="font-semibold text-gold-400 hover:text-gold-300">
+              Release calendar
+            </Link>
+            . The print date is the trade date, which is often
             several days behind that release, so it is not the day this page was opened.
           </p>
           <p className="mt-2">

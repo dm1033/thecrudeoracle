@@ -20,6 +20,7 @@ The Crude Oracle provides market commentary, quantitative tools, educational con
 - [Brent–WTI spread](https://www.thecrudeoracle.com/brent-wti-spread): Delayed EIA Europe Brent (`RBRTE`) minus Cushing WTI (`RWTC`) spot spread on shared trade dates, released in EIA's weekly WPSR batch
 - [CFTC COT crude oil](https://www.thecrudeoracle.com/cftc-cot-crude-oil): Twice-weekly CFTC Disaggregated COT managed-money positioning for NYMEX WTI, with delayed public report dates
 - [Methodology](https://www.thecrudeoracle.com/methodology): How derived figures are calculated, how delayed official prints are labelled, and what is deliberately not shown
+- [Data sources](https://www.thecrudeoracle.com/data-sources): Official agency, series codes, licences, release cadence and primary source links
 - [EIA Weekly Stocks & SPR Forensics](https://www.thecrudeoracle.com/eia-weekly): US commercial crude (`WCESTUS1`), SPR (`WCSSTUS1`) reconciliation, refinery/trade flows, 4-week adjustment forensics (`WCRNTUS2`), and ex-COVID seasonal bands
 - [OPEC+ & Spare Capacity Risk](https://www.thecrudeoracle.com/opec-supply-risk): EIA STEO supply, `PADI_OPEC` unplanned outages, and 2026 UAE/Hormuz spare capacity accounting forensics
 - [North Sea / UKCS Hub](https://www.thecrudeoracle.com/north-sea): NSTA PPRS field, basin, and operator production tables linked to listed equities

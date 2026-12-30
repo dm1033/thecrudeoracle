@@ -2,6 +2,7 @@ import type { MarketPrice } from "@/lib/data";
 import DataMeta from "@/components/DataMeta";
 import FiveYearRange from "@/components/FiveYearRange";
 import PriceStamp from "@/components/PriceStamp";
+import { cardReleaseStatus } from "@/lib/card-freshness";
 import { nextEiaSpotUpdate } from "@/lib/release-calendar";
 import type { FiveYearContext } from "@/lib/five-year";
 import {
@@ -45,6 +46,7 @@ export default function MarketCard({
   if (priceFigureTooOld(price.last_updated)) return null;
   const sourceLabel = priceSourceLabel(price);
   const eia = sourceLabel === "EIA";
+  const status = eia ? cardReleaseStatus("eia-spot", price.last_updated) : null;
   return (
     <div className="card card-hover">
       <div className="flex items-start justify-between gap-2">
@@ -74,6 +76,10 @@ export default function MarketCard({
         lastUpdated={price.last_updated}
         dataType={price.data_type}
         staleAfterHours={eia ? EIA_SPOT_STALE_AFTER_HOURS : undefined}
+        dataDate={status?.periodLabel}
+        nextRelease={status?.nextRelease}
+        latestOfficial={status?.latestOfficial}
+        missedRelease={status?.missedRelease}
       />
     </div>
   );

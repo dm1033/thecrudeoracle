@@ -1,3 +1,4 @@
+import { cardReleaseStatus, releaseKindForCard } from "@/lib/card-freshness";
 import { num, type MonitorFeed } from "@/lib/oracle-intelligence";
 import { EIA_SPOT_STALE_AFTER_HOURS } from "@/lib/price-stamp";
 import { getMonitorFeedWithLiveEia } from "@/lib/monitor-live";
@@ -32,6 +33,10 @@ export interface DataCard {
   dataDate?: string;
   /** Plain-English next official release. */
   nextRelease?: string;
+  /** True when the stored print is the latest official release that should have landed. */
+  latestOfficial?: boolean;
+  /** True only when a scheduled release was missed beyond the normal buffer. */
+  missedRelease?: boolean;
   /** Page on this site with more. */
   href: string;
   /** Five-year same-week context, only when the EIA seasonal band loaded. */
@@ -59,8 +64,9 @@ function signed(value: number): string {
   return value > 0 ? `+${text}` : value < 0 ? `−${text}` : text;
 }
 
-function fromChange(item: ChangeItem, staleAfterHours: number): DataCard {
+function fromChange(item: ChangeItem, staleAfterHours: number, now: Date): DataCard {
   const size = item.size === "unknown" ? "" : ` ${SIZE_LABEL[item.size]} for this series.`;
+  const status = cardReleaseStatus(releaseKindForCard(item.id), item.asOf, now);
   return {
     id: item.id,
     label: item.label,
@@ -71,12 +77,15 @@ function fromChange(item: ChangeItem, staleAfterHours: number): DataCard {
     asOf: item.asOf,
     dataType: "delayed",
     staleAfterHours,
-    nextRelease: item.cadence === "weekly" ? "next weekly official release" : "next daily official release",
+    dataDate: status.periodLabel,
+    nextRelease: status.nextRelease,
+    latestOfficial: status.latestOfficial,
+    missedRelease: status.missedRelease,
     href: item.href,
   };
 }
 
-function fromSteo(row: SteoRow, steo: SteoFeed): DataCard {
+function fromSteo(row: SteoRow, steo: SteoFeed, now: Date): DataCard {
   const year =
     row.yearAgo && row.changeOnYear != null
       ? ` A year earlier: ${amount(row.yearAgo.value)} (${signed(row.changeOnYear)}).`
@@ -86,6 +95,11 @@ function fromSteo(row: SteoRow, steo: SteoFeed): DataCard {
     row.id === "COPS_OPEC"
       ? " Effective spare capacity (EIA definition: onstream within 30 days, sustained 90 days) is near zero because most nameplate capacity sits behind disrupted export routes. This is not the same as maximum sustainable capacity."
       : "";
+  const status = cardReleaseStatus("steo", steoVerifiedAt(steo), now, {
+    steoNext: steo.nextReleaseDate,
+    steoRelease: steo.releaseDate,
+    periodLabel: formatSteoMonth(row.latest.period),
+  });
   return {
     id: `steo-${row.id.toLowerCase()}`,
     label: row.description,
@@ -96,8 +110,10 @@ function fromSteo(row: SteoRow, steo: SteoFeed): DataCard {
     // asOf is the EIA STEO release date when known, otherwise the fetch time.
     // Showing the 1st of the estimate month as "updated" misled readers.
     asOf: steoVerifiedAt(steo),
-    dataDate: formatSteoMonth(row.latest.period),
-    nextRelease: steo.nextReleaseDate ? `EIA STEO ${steo.nextReleaseDate}` : "next monthly EIA STEO release",
+    dataDate: status.periodLabel,
+    nextRelease: status.nextRelease,
+    latestOfficial: status.latestOfficial,
+    missedRelease: status.missedRelease,
     dataType: "delayed",
     staleAfterHours: MONTHLY_STALE,
     href: "/tools/balance-engine",
@@ -129,12 +145,13 @@ function newsCard(feed: MonitorFeed): DataCard | null {
   };
 }
 
-function crackCard(feed: MonitorFeed): DataCard | null {
+function crackCard(feed: MonitorFeed, now: Date): DataCard | null {
   const prices = feed.prices;
   if (prices.status !== "ok") return null;
   const crack = num(prices.values, "crack_321_usd_bbl");
   const date = typeof prices.values.crack_321_date === "string" ? prices.values.crack_321_date : null;
   if (crack == null || !date) return null;
+  const status = cardReleaseStatus("eia-spot", date, now);
   return {
     id: "crack-321",
     label: "3-2-1 crack against WTI",
@@ -144,6 +161,10 @@ function crackCard(feed: MonitorFeed): DataCard | null {
     sourceName: prices.sourceName,
     sourceUrl: prices.sourceUrl,
     asOf: date,
+    dataDate: status.periodLabel,
+    nextRelease: status.nextRelease,
+    latestOfficial: status.latestOfficial,
+    missedRelease: status.missedRelease,
     dataType: "delayed",
     staleAfterHours: EIA_SPOT_STALE_AFTER_HOURS,
     href: "/tools/curve-monitor",
@@ -151,16 +172,16 @@ function crackCard(feed: MonitorFeed): DataCard | null {
 }
 
 /** Pure: builds the cards from feeds already read. */
-export function buildDashboardCards(feed: MonitorFeed, steo: SteoFeed | null): DashboardCards {
+export function buildDashboardCards(feed: MonitorFeed, steo: SteoFeed | null, now: Date = new Date()): DashboardCards {
   const changes = whatChanged(feed);
   const change = (id: string, stale: number) => {
     const item = changes.find((entry) => entry.id === id);
-    return item ? [fromChange(item, stale)] : [];
+    return item ? [fromChange(item, stale, now)] : [];
   };
   const steoCards = (ids: string[]) =>
     ids.flatMap((id) => {
       const row = steo?.rows.find((entry) => entry.id === id);
-      return row && steo ? [fromSteo(row, steo)] : [];
+      return row && steo ? [fromSteo(row, steo, now)] : [];
     });
   const present = (card: DataCard | null) => (card ? [card] : []);
 
@@ -170,7 +191,7 @@ export function buildDashboardCards(feed: MonitorFeed, steo: SteoFeed | null): D
       ...change("cushing", WEEKLY_STALE),
       ...steoCards(["COPR_OPEC", "COPS_OPEC", "PADI_OPEC", "PADI_NONOPEC", "COPRPUS", "PAPR_WORLD"]),
     ],
-    demand: [...steoCards(["PATC_WORLD", "PATC_OECD", "PATC_NON_OECD"]), ...present(crackCard(feed))],
+    demand: [...steoCards(["PATC_WORLD", "PATC_OECD", "PATC_NON_OECD"]), ...present(crackCard(feed, now))],
     context: [
       ...present(newsCard(feed)),
       ...change("wti-positioning", WEEKLY_STALE + 24 * 4),

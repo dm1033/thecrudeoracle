@@ -1,4 +1,3 @@
-import { briefings, type Briefing } from "@/lib/data";
 import { getDailyFeed, type SpotHistory } from "@/lib/daily-feed";
 import { buildDailyNote, formatLongDate, noteDates, type PricePoint } from "@/lib/daily-note";
 import { FEED_TYPE, FEED_URL } from "@/lib/seo";
@@ -7,13 +6,19 @@ import { SITE } from "@/lib/site";
 /** The about-page editor line, unchanged. */
 export const EDITOR_LINE = "David John Miller CEng";
 
+/** Latest daily notes in the feed. The archive pages use the same dates. */
+export const RSS_NOTE_LIMIT = 25;
+
+export const RSS_DELAYED_LINE =
+  "Figures are delayed public EIA data. Information only, not financial advice.";
+
 export interface RssItem {
   title: string;
   link: string;
   guid: string;
   pubDate: Date;
   description: string;
-  category: "Daily note" | "Daily briefing";
+  category: "Daily note";
 }
 
 interface NoteHistory {
@@ -33,7 +38,7 @@ function xmlText(value: string): string {
 }
 
 /** One item per Brent trade date that can be built from the prints. No invented rows. */
-export function rssItemsForNotes(history: NoteHistory | null): RssItem[] {
+export function rssItemsForNotes(history: NoteHistory | null, limit = RSS_NOTE_LIMIT): RssItem[] {
   if (!history || history.brent.length === 0 || history.wti.length === 0) return [];
   const items: RssItem[] = [];
   for (const date of noteDates(history.brent)) {
@@ -51,29 +56,10 @@ export function rssItemsForNotes(history: NoteHistory | null): RssItem[] {
       link,
       guid: link,
       pubDate: new Date(`${note.date}T00:00:00Z`),
-      description: note.summary.join(" "),
+      description: `${note.summary.join(" ")} ${RSS_DELAYED_LINE}`,
       category: "Daily note",
     });
-  }
-  return items;
-}
-
-/** Archived editions on /daily-briefing. The fragment matches the article id on that page. */
-export function rssItemsForBriefings(rows: readonly Briefing[]): RssItem[] {
-  const items: RssItem[] = [];
-  for (const briefing of rows) {
-    if (briefing.status !== "published") continue;
-    const parsed = new Date(briefing.last_updated);
-    if (Number.isNaN(parsed.getTime())) continue;
-    const link = `${SITE.url}/daily-briefing#briefing-${briefing.date}`;
-    items.push({
-      title: briefing.headline,
-      link,
-      guid: link,
-      pubDate: parsed,
-      description: briefing.oil_summary,
-      category: "Daily briefing",
-    });
+    if (items.length >= limit) break;
   }
   return items;
 }
@@ -100,7 +86,7 @@ export function renderRss(items: readonly RssItem[]): string {
     <title>${xmlText(`${SITE.name} — weekday morning oil brief`)}</title>
     <link>${xmlText(SITE.url)}</link>
     <description>${xmlText(
-      "Weekday morning notes and archived daily briefings. Figures are delayed public data. Information only, not financial advice."
+      "Weekday morning notes from the daily archive. Figures are delayed public data. Information only, not financial advice."
     )}</description>
     <language>en-GB</language>
 ${lastBuild}    <managingEditor>${xmlText(editor)}</managingEditor>
@@ -113,8 +99,9 @@ ${body}
 }
 
 /**
- * Daily notes when the EIA read succeeds, plus the archived briefings either way.
- * A failed or missing read leaves the notes out. This does not throw.
+ * Daily notes from the same EIA history as /daily/YYYY-MM-DD.
+ * A failed or missing read publishes an empty channel rather than a stale
+ * hand-written list. This does not throw.
  */
 export async function buildRssDocument(): Promise<string> {
   let history: SpotHistory | null = null;
@@ -124,5 +111,5 @@ export async function buildRssDocument(): Promise<string> {
   } catch {
     history = null;
   }
-  return renderRss([...rssItemsForNotes(history), ...rssItemsForBriefings(briefings)]);
+  return renderRss(rssItemsForNotes(history));
 }

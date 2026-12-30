@@ -25,6 +25,7 @@ import {
 import { marketPrices, type MarketPrice } from "@/lib/data";
 import { seriesWindow, sortPoints, type PricePoint } from "@/lib/daily-note";
 import { isPlaceholderPrice, priceAgeDays, priceFigureShown } from "@/lib/price-stamp";
+import { storedHenryHubHistory } from "@/lib/stored-henry-hub";
 import type { TapePrint } from "@/lib/desk-tape";
 
 /** In-process copy of the shared snapshot. Fresh reads do not touch the network. */
@@ -391,13 +392,23 @@ async function withHenryHub(board: PublishedPrices): Promise<PublishedPrices> {
       maxRetries: DEFAULT_MAX_RETRIES,
       cache: "no-store",
     });
-    return mergeHenryHubPrint(
+    const filled = mergeHenryHubPrint(
       board,
       result.observations.map((row) => ({ date: row.date.slice(0, 10), value: row.value }))
     );
+    return withStoredHenryHub(filled);
   } catch {
-    return board;
+    return withStoredHenryHub(board);
   }
+}
+
+/**
+ * When a live Henry Hub read fails, copy the stored EIA print from the
+ * public monitor file, with its own trade date. The July desk mark is not
+ * used: it is older than the figure window and the tape would hide it.
+ */
+export function withStoredHenryHub(board: PublishedPrices, now = Date.now()): PublishedPrices {
+  return mergeHenryHubPrint(board, storedHenryHubHistory(), now);
 }
 
 /** Fresh Brent and WTI read. Throws on failure so a bad payload is not cached. */
@@ -474,16 +485,16 @@ function snapshotServable(value: PublishedPrices): boolean {
  * A live timeout or error serves that last good snapshot instead of desk marks.
  */
 export function getPublishedPrices(): Promise<PublishedPrices> {
-  if (!configuredEiaKey()) return Promise.resolve(manualBoard());
+  if (!configuredEiaKey()) return Promise.resolve(withStoredHenryHub(manualBoard()));
   if (memory && snapshotServable(memory.value)) {
     if (Date.now() - memory.at >= MEMORY_TTL_MS) {
       void refreshShared().catch(() => {});
     }
-    return Promise.resolve(memory.value);
+    return Promise.resolve(withStoredHenryHub(memory.value));
   }
   return refreshShared().catch(() => {
-    if (memory && snapshotServable(memory.value)) return memory.value;
-    return manualBoard();
+    if (memory && snapshotServable(memory.value)) return withStoredHenryHub(memory.value);
+    return withStoredHenryHub(manualBoard());
   });
 }
 
