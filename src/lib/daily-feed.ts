@@ -8,6 +8,7 @@ import {
 } from "@/lib/eia";
 import { getSharedDailySpots, resetSharedDailySpotsCache } from "@/lib/eia-daily-spots";
 import { buildDailyNote, isNoteDate, noteDates, type DailyNote, type PricePoint } from "@/lib/daily-note";
+import { storedHenryHubHistory } from "@/lib/stored-henry-hub";
 
 /** Same age cap as the homepage overlay. Older last-good prints are not shown as a morning note. */
 const MAX_AGE_DAYS = 21;
@@ -77,10 +78,12 @@ async function loadHistory(): Promise<SpotHistory> {
     logEiaFallback("fetch error", detail || "Brent or WTI spot was not available");
     throw new Error("EIA Brent or WTI spot was not available");
   }
+  const liveHub = spots.hub ? toPoints(spots.hub.observations) : [];
+  const storedHub = storedHenryHubHistory();
   const history: SpotHistory = {
     brent: toPoints(spots.brent.observations),
     wti: toPoints(spots.wti.observations),
-    henryHub: spots.hub ? toPoints(spots.hub.observations) : null,
+    henryHub: liveHub.length ? liveHub : storedHub.length ? storedHub : null,
     fetchedAt: spots.fetchedAt,
   };
   const newest = newestBrent(history);

@@ -29,6 +29,14 @@ export default function CalendarPage() {
           <h2 id="upcoming-h" className="h2">
             Next five weeks
           </h2>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/calendar.ics" className="font-semibold text-gold-400 hover:text-gold-300" download>
+              Download calendar (.ics)
+            </a>
+            <a href="webcal://www.thecrudeoracle.com/calendar.ics" className="font-semibold text-gold-400 hover:text-gold-300">
+              Subscribe (webcal)
+            </a>
+          </p>
           <p className="mt-2 max-w-3xl text-sm text-steel-400">
             The Weekly Petroleum Status Report is Wednesday 10:30 a.m. US Eastern, or Thursday when a US federal holiday
             falls on the Monday or the Wednesday of that week. From mid-December 2026 the CFTC Commitments of Traders

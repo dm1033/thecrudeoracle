@@ -22,6 +22,8 @@ export default function DataCardView({ card }: { card: DataCard }) {
         staleAfterHours={card.staleAfterHours}
         dataDate={card.dataDate}
         nextRelease={card.nextRelease}
+        latestOfficial={card.latestOfficial}
+        missedRelease={card.missedRelease}
       />
     </div>
   );

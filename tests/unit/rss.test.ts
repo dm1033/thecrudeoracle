@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { briefings } from "@/lib/data";
-import { buildRssDocument, EDITOR_LINE, renderRss, rssItemsForBriefings, rssItemsForNotes, type RssItem } from "@/lib/rss";
+import { buildRssDocument, EDITOR_LINE, renderRss, RSS_DELAYED_LINE, RSS_NOTE_LIMIT, rssItemsForNotes, type RssItem } from "@/lib/rss";
 import { FEED_URL } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -28,16 +27,21 @@ describe("rss", () => {
     expect(items[0]?.description).toContain("EIA RBRTE");
     expect(items[0]?.description).toContain("80.00");
     expect(items[0]?.description).toContain("not investment advice");
+    expect(items[0]?.description).toContain(RSS_DELAYED_LINE);
+    expect(items[0]?.guid).toBe(`${SITE.url}/daily/2026-07-14`);
     expect(items[0]?.pubDate).toEqual(new Date("2026-07-14T00:00:00Z"));
     expect(items[0]?.description.toLowerCase()).not.toMatch(/\blive\b/);
   });
 
-  it("includes each published briefing with its last update", () => {
-    const items = rssItemsForBriefings(briefings);
-    expect(items.length).toBe(briefings.filter((briefing) => briefing.status === "published").length);
-    expect(items[0]?.link).toBe(`${SITE.url}/daily-briefing#briefing-${briefings[0]?.date}`);
-    expect(items[0]?.title).toBe(briefings[0]?.headline);
-    expect(items[0]?.pubDate.toISOString()).toBe(new Date(briefings[0]?.last_updated ?? "").toISOString());
+  it("caps the feed at the latest daily notes", () => {
+    const brent = Array.from({ length: 40 }, (_, index) => {
+      const date = new Date(Date.UTC(2026, 5, 1 + index)).toISOString().slice(0, 10);
+      return { date, value: 80 + index };
+    });
+    const wti = brent.map((point) => ({ date: point.date, value: point.value - 4 }));
+    const items = rssItemsForNotes({ brent, wti, henryHub: null });
+    expect(items).toHaveLength(RSS_NOTE_LIMIT);
+    expect(items[0]?.link).toBe(`${SITE.url}/daily/${brent[brent.length - 1]?.date}`);
   });
 
   it("escapes text and names the editor line exactly", () => {
@@ -60,15 +64,16 @@ describe("rss", () => {
     expect(xml.toLowerCase()).not.toMatch(/\blive\b/);
   });
 
-  it("still publishes archived briefings when EIA is unset", async () => {
+  it("publishes a valid empty channel when EIA is unset", async () => {
     const saved = process.env.EIA_API_KEY;
     const savedAlt = process.env.EIA_API;
     delete process.env.EIA_API_KEY;
     delete process.env.EIA_API;
     const xml = await buildRssDocument();
     expect(xml.startsWith("<?xml")).toBe(true);
-    expect(xml).toContain("/daily-briefing#briefing-");
+    expect(xml).toContain("<rss version=\"2.0\"");
     expect(xml).toContain("David John Miller CEng");
+    expect(xml).toContain("not financial advice");
     expect(xml.toLowerCase()).not.toMatch(/\blive\b/);
     if (saved === undefined) delete process.env.EIA_API_KEY;
     else process.env.EIA_API_KEY = saved;

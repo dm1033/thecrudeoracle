@@ -28,6 +28,9 @@ from typing import Any
 
 USER_AGENT = "TheCrudeOracle-GlobalData/1.0 (+https://www.thecrudeoracle.com)"
 BOE_PER_MMSCF = 172.4  # Standard UKCS NSTA thermal conversion (~5.8 MMBtu/boe => ~0.1724 kboe per MMscf)
+NSTA_PAGE_SIZE = 2000
+NSTA_JSON_PATH = "public/data/nsta_ukcs.json"
+NSTA_JUMP_LIMIT = 0.25  # refuse a refresh whose same-month total or field count jumps more than 25%
 
 
 def now_utc() -> str:
@@ -386,6 +389,156 @@ def build_global_positioning() -> dict[str, Any]:
     }
 
 
+def nsta_row_period(row: dict[str, Any]) -> str | None:
+    ym = str(row.get("PERIODYRMN") or "").strip()
+    if len(ym) != 6 or not ym.isdigit():
+        return None
+    return ym
+
+
+def nsta_unit_key(row: dict[str, Any]) -> str:
+    unit = str(row.get("UNITNAME") or "").strip()
+    if unit:
+        return unit
+    return str(row.get("FIELDNAME") or "UNKNOWN").strip()
+
+
+def dedupe_nsta_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep one PPRS row per reporting unit and month.
+
+    NSTA's ArcGIS layer can return the same OBJECTID twice when pages overlap,
+    and a republish can leave two vintages of the same unit-month. Summing
+    those copies doubles field totals. Pagination duplicates share OBJECTID;
+    vintage duplicates share UNITNAME + PERIODYRMN. The highest OBJECTID is
+    kept so a later official row replaces an earlier copy. Distinct units that
+    share a FIELDNAME (for example HATFIELD, or ROUGH production vs storage)
+    stay separate.
+    """
+    by_object: dict[Any, dict[str, Any]] = {}
+    anonymous: list[dict[str, Any]] = []
+    for row in rows:
+        oid = row.get("OBJECTID")
+        if oid is None:
+            anonymous.append(row)
+            continue
+        previous = by_object.get(oid)
+        if previous is None:
+            by_object[oid] = row
+    unique_objects = list(by_object.values()) + anonymous
+
+    by_unit_month: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in unique_objects:
+        ym = nsta_row_period(row)
+        if ym is None:
+            continue
+        key = (nsta_unit_key(row), ym)
+        previous = by_unit_month.get(key)
+        if previous is None:
+            by_unit_month[key] = row
+            continue
+        prev_id = previous.get("OBJECTID")
+        next_id = row.get("OBJECTID")
+        prev_n = int(prev_id) if isinstance(prev_id, (int, float)) else -1
+        next_n = int(next_id) if isinstance(next_id, (int, float)) else -1
+        if next_n >= prev_n:
+            by_unit_month[key] = row
+    return list(by_unit_month.values())
+
+
+def fetch_nsta_pprs_rows(base: str, start_ym: str, latest_ym: str) -> list[dict[str, Any]]:
+    """Page the PPRS layer in OBJECTID order and drop overlapping pages."""
+    all_rows: list[dict[str, Any]] = []
+    seen_ids: set[Any] = set()
+    offset = 0
+    out_fields = (
+        "OBJECTID,FIELDNAME,UNITNAME,FIELDAREA,LOCATION,ORGGRPNM,PERIODYRMN,PERIODYR,PERIODMNTH,PERIODMNNM,"
+        "OILPRODMBD,GCONDMBD,AGASPROMMS,DGASPROMMS"
+    )
+    while True:
+        chunk = fetch_json(
+            base,
+            {
+                "where": f"PERIODYRMN >= '{start_ym}' AND PERIODYRMN <= '{latest_ym}'",
+                "outFields": out_fields,
+                "orderByFields": "OBJECTID ASC",
+                "resultOffset": str(offset),
+                "resultRecordCount": str(NSTA_PAGE_SIZE),
+                "returnGeometry": "false",
+                "f": "json",
+            },
+        )
+        batch = [f["attributes"] for f in (chunk.get("features") or []) if f.get("attributes")]
+        new_rows = 0
+        for row in batch:
+            oid = row.get("OBJECTID")
+            if oid is not None and oid in seen_ids:
+                continue
+            if oid is not None:
+                seen_ids.add(oid)
+            all_rows.append(row)
+            new_rows += 1
+        exceeded = chunk.get("exceededTransferLimit")
+        if not batch:
+            break
+        if exceeded is False:
+            break
+        if exceeded is None and len(batch) < NSTA_PAGE_SIZE:
+            break
+        if new_rows == 0:
+            raise RuntimeError("NSTA PPRS pagination returned no new records")
+        offset += len(batch)
+        if offset > 100_000:
+            raise RuntimeError("NSTA PPRS pagination exceeded a safe offset")
+    return all_rows
+
+
+def assert_nsta_refresh_sane(payload: dict[str, Any], previous: dict[str, Any] | None) -> None:
+    """Refuse a rewrite whose same-month total or field count jumps implausibly."""
+    if not previous:
+        return
+    previous_months = {
+        str(row.get("period")): row
+        for row in previous.get("monthly_history") or []
+        if isinstance(row, dict) and row.get("period")
+    }
+    for month in payload.get("monthly_history") or []:
+        if not isinstance(month, dict):
+            continue
+        period = str(month.get("period") or "")
+        prior = previous_months.get(period)
+        if not prior:
+            continue
+        old_total = parse_float(prior.get("total_kboed"))
+        new_total = parse_float(month.get("total_kboed"))
+        if old_total and old_total > 0 and new_total is not None:
+            jump = abs(new_total - old_total) / old_total
+            if jump > NSTA_JUMP_LIMIT:
+                raise RuntimeError(
+                    f"NSTA UKCS {period} total jumped {jump:.1%} "
+                    f"({old_total} -> {new_total} kboe/d); refusing to publish"
+                )
+        old_fields = parse_float(prior.get("active_fields"))
+        new_fields = parse_float(month.get("active_fields"))
+        if old_fields and old_fields > 0 and new_fields is not None:
+            jump = abs(new_fields - old_fields) / old_fields
+            if jump > NSTA_JUMP_LIMIT:
+                raise RuntimeError(
+                    f"NSTA UKCS {period} active field count jumped {jump:.1%} "
+                    f"({int(old_fields)} -> {int(new_fields)}); refusing to publish"
+                )
+
+
+def load_previous_nsta(path: str = NSTA_JSON_PATH) -> dict[str, Any] | None:
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            payload = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
 def build_nsta_ukcs() -> dict[str, Any]:
     base = (
         "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/"
@@ -410,33 +563,13 @@ def build_nsta_ukcs() -> dict[str, Any]:
     yr = int(latest_ym[:4])
     mn = int(latest_ym[4:6])
     # Compute 13 months back YYYYMM
-    dt_start = datetime.date(yr, mn, 1)
     start_year = yr - 1
     start_ym = f"{start_year:04d}{mn:02d}"
 
-    # 2. Fetch all UKCS PPRS records from start_ym to latest_ym (paginated 2000 per request)
-    all_rows: list[dict[str, Any]] = []
-    offset = 0
-    while True:
-        chunk = fetch_json(
-            base,
-            {
-                "where": f"PERIODYRMN >= '{start_ym}'",
-                "outFields": (
-                    "FIELDNAME,FIELDAREA,LOCATION,ORGGRPNM,PERIODYRMN,PERIODYR,PERIODMNTH,PERIODMNNM,"
-                    "OILPRODMBD,GCONDMBD,AGASPROMMS,DGASPROMMS"
-                ),
-                "resultOffset": str(offset),
-                "resultRecordCount": "2000",
-                "returnGeometry": "false",
-                "f": "json",
-            },
-        )
-        batch = [f["attributes"] for f in (chunk.get("features") or []) if f.get("attributes")]
-        all_rows.extend(batch)
-        if not chunk.get("exceededTransferLimit") or not batch:
-            break
-        offset += len(batch)
+    # 2. Fetch UKCS PPRS records from start_ym to latest_ym, then de-duplicate
+    # unit-month rows so a second vintage or an overlapping page cannot double
+    # the UKCS total.
+    all_rows = dedupe_nsta_rows(fetch_nsta_pprs_rows(base, start_ym, latest_ym))
 
     by_month: dict[str, dict[str, float]] = {}
     fields_latest: dict[str, dict[str, Any]] = {}
@@ -455,6 +588,8 @@ def build_nsta_ukcs() -> dict[str, Any]:
     for r in all_rows:
         ym = str(r.get("PERIODYRMN") or "").strip()
         if len(ym) != 6 or not ym.isdigit():
+            continue
+        if ym < start_ym or ym > latest_ym:
             continue
         period_iso = f"{ym[:4]}-{ym[4:6]}"
         oil = parse_float(r.get("OILPRODMBD")) or 0.0
@@ -577,7 +712,7 @@ def build_nsta_ukcs() -> dict[str, Any]:
     year_ago_period = f"{start_year:04d}-{mn:02d}"
     year_ago = next((m for m in monthly_series if m["period"] == year_ago_period), None)
 
-    return {
+    payload = {
         "schema_version": "1.0.0",
         "fetched_utc": now_utc(),
         "as_of": f"{latest_ym[:4]}-{latest_ym[4:6]}",
@@ -600,6 +735,8 @@ def build_nsta_ukcs() -> dict[str, Any]:
         "top_fields": top_fields,
         "monthly_history": monthly_series,
     }
+    assert_nsta_refresh_sane(payload, load_previous_nsta())
+    return payload
 
 
 JODI_COUNTRIES = [

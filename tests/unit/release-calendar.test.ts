@@ -111,11 +111,13 @@ describe("EIA spot update day", () => {
   it("is the next petroleum-report day, including a holiday Thursday", () => {
     expect(nextEiaSpotUpdate(new Date("2026-11-23T15:00:00Z"))).toEqual({
       date: "2026-11-25",
-      label: "Wed 25 Nov 2026",
+      label: "Wed 25 Nov 2026, 15:30 UK",
+      whenUk: "Wed 25 Nov 2026, 15:30 UK",
     });
     expect(nextEiaSpotUpdate(new Date("2026-11-08T15:00:00Z"))).toEqual({
       date: "2026-11-12",
-      label: "Thu 12 Nov 2026",
+      label: "Thu 12 Nov 2026, 15:30 UK",
+      whenUk: "Thu 12 Nov 2026, 15:30 UK",
     });
   });
 });

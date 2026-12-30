@@ -590,10 +590,10 @@ export function expectedCotReportDate(releaseDay: string): string {
  * is the report's New York calendar day. Holiday weeks follow the same
  * Wednesday-or-Thursday rule as the petroleum report.
  */
-export function nextEiaSpotUpdate(now: Date): { date: string; label: string } {
+export function nextEiaSpotUpdate(now: Date): { date: string; label: string; whenUk: string } {
   const dated = nextDated(now, isWpsrDate, 10, 30);
-  const label = clock(dated.instant, NEW_YORK, "ET").split(",")[0] ?? iso(dated.ymd);
-  return { date: iso(dated.ymd), label };
+  const event = wpsrEvent(dated.instant);
+  return { date: iso(dated.ymd), label: event.whenUk, whenUk: event.whenUk };
 }
 
 /**
