@@ -1,7 +1,21 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
-import { buildRssDocument, EDITOR_LINE, renderRss, RSS_DELAYED_LINE, RSS_NOTE_LIMIT, rssItemsForNotes, type RssItem } from "@/lib/rss";
+import { afterEach, describe, expect, it } from "vitest";
+import { GET } from "@/app/feed.xml/route";
+import {
+  buildRssDocument,
+  buildRssPayload,
+  EDITOR_LINE,
+  renderRss,
+  resetRssCache,
+  RSS_CACHE_CONTROL,
+  RSS_DELAYED_LINE,
+  RSS_EMPTY_CACHE_CONTROL,
+  RSS_NOTE_LIMIT,
+  rssItemsForNotes,
+  setLastRssItems,
+  type RssItem,
+} from "@/lib/rss";
 import { FEED_URL } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -16,6 +30,12 @@ const history = {
   ],
   henryHub: null,
 };
+
+afterEach(() => {
+  resetRssCache();
+  delete process.env.EIA_API_KEY;
+  delete process.env.EIA_API;
+});
 
 describe("rss", () => {
   it("includes a daily note built from the prints it was given", () => {
@@ -65,20 +85,66 @@ describe("rss", () => {
   });
 
   it("publishes a valid empty channel when EIA is unset", async () => {
-    const saved = process.env.EIA_API_KEY;
-    const savedAlt = process.env.EIA_API;
     delete process.env.EIA_API_KEY;
     delete process.env.EIA_API;
-    const xml = await buildRssDocument();
+    const payload = await buildRssPayload();
+    const xml = payload.xml;
+    expect(payload.source).toBe("empty-no-key");
+    expect(payload.cacheable).toBe(true);
     expect(xml.startsWith("<?xml")).toBe(true);
     expect(xml).toContain("<rss version=\"2.0\"");
     expect(xml).toContain("David John Miller CEng");
     expect(xml).toContain("not financial advice");
     expect(xml.toLowerCase()).not.toMatch(/\blive\b/);
-    if (saved === undefined) delete process.env.EIA_API_KEY;
-    else process.env.EIA_API_KEY = saved;
-    if (savedAlt === undefined) delete process.env.EIA_API;
-    else process.env.EIA_API = savedAlt;
+    expect(await buildRssDocument()).toBe(xml);
+  });
+
+  it("does not cache an empty channel when a keyed daily-history read fails", async () => {
+    process.env.EIA_API_KEY = "test-key-not-used";
+    const payload = await buildRssPayload(async () => null);
+    expect(payload.source).toBe("empty-unavailable");
+    expect(payload.cacheable).toBe(false);
+    expect(payload.itemCount).toBe(0);
+    expect(payload.xml).toContain("<rss version=\"2.0\"");
+    expect(payload.xml).not.toContain("<item>");
+    expect(payload.xml).not.toContain("<lastBuildDate>");
+    expect(payload.xml).toContain("not financial advice");
+  });
+
+  it("keeps the previous daily notes when a later history read fails", async () => {
+    const previous = rssItemsForNotes(history);
+    setLastRssItems(previous);
+    process.env.EIA_API_KEY = "test-key-not-used";
+    const payload = await buildRssPayload(async () => null);
+    expect(payload.source).toBe("previous");
+    expect(payload.cacheable).toBe(true);
+    expect(payload.itemCount).toBe(previous.length);
+    expect(payload.xml).toContain(`${SITE.url}/daily/2026-07-14`);
+    expect(payload.xml).toContain("<lastBuildDate>");
+  });
+
+  it("retries a failed history read once before giving up", async () => {
+    process.env.EIA_API_KEY = "test-key-not-used";
+    let calls = 0;
+    const payload = await buildRssPayload(async () => {
+      calls += 1;
+      if (calls === 1) return null;
+      return {
+        history: { ...history, fetchedAt: "2026-07-14T00:00:00Z" },
+        fallback: false,
+      };
+    });
+    expect(calls).toBe(2);
+    expect(payload.source).toBe("live");
+    expect(payload.itemCount).toBe(2);
+    expect(payload.xml).toContain(`${SITE.url}/daily/2026-07-14`);
+  });
+
+  it("serves the two-hour cache header when no EIA key is configured", async () => {
+    delete process.env.EIA_API_KEY;
+    delete process.env.EIA_API;
+    const response = await GET();
+    expect(response.headers.get("Cache-Control")).toBe(RSS_CACHE_CONTROL);
   });
 
   it("keeps pages on the two-hour prerender", () => {
@@ -93,5 +159,8 @@ describe("rss", () => {
     expect(read("src/app/about/page.tsx")).toContain(">David John Miller CEng<");
     expect(read("src/lib/eia.ts")).toContain("export const DEFAULT_TIMEOUT_MS = 4_000");
     expect(read("src/lib/eia.ts")).toContain("export const DEFAULT_MAX_RETRIES = 0");
+    expect(read("src/app/feed.xml/route.ts")).toContain("payload.cacheable ? RSS_CACHE_CONTROL : RSS_EMPTY_CACHE_CONTROL");
+    expect(read("src/app/feed.xml/route.ts")).toContain("unstable_noStore");
+    expect(RSS_EMPTY_CACHE_CONTROL).toContain("s-maxage=60");
   });
 });

@@ -1,5 +1,6 @@
-import { getDailyFeed, type SpotHistory } from "@/lib/daily-feed";
+import { getDailyFeed, type DailyFeed, type SpotHistory } from "@/lib/daily-feed";
 import { buildDailyNote, formatLongDate, noteDates, type PricePoint } from "@/lib/daily-note";
+import { readEiaApiKey } from "@/lib/eia";
 import { FEED_TYPE, FEED_URL } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
@@ -12,6 +13,26 @@ export const RSS_NOTE_LIMIT = 25;
 export const RSS_DELAYED_LINE =
   "Figures are delayed public EIA data. Information only, not financial advice.";
 
+/** Successful feeds share the daily-note two-hour window. */
+export const RSS_CACHE_CONTROL = "public, max-age=0, s-maxage=7200, stale-while-revalidate=86400";
+
+/**
+ * A failed empty read must not sit in the CDN for two hours. Retry within a
+ * minute so a later successful EIA read can fill the channel.
+ */
+export const RSS_EMPTY_CACHE_CONTROL = "public, max-age=0, s-maxage=60, stale-while-revalidate=60";
+
+export type RssBuildSource = "live" | "previous" | "empty-no-key" | "empty-unavailable";
+
+export interface RssBuild {
+  xml: string;
+  itemCount: number;
+  cacheable: boolean;
+  source: RssBuildSource;
+}
+
+type FeedLoader = () => Promise<DailyFeed | null>;
+
 export interface RssItem {
   title: string;
   link: string;
@@ -20,6 +41,9 @@ export interface RssItem {
   description: string;
   category: "Daily note";
 }
+
+/** Last successful note list. A later failed read must not publish an empty channel. */
+let lastRssItems: RssItem[] = [];
 
 interface NoteHistory {
   brent: readonly PricePoint[];
@@ -98,18 +122,66 @@ ${body}
 `;
 }
 
+async function readHistory(loadFeed: FeedLoader): Promise<SpotHistory | null> {
+  try {
+    const feed = await loadFeed();
+    return feed?.history ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function rssBuild(items: readonly RssItem[], cacheable: boolean, source: RssBuildSource): RssBuild {
+  switch (source) {
+    case "live":
+    case "previous":
+    case "empty-no-key":
+    case "empty-unavailable":
+      return { xml: renderRss(items), itemCount: items.length, cacheable, source };
+    default: {
+      const exhaustive: never = source;
+      return exhaustive;
+    }
+  }
+}
+
 /**
  * Daily notes from the same EIA history as /daily/YYYY-MM-DD.
- * A failed or missing read publishes an empty channel rather than a stale
- * hand-written list. This does not throw.
+ * A successful read replaces the stored item list. A failed read reuses that
+ * list. With no EIA key the empty channel is honest for CI. With a key and no
+ * previous items the empty channel is marked uncacheable so it is not served
+ * for two hours.
  */
-export async function buildRssDocument(): Promise<string> {
-  let history: SpotHistory | null = null;
-  try {
-    const feed = await getDailyFeed();
-    history = feed?.history ?? null;
-  } catch {
-    history = null;
+export async function buildRssPayload(loadFeed: FeedLoader = getDailyFeed): Promise<RssBuild> {
+  let history = await readHistory(loadFeed);
+  if (!history && readEiaApiKey()) {
+    history = await readHistory(loadFeed);
   }
-  return renderRss(rssItemsForNotes(history));
+  const liveItems = rssItemsForNotes(history);
+  if (liveItems.length > 0) {
+    lastRssItems = liveItems;
+    return rssBuild(liveItems, true, "live");
+  }
+  if (lastRssItems.length > 0) {
+    return rssBuild(lastRssItems, true, "previous");
+  }
+  if (!readEiaApiKey()) {
+    return rssBuild([], true, "empty-no-key");
+  }
+  return rssBuild([], false, "empty-unavailable");
+}
+
+/** XML document for callers that only need the body. */
+export async function buildRssDocument(): Promise<string> {
+  return (await buildRssPayload()).xml;
+}
+
+/** Test helper: seed or clear the last successful RSS item list. */
+export function setLastRssItems(items: readonly RssItem[]): void {
+  lastRssItems = [...items];
+}
+
+/** Drops the in-process RSS snapshot. Used by tests. */
+export function resetRssCache(): void {
+  lastRssItems = [];
 }
