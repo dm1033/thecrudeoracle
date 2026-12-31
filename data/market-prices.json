@@ -22,15 +22,15 @@
     {
       "asset": "WTI Crude",
       "ticker": "WTI",
-      "price": 86.64,
+      "price": 80.9,
       "currency": "USD/bbl",
-      "daily_change": 2.57,
-      "weekly_change": 11.46,
-      "monthly_change": -1.08,
-      "trend": "up",
+      "daily_change": -1.84,
+      "weekly_change": -6.63,
+      "monthly_change": -3.04,
+      "trend": "down",
       "source": "EIA Open Data API — Cushing, OK WTI Spot Price FOB ($/bbl)",
       "source_url": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm",
-      "last_updated": "2026-12-22T00:00:00Z",
+      "last_updated": "2026-12-29T00:00:00Z",
       "data_type": "delayed"
     },
     {
