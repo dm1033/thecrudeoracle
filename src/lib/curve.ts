@@ -1,5 +1,6 @@
 import { cachedFeed } from "@/lib/cached-feed";
-import { DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_MS, EIA_API_BASE, fetchWithRetry, readEiaApiKey, redactApiKey } from "@/lib/eia";
+import { EIA_API_BASE, eiaFetchBudget, fetchWithRetry, readEiaApiKey, recentEiaWindow, redactApiKey } from "@/lib/eia";
+import { dateAt, getMonitorFeed, num } from "@/lib/oracle-intelligence";
 
 /**
  * Curve and spread data for /tools/curve-monitor, read from the EIA Open Data
@@ -311,7 +312,13 @@ export function buildCurveFeed(
   };
 }
 
-export function buildPriceUrl(apiKey: string, route: string, seriesIds: readonly string[], length: number): string {
+export function buildPriceUrl(
+  apiKey: string,
+  route: string,
+  seriesIds: readonly string[],
+  length: number,
+  start?: string,
+): string {
   const url = new URL(`${EIA_API_BASE}/${route}/data/`);
   url.searchParams.set("api_key", apiKey);
   url.searchParams.set("frequency", "daily");
@@ -321,14 +328,17 @@ export function buildPriceUrl(apiKey: string, route: string, seriesIds: readonly
   url.searchParams.set("sort[0][direction]", "desc");
   url.searchParams.set("offset", "0");
   url.searchParams.set("length", String(length));
+  if (start) url.searchParams.set("start", start);
   return url.toString();
 }
 
-const RENDER = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
+function renderBudget() {
+  return { ...eiaFetchBudget(), cache: "no-store" as const };
+}
 
 async function read(what: string, url: string, wanted: readonly { id: string; unit: Unit }[]): Promise<CurveSeries[]> {
   try {
-    return parsePriceResponse(await fetchWithRetry(url, RENDER), wanted);
+    return parsePriceResponse(await fetchWithRetry(url, renderBudget()), wanted);
   } catch (error) {
     console.warn(`[curve] ${what} not loaded: ${redactApiKey(error instanceof Error ? error.message : String(error))}`);
     return [];
@@ -338,13 +348,100 @@ async function read(what: string, url: string, wanted: readonly { id: string; un
 async function loadCurve(now: Date): Promise<CurveFeed> {
   const apiKey = readEiaApiKey();
   if (!apiKey) throw new Error("EIA API key is not set");
+  const window = recentEiaWindow("daily", now);
   const [spots, futures] = await Promise.all([
-    read("spot prices", buildPriceUrl(apiKey, "petroleum/pri/spt", SPOT_SERIES.map((s) => s.id), 400), SPOT_SERIES),
-    read("futures", buildPriceUrl(apiKey, "petroleum/pri/fut", FUTURES_SERIES.map((s) => s.id), 40), FUTURES_SERIES),
+    read(
+      "spot prices",
+      buildPriceUrl(apiKey, "petroleum/pri/spt", SPOT_SERIES.map((s) => s.id), window.length, window.start),
+      SPOT_SERIES,
+    ),
+    read(
+      "futures",
+      buildPriceUrl(apiKey, "petroleum/pri/fut", FUTURES_SERIES.map((s) => s.id), 40, window.start),
+      FUTURES_SERIES,
+    ),
   ]);
   const feed = buildCurveFeed(spots, futures, now.toISOString().slice(0, 10), now.toISOString());
   if (!feed) throw new Error("curve feed was empty");
   return feed;
+}
+
+const STORED_SPOTS: {
+  id: (typeof SPOT_SERIES)[number]["id"];
+  description: string;
+  unit: string;
+  valueKey: string;
+  dateKey: string;
+  changeKey: string;
+  previousDateKey: string;
+}[] = [
+  {
+    id: "RBRTE",
+    description: "Europe Brent Spot Price FOB",
+    unit: "$/BBL",
+    valueKey: "brent_usd_bbl",
+    dateKey: "brent_date",
+    changeKey: "changes.brent.change",
+    previousDateKey: "changes.brent.previous_date",
+  },
+  {
+    id: "RWTC",
+    description: "Cushing, OK WTI Spot Price FOB",
+    unit: "$/BBL",
+    valueKey: "wti_usd_bbl",
+    dateKey: "wti_date",
+    changeKey: "changes.wti.change",
+    previousDateKey: "changes.wti.previous_date",
+  },
+  {
+    id: "EER_EPMRU_PF4_Y35NY_DPG",
+    description: "New York Harbor Conventional Gasoline Regular Spot Price FOB",
+    unit: "$/GAL",
+    valueKey: "nyh_gasoline_usd_gal",
+    dateKey: "nyh_gasoline_date",
+    changeKey: "changes.nyh_gasoline.change",
+    previousDateKey: "changes.nyh_gasoline.previous_date",
+  },
+  {
+    id: "EER_EPD2DXL0_PF4_Y35NY_DPG",
+    description: "New York Harbor Ultra-Low Sulfur No 2 Diesel Spot Price",
+    unit: "$/GAL",
+    valueKey: "nyh_ulsd_usd_gal",
+    dateKey: "nyh_ulsd_date",
+    changeKey: "changes.nyh_ulsd.change",
+    previousDateKey: "changes.nyh_ulsd.previous_date",
+  },
+];
+
+function storedPoints(
+  values: Record<string, unknown>,
+  spec: (typeof STORED_SPOTS)[number],
+): CurvePoint[] {
+  const value = num(values, spec.valueKey);
+  const date = dateAt(values, spec.dateKey);
+  if (value == null || !date) return [];
+  const points: CurvePoint[] = [{ date: date.slice(0, 10), value }];
+  const change = num(values, spec.changeKey);
+  const previousDate = dateAt(values, spec.previousDateKey);
+  if (change != null && previousDate) {
+    points.push({ date: previousDate.slice(0, 10), value: Math.round((value - change) * 1000) / 1000 });
+  }
+  return points;
+}
+
+/**
+ * Latest stored EIA spot prints from the public monitor file. Used when a live
+ * curve read fails. Figures and trade dates come from that file.
+ */
+export function storedCurveFeed(now = new Date()): CurveFeed | null {
+  const prices = getMonitorFeed().prices;
+  if (prices.status !== "ok") return null;
+  const spots: CurveSeries[] = STORED_SPOTS.flatMap((spec) => {
+    const points = storedPoints(prices.values, spec);
+    return points.length ? [{ id: spec.id, description: spec.description, unit: spec.unit, points }] : [];
+  });
+  if (!spots.length) return null;
+  return buildCurveFeed(spots, [], now.toISOString().slice(0, 10), prices.fetchedUtc ?? now.toISOString());
 }
 
 const curveCache = cachedFeed({
@@ -357,8 +454,13 @@ function sameUtcDay(now: Date): boolean {
   return now.toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10);
 }
 
-/** The curve feed, or null when the site has no EIA key or nothing loads. Never throws. */
-export async function getCurveFeed(now = new Date()): Promise<CurveFeed | null> {
+export interface CurvePageData {
+  feed: CurveFeed | null;
+  /** True when the feed came from a live EIA read in this process. */
+  live: boolean;
+}
+
+async function liveCurveFeed(now: Date): Promise<CurveFeed | null> {
   if (!readEiaApiKey()) return null;
   if (!sameUtcDay(now)) {
     try {
@@ -369,4 +471,20 @@ export async function getCurveFeed(now = new Date()): Promise<CurveFeed | null> 
     }
   }
   return curveCache.get();
+}
+
+/**
+ * Live EIA curve when it loads, otherwise the latest stored dated prints.
+ * `live` is false for a stored fallback so the page is not cached as a
+ * successful live read.
+ */
+export async function getCurvePageData(now = new Date()): Promise<CurvePageData> {
+  const live = await liveCurveFeed(now);
+  if (live) return { feed: live, live: true };
+  return { feed: storedCurveFeed(now), live: false };
+}
+
+/** The curve feed, or null when neither a live read nor a stored print exists. Never throws. */
+export async function getCurveFeed(now = new Date()): Promise<CurveFeed | null> {
+  return (await getCurvePageData(now)).feed;
 }

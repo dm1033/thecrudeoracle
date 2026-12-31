@@ -13,9 +13,13 @@ is visible in the Actions tab while a missing EIA key is a clean skip.
 import json
 import os
 import sys
+import time
 from datetime import date, datetime, timedelta, timezone
 
 import requests
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from eia_tables import weekly_series as eia_weekly_table  # noqa: E402
 
 # The workflow passes an empty string when the secret is unset, so treat
 # empty and missing the same way.
@@ -49,17 +53,31 @@ def fetch_eia_crude_stocks():
         "start": (date.today() - timedelta(days=6 * 366)).isoformat(),
         "length": 400,
     }
-    resp = requests.get(
-        url,
-        params=params,
-        timeout=20,
-        headers={
-            "Accept": "application/json",
-            "User-Agent": "TheCrudeOracle/1.0 (+https://www.thecrudeoracle.com; EIA Open Data)",
-        },
-    )
-    resp.raise_for_status()
-    raw_rows = resp.json().get("response", {}).get("data", [])
+    last_error = None
+    raw_rows = []
+    for attempt in range(4):
+        try:
+            resp = requests.get(
+                url,
+                params=params,
+                timeout=40,
+                headers={
+                    "Accept": "application/json",
+                    "User-Agent": "TheCrudeOracle/1.0 (+https://www.thecrudeoracle.com; EIA Open Data)",
+                },
+            )
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(10 * (attempt + 1))
+                continue
+            resp.raise_for_status()
+            raw_rows = resp.json().get("response", {}).get("data", [])
+            last_error = None
+            break
+        except (requests.RequestException, ValueError) as exc:
+            last_error = exc
+            if attempt == 3:
+                break
+            time.sleep(10 * (attempt + 1))
 
     records = []
     for row in raw_rows:
@@ -71,9 +89,29 @@ def fetch_eia_crude_stocks():
             "value_thousand_bbl": float(row["value"]),
             "units": row.get("units", "MBBL"),
         })
-    if not records:
-        raise ValueError(f"EIA returned no usable rows for {EIA_SERIES}")
-    return records
+    records.sort(key=lambda row: row["period"] or "", reverse=True)
+    table_records = []
+    try:
+        table_records = [
+            {
+                "period": period,
+                "series": EIA_SERIES,
+                "value_thousand_bbl": value,
+                "units": "MBBL",
+            }
+            for period, value in eia_weekly_table(EIA_SERIES)
+        ]
+    except Exception:
+        table_records = []
+    api_latest = records[0]["period"] if records else ""
+    table_latest = table_records[0]["period"] if table_records else ""
+    if table_latest > api_latest:
+        return table_records[:400]
+    if records:
+        return records
+    if last_error:
+        raise last_error
+    raise ValueError(f"EIA returned no usable rows for {EIA_SERIES}")
 
 
 def _num(row, key):

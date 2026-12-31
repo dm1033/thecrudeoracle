@@ -1,8 +1,7 @@
 import { unstable_cache } from "next/cache";
 import {
-  DEFAULT_MAX_RETRIES,
-  DEFAULT_TIMEOUT_MS,
   EIA_DATA_REVALIDATE_SECONDS,
+  eiaFetchBudget,
   EIA_SERIES,
   EiaFetchError,
   EiaValidationError,
@@ -388,8 +387,7 @@ async function withHenryHub(board: PublishedPrices): Promise<PublishedPrices> {
     const window = recentEiaWindow("daily");
     const result = await getHenryHubSpot({
       ...window,
-      timeoutMs: DEFAULT_TIMEOUT_MS,
-      maxRetries: DEFAULT_MAX_RETRIES,
+      ...eiaFetchBudget(),
       cache: "no-store",
     });
     const filled = mergeHenryHubPrint(

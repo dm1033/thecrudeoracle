@@ -1,8 +1,7 @@
 import { unstable_cache } from "next/cache";
 import {
-  DEFAULT_MAX_RETRIES,
-  DEFAULT_TIMEOUT_MS,
   EIA_DATA_REVALIDATE_SECONDS,
+  eiaFetchBudget,
   EIA_SERIES,
   getDailySpotSeriesBatch,
   getHenryHubSpot,
@@ -39,7 +38,7 @@ function errorText(reason: unknown): string {
 async function loadSharedDailySpots(): Promise<SharedDailySpots> {
   if (!readEiaApiKey()) throw new Error("EIA API key is not set");
   const window = recentEiaWindow("daily");
-  const opts = { ...window, timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
+  const opts = { ...window, ...eiaFetchBudget(), cache: "no-store" as const };
   const [crudeSettled, hubSettled] = await Promise.allSettled([
     getDailySpotSeriesBatch([EIA_SERIES.BRENT_SPOT, EIA_SERIES.WTI_SPOT], opts),
     getHenryHubSpot(opts),

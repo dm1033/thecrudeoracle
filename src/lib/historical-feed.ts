@@ -1,8 +1,7 @@
 import { cachedFeed } from "@/lib/cached-feed";
 import {
-  DEFAULT_MAX_RETRIES,
-  DEFAULT_TIMEOUT_MS,
   EIA_SERIES,
+  eiaFetchBudget,
   buildEiaDataUrl,
   fetchWithRetry,
   getDailySpotSeriesBatch,
@@ -12,10 +11,12 @@ import {
 } from "@/lib/eia";
 import { brentWtiSpread, type HistoryPoint, type SpotHistory } from "@/lib/historical-series";
 
-const RENDER = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
+function renderBudget() {
+  return { ...eiaFetchBudget(), cache: "no-store" as const };
+}
 
 async function daily(def: (typeof EIA_SERIES)[keyof typeof EIA_SERIES], length: number, start: string): Promise<HistoryPoint[]> {
-  const json = await fetchWithRetry(buildEiaDataUrl(def, { length, start }), RENDER);
+  const json = await fetchWithRetry(buildEiaDataUrl(def, { length, start }), renderBudget());
   return parseEiaResponse(json, def)
     .map((row) => ({ date: row.date, value: row.value }))
     .sort((a, b) => a.date.localeCompare(b.date));
@@ -29,7 +30,7 @@ async function loadHistorical(now: Date): Promise<SpotHistory> {
     getDailySpotSeriesBatch([EIA_SERIES.BRENT_SPOT, EIA_SERIES.WTI_SPOT], {
       length: 1400,
       start: windowStart,
-      ...RENDER,
+      ...renderBudget(),
     }),
     daily(EIA_SERIES.HENRY_HUB_SPOT, 1400, windowStart),
   ]);

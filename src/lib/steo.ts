@@ -1,6 +1,6 @@
 import steoSnapshotJson from "../../public/data/steo.json";
 import { cachedFeed } from "@/lib/cached-feed";
-import { DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_MS, EIA_API_BASE, fetchWithRetry, readEiaApiKey, redactApiKey } from "@/lib/eia";
+import { EIA_API_BASE, eiaFetchBudget, fetchWithRetry, readEiaApiKey, redactApiKey } from "@/lib/eia";
 
 /**
  * World oil balance from the EIA Short-Term Energy Outlook (STEO).
@@ -265,7 +265,9 @@ export function buildSteoUrl(apiKey: string, start: string, end: string): string
   return url.toString();
 }
 
-const RENDER = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
+function renderBudget() {
+  return { ...eiaFetchBudget(), cache: "no-store" as const };
+}
 
 function attachSnapshotMeta(feed: SteoFeed, snapshot: SteoSnapshot | null): SteoFeed {
   if (!snapshot || snapshot.lastHistoricalMonth !== feed.asOf) return feed;
@@ -281,7 +283,7 @@ async function loadApiSeries(now: Date): Promise<SteoSeries[] | null> {
   const apiKey = readEiaApiKey();
   if (!apiKey) return null;
   const current = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
-  const json = await fetchWithRetry(buildSteoUrl(apiKey, shiftMonth(current, -15), shiftMonth(current, 6)), RENDER);
+  const json = await fetchWithRetry(buildSteoUrl(apiKey, shiftMonth(current, -15), shiftMonth(current, 6)), renderBudget());
   const series = parseSteoResponse(json);
   return series.length ? series : null;
 }

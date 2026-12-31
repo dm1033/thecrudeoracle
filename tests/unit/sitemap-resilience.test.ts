@@ -24,17 +24,20 @@ describe("sitemap archive resilience", () => {
     expect(entries.some((entry) => entry.url === `${SITE.url}/daily/2026-12-21`)).toBe(true);
   });
 
-  it("throws rather than publishing an archive-less sitemap when a key is set and no last-known list exists", async () => {
+  it("falls back to stored archive dates when a key is set and the live read returns none", async () => {
     process.env.EIA_API_KEY = "test-key-not-used";
-    await expect(listDailyNoteDatesForSitemap()).rejects.toThrow(/archive dates unavailable/);
+    const dates = await listDailyNoteDatesForSitemap();
+    expect(dates.length).toBeGreaterThan(0);
+    const entries = sitemapEntries(dates);
+    expect(entries.some((entry) => entry.url === `${SITE.url}/daily/${dates[0]}`)).toBe(true);
   });
 
-  it("still builds a sitemap without archives when no EIA key is configured", async () => {
+  it("still builds a sitemap from stored archive dates when no EIA key is configured", async () => {
     delete process.env.EIA_API_KEY;
     delete process.env.EIA_API;
     const entries = await sitemap();
     expect(entries.some((entry) => entry.url === `${SITE.url}/daily`)).toBe(true);
-    expect(entries.filter((entry) => /\/daily\/\d{4}-\d{2}-\d{2}$/.test(entry.url))).toEqual([]);
+    expect(entries.filter((entry) => /\/daily\/\d{4}-\d{2}-\d{2}$/.test(entry.url)).length).toBeGreaterThan(0);
   });
 
   it("drops unpublished or invalid archive dates", () => {

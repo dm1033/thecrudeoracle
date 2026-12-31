@@ -7,6 +7,10 @@ export interface CrackInputs {
   wti: number | null;
   gasolineGal: number | null;
   dieselGal: number | null;
+  brentDate?: string | null;
+  wtiDate?: string | null;
+  gasolineDate?: string | null;
+  dieselDate?: string | null;
 }
 
 function field(value: string): number | null {
@@ -42,10 +46,10 @@ export default function CrackAnalyzer({ spots }: { spots: CrackInputs }) {
         Inputs start from the EIA prints on this page when they loaded. Gasoline and diesel are dollars per gallon; the crack converts them at 42 gallons per barrel against WTI. A blank field stays blank.
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Field label="Brent $/bbl" value={brent} onChange={setBrent} />
-        <Field label="WTI $/bbl" value={wti} onChange={setWti} />
-        <Field label="NYH gasoline $/gal" value={gasoline} onChange={setGasoline} />
-        <Field label="NYH ULSD $/gal" value={diesel} onChange={setDiesel} />
+        <Field label="Brent $/bbl" value={brent} onChange={setBrent} date={spots.brentDate} />
+        <Field label="WTI $/bbl" value={wti} onChange={setWti} date={spots.wtiDate} />
+        <Field label="NYH gasoline $/gal" value={gasoline} onChange={setGasoline} date={spots.gasolineDate} />
+        <Field label="NYH ULSD $/gal" value={diesel} onChange={setDiesel} date={spots.dieselDate} />
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <label className="text-xs text-ink-secondary">
@@ -67,11 +71,22 @@ export default function CrackAnalyzer({ spots }: { spots: CrackInputs }) {
   );
 }
 
-function Field({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+function Field({
+  label,
+  value,
+  onChange,
+  date,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  date?: string | null;
+}) {
   return (
     <label className="block text-[11px] uppercase tracking-[0.08em] text-ink-muted">
       {label}
       <input value={value} onChange={(event) => onChange(event.target.value)} inputMode="decimal" className="mt-1 w-full border border-border-strong bg-canvas px-2 py-1.5 font-mono text-sm text-ink-primary outline-none" />
+      {date ? <span className="mt-0.5 block font-mono text-[10px] normal-case tracking-normal text-steel-500">{date}</span> : null}
     </label>
   );
 }

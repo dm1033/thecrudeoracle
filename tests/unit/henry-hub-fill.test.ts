@@ -5,6 +5,14 @@ import type { PricePoint } from "@/lib/daily-note";
 import { priceFigureShown } from "@/lib/price-stamp";
 import { getPublishedPrices, mergeHenryHubPrint, resetPublishedPricesCache, type PublishedPrices } from "@/lib/published-prices";
 
+vi.mock("@/lib/stored-henry-hub", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/stored-henry-hub")>();
+  return {
+    ...actual,
+    storedHenryHubHistory: () => [{ date: "2026-12-22", value: 2.7 }],
+  };
+});
+
 // Pin the stored board to July desk marks. The live board's marks move as
 // data updates land (Brent/WTI already carry December EIA prints), and these
 // tests are about the merge/fill logic when the board's Henry Hub row is a

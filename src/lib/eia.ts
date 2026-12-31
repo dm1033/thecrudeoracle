@@ -126,6 +126,19 @@ export const DEFAULT_MAX_RETRIES = 0;
 export const UPDATE_TIMEOUT_MS = 15_000;
 export const UPDATE_MAX_RETRIES = 3;
 
+/**
+ * Page renders keep the short single attempt. A production build waits longer
+ * and retries, matching the scheduled price refresh: a slow EIA response must
+ * not fail `next build`. Callers still fall back to stored prints if EIA
+ * stays unreachable.
+ */
+export function eiaFetchBudget(): { timeoutMs: number; maxRetries: number } {
+  if (process.env.NEXT_PHASE === "phase-production-build") {
+    return { timeoutMs: UPDATE_TIMEOUT_MS, maxRetries: UPDATE_MAX_RETRIES };
+  }
+  return { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES };
+}
+
 /** Base delay for exponential backoff between retries (doubles each attempt, plus jitter). */
 export const DEFAULT_RETRY_BASE_DELAY_MS = 1_000;
 
