@@ -1,7 +1,6 @@
 import {
-  DEFAULT_MAX_RETRIES,
-  DEFAULT_TIMEOUT_MS,
   EIA_SERIES,
+  eiaFetchBudget,
   getDailySpotSeries,
   getDailySpotSeriesBatch,
   readEiaApiKey,
@@ -210,14 +209,17 @@ async function optional<T>(what: string, run: () => Promise<T>): Promise<T | und
   }
 }
 
-const RENDER = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
+function renderBudget() {
+  return { ...eiaFetchBudget(), cache: "no-store" as const };
+}
 
 async function livePrices(fetchedUtc: string): Promise<MonitorModule | null> {
+  const budget = renderBudget();
   const [crude, hub, products] = await Promise.all([
-    getDailySpotSeriesBatch([EIA_SERIES.BRENT_SPOT, EIA_SERIES.WTI_SPOT], { length: 260, ...RENDER }),
-    optional("Henry Hub", () => getDailySpotSeries(EIA_SERIES.HENRY_HUB_SPOT, { length: 260, ...RENDER })),
+    getDailySpotSeriesBatch([EIA_SERIES.BRENT_SPOT, EIA_SERIES.WTI_SPOT], { length: 260, ...budget }),
+    optional("Henry Hub", () => getDailySpotSeries(EIA_SERIES.HENRY_HUB_SPOT, { length: 260, ...budget })),
     optional("NY Harbor products", () =>
-      getDailySpotSeriesBatch([NYH_GASOLINE, NYH_DIESEL], { length: 10, ...RENDER })
+      getDailySpotSeriesBatch([NYH_GASOLINE, NYH_DIESEL], { length: 10, ...budget })
     ),
   ]);
   const brent = crude.get(EIA_SERIES.BRENT_SPOT.seriesId);

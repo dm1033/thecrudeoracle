@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FUTURES_SERIES, SPOT_SERIES, buildCurveFeed, buildPriceUrl, parsePriceResponse } from "@/lib/curve";
+import { FUTURES_SERIES, SPOT_SERIES, buildCurveFeed, buildPriceUrl, parsePriceResponse, storedCurveFeed } from "@/lib/curve";
 
 const row = (series: string, period: string, value: unknown, units = "$/BBL") => ({
   series,
@@ -149,5 +149,23 @@ describe("buildPriceUrl", () => {
     expect(url.searchParams.get("frequency")).toBe("daily");
     expect(url.searchParams.get("sort[0][direction]")).toBe("desc");
     expect(url.searchParams.get("length")).toBe("40");
+  });
+
+  it("includes a start date when one is supplied", () => {
+    const url = new URL(buildPriceUrl("KEY", "petroleum/pri/spt", ["RBRTE"], 360, "2025-01-01"));
+    expect(url.searchParams.get("start")).toBe("2025-01-01");
+  });
+});
+
+describe("storedCurveFeed", () => {
+  it("pre-fills dated EIA prints from the monitor file", () => {
+    const feed = storedCurveFeed(new Date("2026-12-31T12:00:00Z"));
+    expect(feed).not.toBeNull();
+    const brent = feed!.spots.find((row) => row.id === "RBRTE");
+    const wti = feed!.spots.find((row) => row.id === "RWTC");
+    expect(brent?.latest.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(wti?.latest.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(brent?.latest.value).toBeGreaterThan(0);
+    expect(wti?.latest.value).toBeGreaterThan(0);
   });
 });

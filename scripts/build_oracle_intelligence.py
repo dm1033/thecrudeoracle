@@ -40,6 +40,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from eia_tables import daily_series as eia_daily_table  # noqa: E402
+from eia_tables import weekly_series as eia_weekly_table  # noqa: E402
+
 EIA_API_KEY = (os.environ.get("EIA_API_KEY") or os.environ.get("EIA_API") or "").strip()
 FRED_API_KEY = (os.environ.get("FRED_API_KEY") or "").strip()
 AGSI_API_KEY = (os.environ.get("AGSI_API_KEY") or os.environ.get("ALSI_API_KEY") or "").strip()
@@ -106,8 +110,8 @@ def fetch_json(url, params=None, headers=None, timeout=25):
             except Exception:
                 body = ""
             edge_block = exc.code == 403 and ("Access Denied" in body or "edgesuite.net" in body)
-            # Rate limited, briefly unavailable, or blocked at the CDN edge.
-            if (exc.code in (429, 502, 503) or edge_block) and attempt < 4:
+            # Rate limited, gateway timeout, briefly unavailable, or blocked at the CDN edge.
+            if (exc.code in (429, 500, 502, 503, 504) or edge_block) and attempt < 4:
                 time.sleep(15 * (attempt + 1) if exc.code != 429 else 20 * (attempt + 1))
                 continue
             raise NotLoaded(f"{host} answered HTTP {exc.code}") from None
@@ -210,6 +214,7 @@ def eia_series(route, series_id, frequency, length, start=None):
     payload = fetch_json(
         f"https://api.eia.gov/v2/{route}/data/",
         params,
+        timeout=40,
     )
     rows = payload.get("response", {}).get("data") if isinstance(payload, dict) else None
     if not isinstance(rows, list):
@@ -226,10 +231,35 @@ def eia_series(route, series_id, frequency, length, start=None):
     return sorted(points.items(), reverse=True)
 
 
+def prefer_newer(api_points, table_points):
+    """Keep the series whose newest official print is later. Ties keep the API."""
+    if api_points and table_points:
+        return table_points if table_points[0][0] > api_points[0][0] else api_points
+    return api_points or table_points
+
+
+def eia_series_with_table(route, series_id, frequency, length, start=None):
+    """API first. If the API fails or lags the published HTML table, use the table."""
+    api_points = None
+    try:
+        api_points = eia_series(route, series_id, frequency, length, start)
+    except NotLoaded as exc:
+        warn(f"{series_id}: API not loaded ({exc})")
+    table_points = None
+    try:
+        table_points = eia_weekly_table(series_id) if frequency == "weekly" else eia_daily_table(series_id)
+    except Exception as exc:
+        warn(f"{series_id}: EIA table not loaded ({exc})")
+    points = prefer_newer(api_points, table_points)
+    if not points:
+        raise NotLoaded(f"EIA returned no usable rows for {series_id}")
+    return points
+
+
 def build_prices():
     daily_start, daily_length = eia_window("daily")
-    brent = eia_series("petroleum/pri/spt", "RBRTE", "daily", daily_length, daily_start)
-    wti = eia_series("petroleum/pri/spt", "RWTC", "daily", daily_length, daily_start)
+    brent = eia_series_with_table("petroleum/pri/spt", "RBRTE", "daily", daily_length, daily_start)
+    wti = eia_series_with_table("petroleum/pri/spt", "RWTC", "daily", daily_length, daily_start)
     wti_by_date = dict(wti)
     shared = next(((day, value, wti_by_date[day]) for day, value in brent if day in wti_by_date), None)
     if shared:
@@ -273,12 +303,22 @@ def build_prices():
     except NotLoaded as exc:
         warn(f"prices: Henry Hub left out ({exc})")
 
-    # 3-2-1 crack from New York Harbor spot products, in $/bbl. Left out unless
-    # all three prints are for the same day.
+    # Persist NY Harbor product prints for the curve monitor, and the 3-2-1
+    # crack when gasoline, diesel and WTI share a trade date.
     try:
         product_start = (datetime.date.today() - datetime.timedelta(days=90)).isoformat()
-        gasoline = eia_series("petroleum/pri/spt", "EER_EPMRU_PF4_Y35NY_DPG", "daily", 80, product_start)
-        diesel = eia_series("petroleum/pri/spt", "EER_EPD2DXL0_PF4_Y35NY_DPG", "daily", 80, product_start)
+        gasoline = eia_series_with_table("petroleum/pri/spt", "EER_EPMRU_PF4_Y35NY_DPG", "daily", 80, product_start)
+        diesel = eia_series_with_table("petroleum/pri/spt", "EER_EPD2DXL0_PF4_Y35NY_DPG", "daily", 80, product_start)
+        values["nyh_gasoline_usd_gal"] = round(gasoline[0][1], 3)
+        values["nyh_gasoline_date"] = gasoline[0][0]
+        values["nyh_ulsd_usd_gal"] = round(diesel[0][1], 3)
+        values["nyh_ulsd_date"] = diesel[0][0]
+        gas_change = change_block(gasoline, 3)
+        diesel_change = change_block(diesel, 3)
+        if gas_change:
+            changes["nyh_gasoline"] = gas_change
+        if diesel_change:
+            changes["nyh_ulsd"] = diesel_change
         if gasoline[0][0] == diesel[0][0] == values["wti_date"]:
             crack = (2 * gasoline[0][1] * 42 + diesel[0][1] * 42 - 3 * values["wti_usd_bbl"]) / 3
             values["crack_321_usd_bbl"] = round(crack, 2)
@@ -286,10 +326,17 @@ def build_prices():
         else:
             warn("prices: 3-2-1 crack left out (product and crude prints are for different days)")
     except NotLoaded as exc:
-        warn(f"prices: 3-2-1 crack left out ({exc})")
+        warn(f"prices: NY Harbor products left out ({exc})")
 
     if changes:
         values["changes"] = changes
+
+    # Same rule as publishedNoteDates(): a Brent trade date inside the daily
+    # EIA window, with a WTI print on or before that date so the note can render.
+    oldest_wti = min(wti_by_date) if wti_by_date else None
+    values["daily_note_dates"] = [
+        day for day, _ in brent if day >= daily_start and oldest_wti is not None and oldest_wti <= day
+    ][:daily_length]
 
     return {
         "as_of": values["brent_date"] if values["brent_date"] == values["wti_date"] else max(values["brent_date"], values["wti_date"]),
@@ -323,10 +370,10 @@ def stock_block(points):
 
 def build_inventories():
     weekly_start, weekly_length = eia_window("weekly")
-    crude = eia_series("petroleum/stoc/wstk", "WCESTUS1", "weekly", weekly_length, weekly_start)
+    crude = eia_series_with_table("petroleum/stoc/wstk", "WCESTUS1", "weekly", weekly_length, weekly_start)
     values = {"us_commercial_crude": stock_block(crude)}
     try:
-        cushing = eia_series("petroleum/stoc/wstk", "W_EPC0_SAX_YCUOK_MBBL", "weekly", weekly_length, weekly_start)
+        cushing = eia_series_with_table("petroleum/stoc/wstk", "W_EPC0_SAX_YCUOK_MBBL", "weekly", weekly_length, weekly_start)
         values["cushing"] = stock_block(cushing)
     except NotLoaded as exc:
         warn(f"inventories: Cushing left out ({exc})")
@@ -831,11 +878,12 @@ def main():
         warn(f"{name}: not loaded ({reason})")
         return {"status": "not_loaded", "reason": reason}
 
+    # Inventories first: a slow price fetch must not delay the WPSR week.
+    modules["inventories"] = run("inventories", build_inventories)
     prices = run("prices", build_prices)
     if prices.get("status") == "ok":
         wti_history = [(p["date"], p["usd_bbl"]) for p in prices.pop("wti_history", [])]
     modules["prices"] = prices
-    modules["inventories"] = run("inventories", build_inventories)
     modules["positioning"] = run("positioning", build_positioning)
     modules["macro"] = run("macro", lambda: build_macro(wti_history))
     modules["news"] = run("news", lambda: build_news(previous.get("news")))

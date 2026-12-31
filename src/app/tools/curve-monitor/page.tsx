@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_noStore } from "next/cache";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
@@ -9,7 +10,7 @@ import CrackAnalyzer from "@/components/tools/CrackAnalyzer";
 import { formatLongDate } from "@/lib/daily-note";
 import { EIA_SPOT_STALE_AFTER_HOURS } from "@/lib/price-stamp";
 import { formatLondonTimestamp, nextEiaSpotUpdate } from "@/lib/release-calendar";
-import { getCurveFeed, type CurvePoint } from "@/lib/curve";
+import { getCurvePageData, type CurvePoint } from "@/lib/curve";
 import { getLicensedFuturesFeed } from "@/lib/futures-provider";
 import JsonLd from "@/components/JsonLd";
 import { webApplicationLd } from "@/lib/tool-jsonld";
@@ -78,9 +79,29 @@ function Heading({ title, accent }: { title: string; accent: string }) {
   );
 }
 
+function crackSpots(feed: { spots: { id: string; latest: CurvePoint }[] } | null) {
+  const spot = (id: string) => feed?.spots.find((row) => row.id === id)?.latest ?? null;
+  const brent = spot("RBRTE");
+  const wti = spot("RWTC");
+  const gasoline = spot("EER_EPMRU_PF4_Y35NY_DPG");
+  const diesel = spot("EER_EPD2DXL0_PF4_Y35NY_DPG");
+  return {
+    brent: brent?.value ?? null,
+    wti: wti?.value ?? null,
+    gasolineGal: gasoline?.value ?? null,
+    dieselGal: diesel?.value ?? null,
+    brentDate: brent?.date ?? null,
+    wtiDate: wti?.date ?? null,
+    gasolineDate: gasoline?.date ?? null,
+    dieselDate: diesel?.date ?? null,
+  };
+}
+
 export default async function CurveMonitorPage() {
-  const [feed, licensedFutures] = await Promise.all([getCurveFeed(), getLicensedFuturesFeed()]);
+  const [{ feed, live }, licensedFutures] = await Promise.all([getCurvePageData(), getLicensedFuturesFeed()]);
+  if (!live) unstable_noStore();
   const futures = feed?.futures ?? null;
+  const calculator = crackSpots(feed);
 
   return (
     <>
@@ -183,17 +204,24 @@ export default async function CurveMonitorPage() {
                     </tbody>
                   </table>
                 </div>
-                <CrackAnalyzer
-                  spots={{
-                    brent: feed.spots.find((row) => row.id === "RBRTE")?.latest.value ?? null,
-                    wti: feed.spots.find((row) => row.id === "RWTC")?.latest.value ?? null,
-                    gasolineGal: feed.spots.find((row) => row.id === "EER_EPMRU_PF4_Y35NY_DPG")?.latest.value ?? null,
-                    dieselGal: feed.spots.find((row) => row.id === "EER_EPD2DXL0_PF4_Y35NY_DPG")?.latest.value ?? null,
-                  }}
-                />
+                {!live ? (
+                  <p className="text-xs text-steel-500">
+                    Live EIA spot read unavailable. Calculator inputs use the latest stored dated EIA prints.
+                  </p>
+                ) : null}
+                <CrackAnalyzer spots={calculator} />
                 <SpreadHistoryChart rows={feed.history} />
               </section>
-            ) : null}
+            ) : (
+              <section aria-label="Crack calculator" className="space-y-4">
+                {!live ? (
+                  <p className="text-xs text-steel-500">
+                    Live EIA spot read unavailable. Calculator inputs use the latest stored dated EIA prints.
+                  </p>
+                ) : null}
+                <CrackAnalyzer spots={calculator} />
+              </section>
+            )}
 
             {feed.spots.length ? (
               <section aria-label="Spot prices" className="space-y-4">
@@ -328,7 +356,7 @@ export default async function CurveMonitorPage() {
               below.
             </p>
             <div className="mt-4">
-              <CrackAnalyzer spots={{ brent: null, wti: null, gasolineGal: null, dieselGal: null }} />
+              <CrackAnalyzer spots={calculator} />
             </div>
           </section>
         )}

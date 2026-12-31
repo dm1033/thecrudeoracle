@@ -22,7 +22,7 @@ import { formatLongDate } from "@/lib/daily-note";
 import { getEiaSeasonalSuite, latestSeasonalPrint } from "@/lib/eia-seasonal";
 import { fiveYearForTicker } from "@/lib/five-year";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
-import { storedReleaseDates } from "@/lib/release-status";
+import { currentReleaseDates } from "@/lib/release-status";
 import { newsletterFormReady } from "@/lib/newsletter";
 import { crowdingSpreadAllowed, getGlobalPositioningFeed } from "@/lib/cot-positioning";
 import { monthLabel, positioningModuleCopy, ukcsModuleCopy } from "@/lib/desk-vintage";
@@ -126,12 +126,13 @@ function lastPoint(points: { date: string; value: number }[] | undefined): { dat
 }
 
 export default async function HomePage() {
-  const [cards, rawHistory, rawSeasonal, noteResult, published] = await Promise.all([
+  const [cards, rawHistory, rawSeasonal, noteResult, published, stored] = await Promise.all([
     getDashboardCards(),
     getHistoricalSpotSeries(),
     getEiaSeasonalSuite(),
     loadDailyNote("latest"),
     getPublishedPrices(),
+    currentReleaseDates(),
   ]);
 
   const latestSpot = rawHistory
@@ -163,7 +164,6 @@ export default async function HomePage() {
   );
   const wtiCot = positioning.contracts.find((c) => c.id === "cftc-wti");
   const brentCot = positioning.contracts.find((c) => c.id === "ice-brent");
-  const stored = storedReleaseDates();
   const brentFiveYear = fiveYearForTicker("BRN", rawHistory);
   const wtiFiveYear = fiveYearForTicker("WTI", rawHistory);
 

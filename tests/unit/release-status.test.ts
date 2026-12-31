@@ -49,11 +49,15 @@ describe("release status strip", () => {
   });
 
   it("does not treat a stale ICE Brent date as a late CFTC print", () => {
-    const stored = storedReleaseDates();
-    expect(stored.cotReportDate).toBe("2026-12-21");
-    expect(stored.eiaWeekEnding).toBe("2026-12-18");
+    const stored = { eiaWeekEnding: "2026-12-18", cotReportDate: "2026-12-21" };
     const items = releaseStripItems(new Date("2026-12-24T12:00:00Z"), stored);
     expect(items.find((item) => item.id === "cftc-cot")?.state).toBe("current");
+  });
+
+  it("reads a stored WPSR week without pinning the live monitor file", () => {
+    const stored = storedReleaseDates();
+    expect(stored.eiaWeekEnding === null || /^\d{4}-\d{2}-\d{2}$/.test(stored.eiaWeekEnding)).toBe(true);
+    expect(stored.cotReportDate === null || /^\d{4}-\d{2}-\d{2}$/.test(stored.cotReportDate)).toBe(true);
   });
 
   it("never marks Baker Hughes awaiting, because the site stores no rig counts", () => {

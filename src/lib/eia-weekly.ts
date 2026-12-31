@@ -1,8 +1,7 @@
 import { unstable_cache } from "next/cache";
 import {
-  DEFAULT_MAX_RETRIES,
-  DEFAULT_TIMEOUT_MS,
   EIA_SERIES,
+  eiaFetchBudget,
   EIA_WEEKLY_REVALIDATE_SECONDS,
   getWeeklyStockSeriesBatch,
   isThousandBarrelUnits,
@@ -260,7 +259,7 @@ async function loadReport(): Promise<WeeklySnapshot> {
   if (!readEiaApiKey()) throw new Error("EIA API key is not set");
   const stockWindow = recentEiaWindow("weekly");
   const flowWindow = { start: new Date(Date.now() - 400 * 86_400_000).toISOString().slice(0, 10), length: 65 };
-  const opts = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
+  const opts = { ...eiaFetchBudget(), cache: "no-store" as const };
 
   const [stockRows, flowRows] = await Promise.all([
     loadSeriesGroups(WEEKLY_SERIES, stockWindow, opts),

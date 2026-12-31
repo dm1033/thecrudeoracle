@@ -1,8 +1,7 @@
 import { cachedFeed } from "@/lib/cached-feed";
 import {
-  DEFAULT_MAX_RETRIES,
-  DEFAULT_TIMEOUT_MS,
   EIA_SERIES,
+  eiaFetchBudget,
   buildEiaDataUrl,
   fetchWithRetry,
   parseEiaResponse,
@@ -202,10 +201,12 @@ export function buildEventStudy(stocks: Point[], wti: Point[], brent: Point[], f
   };
 }
 
-const RENDER = { timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES, cache: "no-store" as const };
+function renderBudget() {
+  return { ...eiaFetchBudget(), cache: "no-store" as const };
+}
 
 async function history(seriesDef: EiaSeriesDef, length: number): Promise<Point[]> {
-  const json = await fetchWithRetry(buildEiaDataUrl(seriesDef, { length }), RENDER);
+  const json = await fetchWithRetry(buildEiaDataUrl(seriesDef, { length }), renderBudget());
   return parseEiaResponse(json, seriesDef).map((observation) => ({ date: observation.date, value: observation.value }));
 }
 

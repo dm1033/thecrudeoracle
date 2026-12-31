@@ -6,6 +6,8 @@ import {
   type ReleaseEvent,
 } from "@/lib/release-calendar";
 import { nymexCotDate, getGlobalPositioningFeed } from "@/lib/cot-positioning";
+import { getEiaWeekly } from "@/lib/eia-weekly";
+import { getMarketSnapshot } from "@/lib/market-snapshot";
 import { dateAt, getMonitorFeed } from "@/lib/oracle-intelligence";
 
 const GRACE_MS = 6 * 60 * 60 * 1000;
@@ -95,15 +97,44 @@ export function releaseStripItems(
   });
 }
 
-/** Stored EIA week-ending and NYMEX COT dates. ICE Brent is not used for lateness. */
-export function storedReleaseDates(): { eiaWeekEnding: string | null; cotReportDate: string | null } {
+function newestDate(...values: Array<string | null | undefined>): string | null {
+  let best: string | null = null;
+  for (const value of values) {
+    const day = dateOnly(value);
+    if (!day) continue;
+    if (!best || day > best) best = day;
+  }
+  return best;
+}
+
+function monitorEiaWeekEnding(): string | null {
   const inventories = getMonitorFeed().inventories;
-  const eiaWeekEnding =
-    inventories.status === "ok"
-      ? dateAt(inventories.values, "us_commercial_crude.week_ending") ?? inventories.asOf
-      : null;
+  if (inventories.status !== "ok") return null;
+  return dateAt(inventories.values, "us_commercial_crude.week_ending") ?? inventories.asOf;
+}
+
+/**
+ * Stored EIA week-ending and NYMEX COT dates. ICE Brent is not used for lateness.
+ * The WPSR week is the newest of the monitor inventories module and the stored
+ * market snapshot, so a lagging file cannot disagree with the other stored week.
+ */
+export function storedReleaseDates(): { eiaWeekEnding: string | null; cotReportDate: string | null } {
+  const snapshotWeek = getMarketSnapshot().eia.rows[0]?.weekEnding ?? null;
   return {
-    eiaWeekEnding,
+    eiaWeekEnding: newestDate(monitorEiaWeekEnding(), snapshotWeek),
     cotReportDate: nymexCotDate(getGlobalPositioningFeed()),
+  };
+}
+
+/**
+ * Same WPSR week the ticker and /eia-weekly use: live weekly when it loads,
+ * otherwise the newest stored week. Homepage and dashboard status must call this.
+ */
+export async function currentReleaseDates(): Promise<{ eiaWeekEnding: string | null; cotReportDate: string | null }> {
+  const stored = storedReleaseDates();
+  const weekly = await getEiaWeekly();
+  return {
+    eiaWeekEnding: newestDate(weekly?.report.weekEnding, stored.eiaWeekEnding),
+    cotReportDate: stored.cotReportDate,
   };
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_MS } from "@/lib/eia";
+import { DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT_MS, UPDATE_MAX_RETRIES, UPDATE_TIMEOUT_MS, eiaFetchBudget } from "@/lib/eia";
 import { expireEiaWeeklyCache, getEiaWeekly, resetEiaWeeklyCache } from "@/lib/eia-weekly";
 import { getPublishedPrices, resetPublishedPricesCache } from "@/lib/published-prices";
 import { marketPrices } from "@/lib/data";
@@ -39,6 +39,15 @@ describe("render fetch budget", () => {
     expect(DEFAULT_TIMEOUT_MS).toBeGreaterThanOrEqual(3_000);
     expect(DEFAULT_TIMEOUT_MS).toBeLessThanOrEqual(5_000);
     expect(DEFAULT_MAX_RETRIES).toBe(0);
+  });
+
+  it("uses the longer update budget during a production build", () => {
+    const previous = process.env.NEXT_PHASE;
+    process.env.NEXT_PHASE = "phase-production-build";
+    expect(eiaFetchBudget()).toEqual({ timeoutMs: UPDATE_TIMEOUT_MS, maxRetries: UPDATE_MAX_RETRIES });
+    if (previous === undefined) delete process.env.NEXT_PHASE;
+    else process.env.NEXT_PHASE = previous;
+    expect(eiaFetchBudget()).toEqual({ timeoutMs: DEFAULT_TIMEOUT_MS, maxRetries: DEFAULT_MAX_RETRIES });
   });
 
   it("does not keep the root layout on a dynamic render", () => {

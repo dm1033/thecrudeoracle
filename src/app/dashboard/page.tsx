@@ -21,7 +21,7 @@ import SpotSpreadTerminal from "@/components/viz/SpotSpreadTerminal";
 import { getEiaSeasonalSuite, latestSeasonalPrint } from "@/lib/eia-seasonal";
 import { fiveYearForTicker } from "@/lib/five-year";
 import { getHistoricalSpotSeries } from "@/lib/historical-feed";
-import { storedReleaseDates } from "@/lib/release-status";
+import { currentReleaseDates } from "@/lib/release-status";
 import { priceFigureShown } from "@/lib/price-stamp";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import EiaPreviewLink from "@/components/EiaPreviewLink";
@@ -58,13 +58,13 @@ const INTEL_GROUPS = [
 ];
 
 export default async function DashboardPage() {
-  const [feed, cards, history, seasonal] = await Promise.all([
+  const [feed, cards, history, seasonal, stored] = await Promise.all([
     getPublishedPrices(),
     getDashboardCards(),
     getHistoricalSpotSeries(),
     getEiaSeasonalSuite(),
+    currentReleaseDates(),
   ]);
-  const stored = storedReleaseDates();
   const brent = feed.prices.find((price) => price.ticker === "BRN");
   const wti = feed.prices.find((price) => price.ticker === "WTI");
   const henry = feed.prices.find((price) => price.ticker === "HH");

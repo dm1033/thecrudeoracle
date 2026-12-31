@@ -9,6 +9,7 @@ import {
 import { getSharedDailySpots, resetSharedDailySpotsCache } from "@/lib/eia-daily-spots";
 import { buildDailyNote, isNoteDate, noteDates, type DailyNote, type PricePoint } from "@/lib/daily-note";
 import { storedHenryHubHistory } from "@/lib/stored-henry-hub";
+import { storedDailyNoteDates } from "@/lib/stored-daily-notes";
 
 /** Same age cap as the homepage overlay. Older last-good prints are not shown as a morning note. */
 const MAX_AGE_DAYS = 21;
@@ -201,9 +202,10 @@ export async function listDailyNoteDates(): Promise<string[]> {
 }
 
 /**
- * Dates for sitemap.xml. A transient EIA miss must not publish an archive-less
- * sitemap: reuse the last successful list, or throw so ISR can keep the
- * previous sitemap. With no EIA key (CI builds) an empty list is honest.
+ * Dates for sitemap.xml. A transient EIA miss must not fail the production
+ * build or publish an archive-less sitemap: reuse the last successful list,
+ * then the stored archive dates from the public monitor file. An empty list
+ * is returned only when none of those sources has a date.
  */
 export async function listDailyNoteDatesForSitemap(): Promise<string[]> {
   const dates = await listDailyNoteDates();
@@ -212,8 +214,12 @@ export async function listDailyNoteDatesForSitemap(): Promise<string[]> {
     return dates;
   }
   if (lastSitemapNoteDates.length > 0) return lastSitemapNoteDates;
-  if (!readEiaApiKey()) return [];
-  throw new Error("Daily note archive dates unavailable");
+  const stored = storedDailyNoteDates();
+  if (stored.length > 0) {
+    lastSitemapNoteDates = stored;
+    return stored;
+  }
+  return [];
 }
 
 /** Test helper: seed or clear the last successful sitemap archive list. */
