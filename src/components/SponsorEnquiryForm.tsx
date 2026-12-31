@@ -1,7 +1,9 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { useId, useState } from "react";
 import { SPONSOR_OFFER } from "@/lib/sponsor-slots";
+import { SPONSOR_ENQUIRY_PACKAGES } from "@/lib/sponsor-enquiry";
 import { SITE } from "@/lib/site";
 
 const inputClass =
@@ -29,12 +31,13 @@ export default function SponsorEnquiryForm({ source }: { source: string }) {
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
       organisation: String(data.get("organisation") ?? ""),
-      slotId: SPONSOR_OFFER.id,
+      slotId: String(data.get("slotId") ?? SPONSOR_OFFER.id),
       months: String(data.get("months") ?? ""),
       message: String(data.get("message") ?? ""),
     };
     setStatus("sending");
     setError("");
+    track("sponsor_enquiry_submit", { source });
     try {
       const response = await fetch("/api/sponsor-enquiry", {
         method: "POST",
@@ -65,10 +68,22 @@ export default function SponsorEnquiryForm({ source }: { source: string }) {
       <p className="eyebrow">Enquiry</p>
       <h2 className="h2">Send an enquiry</h2>
       <p id={`${baseId}-note`} className="text-sm leading-relaxed text-steel-400">
-        {SPONSOR_OFFER.name} — {SPONSOR_OFFER.price}. {SPONSOR_OFFER.placement}. Say the name, the link and the line you
-        want under Presented by.
+        Ask about the £100/month founding pilot ({SPONSOR_OFFER.placement}) or a founding package ($2,000, $1,000 or
+        $500 per month). Only the £100/month pilot uses the Stripe checkout; the other tiers are booked by enquiry. Say
+        the name, the link and the line you want under Presented by.
       </p>
-      <input type="hidden" name="slotId" value={SPONSOR_OFFER.id} />
+      <div>
+        <label htmlFor={`${baseId}-slot`} className={labelClass}>
+          Package
+        </label>
+        <select id={`${baseId}-slot`} name="slotId" className={inputClass} defaultValue={SPONSOR_OFFER.id}>
+          {SPONSOR_ENQUIRY_PACKAGES.map((pack) => (
+            <option key={pack.id} value={pack.id}>
+              {pack.name}
+            </option>
+          ))}
+        </select>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor={`${baseId}-name`} className={labelClass}>

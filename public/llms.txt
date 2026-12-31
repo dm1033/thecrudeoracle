@@ -2,7 +2,7 @@
 
 > Open-access institutional crude oil, natural gas, global positioning, inventory, and UK Continental Shelf (UKCS) intelligence for traders, investors, analysts, and energy journalists. Founded by David John Miller CEng. 100% free. Factual market research only — never financial advice.
 
-The Crude Oracle synthesizes official public energy and regulatory datasets—U.S. EIA Open Data API v2 (spot benchmarks, WPSR commercial + SPR stocks, adjustment-factor forensics, and STEO balances), CFTC Disaggregated COT, ICE Futures Europe COT (ICE Brent, ICE Gasoil, ICE Dubai 1st Line), JODI-Oil 11-economy closing stocks and demand, Federal Reserve FRED macro series, GDELT chokepoint media velocity, and UK North Sea Transition Authority (NSTA) PPRS field production—into reproducible dashboards, CSV/PNG exports, and non-recommendation equity dossiers. GIE AGSI+ EU gas storage is a supported public feed, but it is currently unavailable until a free GIE API key from https://agsi.gie.eu/account is added as AGSI_API_KEY; no storage figure is invented in its place. Unlicensed real-time exchange futures and PRA physical assessments are never fabricated.
+The Crude Oracle synthesizes official public energy and regulatory datasets—U.S. EIA Open Data API v2 (spot benchmarks, WPSR commercial + SPR stocks, adjustment-factor forensics, and STEO balances), CFTC Disaggregated COT, ICE Futures Europe COT (ICE Brent, ICE Gasoil, ICE Dubai 1st Line), JODI-Oil 11-economy closing stocks and demand, Federal Reserve FRED macro series, GDELT chokepoint media velocity, and UK North Sea Transition Authority (NSTA) PPRS field production—into reproducible dashboards, CSV/PNG exports, and non-recommendation equity dossiers. EU gas storage (GIE AGSI+) is currently unavailable; no storage figure is invented in its place. Unlicensed real-time exchange futures and PRA physical assessments are never fabricated.
 
 ## Not financial advice
 
@@ -20,6 +20,7 @@ The Crude Oracle provides market commentary, quantitative tools, educational con
 - [Brent–WTI spread](https://www.thecrudeoracle.com/brent-wti-spread): Delayed EIA Europe Brent (`RBRTE`) minus Cushing WTI (`RWTC`) spot spread on shared trade dates, released in EIA's weekly WPSR batch
 - [CFTC COT crude oil](https://www.thecrudeoracle.com/cftc-cot-crude-oil): Twice-weekly CFTC Disaggregated COT managed-money positioning for NYMEX WTI, with delayed public report dates
 - [Methodology](https://www.thecrudeoracle.com/methodology): How derived figures are calculated, how delayed official prints are labelled, and what is deliberately not shown
+- [Data sources](https://www.thecrudeoracle.com/data-sources): Official agency, series codes, licences, release cadence and primary source links
 - [EIA Weekly Stocks & SPR Forensics](https://www.thecrudeoracle.com/eia-weekly): US commercial crude (`WCESTUS1`), SPR (`WCSSTUS1`) reconciliation, refinery/trade flows, 4-week adjustment forensics (`WCRNTUS2`), and ex-COVID seasonal bands
 - [OPEC+ & Spare Capacity Risk](https://www.thecrudeoracle.com/opec-supply-risk): EIA STEO supply, `PADI_OPEC` unplanned outages, and 2026 UAE/Hormuz spare capacity accounting forensics
 - [North Sea / UKCS Hub](https://www.thecrudeoracle.com/north-sea): NSTA PPRS field, basin, and operator production tables linked to listed equities

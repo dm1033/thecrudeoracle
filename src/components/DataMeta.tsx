@@ -19,9 +19,10 @@ export function DataTypeBadge({ dataType }: { dataType: string }) {
 }
 
 /**
- * Compact data-health footer: source, data date, last verified, next release
- * and status on one line. Status wording stays in FreshnessBadge so it still
- * flips at view time and is not repeated.
+ * Compact data-health footer: source, period covered, next official release
+ * and whether the stored print is the latest official one. Delayed is used
+ * only when a scheduled release has been missed beyond its buffer, or when
+ * a card has no release-calendar kind and the hours window has passed.
  */
 export default function DataMeta({
   source,
@@ -31,6 +32,8 @@ export default function DataMeta({
   staleAfterHours = 96,
   dataDate,
   nextRelease,
+  latestOfficial,
+  missedRelease,
 }: {
   source: string;
   sourceUrl?: string;
@@ -39,9 +42,13 @@ export default function DataMeta({
   staleAfterHours?: number;
   /** Date/period the figure itself describes, when different from lastUpdated. */
   dataDate?: string;
-  /** Plain-English next official release, e.g. "Wednesdays, EIA WPSR". */
+  /** Plain-English next official release, e.g. "Wed 30 Dec 2026, 15:30 UK". */
   nextRelease?: string;
+  latestOfficial?: boolean;
+  missedRelease?: boolean;
 }) {
+  const computed = latestOfficial != null || missedRelease != null;
+  const verifiedDate = lastUpdated.slice(0, 10);
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-ink-700 pt-2 text-xs text-ink-muted">
       <span>
@@ -54,11 +61,27 @@ export default function DataMeta({
           source
         )}
       </span>
-      {dataDate ? <span>· Data date: {dataDate}</span> : null}
-      <span>· Last verified: {formatUpdated(lastUpdated)}</span>
-      {nextRelease ? <span>· Next release: {nextRelease}</span> : null}
+      {dataDate ? <span>· {dataDate.startsWith("Week ending") || dataDate.startsWith("Report date") ? dataDate : `Data date: ${dataDate}`}</span> : null}
+      {computed ? null : <span>· Last verified: {formatUpdated(lastUpdated)}</span>}
+      {nextRelease ? <span>· Next: {nextRelease}</span> : null}
       {dataType !== "delayed" ? <DataTypeBadge dataType={dataType} /> : null}
-      <FreshnessBadge lastUpdated={lastUpdated} staleAfterHours={staleAfterHours} statusLabel />
+      {computed ? (
+        missedRelease ? (
+          <span>
+            Status:{" "}
+            <span
+              className="inline-block rounded bg-amber-500/15 px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-amber-300"
+              title={`A scheduled official release has been missed beyond its normal buffer. Last stored print ${verifiedDate}.`}
+            >
+              Delayed — last verified {verifiedDate}
+            </span>
+          </span>
+        ) : (
+          <span>Status: Latest official print</span>
+        )
+      ) : (
+        <FreshnessBadge lastUpdated={lastUpdated} staleAfterHours={staleAfterHours} statusLabel />
+      )}
     </div>
   );
 }

@@ -60,7 +60,6 @@ describe("sitemap lastmod", () => {
     const daily = entries.find((entry) => entry.url === `${SITE.url}/daily`);
     const weekly = entries.find((entry) => entry.url === `${SITE.url}/eia-weekly`);
     const methodology = entries.find((entry) => entry.url === `${SITE.url}/methodology`);
-    const today = new Date().toISOString().slice(0, 10);
     expect(home?.lastModified).toEqual(new Date(ROUTE_LASTMOD["/"]));
     expect((home?.lastModified as Date).getTime()).toBeGreaterThan(Date.parse("2026-11-01T00:00:00Z"));
     expect(entries.some((entry) => entry.url === `${SITE.url}/portfolio`)).toBe(false);
@@ -71,8 +70,10 @@ describe("sitemap lastmod", () => {
     expect(methodology?.lastModified).toEqual(new Date(ROUTE_LASTMOD["/methodology"]));
     expect(book?.lastModified).toEqual(new Date("2026-10-08T06:18:54.557178+00:00"));
     expect(about?.lastModified).toEqual(new Date("2026-12-11T00:00:00Z"));
-    expect(daily?.lastModified).toEqual(new Date(`${today}T00:00:00Z`));
-    expect(weekly?.lastModified).toEqual(new Date(`${today}T00:00:00Z`));
+    expect(daily?.lastModified).toBeInstanceOf(Date);
+    expect(weekly?.lastModified).toBeInstanceOf(Date);
+    expect((daily?.lastModified as Date).toISOString().slice(0, 10)).toBe(ROUTE_LASTMOD["/daily"].slice(0, 10));
+    expect((weekly?.lastModified as Date).toISOString().slice(0, 10)).toBe(ROUTE_LASTMOD["/eia-weekly"].slice(0, 10));
     expect(entries.some((entry) => entry.url === `${SITE.url}/media-kit`)).toBe(true);
     expect(entries.some((entry) => entry.url === `${SITE.url}/corrections`)).toBe(true);
     expect(entries.some((entry) => entry.url === `${SITE.url}/daily-briefing`)).toBe(true);

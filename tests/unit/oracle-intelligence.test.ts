@@ -34,7 +34,9 @@ describe("parseMonitorFeed", () => {
     });
     expect(feed.news.status).toBe("ok");
     if (feed.news.status === "ok") expect(headlineNote(feed.news.values)).toBe("Headlines were not available on the last fetch.");
-    expect(visitorModuleReason("the AGSI_API_KEY repository secret is not set")).toBe("the AGSI_API_KEY repository secret is not set");
+    expect(visitorModuleReason("the AGSI_API_KEY repository secret is not set")).toBe(
+      "EU gas storage (GIE AGSI+) is currently unavailable.",
+    );
     expect(visitorModuleReason("EU gas storage is unavailable")).toBe("EU gas storage is unavailable");
   });
 

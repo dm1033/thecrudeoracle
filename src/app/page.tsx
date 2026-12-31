@@ -31,7 +31,7 @@ import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
 import { monthLabel, positioningModuleCopy, ukcsModuleCopy } from "@/lib/desk-vintage";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
 import { pageMeta } from "@/lib/seo";
-import { upcomingReleases } from "@/lib/release-calendar";
+import { nextMarketRelease } from "@/lib/release-calendar";
 import { SITE } from "@/lib/site";
 
 export const revalidate = 7200;
@@ -169,7 +169,7 @@ export default async function HomePage() {
   const wtiFiveYear = fiveYearForTicker("WTI", rawHistory);
 
   const signals = pickCards(cards, ["us-crude", "steo-cops_opec", "wti-positioning", "supply-news", "cushing"], 5);
-  const releases = upcomingReleases(new Date()).slice(0, 3);
+  const nextRelease = nextMarketRelease(new Date());
   const latestNote = noteResult.status === "ready" ? noteResult.note : null;
   const loadedReading = buildBarrelReading(rawHistory, rawSeasonal);
   const quote = (ticker: string) => {
@@ -355,15 +355,15 @@ export default async function HomePage() {
         </p>
       </MarketHero>
 
-      {releases[0] && <div className="next-band">
+      {nextRelease && <div className="next-band">
         <div className="container-site">
           <Link prefetch={false} href="/calendar">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
               <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v6m8-6v6"/>
             </svg>
             <span>Next release</span>
-            <strong>{releases[0].title}</strong>
-            <time>{releases[0].whenUk}</time>
+            <strong>{nextRelease.title}</strong>
+            <time>{nextRelease.whenUk}</time>
           </Link>
           <Link prefetch={false} className="widget-link" href="/widget">
             <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="2" y="1" width="12" height="18" rx="2"/><path d="M6 16h4"/></svg>

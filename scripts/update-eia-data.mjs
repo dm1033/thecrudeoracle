@@ -105,7 +105,14 @@ const {
   getWtiSpot,
   getBrentSpot,
   EiaConfigError,
+  UPDATE_TIMEOUT_MS,
+  UPDATE_MAX_RETRIES,
 } = eia;
+
+const UPDATE_FETCH = {
+  timeoutMs: UPDATE_TIMEOUT_MS ?? 15_000,
+  maxRetries: UPDATE_MAX_RETRIES ?? 3,
+};
 
 // ----------------------------------------------------------------------------
 // Sanity bounds — a last line of defence against a wrong series id or a unit
@@ -213,13 +220,13 @@ const TARGETS = [
   {
     name: `WTI spot (${EIA_SERIES.WTI_SPOT.seriesId})`,
     kind: "daily",
-    fetcher: () => getWtiSpot(),
+    fetcher: () => getWtiSpot(UPDATE_FETCH),
     apply: (result, marketPrices) => applyDailyPriceUpdate(marketPrices, "WTI", result, EIA_SERIES.WTI_SPOT),
   },
   {
     name: `Brent spot (${EIA_SERIES.BRENT_SPOT.seriesId})`,
     kind: "daily",
-    fetcher: () => getBrentSpot(),
+    fetcher: () => getBrentSpot(UPDATE_FETCH),
     apply: (result, marketPrices) => applyDailyPriceUpdate(marketPrices, "BRN", result, EIA_SERIES.BRENT_SPOT),
   },
 ];

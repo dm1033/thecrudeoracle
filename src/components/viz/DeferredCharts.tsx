@@ -77,6 +77,15 @@ export function DeferredSpotChart({
 }) {
   const [open, setOpen] = useState(false);
   const desktop = useDesktopCharts();
+  // A shared replay link is an explicit request, including on small screens.
+  useEffect(() => {
+    const openReplay = () => {
+      if (window.location.hash === "#spot-replay") setOpen(true);
+    };
+    openReplay();
+    window.addEventListener("hashchange", openReplay);
+    return () => window.removeEventListener("hashchange", openReplay);
+  }, []);
   const prints = latest ?? (data
     ? {
         brent: last(data.brent),

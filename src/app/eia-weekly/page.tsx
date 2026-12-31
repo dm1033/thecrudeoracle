@@ -21,6 +21,7 @@ import EiaPreviewLink from "@/components/EiaPreviewLink";
 import SeasonalChart from "@/components/viz/SeasonalChart";
 import SectionJumpBar from "@/components/SectionJumpBar";
 import ChartSummaryTable from "@/components/charts/ChartSummaryTable";
+import { cardReleaseStatus } from "@/lib/card-freshness";
 import { formatLongDate } from "@/lib/daily-note";
 import { formatLondonTimestamp } from "@/lib/release-calendar";
 import { pageMeta } from "@/lib/seo";
@@ -373,6 +374,10 @@ export default async function EiaWeeklyPage() {
                 lastUpdated={`${feed.report.weekEnding}T00:00:00Z`}
                 dataType="delayed"
                 staleAfterHours={288}
+                dataDate={cardReleaseStatus("eia-wpsr", feed.report.weekEnding).periodLabel}
+                nextRelease={cardReleaseStatus("eia-wpsr", feed.report.weekEnding).nextRelease}
+                latestOfficial={cardReleaseStatus("eia-wpsr", feed.report.weekEnding).latestOfficial}
+                missedRelease={cardReleaseStatus("eia-wpsr", feed.report.weekEnding).missedRelease}
               />
             </section>
 

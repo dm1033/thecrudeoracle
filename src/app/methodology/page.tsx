@@ -106,9 +106,10 @@ export default function MethodologyPage() {
           creator: { "@id": `${SITE.url}/#organization` },
           license: `${SITE.url}/data-sources`,
           citation: [
-            "U.S. Energy Information Administration",
-            "U.S. Commodity Futures Trading Commission",
-            "ICE Futures Europe",
+            "https://www.eia.gov/opendata/",
+            "https://www.eia.gov/petroleum/supply/weekly/",
+            "https://publicreporting.cftc.gov/d/72hh-3qpy",
+            "https://www.ice.com/report/122",
           ],
         }}
       />

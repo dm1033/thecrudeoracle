@@ -9,7 +9,7 @@ export const revalidate = 7200;
 export const metadata: Metadata = {
   ...pageMeta(
     "Crude Oil Desk Widget",
-    "Phone home-screen desk with delayed public EIA Brent, WTI, Henry Hub, US crude stocks, CFTC WTI managed money and STEO implied balance, each with its as-of date.",
+    "Phone home-screen desk with delayed public EIA Brent, WTI, Henry Hub, US crude stocks, CFTC WTI managed money and STEO implied balance, each with its date.",
     WIDGET_PATH,
     {
       keywords: [

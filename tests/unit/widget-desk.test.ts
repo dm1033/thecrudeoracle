@@ -40,8 +40,11 @@ describe("buildWidgetDesk", () => {
     const wti = marketPrices.find((price) => price.ticker === "WTI");
     expect(desk.brent.value).toBe(brent?.price.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
     expect(desk.wti.value).toBe(wti?.price.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    const sameDay = Boolean(brent && wti && brent.last_updated.slice(0, 10) === wti.last_updated.slice(0, 10));
     expect(desk.spread.value).toBe(
-      brent && wti ? (Math.round((brent.price - wti.price) * 100) / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : null
+      sameDay && brent && wti
+        ? (Math.round((brent.price - wti.price) * 100) / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : null
     );
     expect(desk.crudeStocks.value).toBe(snapshot.eia.rows[0]?.millionBarrels.toFixed(1));
     expect(desk.wtiManagedMoney.value).toBe(snapshot.cftc.rows[0]?.net.toLocaleString("en-GB"));
@@ -49,6 +52,9 @@ describe("buildWidgetDesk", () => {
     expect(desk.steoBalance.asOf).toBeTruthy();
     expect(desk.delayedNotice).toBe(WIDGET_DELAYED_NOTICE);
     expect(desk.delayedNotice.toLowerCase()).toContain("delayed public data");
+    expect(desk.brent.change).toMatch(/%$/);
+    expect(desk.wti.change).toMatch(/%$/);
+    expect(desk.henryHub.change == null || /%$/.test(desk.henryHub.change)).toBe(true);
     expect(desk.brent.asOf).toBeTruthy();
     expect(desk.crudeStocks.asOf).toBeTruthy();
     expect(desk.wtiManagedMoney.asOf).toBeTruthy();

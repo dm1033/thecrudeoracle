@@ -5,7 +5,7 @@ export default async function AisDwellPanel() {
   return (
     <section aria-labelledby="ais-dwell-h" className="card">
       <h2 id="ais-dwell-h" className="text-base font-semibold text-white">
-        Live dwell count
+        Delayed AIS dwell count
       </h2>
       <p className="mt-1 text-xs leading-relaxed text-steel-400">
         Separate from the July 2026 tables. Delayed TankerMap hulls under 1 knot that are marked anchored, moored or drifting. The moving map leaves those hulls out, so it cannot detect floating storage. This count is not cargo grade, draft, a bill of lading, or an STS event.

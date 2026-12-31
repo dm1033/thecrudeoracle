@@ -1,11 +1,37 @@
-import { briefings, type Briefing } from "@/lib/data";
-import { getDailyFeed, type SpotHistory } from "@/lib/daily-feed";
+import { getDailyFeed, type DailyFeed, type SpotHistory } from "@/lib/daily-feed";
 import { buildDailyNote, formatLongDate, noteDates, type PricePoint } from "@/lib/daily-note";
+import { readEiaApiKey } from "@/lib/eia";
 import { FEED_TYPE, FEED_URL } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 /** The about-page editor line, unchanged. */
 export const EDITOR_LINE = "David John Miller CEng";
+
+/** Latest daily notes in the feed. The archive pages use the same dates. */
+export const RSS_NOTE_LIMIT = 25;
+
+export const RSS_DELAYED_LINE =
+  "Figures are delayed public EIA data. Information only, not financial advice.";
+
+/** Successful feeds share the daily-note two-hour window. */
+export const RSS_CACHE_CONTROL = "public, max-age=0, s-maxage=7200, stale-while-revalidate=86400";
+
+/**
+ * A failed empty read must not sit in the CDN for two hours. Retry within a
+ * minute so a later successful EIA read can fill the channel.
+ */
+export const RSS_EMPTY_CACHE_CONTROL = "public, max-age=0, s-maxage=60, stale-while-revalidate=60";
+
+export type RssBuildSource = "live" | "previous" | "empty-no-key" | "empty-unavailable";
+
+export interface RssBuild {
+  xml: string;
+  itemCount: number;
+  cacheable: boolean;
+  source: RssBuildSource;
+}
+
+type FeedLoader = () => Promise<DailyFeed | null>;
 
 export interface RssItem {
   title: string;
@@ -13,8 +39,11 @@ export interface RssItem {
   guid: string;
   pubDate: Date;
   description: string;
-  category: "Daily note" | "Daily briefing";
+  category: "Daily note";
 }
+
+/** Last successful note list. A later failed read must not publish an empty channel. */
+let lastRssItems: RssItem[] = [];
 
 interface NoteHistory {
   brent: readonly PricePoint[];
@@ -33,7 +62,7 @@ function xmlText(value: string): string {
 }
 
 /** One item per Brent trade date that can be built from the prints. No invented rows. */
-export function rssItemsForNotes(history: NoteHistory | null): RssItem[] {
+export function rssItemsForNotes(history: NoteHistory | null, limit = RSS_NOTE_LIMIT): RssItem[] {
   if (!history || history.brent.length === 0 || history.wti.length === 0) return [];
   const items: RssItem[] = [];
   for (const date of noteDates(history.brent)) {
@@ -51,29 +80,10 @@ export function rssItemsForNotes(history: NoteHistory | null): RssItem[] {
       link,
       guid: link,
       pubDate: new Date(`${note.date}T00:00:00Z`),
-      description: note.summary.join(" "),
+      description: `${note.summary.join(" ")} ${RSS_DELAYED_LINE}`,
       category: "Daily note",
     });
-  }
-  return items;
-}
-
-/** Archived editions on /daily-briefing. The fragment matches the article id on that page. */
-export function rssItemsForBriefings(rows: readonly Briefing[]): RssItem[] {
-  const items: RssItem[] = [];
-  for (const briefing of rows) {
-    if (briefing.status !== "published") continue;
-    const parsed = new Date(briefing.last_updated);
-    if (Number.isNaN(parsed.getTime())) continue;
-    const link = `${SITE.url}/daily-briefing#briefing-${briefing.date}`;
-    items.push({
-      title: briefing.headline,
-      link,
-      guid: link,
-      pubDate: parsed,
-      description: briefing.oil_summary,
-      category: "Daily briefing",
-    });
+    if (items.length >= limit) break;
   }
   return items;
 }
@@ -100,7 +110,7 @@ export function renderRss(items: readonly RssItem[]): string {
     <title>${xmlText(`${SITE.name} — weekday morning oil brief`)}</title>
     <link>${xmlText(SITE.url)}</link>
     <description>${xmlText(
-      "Weekday morning notes and archived daily briefings. Figures are delayed public data. Information only, not financial advice."
+      "Weekday morning notes from the daily archive. Figures are delayed public data. Information only, not financial advice."
     )}</description>
     <language>en-GB</language>
 ${lastBuild}    <managingEditor>${xmlText(editor)}</managingEditor>
@@ -112,17 +122,66 @@ ${body}
 `;
 }
 
-/**
- * Daily notes when the EIA read succeeds, plus the archived briefings either way.
- * A failed or missing read leaves the notes out. This does not throw.
- */
-export async function buildRssDocument(): Promise<string> {
-  let history: SpotHistory | null = null;
+async function readHistory(loadFeed: FeedLoader): Promise<SpotHistory | null> {
   try {
-    const feed = await getDailyFeed();
-    history = feed?.history ?? null;
+    const feed = await loadFeed();
+    return feed?.history ?? null;
   } catch {
-    history = null;
+    return null;
   }
-  return renderRss([...rssItemsForNotes(history), ...rssItemsForBriefings(briefings)]);
+}
+
+function rssBuild(items: readonly RssItem[], cacheable: boolean, source: RssBuildSource): RssBuild {
+  switch (source) {
+    case "live":
+    case "previous":
+    case "empty-no-key":
+    case "empty-unavailable":
+      return { xml: renderRss(items), itemCount: items.length, cacheable, source };
+    default: {
+      const exhaustive: never = source;
+      return exhaustive;
+    }
+  }
+}
+
+/**
+ * Daily notes from the same EIA history as /daily/YYYY-MM-DD.
+ * A successful read replaces the stored item list. A failed read reuses that
+ * list. With no EIA key the empty channel is honest for CI. With a key and no
+ * previous items the empty channel is marked uncacheable so it is not served
+ * for two hours.
+ */
+export async function buildRssPayload(loadFeed: FeedLoader = getDailyFeed): Promise<RssBuild> {
+  let history = await readHistory(loadFeed);
+  if (!history && readEiaApiKey()) {
+    history = await readHistory(loadFeed);
+  }
+  const liveItems = rssItemsForNotes(history);
+  if (liveItems.length > 0) {
+    lastRssItems = liveItems;
+    return rssBuild(liveItems, true, "live");
+  }
+  if (lastRssItems.length > 0) {
+    return rssBuild(lastRssItems, true, "previous");
+  }
+  if (!readEiaApiKey()) {
+    return rssBuild([], true, "empty-no-key");
+  }
+  return rssBuild([], false, "empty-unavailable");
+}
+
+/** XML document for callers that only need the body. */
+export async function buildRssDocument(): Promise<string> {
+  return (await buildRssPayload()).xml;
+}
+
+/** Test helper: seed or clear the last successful RSS item list. */
+export function setLastRssItems(items: readonly RssItem[]): void {
+  lastRssItems = [...items];
+}
+
+/** Drops the in-process RSS snapshot. Used by tests. */
+export function resetRssCache(): void {
+  lastRssItems = [];
 }

@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-27T13:16:00Z",
+  "generated_utc": "2026-12-30T21:37:47Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2026-12-27T13:16:00Z",
+      "fetched_utc": "2026-12-30T21:37:47Z",
       "as_of": "2026-12-22",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -20,10 +20,8 @@
         "wti_50d_average_usd_bbl": 91.8,
         "wti_200d_average_usd_bbl": 91.94,
         "wti_30d_average_daily_move_usd_bbl": 1.54,
-        "henry_hub_usd_mmbtu": 2.7,
-        "henry_hub_date": "2026-12-22",
-        "crack_321_usd_bbl": 25.3,
-        "crack_321_date": "2026-12-22",
+        "henry_hub_usd_mmbtu": 2.62,
+        "henry_hub_date": "2026-12-29",
         "changes": {
           "brent": {
             "change": 1.04,
@@ -38,9 +36,9 @@
             "changes_compared": 250
           },
           "henry_hub": {
-            "change": -0.29,
-            "previous_date": "2026-12-21",
-            "vs_usual": -0.17,
+            "change": -0.08,
+            "previous_date": "2026-12-28",
+            "vs_usual": -0.05,
             "changes_compared": 250
           }
         }
@@ -48,7 +46,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2026-12-27T13:16:00Z",
+      "fetched_utc": "2026-12-30T21:37:47Z",
       "as_of": "2026-12-18",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,23 +78,23 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-27T13:16:00Z",
-      "as_of": "2026-12-21",
+      "fetched_utc": "2026-12-30T21:37:47Z",
+      "as_of": "2026-12-28",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
       "data_type": "delayed",
       "values": {
-        "managed_money_long": 150200,
-        "managed_money_short": 140520,
-        "managed_money_net": 9680,
-        "managed_money_net_pct_open_interest": 0.53,
-        "open_interest": 1826935,
-        "producer_merchant_net": 393212,
-        "net_change": 10325,
-        "previous_report_date": "2026-12-16",
-        "net_change_vs_usual": 0.81,
+        "managed_money_long": 144387,
+        "managed_money_short": 145240,
+        "managed_money_net": -853,
+        "managed_money_net_pct_open_interest": -0.05,
+        "open_interest": 1840127,
+        "producer_merchant_net": 395202,
+        "net_change": -10533,
+        "previous_report_date": "2026-12-21",
+        "net_change_vs_usual": -0.82,
         "net_changes_compared": 52,
-        "net_position_in_range_pct": 14.5,
+        "net_position_in_range_pct": 5.7,
         "reports_in_range": 54,
         "range_low_net": -7675,
         "range_high_net": 111731
@@ -104,29 +102,29 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-27T13:16:00Z",
-      "as_of": "2026-12-22",
+      "fetched_utc": "2026-12-30T21:37:47Z",
+      "as_of": "2026-12-29",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
       "data_type": "delayed",
       "values": {
-        "broad_dollar_index": 125.88,
-        "broad_dollar_date": "2026-12-18",
-        "real_yield_10y_pct": 2.86,
-        "real_yield_date": "2026-12-22",
+        "broad_dollar_index": 125.37,
+        "broad_dollar_date": "2026-12-24",
+        "real_yield_10y_pct": 2.89,
+        "real_yield_date": "2026-12-29",
         "broad_dollar_change": {
-          "change": 0.1,
-          "previous_date": "2026-12-17",
-          "vs_usual": 0.35,
+          "change": -0.33,
+          "previous_date": "2026-12-23",
+          "vs_usual": -1.2,
           "changes_compared": 78
         },
         "real_yield_10y_change": {
-          "change": -0.01,
-          "previous_date": "2026-12-21",
-          "vs_usual": -0.21,
+          "change": 0.02,
+          "previous_date": "2026-12-28",
+          "vs_usual": 0.42,
           "changes_compared": 78
         },
-        "wti_vs_broad_dollar_correlation": -0.1,
+        "wti_vs_broad_dollar_correlation": -0.15,
         "wti_vs_broad_dollar_days": 30,
         "wti_vs_broad_dollar_60d_correlation": 0.12,
         "wti_vs_broad_dollar_60d_days": 60,
@@ -134,65 +132,25 @@
         "wti_vs_real_yield_10y_days": 30,
         "wti_vs_real_yield_10y_60d_correlation": 0.07,
         "wti_vs_real_yield_10y_60d_days": 60,
-        "brent_vs_broad_dollar_60d_correlation": 0.13,
+        "brent_vs_broad_dollar_60d_correlation": 0.07,
         "brent_vs_broad_dollar_60d_days": 60,
-        "brent_vs_real_yield_10y_60d_correlation": 0.09,
+        "brent_vs_real_yield_10y_60d_correlation": 0.06,
         "brent_vs_real_yield_10y_60d_days": 60
       }
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-27T13:16:00Z",
-      "as_of": "2026-12-27T10:00:00Z",
+      "fetched_utc": "2026-12-30T21:37:47Z",
+      "as_of": "2026-12-30T21:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.0737,
-        "share_7d_average_pct": 0.1326,
-        "share_last_24h_vs_7d_average": 0.56,
-        "timeline_points": 27,
+        "share_last_24h_pct": 0.2169,
+        "share_7d_average_pct": 0.1971,
+        "share_last_24h_vs_7d_average": 1.1,
+        "timeline_points": 99,
         "timeline": [
-          {
-            "t": "2026-12-20T17:00:00Z",
-            "share_pct": 0.1787
-          },
-          {
-            "t": "2026-12-21T06:00:00Z",
-            "share_pct": 0.3398
-          },
-          {
-            "t": "2026-12-21T13:00:00Z",
-            "share_pct": 0.1747
-          },
-          {
-            "t": "2026-12-21T23:00:00Z",
-            "share_pct": 0.1527
-          },
-          {
-            "t": "2026-12-22T01:00:00Z",
-            "share_pct": 0.1738
-          },
-          {
-            "t": "2026-12-22T04:00:00Z",
-            "share_pct": 0.1625
-          },
-          {
-            "t": "2026-12-22T06:00:00Z",
-            "share_pct": 0.1193
-          },
-          {
-            "t": "2026-12-22T18:00:00Z",
-            "share_pct": 0.3016
-          },
-          {
-            "t": "2026-12-23T14:00:00Z",
-            "share_pct": 0.1464
-          },
-          {
-            "t": "2026-12-23T21:00:00Z",
-            "share_pct": 0.2584
-          },
           {
             "t": "2026-12-24T01:00:00Z",
             "share_pct": 0.0471
@@ -259,7 +217,335 @@
           },
           {
             "t": "2026-12-27T10:00:00Z",
-            "share_pct": 0.3308
+            "share_pct": 0.1696
+          },
+          {
+            "t": "2026-12-27T12:00:00Z",
+            "share_pct": 0.1962
+          },
+          {
+            "t": "2026-12-27T13:00:00Z",
+            "share_pct": 0.1808
+          },
+          {
+            "t": "2026-12-27T14:00:00Z",
+            "share_pct": 0.1269
+          },
+          {
+            "t": "2026-12-27T15:00:00Z",
+            "share_pct": 0.204
+          },
+          {
+            "t": "2026-12-27T16:00:00Z",
+            "share_pct": 0.2982
+          },
+          {
+            "t": "2026-12-27T17:00:00Z",
+            "share_pct": 0.0812
+          },
+          {
+            "t": "2026-12-27T18:00:00Z",
+            "share_pct": 0.1214
+          },
+          {
+            "t": "2026-12-27T19:00:00Z",
+            "share_pct": 0.1215
+          },
+          {
+            "t": "2026-12-27T20:00:00Z",
+            "share_pct": 0.0481
+          },
+          {
+            "t": "2026-12-27T21:00:00Z",
+            "share_pct": 0.0983
+          },
+          {
+            "t": "2026-12-27T22:00:00Z",
+            "share_pct": 0.4355
+          },
+          {
+            "t": "2026-12-27T23:00:00Z",
+            "share_pct": 0.368
+          },
+          {
+            "t": "2026-12-28T00:00:00Z",
+            "share_pct": 0.3912
+          },
+          {
+            "t": "2026-12-28T01:00:00Z",
+            "share_pct": 0.5058
+          },
+          {
+            "t": "2026-12-28T02:00:00Z",
+            "share_pct": 0.2157
+          },
+          {
+            "t": "2026-12-28T03:00:00Z",
+            "share_pct": 0.2586
+          },
+          {
+            "t": "2026-12-28T04:00:00Z",
+            "share_pct": 0.2766
+          },
+          {
+            "t": "2026-12-28T05:00:00Z",
+            "share_pct": 0.1666
+          },
+          {
+            "t": "2026-12-28T06:00:00Z",
+            "share_pct": 0.1758
+          },
+          {
+            "t": "2026-12-28T07:00:00Z",
+            "share_pct": 0.2223
+          },
+          {
+            "t": "2026-12-28T08:00:00Z",
+            "share_pct": 0.1197
+          },
+          {
+            "t": "2026-12-28T09:00:00Z",
+            "share_pct": 0.0993
+          },
+          {
+            "t": "2026-12-28T10:00:00Z",
+            "share_pct": 0.1479
+          },
+          {
+            "t": "2026-12-28T11:00:00Z",
+            "share_pct": 0.276
+          },
+          {
+            "t": "2026-12-28T12:00:00Z",
+            "share_pct": 0.13
+          },
+          {
+            "t": "2026-12-28T13:00:00Z",
+            "share_pct": 0.1115
+          },
+          {
+            "t": "2026-12-28T14:00:00Z",
+            "share_pct": 0.1959
+          },
+          {
+            "t": "2026-12-28T15:00:00Z",
+            "share_pct": 0.182
+          },
+          {
+            "t": "2026-12-28T16:00:00Z",
+            "share_pct": 0.1877
+          },
+          {
+            "t": "2026-12-28T17:00:00Z",
+            "share_pct": 0.0939
+          },
+          {
+            "t": "2026-12-28T18:00:00Z",
+            "share_pct": 0.1298
+          },
+          {
+            "t": "2026-12-28T19:00:00Z",
+            "share_pct": 0.1112
+          },
+          {
+            "t": "2026-12-28T20:00:00Z",
+            "share_pct": 0.1776
+          },
+          {
+            "t": "2026-12-28T21:00:00Z",
+            "share_pct": 0.2166
+          },
+          {
+            "t": "2026-12-28T22:00:00Z",
+            "share_pct": 0.2952
+          },
+          {
+            "t": "2026-12-28T23:00:00Z",
+            "share_pct": 0.497
+          },
+          {
+            "t": "2026-12-29T00:00:00Z",
+            "share_pct": 0.0907
+          },
+          {
+            "t": "2026-12-29T01:00:00Z",
+            "share_pct": 0.4529
+          },
+          {
+            "t": "2026-12-29T02:00:00Z",
+            "share_pct": 0.4848
+          },
+          {
+            "t": "2026-12-29T03:00:00Z",
+            "share_pct": 0.3268
+          },
+          {
+            "t": "2026-12-29T04:00:00Z",
+            "share_pct": 0.2887
+          },
+          {
+            "t": "2026-12-29T05:00:00Z",
+            "share_pct": 0.3664
+          },
+          {
+            "t": "2026-12-29T06:00:00Z",
+            "share_pct": 0.2506
+          },
+          {
+            "t": "2026-12-29T07:00:00Z",
+            "share_pct": 0.117
+          },
+          {
+            "t": "2026-12-29T08:00:00Z",
+            "share_pct": 0.2109
+          },
+          {
+            "t": "2026-12-29T09:00:00Z",
+            "share_pct": 0.2552
+          },
+          {
+            "t": "2026-12-29T10:00:00Z",
+            "share_pct": 0.2605
+          },
+          {
+            "t": "2026-12-29T11:00:00Z",
+            "share_pct": 0.2922
+          },
+          {
+            "t": "2026-12-29T12:00:00Z",
+            "share_pct": 0.1721
+          },
+          {
+            "t": "2026-12-29T13:00:00Z",
+            "share_pct": 0.2198
+          },
+          {
+            "t": "2026-12-29T14:00:00Z",
+            "share_pct": 0.2721
+          },
+          {
+            "t": "2026-12-29T15:00:00Z",
+            "share_pct": 0.3212
+          },
+          {
+            "t": "2026-12-29T16:00:00Z",
+            "share_pct": 0.1967
+          },
+          {
+            "t": "2026-12-29T17:00:00Z",
+            "share_pct": 0.1291
+          },
+          {
+            "t": "2026-12-29T18:00:00Z",
+            "share_pct": 0.1318
+          },
+          {
+            "t": "2026-12-29T19:00:00Z",
+            "share_pct": 0.1508
+          },
+          {
+            "t": "2026-12-29T20:00:00Z",
+            "share_pct": 0.2532
+          },
+          {
+            "t": "2026-12-29T21:00:00Z",
+            "share_pct": 0.1839
+          },
+          {
+            "t": "2026-12-29T22:00:00Z",
+            "share_pct": 0.2276
+          },
+          {
+            "t": "2026-12-29T23:00:00Z",
+            "share_pct": 0.2348
+          },
+          {
+            "t": "2026-12-30T00:00:00Z",
+            "share_pct": 0.4219
+          },
+          {
+            "t": "2026-12-30T01:00:00Z",
+            "share_pct": 0.3145
+          },
+          {
+            "t": "2026-12-30T02:00:00Z",
+            "share_pct": 0.1873
+          },
+          {
+            "t": "2026-12-30T03:00:00Z",
+            "share_pct": 0.208
+          },
+          {
+            "t": "2026-12-30T04:00:00Z",
+            "share_pct": 0.2246
+          },
+          {
+            "t": "2026-12-30T05:00:00Z",
+            "share_pct": 0.2581
+          },
+          {
+            "t": "2026-12-30T06:00:00Z",
+            "share_pct": 0.2717
+          },
+          {
+            "t": "2026-12-30T07:00:00Z",
+            "share_pct": 0.2192
+          },
+          {
+            "t": "2026-12-30T08:00:00Z",
+            "share_pct": 0.2053
+          },
+          {
+            "t": "2026-12-30T09:00:00Z",
+            "share_pct": 0.0829
+          },
+          {
+            "t": "2026-12-30T10:00:00Z",
+            "share_pct": 0.1732
+          },
+          {
+            "t": "2026-12-30T11:00:00Z",
+            "share_pct": 0.3661
+          },
+          {
+            "t": "2026-12-30T12:00:00Z",
+            "share_pct": 0.2802
+          },
+          {
+            "t": "2026-12-30T13:00:00Z",
+            "share_pct": 0.2338
+          },
+          {
+            "t": "2026-12-30T14:00:00Z",
+            "share_pct": 0.11
+          },
+          {
+            "t": "2026-12-30T15:00:00Z",
+            "share_pct": 0.22
+          },
+          {
+            "t": "2026-12-30T16:00:00Z",
+            "share_pct": 0.1939
+          },
+          {
+            "t": "2026-12-30T17:00:00Z",
+            "share_pct": 0.2205
+          },
+          {
+            "t": "2026-12-30T18:00:00Z",
+            "share_pct": 0.1209
+          },
+          {
+            "t": "2026-12-30T19:00:00Z",
+            "share_pct": 0.221
+          },
+          {
+            "t": "2026-12-30T20:00:00Z",
+            "share_pct": 0.1256
+          },
+          {
+            "t": "2026-12-30T21:00:00Z",
+            "share_pct": 0.0838
           }
         ],
         "search_terms": [
@@ -272,81 +558,103 @@
         ],
         "headlines": [
           {
-            "title": "What will happen to global oil prices in 2028 ? Forecasts from leading banks and energy agencies",
-            "domain": "news.az",
-            "url": "https://news.az/news/what-will-happen-to-global-oil-prices-in-2028-forecasts-from-leading-banks-and-energy-agencies",
-            "seen_utc": "2026-12-27T10:45:00Z"
+            "title": "China could rescue oil again in 2027 . OPEC+ may not want it to",
+            "domain": "hydrocarbonprocessing.com",
+            "url": "https://www.hydrocarbonprocessing.com/news/2026/12/china-could-rescue-oil-again-in-2027-opecplus-may-not-want-it-to/",
+            "seen_utc": "2026-12-30T20:30:00Z"
           },
           {
-            "title": "Russia unveils 506 new weapons in 2026 as global energy crisis boosts oil revenue",
-            "domain": "bankingnews.gr",
-            "url": "https://www.bankingnews.gr/diethni/articles/919388/russia-unveils-506-new-weapons-in-2026-as-global-energy-crisis-boosts-oil-revenue%20title=",
-            "seen_utc": "2026-12-27T09:45:00Z"
+            "title": "South Korea Approves Extended Naval Deployment to Hormuz",
+            "domain": "breitbart.com",
+            "url": "https://www.breitbart.com/asia/2026/12/29/south-korean-parliament-approves-extended-naval-deployment-to-strait-of-hormuz/",
+            "seen_utc": "2026-12-30T20:30:00Z"
           },
           {
-            "title": "Iran FM says reopening Strait of Hormuz depends on US halting aggression and ending war - International",
-            "domain": "dailymirror.lk",
-            "url": "https://www.dailymirror.lk/breaking-news/Irans-FM-says-reopening-Strait-of-Hormuz-depends-on-US-halting-aggression-and-ending-war/108-358050",
-            "seen_utc": "2026-12-27T08:00:00Z"
-          },
-          {
-            "title": "Pakistan 2026 energy crisis : Oil shock sends petrol to Rs458 per litre",
-            "domain": "samaa.tv",
-            "url": "https://www.samaa.tv/2087362955-pakistan-s-2026-energy-crisis-oil-shock-sends-petrol-to-rs458-per-litre",
-            "seen_utc": "2026-12-27T06:45:00Z"
-          },
-          {
-            "title": "How China Electrostate Gamble Turned an Oil Crisis Into Leverage | Peak Oil News and Message Boards",
-            "domain": "peakoil.com",
-            "url": "https://peakoil.com/publicpolicy/how-chinas-electrostate-gamble-turned-an-oil-crisis-into-leverage",
-            "seen_utc": "2026-12-27T04:30:00Z"
-          },
-          {
-            "title": "The US naval blockade is strangling Iran economy , and Tehran budget assumes zero oil revenue",
-            "domain": "fortune.com",
-            "url": "https://fortune.com/2026/12/26/iran-economy-zero-oil-revenue-2027-budget-us-naval-blockade/",
-            "seen_utc": "2026-12-27T02:00:00Z"
-          },
-          {
-            "title": "Oil Gives Back War Premium After Tanker Attacks Spark Rally",
+            "title": "Brazil Pre - Salt Mero Oilfield Tops 800 , 000 Barrels a Day",
             "domain": "oilprice.com",
-            "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
-            "seen_utc": "2026-12-24T16:00:00Z"
+            "url": "https://oilprice.com/Latest-Energy-News/World-News/Brazils-Pre-Salt-Mero-Oilfield-Tops-800000-Barrels-a-Day.html",
+            "seen_utc": "2026-12-30T19:45:00Z"
+          },
+          {
+            "title": "Indian Crew Refuses to Rejoin Sanctioned Tanker in Yemen After Saudi Attack",
+            "domain": "maritime-executive.com",
+            "url": "https://maritime-executive.com/article/indian-crew-refuses-to-rejoin-sanctioned-tanker-in-yemen-after-saudi-attack",
+            "seen_utc": "2026-12-30T19:30:00Z"
+          },
+          {
+            "title": "US Oil Reserve Sinks to 40 - Year Low : What Could Happen in 2027 ?",
+            "domain": "newsweek.com",
+            "url": "https://www.newsweek.com/us-oil-reserve-record-low-2027-forecast-12894593",
+            "seen_utc": "2026-12-30T19:15:00Z"
+          },
+          {
+            "title": "Iran Claims 6 Oil Tankers Caught Fire In Strait Of Hormuz , Issues Fresh Warning To International Shipping Companies",
+            "domain": "freepressjournal.in",
+            "url": "https://www.freepressjournal.in/world/iran-claims-6-oil-tankers-caught-fire-in-strait-of-hormuz-issues-fresh-warning-to-international-shipping-companies",
+            "seen_utc": "2026-12-30T19:00:00Z"
+          },
+          {
+            "title": "Trump is wielding Venezuela oil to push for regime change in Cuba",
+            "domain": "cnbc.com",
+            "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+            "seen_utc": "2026-12-30T17:00:00Z"
+          },
+          {
+            "title": "Iran says six violating oil tankers ablaze in Hormuz Strait",
+            "domain": "prokerala.com",
+            "url": "https://www.prokerala.com/news/articles/a1855514.html",
+            "seen_utc": "2026-12-30T17:00:00Z"
+          },
+          {
+            "title": "Middle East crude shipments on Hormuz bypass routes more than double",
+            "domain": "econotimes.com",
+            "url": "https://econotimes.com/Middle-East-crude-shipments-on-Hormuz-bypass-routes-more-than-double-1790829",
+            "seen_utc": "2026-12-30T17:00:00Z"
+          },
+          {
+            "title": "Tanker Set On Fire In Drone Strike At Saudi Oil Refinery",
+            "domain": "dailycaller.com",
+            "url": "https://dailycaller.com/2026/12/30/tanker-hit-saudi-arabia-jazan-refinery-red-sea-oil/",
+            "seen_utc": "2026-12-30T17:00:00Z"
           }
         ],
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-12-27T10:00:00Z",
-            "share_last_24h_pct": 0.0708,
-            "share_7d_average_pct": 0.1277,
-            "share_last_24h_vs_7d_average": 0.55,
-            "fetched_utc": "2026-12-27T13:23:21Z"
+            "as_of": "2026-12-30T21:00:00Z",
+            "share_last_24h_pct": 0.2132,
+            "share_7d_average_pct": 0.1922,
+            "share_last_24h_vs_7d_average": 1.11,
+            "fetched_utc": "2026-12-30T21:48:21Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2026-12-27T10:00:00Z",
-            "share_last_24h_pct": 0.0029,
-            "share_7d_average_pct": 0.0055,
-            "share_last_24h_vs_7d_average": 0.54,
-            "fetched_utc": "2026-12-27T13:23:21Z"
+            "as_of": "2026-12-30T21:00:00Z",
+            "share_last_24h_pct": 0.0158,
+            "share_7d_average_pct": 0.0085,
+            "share_last_24h_vs_7d_average": 1.86,
+            "fetched_utc": "2026-12-30T21:48:21Z"
+          },
+          {
+            "term": "OPEC quota",
+            "as_of": "2026-12-30T21:00:00Z",
+            "share_last_24h_pct": 0.0,
+            "share_7d_average_pct": 0.0009,
+            "share_last_24h_vs_7d_average": 0.0,
+            "fetched_utc": "2026-12-30T21:48:21Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2026-12-27T10:00:00Z",
-            "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0038,
-            "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-27T13:23:21Z"
+            "as_of": "2026-12-30T21:00:00Z",
+            "share_last_24h_pct": 0.0055,
+            "share_7d_average_pct": 0.0031,
+            "share_last_24h_vs_7d_average": 1.8,
+            "fetched_utc": "2026-12-30T21:48:21Z"
           }
         ],
         "terms_without_figures": [
           {
             "term": "Red Sea tanker",
-            "reason": "GDELT returned too few timeline points"
-          },
-          {
-            "term": "OPEC quota",
             "reason": "GDELT returned too few timeline points"
           },
           {

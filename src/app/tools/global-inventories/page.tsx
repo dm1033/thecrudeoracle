@@ -8,6 +8,11 @@ import ChartExportBar from "@/components/charts/ChartExportBar";
 import { getEiaWeekly } from "@/lib/eia-weekly";
 import { getGlobalInventoriesFeed, type JodiMetric } from "@/lib/global-inventories";
 import { SITE } from "@/lib/site";
+import { visitorGieReason } from "@/lib/gie-access";
+
+function visitorHubCadence(cadence: string): string {
+  return visitorGieReason(cadence) === cadence ? cadence : "Currently unavailable";
+}
 
 export const revalidate = 7200;
 
@@ -210,7 +215,7 @@ export default async function GlobalInventoriesPage() {
               <article key={hub.id} className="card flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="eyebrow">{hub.cadence}</span>
+                    <span className="eyebrow">{visitorHubCadence(hub.cadence)}</span>
                     <span className={`rounded px-2 py-0.5 text-[10px] font-semibold uppercase ${hub.status === "live_automated" ? "bg-gain/15 text-gain" : hub.status === "key_required" ? "bg-risk/15 text-risk" : "bg-steel-500/15 text-steel-300"}`}>
                       {hub.status === "live_automated" ? "Automated Feed" : hub.status === "key_required" ? "Key required" : "Official Public Portal"}
                     </span>

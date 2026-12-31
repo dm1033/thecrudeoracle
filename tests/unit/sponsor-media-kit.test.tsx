@@ -20,7 +20,7 @@ describe("sponsor materials", () => {
       expect(copy).toContain(SPONSOR_OFFER.placement);
     }
     const print = kit.querySelector(".media-kit-one-page")?.textContent;
-    for (const phrase of [WIDGET_URL, "Advertisement", "Chart reproduction licence", "delayed", "FCA"]) {
+    for (const phrase of [WIDGET_URL, "Sponsored", "Chart reproduction licence", "delayed", "FCA"]) {
       expect(print).toContain(phrase);
     }
     expect(kit.querySelector('#inventory-h')?.parentElement?.querySelector('a[href="/widget"]')).toBeTruthy();
@@ -34,5 +34,11 @@ describe("sponsor materials", () => {
     expect(ad.querySelector("form")?.textContent).toContain(SPONSOR_OFFER.placement);
     expect(metadata.description).toContain(SPONSOR_OFFER.placement);
     expect(ad.querySelector("a[download]")?.getAttribute("href")).toBe("/Crude-Oracle-Sponsor-Kit.pdf");
+    expect(ad.textContent).toContain("Book £100/month sponsorship now");
+    expect(ad.textContent).toContain("Send an enquiry");
+    expect(ad.textContent).toContain("Sponsorship questions");
+    expect(ad.textContent).toContain("quoted in US dollars");
+    expect(ad.querySelector("figure")?.textContent).toContain("Sponsored");
+    expect(ad.querySelector("figure")?.textContent).toContain("Sponsor this page");
   });
 });

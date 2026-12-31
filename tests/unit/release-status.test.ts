@@ -1,8 +1,17 @@
-import { describe, expect, it } from "vitest";
-import { expectedCotReportDate, expectedWpsrWeekEnding, lastPassedReleases, upcomingReleases } from "@/lib/release-calendar";
+import { describe, expect, it, vi } from "vitest";
+import * as monitor from "@/lib/oracle-intelligence";
+import * as positioning from "@/lib/cot-positioning";
+import { expectedCotReportDate, expectedWpsrWeekEnding, lastPassedReleases, nextMarketRelease, upcomingReleases } from "@/lib/release-calendar";
 import { releaseStripItems, storedReleaseDates } from "@/lib/release-status";
 
 describe("release calendar lookback", () => {
+  it("leads with the holiday Monday COT release before Wednesday stocks", () => {
+    const next = nextMarketRelease(new Date("2026-12-31T01:00:00Z"));
+    expect(next.id).toBe("cftc-cot");
+    expect(next.whenUk).toContain("4 Jan 2027, 20:30 UK");
+    expect(nextMarketRelease(new Date("2027-01-04T20:32:00Z")).id).toBe("eia-wpsr");
+  });
+
   it("maps a Wednesday WPSR to the previous Friday and a Thursday holiday release six days back", () => {
     expect(expectedWpsrWeekEnding("2026-12-23")).toBe("2026-12-18");
     expect(expectedWpsrWeekEnding("2026-11-12")).toBe("2026-11-06");
@@ -49,6 +58,19 @@ describe("release status strip", () => {
   });
 
   it("does not treat a stale ICE Brent date as a late CFTC print", () => {
+    const feed = positioning.getGlobalPositioningFeed();
+    vi.spyOn(positioning, "getGlobalPositioningFeed").mockReturnValueOnce({
+      ...feed, as_of: "2026-12-11",
+      contracts: feed.contracts.map(row => ({
+        ...row, report_date: row.id === "cftc-wti" ? "2026-12-21" : "2026-12-11",
+      })),
+    });
+    vi.spyOn(monitor, "getMonitorFeed").mockReturnValueOnce(monitor.parseMonitorFeed({
+      modules: { inventories: {
+        status: "ok", as_of: "2026-12-23", source_name: "EIA",
+        values: { us_commercial_crude: { week_ending: "2026-12-18" } },
+      } },
+    }));
     const stored = storedReleaseDates();
     expect(stored.cotReportDate).toBe("2026-12-21");
     expect(stored.eiaWeekEnding).toBe("2026-12-18");

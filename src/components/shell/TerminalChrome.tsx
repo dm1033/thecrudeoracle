@@ -4,10 +4,13 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { track } from "@vercel/analytics";
 import { Command } from "cmdk";
 import { useDeskPins } from "@/lib/desk-pins";
 import BrandMark from "@/components/BrandMark";
+import { AdvertiseCtaLink } from "@/components/analytics-events";
 import { CHOKEPOINTS } from "@/lib/chokepoints";
+import { sponsorAdvertiseHref } from "@/lib/sponsor-slots";
 import { TICKER_DELAYED_BADGE } from "@/lib/ticker-tape";
 
 const DeskTerminal = dynamic(() => import("@/components/desk-bot/DeskTerminal"), {
@@ -58,6 +61,7 @@ const ROUTES = [
   { label: "Balance engine", href: "/tools/balance-engine" },
   { label: "Desk Bot", href: "/desk-bot" },
   { label: "Data sources", href: "/data-sources" },
+  { label: "Advertise", href: "/advertise" },
 ];
 
 const ZONES = [
@@ -167,6 +171,12 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
 
   function go(href: string) {
     setPalette(false);
+    if (href === "/advertise") {
+      const target = sponsorAdvertiseHref("command_palette");
+      track("advertise_cta_click", { location: "command_palette", href: target });
+      router.push(target);
+      return;
+    }
     router.push(href);
   }
 
@@ -208,6 +218,9 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>Ask Desk
               </button>
             )}
+            <AdvertiseCtaLink href={sponsorAdvertiseHref("header")} location="header" className="brief-link">
+              ADVERTISE
+            </AdvertiseCtaLink>
             <Link href="/daily-briefing" prefetch={false} className="brief-link">
               BRIEFING
             </Link>
@@ -218,9 +231,10 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
               <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={menu ? "M5 5l14 14M19 5 5 19" : "M2 5h20M2 12h20M2 19h20"}/></svg>
             </button>
           </div>
-          <nav aria-label="Mobile" id="mobile-routes" className="mobile-routes" hidden={!menu}>
+          <nav aria-label="Mobile" id="mobile-routes" className="mobile-routes" hidden={!menu} onClick={() => setMenu(false)}>
+            <AdvertiseCtaLink href={sponsorAdvertiseHref("header")} location="header">Advertise</AdvertiseCtaLink>
             {[{ label: "Subscribe", href: "/subscribe" }, { label: "Briefing", href: "/daily-briefing" }, ...NAV, ...MORE.slice(-2)].map(item => (
-              <Link prefetch={false} key={item.href} href={item.href} onClick={() => setMenu(false)} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>
+              <Link prefetch={false} key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>
             ))}
           </nav>
         </header>

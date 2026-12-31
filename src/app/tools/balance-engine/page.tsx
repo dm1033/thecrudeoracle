@@ -4,6 +4,8 @@ import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DataMeta from "@/components/DataMeta";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import JsonLd from "@/components/JsonLd";
+import { webApplicationLd } from "@/lib/tool-jsonld";
 import ChartExportBar from "@/components/charts/ChartExportBar";
 import { formatLondonTimestamp } from "@/lib/release-calendar";
 import {
@@ -173,6 +175,14 @@ export default async function BalanceEnginePage() {
 
   return (
     <>
+      <JsonLd
+        data={webApplicationLd({
+          name: "Global Oil Supply, Demand & STEO Model",
+          path: "/tools/balance-engine",
+          description:
+            "World liquid fuels supply, demand, OPEC spare capacity, unplanned outages and OECD stocks from EIA STEO, plus our Three-Agency (EIA/IEA/OPEC) comparison matrix.",
+        })}
+      />
       <PageHeader
         eyebrow="Trader Toolkit · Module 1"
         title="Global Balance Engine"

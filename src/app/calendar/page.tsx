@@ -30,10 +30,30 @@ export default function CalendarPage() {
           <h2 id="upcoming-h" className="h2">
             Next five weeks
           </h2>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/calendar.ics" className="font-semibold text-gold-400 hover:text-gold-300" download>
+              Download calendar (.ics)
+            </a>
+            <a href="webcal://www.thecrudeoracle.com/calendar.ics" className="font-semibold text-gold-400 hover:text-gold-300">
+              Subscribe (webcal)
+            </a>
+          </p>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-secondary">
             The US Energy Information Administration (EIA) reports stocks and flows. The Commodity Futures Trading
             Commission (CFTC) reports trader positions. Baker Hughes publishes rig counts on its own site.
           </p>
+          <details className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-secondary">
+            <summary className="cursor-pointer py-2 font-semibold text-brass">Reporting days and holiday changes</summary>
+            <p>
+              The Weekly Petroleum Status Report is Wednesday 10:30 a.m. US Eastern, or Thursday when a US federal holiday
+              falls on the Monday or the Wednesday of that week. From mid-December 2026 the CFTC Commitments of Traders
+              report is Wednesday and Friday at 3:30 p.m. US Eastern: the Wednesday report is the previous Monday, and
+              the Friday report is the previous Wednesday. CFTC&apos;s published schedule moves some reports for a
+              federal holiday. The Baker Hughes rig count is usually Friday 1:00 p.m. US Eastern (noon Central), and on
+              the earlier day Baker Hughes has posted for a holiday week. Where Baker Hughes has not posted that day, the
+              row says it may shift. Rig counts are a link only. This site does not republish them.
+            </p>
+          </details>
           <ol className="mt-5 divide-y divide-border-hairline border-y border-border-strong">
             {releases.map((release) => (
               <li key={`${release.id}-${release.at}`} className="grid gap-x-6 py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center xl:grid-cols-[minmax(0,1fr)_16rem_17rem]">

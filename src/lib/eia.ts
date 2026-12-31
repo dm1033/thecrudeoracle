@@ -118,6 +118,14 @@ export const DEFAULT_TIMEOUT_MS = 4_000;
 /** Render path does not retry. Pass maxRetries to opt back in. */
 export const DEFAULT_MAX_RETRIES = 0;
 
+/**
+ * The scheduled price refresh is not on the page-render path. EIA's WTI
+ * series timed out at the 4s render budget on 29 Dec 2026; this job waits
+ * longer and retries transient failures. A failed series still writes nothing.
+ */
+export const UPDATE_TIMEOUT_MS = 15_000;
+export const UPDATE_MAX_RETRIES = 3;
+
 /** Base delay for exponential backoff between retries (doubles each attempt, plus jitter). */
 export const DEFAULT_RETRY_BASE_DELAY_MS = 1_000;
 

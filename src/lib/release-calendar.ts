@@ -529,6 +529,11 @@ export function upcomingReleases(now: Date): ReleaseEvent[] {
   return [wpsrEvent(eia.instant), rigsEvent(rig), cotEvent(cot)];
 }
 
+/** The standard list groups by agency. The homepage leads with the earliest instant. */
+export function nextMarketRelease(now: Date): ReleaseEvent {
+  return upcomingReleases(now).reduce((first, event) => event.at < first.at ? event : first);
+}
+
 function previousDated(now: Date, matches: (ymd: Ymd) => boolean, hour: number, minute: number): DatedInstant {
   const start = zonedParts(now, NEW_YORK);
   const startYmd = { year: start.year, month: start.month, day: start.day };
@@ -590,10 +595,10 @@ export function expectedCotReportDate(releaseDay: string): string {
  * is the report's New York calendar day. Holiday weeks follow the same
  * Wednesday-or-Thursday rule as the petroleum report.
  */
-export function nextEiaSpotUpdate(now: Date): { date: string; label: string } {
+export function nextEiaSpotUpdate(now: Date): { date: string; label: string; whenUk: string } {
   const dated = nextDated(now, isWpsrDate, 10, 30);
-  const label = clock(dated.instant, NEW_YORK, "ET").split(",")[0] ?? iso(dated.ymd);
-  return { date: iso(dated.ymd), label };
+  const event = wpsrEvent(dated.instant);
+  return { date: iso(dated.ymd), label: event.whenUk, whenUk: event.whenUk };
 }
 
 /**

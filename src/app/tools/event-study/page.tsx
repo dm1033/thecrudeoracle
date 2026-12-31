@@ -7,6 +7,8 @@ import DisclaimerBlock from "@/components/DisclaimerBlock";
 import { formatLongDate } from "@/lib/daily-note";
 import { formatLondonTimestamp } from "@/lib/release-calendar";
 import { getEventStudy, type HorizonStats, type StudyEvent, type StudyGroup } from "@/lib/event-study";
+import JsonLd from "@/components/JsonLd";
+import { webApplicationLd } from "@/lib/tool-jsonld";
 
 export const revalidate = 21600;
 
@@ -137,6 +139,14 @@ export default async function EventStudyPage() {
 
   return (
     <>
+      <JsonLd
+        data={webApplicationLd({
+          name: "EIA crude stock report event study",
+          path: "/tools/event-study",
+          description:
+            "How WTI and the Brent-WTI spread moved after the largest weekly US crude stock builds and draws, from about five years of EIA data.",
+        })}
+      />
       <PageHeader
         eyebrow="Trader Toolkit · Module 10"
         title="Stock Report Event Study"

@@ -148,6 +148,7 @@ describe("23 Dec 2026 audit copy and payload helpers", () => {
 
   it("labels GIE AGSI+ as currently unavailable in llms.txt", () => {
     const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
-    expect(llms).toMatch(/GIE AGSI\+ EU gas storage is a supported public feed, but it is currently unavailable until a free GIE API key/);
+    expect(llms).toMatch(/EU gas storage \(GIE AGSI\+\) is currently unavailable/);
+    expect(llms).not.toMatch(/AGSI_API_KEY/);
   });
 });

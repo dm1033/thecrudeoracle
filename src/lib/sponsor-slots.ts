@@ -23,7 +23,7 @@ const placement = new Intl.ListFormat("en-GB", { type: "conjunction" }).format(p
 export const SPONSOR_OFFER = {
   id: "site-sponsor",
   name: "Site sponsorship",
-  description: "Sponsor name, link and a short tagline, labelled as an advertisement.",
+  description: "Sponsor name, link and a short tagline, labelled Sponsored.",
   placement,
   price: "£100/month",
   priceAmount: 100,
@@ -40,6 +40,20 @@ export const FOUNDING_PILOT_ENDS = "31 January 2027";
 export const SPONSOR_SLOTS = [SPONSOR_OFFER];
 
 export const SPONSOR_CONTACT_PATH = "/contact" as const;
+
+/**
+ * Internal advertise URL with UTM tags so Vercel Analytics can attribute
+ * which placement sent the visit. Does not change the Stripe Payment Link.
+ */
+export function sponsorAdvertiseHref(location: string): string {
+  const params = new URLSearchParams({
+    utm_source: "thecrudeoracle",
+    utm_medium: "sponsor_slot",
+    utm_campaign: "founding_pilot",
+    utm_content: location.trim() || "site",
+  });
+  return `/advertise?${params.toString()}`;
+}
 
 const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 const DAY_MS = 86_400_000;

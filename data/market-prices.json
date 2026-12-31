@@ -8,15 +8,15 @@
     {
       "asset": "Brent Crude",
       "ticker": "BRN",
-      "price": 93.05,
+      "price": 88.09,
       "currency": "USD/bbl",
-      "daily_change": 1.13,
-      "weekly_change": 11.66,
-      "monthly_change": 0.31,
-      "trend": "up",
+      "daily_change": -2.24,
+      "weekly_change": -5.33,
+      "monthly_change": -11.83,
+      "trend": "down",
       "source": "EIA Open Data API — Europe Brent Spot Price FOB ($/bbl)",
       "source_url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
-      "last_updated": "2026-12-22T00:00:00Z",
+      "last_updated": "2026-12-29T00:00:00Z",
       "data_type": "delayed"
     },
     {

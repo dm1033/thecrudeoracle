@@ -35,7 +35,7 @@ export default function SpotSpreadTerminal({
       ) : history && hasHistory ? (
         <View data={history} steoRelease={steoRelease} showHenry={showHenry} deepHistory={Boolean(supplied && deepHistory)} />
       ) : fallback ? (
-        <>{fallback}<p className="p-4 text-sm">Full history is unavailable. Check the price desk for the latest sources.</p></>
+        <>{fallback}<p className="p-4 text-sm">Full EIA history is unavailable. Replay and exports will return when the series loads.</p></>
       ) : (
         <p className="p-4 text-sm text-ink-secondary">
           EIA daily history is not loaded. No stand-in series is drawn. EIA spot figures temporarily unavailable.

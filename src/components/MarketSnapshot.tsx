@@ -1,4 +1,5 @@
 import DataMeta from "@/components/DataMeta";
+import { cardReleaseStatus } from "@/lib/card-freshness";
 import { formatLongDate } from "@/lib/daily-note";
 import { formatLondonTimestamp } from "@/lib/release-calendar";
 import { getMarketSnapshot } from "@/lib/market-snapshot";
@@ -112,6 +113,10 @@ export function CftcManagedMoneySnapshot() {
             lastUpdated={`${latest.reportDate}T00:00:00Z`}
             dataType="delayed"
             staleAfterHours={288}
+            dataDate={cardReleaseStatus("cftc-cot", latest.reportDate).periodLabel}
+            nextRelease={cardReleaseStatus("cftc-cot", latest.reportDate).nextRelease}
+            latestOfficial={cardReleaseStatus("cftc-cot", latest.reportDate).latestOfficial}
+            missedRelease={cardReleaseStatus("cftc-cot", latest.reportDate).missedRelease}
           />
         </>
       ) : (
@@ -191,6 +196,10 @@ export function EiaCrudeStocksSnapshot({
             lastUpdated={`${latest.weekEnding}T00:00:00Z`}
             dataType="delayed"
             staleAfterHours={288}
+            dataDate={cardReleaseStatus("eia-wpsr", latest.weekEnding).periodLabel}
+            nextRelease={cardReleaseStatus("eia-wpsr", latest.weekEnding).nextRelease}
+            latestOfficial={cardReleaseStatus("eia-wpsr", latest.weekEnding).latestOfficial}
+            missedRelease={cardReleaseStatus("eia-wpsr", latest.weekEnding).missedRelease}
           />
         </>
       ) : (

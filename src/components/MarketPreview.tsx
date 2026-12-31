@@ -55,7 +55,15 @@ export function PricePreview({ brent, wti, a, b }: {
     );
   }
   if (!a || !b || a.date !== b.date || Math.min(a.value,b.value) < 0 || Math.max(a.value,b.value) <= 0) {
-    return <p className="p-4 text-sm">No matching daily price observations available. Check the price desk for individual sources.</p>;
+    return (
+      <div className="p-4 text-sm">
+        <p>No matching daily prices to chart. Check the individual EIA series.</p>
+        <div className="mt-2 flex flex-wrap gap-x-6 font-semibold text-brass">
+          <a className="inline-flex min-h-11 items-center hover:underline" href="https://www.eia.gov/dnav/pet/hist/RBRTED.htm">Brent · RBRTE ↗</a>
+          <a className="inline-flex min-h-11 items-center hover:underline" href="https://www.eia.gov/dnav/pet/hist/RWTCD.htm">WTI · RWTC ↗</a>
+        </div>
+      </div>
+    );
   }
   return (
     <div className="p-4">

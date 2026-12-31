@@ -5,6 +5,7 @@
 
 import { GIE_ALSI_UNAVAILABLE } from "@/lib/gie-access";
 
+
 export const ENTSOG_SOURCE = "ENTSOG Transparency Platform";
 export const ENTSOG_URL = "https://transparency.entsog.eu/";
 export const ALSI_SOURCE = "Gas Infrastructure Europe, ALSI";

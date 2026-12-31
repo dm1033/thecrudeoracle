@@ -54,7 +54,7 @@ function quoteFromPrice(label: string, price: MarketPrice | undefined, unit: str
     label,
     value: money(price.price),
     unit,
-    change: signed(price.daily_change),
+    change: `${signed(price.daily_change)}%`,
     asOf: formatPriceDate(price.last_updated),
     source: price.data_type === "delayed" ? source : "Published desk mark",
     note: null,
