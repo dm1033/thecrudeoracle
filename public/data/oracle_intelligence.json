@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-30T21:37:47Z",
+  "generated_utc": "2026-12-31T01:03:47Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
@@ -78,7 +78,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-30T21:37:47Z",
+      "fetched_utc": "2026-12-31T01:03:47Z",
       "as_of": "2026-12-28",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -102,7 +102,7 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-30T21:37:47Z",
+      "fetched_utc": "2026-12-31T01:03:47Z",
       "as_of": "2026-12-29",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
@@ -124,13 +124,13 @@
           "vs_usual": 0.42,
           "changes_compared": 78
         },
-        "wti_vs_broad_dollar_correlation": -0.15,
+        "wti_vs_broad_dollar_correlation": -0.19,
         "wti_vs_broad_dollar_days": 30,
-        "wti_vs_broad_dollar_60d_correlation": 0.12,
+        "wti_vs_broad_dollar_60d_correlation": 0.02,
         "wti_vs_broad_dollar_60d_days": 60,
         "wti_vs_real_yield_10y_correlation": 0.1,
         "wti_vs_real_yield_10y_days": 30,
-        "wti_vs_real_yield_10y_60d_correlation": 0.07,
+        "wti_vs_real_yield_10y_60d_correlation": -0.07,
         "wti_vs_real_yield_10y_60d_days": 60,
         "brent_vs_broad_dollar_60d_correlation": 0.07,
         "brent_vs_broad_dollar_60d_days": 60,
@@ -140,21 +140,17 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-30T21:37:47Z",
-      "as_of": "2026-12-30T21:00:00Z",
+      "fetched_utc": "2026-12-31T01:03:47Z",
+      "as_of": "2026-12-31T00:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.2169,
-        "share_7d_average_pct": 0.1971,
-        "share_last_24h_vs_7d_average": 1.1,
-        "timeline_points": 99,
+        "share_last_24h_pct": 0.1962,
+        "share_7d_average_pct": 0.1965,
+        "share_last_24h_vs_7d_average": 1.0,
+        "timeline_points": 101,
         "timeline": [
-          {
-            "t": "2026-12-24T01:00:00Z",
-            "share_pct": 0.0471
-          },
           {
             "t": "2026-12-24T16:00:00Z",
             "share_pct": 0.1616
@@ -545,7 +541,19 @@
           },
           {
             "t": "2026-12-30T21:00:00Z",
-            "share_pct": 0.0838
+            "share_pct": 0.1192
+          },
+          {
+            "t": "2026-12-30T22:00:00Z",
+            "share_pct": 0.1374
+          },
+          {
+            "t": "2026-12-30T23:00:00Z",
+            "share_pct": 0.0756
+          },
+          {
+            "t": "2026-12-31T00:00:00Z",
+            "share_pct": 0.1407
           }
         ],
         "search_terms": [
@@ -558,98 +566,98 @@
         ],
         "headlines": [
           {
+            "title": "China could rescue oil markets in 2027",
+            "domain": "thestar.com.my",
+            "url": "https://www.thestar.com.my/business/insight/2026/12/31/china-could-rescue-oil-markets-in-2027",
+            "seen_utc": "2026-12-31T00:15:00Z"
+          },
+          {
+            "title": "Oil Slides as US Crude Stockpiles Surge",
+            "domain": "rigzone.com",
+            "url": "https://www.rigzone.com/news/wire/oil_slides_as_us_crude_stockpiles_surge-30-dec-2026-185440-article/",
+            "seen_utc": "2026-12-31T00:00:00Z"
+          },
+          {
+            "title": "Tankers are being hit in the Gulf . So why is oil falling ?",
+            "domain": "investinglive.com",
+            "url": "https://investinglive.com/commodities/tankers-are-being-hit-in-the-gulf-so-why-is-oil-falling/",
+            "seen_utc": "2026-12-31T00:00:00Z"
+          },
+          {
+            "title": "From Hormuz To Houston , Embedded Volatility Shapes Dirty Tanker Freight | Hellenic Shipping News Worldwide",
+            "domain": "hellenicshippingnews.com",
+            "url": "https://www.hellenicshippingnews.com/from-hormuz-to-houston-embedded-volatility-shapes-dirty-tanker-freight/",
+            "seen_utc": "2026-12-30T22:30:00Z"
+          },
+          {
+            "title": "U . S . Inventory Rise Causes 2 % Drop In Oil , As Cuban Chokeholds Still A Potential Source Of Headwinds Ship & Bunker",
+            "domain": "shipandbunker.com",
+            "url": "https://shipandbunker.com/news/world/860372-us-inventory-rise-causes-2-drop-in-oil-as-cuban-chokeholds-still-a-potential-source-of-headwinds",
+            "seen_utc": "2026-12-30T22:15:00Z"
+          },
+          {
+            "title": "Iran Says 3 Tankers Hit Mines in Hormuz",
+            "domain": "riotimesonline.com",
+            "url": "https://www.riotimesonline.com/iran-guards-say-three-tankers-hit-mines-hormuz-dec-29/",
+            "seen_utc": "2026-12-30T22:00:00Z"
+          },
+          {
+            "title": "Pipelines Bypassing Strait of Hormuz Provide Critical Outlets for Middle East Crude Oil | Peak Oil News and Message Boards",
+            "domain": "peakoil.com",
+            "url": "https://peakoil.com/production/pipelines-bypassing-strait-of-hormuz-provide-critical-outlets-for-middle-east-crude-oil",
+            "seen_utc": "2026-12-30T22:00:00Z"
+          },
+          {
+            "title": "Oil Prices Fall as U . S . Inventory Build Outweighs Risks in the Middle East 4th Update",
+            "domain": "morningstar.com",
+            "url": "https://www.morningstar.com/news/dow-jones/202612304186/oil-prices-fall-as-us-inventory-build-outweighs-risks-in-the-middle-east-4th-update",
+            "seen_utc": "2026-12-30T21:45:00Z"
+          },
+          {
+            "title": "Strait of Hormuz Ship Attacks : A Running Tracker",
+            "domain": "hngn.com",
+            "url": "https://www.hngn.com/articles/274272/20261230/strait-hormuz-ship-attacks-running-tracker.htm",
+            "seen_utc": "2026-12-30T21:45:00Z"
+          },
+          {
             "title": "China could rescue oil again in 2027 . OPEC+ may not want it to",
             "domain": "hydrocarbonprocessing.com",
             "url": "https://www.hydrocarbonprocessing.com/news/2026/12/china-could-rescue-oil-again-in-2027-opecplus-may-not-want-it-to/",
             "seen_utc": "2026-12-30T20:30:00Z"
-          },
-          {
-            "title": "South Korea Approves Extended Naval Deployment to Hormuz",
-            "domain": "breitbart.com",
-            "url": "https://www.breitbart.com/asia/2026/12/29/south-korean-parliament-approves-extended-naval-deployment-to-strait-of-hormuz/",
-            "seen_utc": "2026-12-30T20:30:00Z"
-          },
-          {
-            "title": "Brazil Pre - Salt Mero Oilfield Tops 800 , 000 Barrels a Day",
-            "domain": "oilprice.com",
-            "url": "https://oilprice.com/Latest-Energy-News/World-News/Brazils-Pre-Salt-Mero-Oilfield-Tops-800000-Barrels-a-Day.html",
-            "seen_utc": "2026-12-30T19:45:00Z"
-          },
-          {
-            "title": "Indian Crew Refuses to Rejoin Sanctioned Tanker in Yemen After Saudi Attack",
-            "domain": "maritime-executive.com",
-            "url": "https://maritime-executive.com/article/indian-crew-refuses-to-rejoin-sanctioned-tanker-in-yemen-after-saudi-attack",
-            "seen_utc": "2026-12-30T19:30:00Z"
-          },
-          {
-            "title": "US Oil Reserve Sinks to 40 - Year Low : What Could Happen in 2027 ?",
-            "domain": "newsweek.com",
-            "url": "https://www.newsweek.com/us-oil-reserve-record-low-2027-forecast-12894593",
-            "seen_utc": "2026-12-30T19:15:00Z"
-          },
-          {
-            "title": "Iran Claims 6 Oil Tankers Caught Fire In Strait Of Hormuz , Issues Fresh Warning To International Shipping Companies",
-            "domain": "freepressjournal.in",
-            "url": "https://www.freepressjournal.in/world/iran-claims-6-oil-tankers-caught-fire-in-strait-of-hormuz-issues-fresh-warning-to-international-shipping-companies",
-            "seen_utc": "2026-12-30T19:00:00Z"
-          },
-          {
-            "title": "Trump is wielding Venezuela oil to push for regime change in Cuba",
-            "domain": "cnbc.com",
-            "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
-            "seen_utc": "2026-12-30T17:00:00Z"
-          },
-          {
-            "title": "Iran says six violating oil tankers ablaze in Hormuz Strait",
-            "domain": "prokerala.com",
-            "url": "https://www.prokerala.com/news/articles/a1855514.html",
-            "seen_utc": "2026-12-30T17:00:00Z"
-          },
-          {
-            "title": "Middle East crude shipments on Hormuz bypass routes more than double",
-            "domain": "econotimes.com",
-            "url": "https://econotimes.com/Middle-East-crude-shipments-on-Hormuz-bypass-routes-more-than-double-1790829",
-            "seen_utc": "2026-12-30T17:00:00Z"
-          },
-          {
-            "title": "Tanker Set On Fire In Drone Strike At Saudi Oil Refinery",
-            "domain": "dailycaller.com",
-            "url": "https://dailycaller.com/2026/12/30/tanker-hit-saudi-arabia-jazan-refinery-red-sea-oil/",
-            "seen_utc": "2026-12-30T17:00:00Z"
           }
         ],
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-12-30T21:00:00Z",
-            "share_last_24h_pct": 0.2132,
-            "share_7d_average_pct": 0.1922,
-            "share_last_24h_vs_7d_average": 1.11,
-            "fetched_utc": "2026-12-30T21:48:21Z"
+            "as_of": "2026-12-31T00:00:00Z",
+            "share_last_24h_pct": 0.1904,
+            "share_7d_average_pct": 0.1907,
+            "share_last_24h_vs_7d_average": 1.0,
+            "fetched_utc": "2026-12-31T01:09:53Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2026-12-30T21:00:00Z",
-            "share_last_24h_pct": 0.0158,
+            "as_of": "2026-12-31T00:00:00Z",
+            "share_last_24h_pct": 0.0141,
             "share_7d_average_pct": 0.0085,
-            "share_last_24h_vs_7d_average": 1.86,
-            "fetched_utc": "2026-12-30T21:48:21Z"
+            "share_last_24h_vs_7d_average": 1.66,
+            "fetched_utc": "2026-12-31T01:09:53Z"
           },
           {
             "term": "OPEC quota",
-            "as_of": "2026-12-30T21:00:00Z",
-            "share_last_24h_pct": 0.0,
-            "share_7d_average_pct": 0.0009,
-            "share_last_24h_vs_7d_average": 0.0,
-            "fetched_utc": "2026-12-30T21:48:21Z"
+            "as_of": "2026-12-31T00:00:00Z",
+            "share_last_24h_pct": 0.0005,
+            "share_7d_average_pct": 0.001,
+            "share_last_24h_vs_7d_average": 0.5,
+            "fetched_utc": "2026-12-31T01:09:53Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2026-12-30T21:00:00Z",
-            "share_last_24h_pct": 0.0055,
-            "share_7d_average_pct": 0.0031,
-            "share_last_24h_vs_7d_average": 1.8,
-            "fetched_utc": "2026-12-30T21:48:21Z"
+            "as_of": "2026-12-31T00:00:00Z",
+            "share_last_24h_pct": 0.0061,
+            "share_7d_average_pct": 0.0033,
+            "share_last_24h_vs_7d_average": 1.85,
+            "fetched_utc": "2026-12-31T01:09:53Z"
           }
         ],
         "terms_without_figures": [
