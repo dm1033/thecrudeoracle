@@ -1,38 +1,40 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2026-12-31T01:03:47Z",
+  "generated_utc": "2026-12-31T02:06:17Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2026-12-30T21:37:47Z",
-      "as_of": "2026-12-22",
+      "fetched_utc": "2026-12-31T02:06:17Z",
+      "as_of": "2026-12-29",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
       "data_type": "delayed",
       "values": {
-        "brent_usd_bbl": 93.05,
-        "brent_date": "2026-12-22",
-        "wti_usd_bbl": 86.64,
-        "wti_date": "2026-12-22",
-        "brent_wti_spread_usd_bbl": 6.41,
-        "wti_50d_average_usd_bbl": 91.8,
-        "wti_200d_average_usd_bbl": 91.94,
-        "wti_30d_average_daily_move_usd_bbl": 1.54,
+        "brent_usd_bbl": 88.09,
+        "brent_date": "2026-12-29",
+        "wti_usd_bbl": 80.9,
+        "wti_date": "2026-12-29",
+        "brent_wti_spread_usd_bbl": 7.19,
+        "wti_50d_average_usd_bbl": 90.32,
+        "wti_200d_average_usd_bbl": 91.68,
+        "wti_30d_average_daily_move_usd_bbl": 1.6,
         "henry_hub_usd_mmbtu": 2.62,
         "henry_hub_date": "2026-12-29",
+        "crack_321_usd_bbl": 23.19,
+        "crack_321_date": "2026-12-29",
         "changes": {
           "brent": {
-            "change": 1.04,
-            "previous_date": "2026-12-21",
-            "vs_usual": 0.23,
+            "change": -2.02,
+            "previous_date": "2026-12-24",
+            "vs_usual": -0.44,
             "changes_compared": 250
           },
           "wti": {
-            "change": 2.17,
-            "previous_date": "2026-12-21",
-            "vs_usual": 0.61,
+            "change": -1.52,
+            "previous_date": "2026-12-28",
+            "vs_usual": -0.42,
             "changes_compared": 250
           },
           "henry_hub": {
@@ -78,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2026-12-31T01:03:47Z",
+      "fetched_utc": "2026-12-31T02:06:17Z",
       "as_of": "2026-12-28",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -102,7 +104,7 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2026-12-31T01:03:47Z",
+      "fetched_utc": "2026-12-31T02:06:17Z",
       "as_of": "2026-12-29",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
@@ -140,16 +142,16 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2026-12-31T01:03:47Z",
-      "as_of": "2026-12-31T00:00:00Z",
+      "fetched_utc": "2026-12-31T02:06:17Z",
+      "as_of": "2026-12-31T02:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.1962,
-        "share_7d_average_pct": 0.1965,
+        "share_last_24h_pct": 0.1971,
+        "share_7d_average_pct": 0.1978,
         "share_last_24h_vs_7d_average": 1.0,
-        "timeline_points": 101,
+        "timeline_points": 103,
         "timeline": [
           {
             "t": "2026-12-24T16:00:00Z",
@@ -553,7 +555,15 @@
           },
           {
             "t": "2026-12-31T00:00:00Z",
-            "share_pct": 0.1407
+            "share_pct": 0.1328
+          },
+          {
+            "t": "2026-12-31T01:00:00Z",
+            "share_pct": 0.4781
+          },
+          {
+            "t": "2026-12-31T02:00:00Z",
+            "share_pct": 0.0525
           }
         ],
         "search_terms": [
@@ -565,6 +575,12 @@
           "Libya oilfield"
         ],
         "headlines": [
+          {
+            "title": "FUJAIRAH DATA : Oil product stockpiles end 2026 with record annual drop | Hellenic Shipping News Worldwide",
+            "domain": "hellenicshippingnews.com",
+            "url": "https://www.hellenicshippingnews.com/fujairah-data-oil-product-stockpiles-end-2026-with-record-annual-drop/",
+            "seen_utc": "2026-12-31T01:30:00Z"
+          },
           {
             "title": "China could rescue oil markets in 2027",
             "domain": "thestar.com.my",
@@ -582,12 +598,6 @@
             "domain": "investinglive.com",
             "url": "https://investinglive.com/commodities/tankers-are-being-hit-in-the-gulf-so-why-is-oil-falling/",
             "seen_utc": "2026-12-31T00:00:00Z"
-          },
-          {
-            "title": "From Hormuz To Houston , Embedded Volatility Shapes Dirty Tanker Freight | Hellenic Shipping News Worldwide",
-            "domain": "hellenicshippingnews.com",
-            "url": "https://www.hellenicshippingnews.com/from-hormuz-to-houston-embedded-volatility-shapes-dirty-tanker-freight/",
-            "seen_utc": "2026-12-30T22:30:00Z"
           },
           {
             "title": "U . S . Inventory Rise Causes 2 % Drop In Oil , As Cuban Chokeholds Still A Potential Source Of Headwinds Ship & Bunker",
@@ -629,35 +639,35 @@
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2026-12-31T00:00:00Z",
-            "share_last_24h_pct": 0.1904,
-            "share_7d_average_pct": 0.1907,
-            "share_last_24h_vs_7d_average": 1.0,
-            "fetched_utc": "2026-12-31T01:09:53Z"
+            "as_of": "2026-12-31T02:00:00Z",
+            "share_last_24h_pct": 0.1935,
+            "share_7d_average_pct": 0.1921,
+            "share_last_24h_vs_7d_average": 1.01,
+            "fetched_utc": "2026-12-31T02:19:44Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2026-12-31T00:00:00Z",
-            "share_last_24h_pct": 0.0141,
-            "share_7d_average_pct": 0.0085,
-            "share_last_24h_vs_7d_average": 1.66,
-            "fetched_utc": "2026-12-31T01:09:53Z"
+            "as_of": "2026-12-31T02:00:00Z",
+            "share_last_24h_pct": 0.0155,
+            "share_7d_average_pct": 0.0091,
+            "share_last_24h_vs_7d_average": 1.71,
+            "fetched_utc": "2026-12-31T02:19:44Z"
           },
           {
             "term": "OPEC quota",
-            "as_of": "2026-12-31T00:00:00Z",
+            "as_of": "2026-12-31T02:00:00Z",
             "share_last_24h_pct": 0.0005,
             "share_7d_average_pct": 0.001,
-            "share_last_24h_vs_7d_average": 0.5,
-            "fetched_utc": "2026-12-31T01:09:53Z"
+            "share_last_24h_vs_7d_average": 0.51,
+            "fetched_utc": "2026-12-31T02:19:44Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2026-12-31T00:00:00Z",
-            "share_last_24h_pct": 0.0061,
-            "share_7d_average_pct": 0.0033,
-            "share_last_24h_vs_7d_average": 1.85,
-            "fetched_utc": "2026-12-31T01:09:53Z"
+            "as_of": "2026-12-31T02:00:00Z",
+            "share_last_24h_pct": 0.0048,
+            "share_7d_average_pct": 0.0032,
+            "share_last_24h_vs_7d_average": 1.48,
+            "fetched_utc": "2026-12-31T02:19:44Z"
           }
         ],
         "terms_without_figures": [
