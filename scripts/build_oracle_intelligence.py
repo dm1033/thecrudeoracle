@@ -331,8 +331,12 @@ def build_prices():
     if changes:
         values["changes"] = changes
 
-    wti_dates = set(wti_by_date)
-    values["daily_note_dates"] = [day for day, _ in brent if day in wti_dates][:daily_length]
+    # Same rule as publishedNoteDates(): a Brent trade date inside the daily
+    # EIA window, with a WTI print on or before that date so the note can render.
+    oldest_wti = min(wti_by_date) if wti_by_date else None
+    values["daily_note_dates"] = [
+        day for day, _ in brent if day >= daily_start and oldest_wti is not None and oldest_wti <= day
+    ][:daily_length]
 
     return {
         "as_of": values["brent_date"] if values["brent_date"] == values["wti_date"] else max(values["brent_date"], values["wti_date"]),

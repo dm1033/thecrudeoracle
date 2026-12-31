@@ -32,8 +32,9 @@ MONTHS = {
     "Dec": 12,
 }
 
+# EIA pads single-digit days with a space: "2026 Dec- 7 to Dec-11".
 WEEK_LABEL = re.compile(
-    r"(\d{4})\s+([A-Za-z]{3})-(\d{1,2})\s+to\s+([A-Za-z]{3})-\s*(\d{1,2})",
+    r"(\d{4})\s+([A-Za-z]{3})-\s*(\d{1,2})\s+to\s+([A-Za-z]{3})-\s*(\d{1,2})",
 )
 
 
