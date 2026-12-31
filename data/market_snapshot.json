@@ -1,7 +1,7 @@
 {
   "source": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "license": "CC-BY-4.0",
-  "updated_at_utc": "2026-12-30T21:38:58Z",
+  "updated_at_utc": "2026-12-31T01:19:44Z",
   "eia_us_crude_stocks": {
     "updated_at_utc": "2026-12-26T00:35:58Z",
     "rows": [
@@ -1889,7 +1889,7 @@
     "origin": "U.S. Energy Information Administration, API v2"
   },
   "cftc_wti_managed_money": {
-    "updated_at_utc": "2026-12-30T21:38:58Z",
+    "updated_at_utc": "2026-12-31T01:19:44Z",
     "rows": [
       {
         "report_date": "2026-12-28",
