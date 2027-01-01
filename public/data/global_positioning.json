@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "fetched_utc": "2026-12-31T14:56:08Z",
+  "fetched_utc": "2027-01-01T02:53:21Z",
   "as_of": "2026-12-28",
   "methodology": "Managed-money futures-only positioning from official CFTC Disaggregated COT (NYMEX WTI, RBOB, ULSD, Henry Hub) and ICE Futures Europe COT (ICE Brent Crude, ICE Gasoil, ICE Dubai 1st Line). CFTC now publishes twice a week; ICE remains weekly. 52-week percentiles and z-scores are computed from every official observation in the trailing 52 calendar weeks, with zero assumed parameters. Delayed public data; not financial advice.",
   "contracts": [
@@ -25,26 +25,12 @@
       "mm_net_pct_open_interest": 6.09,
       "long_short_ratio": 2.08,
       "percentile_52w": 19.6,
-      "zscore_52w": -0.96,
+      "zscore_52w": -1.03,
       "crowding_regime": "stretched_short",
-      "weeks_in_sample": 53,
+      "weeks_in_sample": 51,
       "range_52w_low": 89317,
       "range_52w_high": 382072,
       "history": [
-        {
-          "date": "2025-12-23",
-          "net": 99095,
-          "long": 286322,
-          "short": 187227,
-          "open_interest": 3184272
-        },
-        {
-          "date": "2025-12-30",
-          "net": 126906,
-          "long": 303005,
-          "short": 176099,
-          "open_interest": 3198791
-        },
         {
           "date": "2026-01-06",
           "net": 120686,
@@ -831,27 +817,13 @@
       "prod_merc_net": 55138,
       "mm_net_pct_open_interest": 2.84,
       "long_short_ratio": 2.68,
-      "percentile_52w": 74.0,
-      "zscore_52w": 0.99,
+      "percentile_52w": 81.6,
+      "zscore_52w": 1.2,
       "crowding_regime": "stretched_long",
-      "weeks_in_sample": 53,
+      "weeks_in_sample": 51,
       "range_52w_low": -27763,
-      "range_52w_high": 33961,
+      "range_52w_high": 28207,
       "history": [
-        {
-          "date": "2025-12-23",
-          "net": 33961,
-          "long": 58390,
-          "short": 24429,
-          "open_interest": 928403
-        },
-        {
-          "date": "2025-12-30",
-          "net": 33370,
-          "long": 60827,
-          "short": 27457,
-          "open_interest": 953622
-        },
         {
           "date": "2026-01-06",
           "net": 28207,
@@ -1231,27 +1203,13 @@
       "prod_merc_net": -89914,
       "mm_net_pct_open_interest": 5.85,
       "long_short_ratio": 2.37,
-      "percentile_52w": 34.6,
-      "zscore_52w": -1.1,
+      "percentile_52w": 19.9,
+      "zscore_52w": -1.35,
       "crowding_regime": "stretched_short",
-      "weeks_in_sample": 53,
-      "range_52w_low": 18316,
+      "weeks_in_sample": 51,
+      "range_52w_low": 32690,
       "range_52w_high": 96374,
       "history": [
-        {
-          "date": "2025-12-23",
-          "net": 18316,
-          "long": 73379,
-          "short": 55063,
-          "open_interest": 966422
-        },
-        {
-          "date": "2025-12-30",
-          "net": 25012,
-          "long": 79502,
-          "short": 54490,
-          "open_interest": 976371
-        },
         {
           "date": "2026-01-06",
           "net": 35555,
