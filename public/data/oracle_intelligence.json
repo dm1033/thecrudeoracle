@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2027-01-01T02:21:59Z",
+  "generated_utc": "2027-01-01T14:57:05Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T02:21:59Z",
+      "fetched_utc": "2027-01-01T14:57:05Z",
       "as_of": "2026-12-29",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -48,7 +48,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T02:21:59Z",
+      "fetched_utc": "2027-01-01T14:57:05Z",
       "as_of": "2026-12-25",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T02:21:59Z",
+      "fetched_utc": "2027-01-01T14:57:05Z",
       "as_of": "2026-12-28",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -104,7 +104,7 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T02:21:59Z",
+      "fetched_utc": "2027-01-01T14:57:05Z",
       "as_of": "2026-12-30",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
@@ -142,25 +142,17 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T02:21:59Z",
-      "as_of": "2027-01-01T01:00:00Z",
+      "fetched_utc": "2027-01-01T14:57:05Z",
+      "as_of": "2027-01-01T14:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.3945,
-        "share_7d_average_pct": 0.237,
-        "share_last_24h_vs_7d_average": 1.66,
-        "timeline_points": 125,
+        "share_last_24h_pct": 0.5728,
+        "share_7d_average_pct": 0.2697,
+        "share_last_24h_vs_7d_average": 2.12,
+        "timeline_points": 136,
         "timeline": [
-          {
-            "t": "2026-12-25T10:00:00Z",
-            "share_pct": 0.3759
-          },
-          {
-            "t": "2026-12-25T12:00:00Z",
-            "share_pct": 0.1042
-          },
           {
             "t": "2026-12-26T06:00:00Z",
             "share_pct": 0.0
@@ -652,6 +644,58 @@
           {
             "t": "2027-01-01T01:00:00Z",
             "share_pct": 0.9762
+          },
+          {
+            "t": "2027-01-01T02:00:00Z",
+            "share_pct": 1.0386
+          },
+          {
+            "t": "2027-01-01T03:00:00Z",
+            "share_pct": 0.539
+          },
+          {
+            "t": "2027-01-01T04:00:00Z",
+            "share_pct": 0.5445
+          },
+          {
+            "t": "2027-01-01T05:00:00Z",
+            "share_pct": 0.8658
+          },
+          {
+            "t": "2027-01-01T06:00:00Z",
+            "share_pct": 0.5992
+          },
+          {
+            "t": "2027-01-01T07:00:00Z",
+            "share_pct": 0.7088
+          },
+          {
+            "t": "2027-01-01T08:00:00Z",
+            "share_pct": 0.6799
+          },
+          {
+            "t": "2027-01-01T09:00:00Z",
+            "share_pct": 0.5324
+          },
+          {
+            "t": "2027-01-01T10:00:00Z",
+            "share_pct": 0.4939
+          },
+          {
+            "t": "2027-01-01T11:00:00Z",
+            "share_pct": 0.4221
+          },
+          {
+            "t": "2027-01-01T12:00:00Z",
+            "share_pct": 0.3742
+          },
+          {
+            "t": "2027-01-01T13:00:00Z",
+            "share_pct": 0.42
+          },
+          {
+            "t": "2027-01-01T14:00:00Z",
+            "share_pct": 0.3078
           }
         ],
         "search_terms": [
@@ -664,99 +708,86 @@
         ],
         "headlines": [
           {
-            "title": "FUJAIRAH DATA : Oil product stockpiles end 2026 with record annual drop | Hellenic Shipping News Worldwide",
-            "domain": "hellenicshippingnews.com",
-            "url": "https://www.hellenicshippingnews.com/fujairah-data-oil-product-stockpiles-end-2026-with-record-annual-drop/",
-            "seen_utc": "2026-12-31T01:30:00Z"
+            "title": "Arab News | Two more Indian crew members missing after tanker struck near Strait of Hormuz",
+            "domain": "arabnews.com",
+            "url": "https://www.arabnews.com/world/two-more-indian-crew-members-missing-after-tanker-struck-near-strait-of-hormuz-3018493",
+            "seen_utc": "2027-01-01T14:15:00Z"
           },
           {
-            "title": "China could rescue oil markets in 2027",
-            "domain": "thestar.com.my",
-            "url": "https://www.thestar.com.my/business/insight/2026/12/31/china-could-rescue-oil-markets-in-2027",
-            "seen_utc": "2026-12-31T00:15:00Z"
+            "title": "Indian consulate in Dubai monitoring as search continues for sailors after tanker attack in Strait of Hormuz",
+            "domain": "thenationalnews.com",
+            "url": "https://www.thenationalnews.com/news/uae/2027/01/01/indian-consulate-in-dubai-focuses-on-safety-of-sailors-after-tanker-attack-in-strait-of-hormuz/",
+            "seen_utc": "2027-01-01T14:00:00Z"
           },
           {
-            "title": "Oil Slides as US Crude Stockpiles Surge",
-            "domain": "rigzone.com",
-            "url": "https://www.rigzone.com/news/wire/oil_slides_as_us_crude_stockpiles_surge-30-dec-2026-185440-article/",
-            "seen_utc": "2026-12-31T00:00:00Z"
+            "title": "Oil the top gainer among commodities in 2026 as precious metals take a beating",
+            "domain": "irishtimes.com",
+            "url": "https://www.irishtimes.com/business/markets/2027/01/01/oil-the-top-gainer-among-commodities-in-2026-as-precious-metals-take-a-beating/",
+            "seen_utc": "2027-01-01T14:00:00Z"
           },
           {
-            "title": "Tankers are being hit in the Gulf . So why is oil falling ?",
-            "domain": "investinglive.com",
-            "url": "https://investinglive.com/commodities/tankers-are-being-hit-in-the-gulf-so-why-is-oil-falling/",
-            "seen_utc": "2026-12-31T00:00:00Z"
+            "title": "Azerbaijan Azeri Light oil price rises by more than 4 %",
+            "domain": "trend.az",
+            "url": "https://www.trend.az/azerbaijan/4263372.html",
+            "seen_utc": "2027-01-01T13:45:00Z"
           },
           {
-            "title": "U . S . Inventory Rise Causes 2 % Drop In Oil , As Cuban Chokeholds Still A Potential Source Of Headwinds Ship & Bunker",
-            "domain": "shipandbunker.com",
-            "url": "https://shipandbunker.com/news/world/860372-us-inventory-rise-causes-2-drop-in-oil-as-cuban-chokeholds-still-a-potential-source-of-headwinds",
-            "seen_utc": "2026-12-30T22:15:00Z"
+            "title": "Two Indians Missing After Tanker Attack in Hormuz Strait",
+            "domain": "avenuemail.in",
+            "url": "https://avenuemail.in/two-indians-missing-after-tanker-attack-in-hormuz-strait/",
+            "seen_utc": "2027-01-01T13:45:00Z"
           },
           {
-            "title": "Iran Says 3 Tankers Hit Mines in Hormuz",
-            "domain": "riotimesonline.com",
-            "url": "https://www.riotimesonline.com/iran-guards-say-three-tankers-hit-mines-hormuz-dec-29/",
-            "seen_utc": "2026-12-30T22:00:00Z"
+            "title": "Iranian Navy Says Two Oil Tankers Hit Mines East of Hormuz - Islamic Invitation Turkey",
+            "domain": "islamicinvitationturkey.com",
+            "url": "https://www.islamicinvitationturkey.com/iranian-navy-says-two-oil-tankers-hit-mines-east/",
+            "seen_utc": "2027-01-01T13:15:00Z"
           },
           {
-            "title": "Pipelines Bypassing Strait of Hormuz Provide Critical Outlets for Middle East Crude Oil | Peak Oil News and Message Boards",
-            "domain": "peakoil.com",
-            "url": "https://peakoil.com/production/pipelines-bypassing-strait-of-hormuz-provide-critical-outlets-for-middle-east-crude-oil",
-            "seen_utc": "2026-12-30T22:00:00Z"
+            "title": "Iran Army , IRGC say four violating oil tankers caught fire in Hormuz Strait",
+            "domain": "prokerala.com",
+            "url": "https://www.prokerala.com/news/articles/a1856198.html",
+            "seen_utc": "2027-01-01T13:15:00Z"
           },
           {
-            "title": "Oil Prices Fall as U . S . Inventory Build Outweighs Risks in the Middle East 4th Update",
-            "domain": "morningstar.com",
-            "url": "https://www.morningstar.com/news/dow-jones/202612304186/oil-prices-fall-as-us-inventory-build-outweighs-risks-in-the-middle-east-4th-update",
-            "seen_utc": "2026-12-30T21:45:00Z"
-          },
-          {
-            "title": "Strait of Hormuz Ship Attacks : A Running Tracker",
-            "domain": "hngn.com",
-            "url": "https://www.hngn.com/articles/274272/20261230/strait-hormuz-ship-attacks-running-tracker.htm",
-            "seen_utc": "2026-12-30T21:45:00Z"
-          },
-          {
-            "title": "China could rescue oil again in 2027 . OPEC+ may not want it to",
-            "domain": "hydrocarbonprocessing.com",
-            "url": "https://www.hydrocarbonprocessing.com/news/2026/12/china-could-rescue-oil-again-in-2027-opecplus-may-not-want-it-to/",
-            "seen_utc": "2026-12-30T20:30:00Z"
+            "title": "Two Indian seafarers reported missing after Liberian - flagged tanker attacked near Strait of Hormuz",
+            "domain": "qatar-tribune.com",
+            "url": "https://www.qatar-tribune.com/article/272417/latest-news/two-indian-seafarers-reported-missing-after-liberian-flagged-tanker-attacked-near-strait-of-hormuz",
+            "seen_utc": "2027-01-01T13:00:00Z"
           }
         ],
-        "headlines_note": "Headlines are from the previous fetch. A newer article list was not available.",
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2027-01-01T01:00:00Z",
-            "share_last_24h_pct": 0.3749,
-            "share_7d_average_pct": 0.2286,
-            "share_last_24h_vs_7d_average": 1.64,
-            "fetched_utc": "2027-01-01T02:29:16Z"
+            "as_of": "2027-01-01T14:00:00Z",
+            "share_last_24h_pct": 0.5549,
+            "share_7d_average_pct": 0.2618,
+            "share_last_24h_vs_7d_average": 2.12,
+            "fetched_utc": "2027-01-01T15:02:06Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2027-01-01T01:00:00Z",
-            "share_last_24h_pct": 0.0221,
-            "share_7d_average_pct": 0.0117,
-            "share_last_24h_vs_7d_average": 1.89,
-            "fetched_utc": "2027-01-01T02:29:16Z"
+            "as_of": "2027-01-01T14:00:00Z",
+            "share_last_24h_pct": 0.0626,
+            "share_7d_average_pct": 0.0186,
+            "share_last_24h_vs_7d_average": 3.37,
+            "fetched_utc": "2027-01-01T15:02:06Z"
           },
           {
             "term": "OPEC quota",
-            "as_of": "2027-01-01T02:00:00Z",
-            "share_last_24h_pct": 0.0021,
-            "share_7d_average_pct": 0.0012,
-            "share_last_24h_vs_7d_average": 1.73,
-            "fetched_utc": "2027-01-01T02:29:16Z"
+            "as_of": "2027-01-01T14:00:00Z",
+            "share_last_24h_pct": 0.0008,
+            "share_7d_average_pct": 0.0011,
+            "share_last_24h_vs_7d_average": 0.72,
+            "fetched_utc": "2027-01-01T15:02:06Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2027-01-01T02:00:00Z",
-            "share_last_24h_pct": 0.0152,
-            "share_7d_average_pct": 0.0055,
-            "share_last_24h_vs_7d_average": 2.75,
-            "fetched_utc": "2027-01-01T02:29:16Z"
+            "as_of": "2027-01-01T14:00:00Z",
+            "share_last_24h_pct": 0.0136,
+            "share_7d_average_pct": 0.0052,
+            "share_last_24h_vs_7d_average": 2.62,
+            "fetched_utc": "2027-01-01T15:02:06Z"
           }
         ],
         "terms_without_figures": [
