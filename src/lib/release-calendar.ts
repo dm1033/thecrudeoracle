@@ -529,6 +529,11 @@ export function upcomingReleases(now: Date): ReleaseEvent[] {
   return [wpsrEvent(eia.instant), rigsEvent(rig), cotEvent(cot)];
 }
 
+/** The standard list groups by agency. The homepage leads with the earliest instant. */
+export function nextMarketRelease(now: Date): ReleaseEvent {
+  return upcomingReleases(now).reduce((first, event) => event.at < first.at ? event : first);
+}
+
 function previousDated(now: Date, matches: (ymd: Ymd) => boolean, hour: number, minute: number): DatedInstant {
   const start = zonedParts(now, NEW_YORK);
   const startYmd = { year: start.year, month: start.month, day: start.day };

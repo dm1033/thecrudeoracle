@@ -2,9 +2,11 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { track } from "@vercel/analytics";
 import { Command } from "cmdk";
+import { useDeskPins } from "@/lib/desk-pins";
 import BrandMark from "@/components/BrandMark";
 import { AdvertiseCtaLink } from "@/components/analytics-events";
 import { CHOKEPOINTS } from "@/lib/chokepoints";
@@ -39,8 +41,12 @@ const NAV = [
   { label: "Research", href: "/research-library" },
 ];
 
+const PRIMARY = ["/dashboard", "/crude-oil-prices", "/eia-weekly", "/tools/positioning", "/tools"];
+const MORE = [...NAV.filter(item => !PRIMARY.includes(item.href)), { label: "Calendar", href: "/calendar" }, { label: "Tanker map", href: "/tools/flow-map" }];
 const ROUTES = [
   ...NAV,
+  { label: "Release calendar", href: "/calendar" },
+  { label: "Tanker map", href: "/tools/flow-map" },
   { label: "Home", href: "/" },
   { label: "Daily Note", href: "/daily" },
   { label: "Daily Briefing", href: "/daily-briefing" },
@@ -83,11 +89,11 @@ function deltaTone(delta: string): string {
   return "news-tape-flat";
 }
 
-function TapeRun({ tape, copy }: { tape: TapeCell[]; copy: "lead" | "repeat" }) {
+function TapeRun({ tape }: { tape: TapeCell[] }) {
   return (
-    <div className="news-tape-run" aria-hidden={copy === "repeat" ? true : undefined}>
+    <div className="news-tape-run">
       {tape.map((cell) => (
-        <span key={`${copy}-${cell.label}`} className="news-tape-item">
+        <span key={cell.label} className="news-tape-item">
           <span className="news-tape-label">{cell.label}</span>
           <span className="news-tape-value num" title={cell.title ?? undefined}>
             {cell.value}
@@ -101,7 +107,27 @@ function TapeRun({ tape, copy }: { tape: TapeCell[]; copy: "lead" | "repeat" }) 
 }
 
 export default function TerminalChrome({ tape, notice, children }: { tape: TapeCell[]; notice?: string | null; children: ReactNode }) {
+  const { pins } = useDeskPins();
+  const [menu, setMenu] = useState(false);
+  const menuArea = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const desktopToggle = useRef<HTMLButtonElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+
+  useEffect(() => { setMenu(false); setPalette(false); setDrawer(false); }, [pathname]);
+  useEffect(() => {
+    if (!menu) return;
+    const closeOutside = (event: Event) => {
+      if (!menuArea.current?.contains(event.target as Node)) setMenu(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
+  }, [menu]);
   const router = useRouter();
   const [now, setNow] = useState<Date | null>(null);
   const [palette, setPalette] = useState(false);
@@ -118,20 +144,26 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
+        setMenu(false);
+        setDrawer(false);
         setPalette((current) => !current);
       }
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "j" && pathname !== "/desk-bot") {
         event.preventDefault();
+        setMenu(false);
+        setPalette(false);
         setDrawer((current) => !current);
       }
       if (event.key === "Escape") {
+        if (menu) (toggle.current?.offsetWidth ? toggle : desktopToggle).current?.focus();
+        setMenu(false);
         setPalette(false);
         setDrawer(false);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [pathname]);
+  }, [pathname, menu]);
 
   if (pathname === "/widget") {
     return <>{children}</>;
@@ -139,6 +171,12 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
 
   function go(href: string) {
     setPalette(false);
+    if (href === "/advertise") {
+      const target = sponsorAdvertiseHref("command_palette");
+      track("advertise_cta_click", { location: "command_palette", href: target });
+      router.push(target);
+      return;
+    }
     router.push(href);
   }
 
@@ -154,117 +192,87 @@ export default function TerminalChrome({ tape, notice, children }: { tape: TapeC
 
   return (
     <>
-      <div className="no-print sticky top-0 z-40 border-b border-border-hairline bg-canvas">
-        <div className="news-tape" role="region" aria-label="Delayed market tape">
-          <span className={`news-tape-bug ${notice ? "news-tape-bug-down" : ""}`}>
-            {notice ? "NO DATA" : TICKER_DELAYED_BADGE}
-          </span>
-          <div className="news-tape-viewport">
-            <div className="news-tape-track">
-              {notice ? (
-                <div className="news-tape-run">
-                  <span className="news-tape-item">{notice}</span>
-                </div>
-              ) : (
-                <>
-                  <TapeRun tape={tape} copy="lead" />
-                  <TapeRun tape={tape} copy="repeat" />
-                </>
-              )}
-            </div>
-          </div>
-          <div className="news-tape-clocks">
-            {now &&
-              ZONES.map((item) => (
-                <span key={item.id} className="news-tape-clock">
-                  <span className={`news-tape-dot ${sessionOpen(item.zone, now) ? "news-tape-dot-open" : ""}`} />
-                  {item.label} {clock(item.zone, now)}
-                </span>
-              ))}
-          </div>
-        </div>
-        <header className="flex h-11 items-center gap-4 px-4">
-          <Link href="/" aria-label="Crude Oracle home" className="flex min-w-0 items-center gap-2 lg:shrink-0">
-            <BrandMark alt="" priority className="h-7 w-auto" sizes="32px" />
-            <span className="hidden font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-primary min-[410px]:inline">Crude Oracle</span>
+      <div className="no-print masthead">
+        <header className="container-site mast-row" ref={menuArea}>
+          <Link href="/" aria-label="Crude Oracle home" className="wordmark">
+            <BrandMark alt="" priority className="h-10 w-auto" sizes="40px" />
+            <span>The Crude Oracle</span>
           </Link>
-          <nav aria-label="Main navigation" className="hidden min-w-0 overflow-x-auto lg:block">
-            <ul className="flex items-center gap-1 whitespace-nowrap">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    className={`block border-b-2 px-2 py-2 text-xs font-semibold uppercase tracking-[0.08em] ${pathname === item.href ? "border-brass text-brass" : "border-transparent text-ink-secondary hover:text-ink-primary"}`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label="Main navigation" className="primary-routes">
+            {NAV.filter(item => PRIMARY.includes(item.href)).map(item =>
+              <Link prefetch={false} key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>
+            )}
+            <button type="button" aria-expanded={menu} aria-controls="desk-more" ref={desktopToggle} onClick={() => setMenu(!menu)}>
+              More <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6"/></svg>
+            </button>
+            <div id="desk-more" className="route-popover" hidden={!menu}>
+              {MORE.map(item => <Link prefetch={false} key={item.href} href={item.href} onClick={() => setMenu(false)}>{item.label}</Link>)}
+            </div>
           </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap">
-            <button
-              type="button"
-              aria-label="Search routes, series and tools"
-              className="border border-border-strong px-2 py-1 font-mono text-xs tracking-[0.08em] text-ink-secondary hover:text-ink-primary"
-              onClick={() => setPalette(true)}
-            >
-              SEARCH ⌘K
+          <div className="mast-actions">
+            <button type="button" aria-label="Search routes, series and tools" title="Search (Ctrl or ⌘ K)" onClick={() => setPalette(true)}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
             </button>
             {pathname !== "/desk-bot" && (
-              <button
-                type="button"
-                aria-label="Open Desk Bot query drawer"
-                className="border border-border-strong px-2 py-1 font-mono text-xs tracking-[0.08em] text-ink-secondary hover:text-ink-primary"
-                onClick={() => setDrawer(true)}
-              >
-                ASK DESK ⌘J
+              <button type="button" className="ask-link" title="Ask Desk (Ctrl or ⌘ J)" aria-label="Open Desk Bot query drawer" onClick={() => setDrawer(true)}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>Ask Desk
               </button>
             )}
-            <AdvertiseCtaLink
-              href={sponsorAdvertiseHref("header")}
-              location="header"
-              className="hidden border border-border-strong px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink-primary hover:text-brass sm:inline-block"
-            >
+            <AdvertiseCtaLink href={sponsorAdvertiseHref("header")} location="header" className="brief-link">
               ADVERTISE
             </AdvertiseCtaLink>
-            <Link
-              href="/daily-briefing"
-              className="hidden border border-border-strong px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.08em] text-ink-primary hover:text-brass sm:inline-block"
-            >
+            <Link href="/daily-briefing" prefetch={false} className="brief-link">
               BRIEFING
             </Link>
-            <Link
-              href="/subscribe"
-              className="hidden bg-brass px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.08em] text-canvas hover:opacity-90 sm:inline-block"
-            >
+            <Link href="/subscribe" prefetch={false} className="subscribe-link">
               SUBSCRIBE
             </Link>
+            <button type="button" className="menu-button" ref={toggle} aria-expanded={menu} aria-controls="mobile-routes" aria-label="Menu" onClick={() => setMenu(!menu)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={menu ? "M5 5l14 14M19 5 5 19" : "M2 5h20M2 12h20M2 19h20"}/></svg>
+            </button>
           </div>
+          <nav aria-label="Mobile" id="mobile-routes" className="mobile-routes" hidden={!menu} onClick={() => setMenu(false)}>
+            <AdvertiseCtaLink href={sponsorAdvertiseHref("header")} location="header">Advertise</AdvertiseCtaLink>
+            {[{ label: "Subscribe", href: "/subscribe" }, { label: "Briefing", href: "/daily-briefing" }, ...NAV, ...MORE.slice(-2)].map(item => (
+              <Link prefetch={false} key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>
+            ))}
+          </nav>
         </header>
-        <nav aria-label="Mobile" className="flex gap-3 overflow-x-auto border-t border-border-hairline px-3 py-2 lg:hidden">
-          {[{ label: "Subscribe", href: "/subscribe" }, { label: "Briefing", href: "/daily-briefing" }, { label: "Advertise", href: "/advertise" }, ...NAV].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-              className={`whitespace-nowrap font-mono text-xs uppercase tracking-[0.08em] ${
-                pathname === item.href ? "font-bold text-brass" : "text-ink-secondary"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="news-tape" role="region" aria-label="Delayed market tape">
+          <div className="container-site tape-row">
+            <Link href="/data-sources" className="news-tape-bug">{notice ? "No data" : TICKER_DELAYED_BADGE}</Link>
+            <div className="news-tape-viewport" ref={scroller} tabIndex={0} aria-label="Market figures, scroll for more">
+              {notice || <TapeRun tape={tape} />}
+            </div>
+            <div className="tape-step">
+              {[-1,1].map(dir => <button key={dir} type="button" aria-label={dir === 1 ? "Next market figures" : "Previous market figures"} onClick={() => {
+                const rail = scroller.current;
+                if (!rail) return;
+                const items = Array.from(rail.querySelectorAll<HTMLElement>(".news-tape-item"));
+                const steps = items.map(item => item.offsetLeft);
+                rail.scrollLeft = (dir === 1 ? steps.find(x => x > rail.scrollLeft + 2) : steps.reverse().find(x => x < rail.scrollLeft - 2)) ?? (dir === 1 ? rail.scrollWidth : 0);
+              }}>{dir === 1 ? "›" : "‹"}</button>)}
+            </div>
+            <div className="news-tape-clocks">
+              {ZONES.map(item => <span key={item.id} className="news-tape-clock">
+                <span className={now && sessionOpen(item.zone, now) ? "session-open" : ""} />
+                {item.label} {now ? clock(item.zone, now) : "–:–"}
+              </span>)}
+            </div>
+          </div>
+        </div>
       </div>
       {children}
       {palette && (
         <div className="fixed inset-0 z-50 bg-canvas/80" onClick={() => setPalette(false)}>
           <div className="mx-auto mt-24 max-w-xl border border-border-strong bg-surface-1" onClick={(event) => event.stopPropagation()}>
             <Command label="Terminal command palette">
-              <Command.Input placeholder="Route, series, chokepoint, or slash command" className="w-full border-b border-border-hairline bg-transparent px-3 py-3 font-mono text-sm text-ink-primary outline-none" />
+              <Command.Input autoFocus placeholder="Route, series, chokepoint, or slash command" className="w-full border-b border-border-hairline bg-transparent px-3 py-3 font-mono text-sm text-ink-primary outline-none" />
               <Command.List className="max-h-80 overflow-auto p-2">
+                <Command.Empty className="p-4 text-sm">No matching tool. Try “Brent” or “calendar”.</Command.Empty>
+                {pins.length > 0 && <Command.Group heading="My Desk">
+                  {pins.map(item => <Command.Item key={item.href} value={"Pinned " + item.label + " " + item.href} onSelect={() => go(item.href)} className="cursor-pointer px-2 py-2 text-sm text-brass aria-selected:bg-surface-3">{item.label}</Command.Item>)}
+                </Command.Group>}
                 <Command.Group heading="Routes">
                   {ROUTES.map((item) => (
                     <Command.Item key={item.href} value={`${item.label} ${item.href}`} onSelect={() => go(item.href)} className="cursor-pointer px-2 py-1.5 text-sm text-ink-secondary aria-selected:bg-surface-3 aria-selected:text-ink-primary">

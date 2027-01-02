@@ -1,55 +1,20 @@
 import Link from "next/link";
 import { formatLongDate } from "@/lib/daily-note";
-import { recordSentence, type BarrelPrint, type BarrelReading } from "@/lib/barrel-reading";
+import { recordSentence, type BarrelReading } from "@/lib/barrel-reading";
 
 function money(value: number): string {
   return `$${value.toFixed(2)}`;
 }
 
-function changeLabel(print: BarrelPrint): string | null {
-  if (print.change == null) return null;
-  const signed = `${print.change >= 0 ? "+" : "−"}${money(Math.abs(print.change))}`;
-  return print.previousDate ? `${signed} from ${formatLongDate(print.previousDate)}` : `${signed} on the day`;
-}
-
-function PrintCard({ print }: { print: BarrelPrint }) {
-  const change = changeLabel(print);
-  return (
-    <div className="card p-4">
-      <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
-        {print.label} · EIA {print.series}
-      </p>
-      <p className="num mt-1 text-3xl font-bold text-ink-primary">{money(print.value)}</p>
-      <p className="mt-1 font-mono text-xs text-ink-secondary">per barrel · {formatLongDate(print.date)}</p>
-      {change ? <p className="mt-1 font-mono text-xs text-brass">{change}</p> : null}
-    </div>
-  );
-}
-
 export default function BarrelReading({ reading }: { reading: BarrelReading }) {
   return (
-    <section aria-labelledby="barrel-reading-h" className="container-site border-b border-border-hairline py-7">
-      <p className="eyebrow">Delayed EIA spot · rules-based reading</p>
-      <h2 id="barrel-reading-h" className="mt-2 font-serif text-2xl text-ink-primary sm:text-3xl">
+    <details className="p-4 border-t border-border-hairline">
+      <summary className="min-h-11 py-2 font-semibold text-ink-primary">
         Current barrel price and the desk reading
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-secondary">
-        The prices below are the latest official EIA spot prints on this site, with their trade dates. The reading
-        uses the same delayed price and stock history. It is a dated research reading for people weighing the
-        market. It is not a price target and not a recommendation to buy, sell or hold.
+      </summary>
+      <p className="text-sm leading-relaxed text-ink-secondary">
+        The weekly reading uses delayed EIA prices and stock history. It is not a price target and not a recommendation to buy, sell or hold.
       </p>
-
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        {reading.brent ? <PrintCard print={reading.brent} /> : null}
-        {reading.wti ? <PrintCard print={reading.wti} /> : null}
-      </div>
-      {reading.spread != null && reading.spreadDate ? (
-        <p className="mt-3 font-mono text-xs text-ink-secondary">
-          Brent–WTI spread {reading.spread >= 0 ? "+" : "−"}
-          {money(Math.abs(reading.spread))}/bbl on {formatLongDate(reading.spreadDate)}.
-        </p>
-      ) : null}
-
       <div className="card mt-5 p-4">
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-brass">Next weekly Brent reading</p>
         {reading.call && reading.decisionDate ? (
@@ -99,6 +64,6 @@ export default function BarrelReading({ reading }: { reading: BarrelReading }) {
           .
         </p>
       </div>
-    </section>
+    </details>
   );
 }

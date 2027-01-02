@@ -140,6 +140,9 @@ export default function PositioningPage() {
   const contracts = feed.contracts;
 
   const wti = contracts.find((c) => c.id === "cftc-wti");
+  // Calendar links here from the CFTC release. Start with its WTI series,
+  // keeping the publisher's order intact for the source table and exports.
+  const chartContracts = wti ? [wti, ...contracts.filter((item) => item !== wti)] : contracts;
   const brent = contracts.find((c) => c.id === "ice-brent");
   const mostShort = [...contracts].sort((a, b) => (a.zscore_52w ?? 0) - (b.zscore_52w ?? 0))[0];
   const largestFlow = [...contracts].sort(
@@ -419,16 +422,18 @@ export default function PositioningPage() {
           </div>
         </section>
 
-        <DualCotChart
-          seed={contracts.map((contract) => ({
-            id: contract.id,
-            instrument: contract.instrument,
-            exchange: contract.exchange,
-            report_date: contract.report_date,
-            managed_money_net: contract.managed_money_net,
-            zscore_52w: contract.zscore_52w,
-          }))}
-        />
+        <section id="position-history" className="section-anchor" aria-label="Position history">
+          <DualCotChart
+            seed={chartContracts.map((contract) => ({
+              id: contract.id,
+              instrument: contract.instrument,
+              exchange: contract.exchange,
+              report_date: contract.report_date,
+              managed_money_net: contract.managed_money_net,
+              zscore_52w: contract.zscore_52w,
+            }))}
+          />
+        </section>
 
         <section aria-labelledby="diag-h">
           <h2 id="diag-h" className="h2">

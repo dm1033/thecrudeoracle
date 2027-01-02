@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { artifactCsv, downloadText, downloadWatermarkedPng } from "@/lib/artifact-export";
-import type { DeskBotArtifact, DeskBotCitation, DeskBotTraceStep } from "@/lib/desk-bot-artifacts";
+import { THEME } from "@/lib/theme-tokens";
+import { DESK_COMMANDS } from "@/lib/desk-links";
+import type { DeskCommandResult, DeskBotArtifact, DeskBotCitation, DeskBotTraceStep } from "@/lib/desk-bot-artifacts";
 
 interface Turn {
   query: string;
@@ -13,19 +15,17 @@ interface Turn {
   command: string | null;
 }
 
-const CHIPS = [
-  "/cot-global",
-  "/ukcs-fields",
-  "/global-stocks",
-  "/spread brent-wti",
-  "/eia-summary",
-  "/chokepoint hormuz",
-  "/balance-global",
-];
-
-export default function DeskTerminal({ initialCommand = "", compact = false }: { initialCommand?: string; compact?: boolean }) {
+export default function DeskTerminal({ initialCommand = "", compact = false, linkedResult }: {
+  initialCommand?: string;
+  compact?: boolean;
+  linkedResult?: DeskCommandResult | null;
+}) {
   const [input, setInput] = useState("");
-  const [turns, setTurns] = useState<Turn[]>([]);
+  const [turns, setTurns] = useState<Turn[]>(() => linkedResult?.command ? [{
+    ...linkedResult,
+    query: linkedResult.command,
+    reply: linkedResult.artifact?.title ?? linkedResult.trace.at(-1)?.detail ?? "No published figures are available.",
+  }] : []);
   const [pending, setPending] = useState(false);
   const [openTrace, setOpenTrace] = useState<number | null>(0);
   const [citation, setCitation] = useState<DeskBotCitation | null>(null);
@@ -69,15 +69,15 @@ export default function DeskTerminal({ initialCommand = "", compact = false }: {
   const pinned = [...turns].reverse().find((turn) => turn.artifact)?.artifact ?? null;
 
   return (
-    <div className={`grid min-h-[70vh] ${compact ? "" : "lg:grid-cols-[45%_55%]"}`}>
-      <section className="flex flex-col border-border-hairline lg:border-r">
+    <div className={`grid min-h-[70vh] grid-cols-1 ${compact ? "" : "lg:grid-cols-[45%_55%]"}`}>
+      <section className="flex min-w-0 flex-col border-border-hairline lg:border-r">
         <div className="flex-1 space-y-4 overflow-auto p-4">
           {turns.length === 0 && <p className="text-sm text-ink-secondary">Slash commands read the published desk. A normal question still uses the Desk Lead. Nothing here is advice.</p>}
           {turns.map((turn, index) => (
             <article key={`${turn.query}-${index}`} className="border border-border-hairline bg-surface-1 p-3">
               <p className="font-mono text-xs text-brass">{turn.query}</p>
               {turn.trace.length > 0 && (
-                <button type="button" className="mt-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted" onClick={() => setOpenTrace(openTrace === index ? null : index)}>
+                <button type="button" className="min-h-11 font-mono text-xs text-ink-secondary hover:text-brass" onClick={() => setOpenTrace(openTrace === index ? null : index)}>
                   Execution trace · {turn.trace.length} steps
                 </button>
               )}
@@ -90,8 +90,13 @@ export default function DeskTerminal({ initialCommand = "", compact = false }: {
                   ))}
                 </ol>
               )}
-              <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink-primary">{turn.reply}</p>
+              <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink-primary [overflow-wrap:anywhere]">{turn.reply}</p>
               <div className="mt-3 flex flex-wrap gap-1">
+                {!compact && pinned && turn.artifact === pinned && (
+                  <a href="#desk-table" className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-brass hover:underline lg:hidden">
+                    View table ↓
+                  </a>
+                )}
                 {turn.citations.map((item) => (
                   <button key={item.id} type="button" className="border border-border-strong px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-secondary" onClick={() => setCitation(item)}>
                     {item.badge} {item.seriesId ?? item.id}
@@ -109,24 +114,24 @@ export default function DeskTerminal({ initialCommand = "", compact = false }: {
           }}
         >
           <div className="mb-2 flex flex-wrap gap-1">
-            {CHIPS.map((chip) => (
-              <button key={chip} type="button" className="border border-border-hairline px-2 py-1 font-mono text-[10px] text-ink-secondary" onClick={() => void ask(chip)}>
+            {DESK_COMMANDS.map((chip) => (
+              <button key={chip} type="button" className="min-h-11 border border-border-hairline px-2 font-mono text-xs text-ink-secondary hover:text-brass" onClick={() => void ask(chip)}>
                 {chip}
               </button>
             ))}
           </div>
-          <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Slash command or desk query" className="w-full border border-border-strong bg-canvas px-3 py-2 font-mono text-sm text-ink-primary outline-none" />
+          <input value={input} onChange={(event) => setInput(event.target.value)} aria-label="Desk query" placeholder="Slash command or desk query" className="w-full border border-border-strong bg-canvas px-3 py-2 font-mono text-sm text-ink-primary focus:ring-2 focus:ring-brass" />
         </form>
       </section>
       {!compact && (
-        <section className="bg-surface-1 p-4">
-          <p className="eyebrow">Pinned artifact</p>
+        <section id="desk-table" className="min-w-0 bg-surface-1 p-4 [overflow-wrap:anywhere]">
+          <p className="eyebrow">Data table</p>
           {!pinned && <p className="mt-3 text-sm text-ink-secondary">A slash command pins a table here. The chart panels on the desk use the same public series.</p>}
           {pinned && (
             <div className="mt-3">
               <h2 className="font-serif text-2xl text-ink-primary">{pinned.title}</h2>
               <p className="mt-1 text-sm text-ink-secondary">{pinned.subtitle}</p>
-              <div className="mt-4 overflow-auto">
+              <div className="mt-4 max-h-[60vh] overflow-auto">
                 <table className="table-dark">
                   <thead>
                     <tr>
@@ -148,30 +153,30 @@ export default function DeskTerminal({ initialCommand = "", compact = false }: {
                   </tbody>
                 </table>
               </div>
-              <div className="mt-4 flex gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  className="border border-border-strong px-3 py-2 font-mono text-[10px] tracking-[0.08em]"
+                  className="min-h-11 border border-border-strong px-3 py-2 font-mono text-xs tracking-[0.08em] hover:text-brass"
                   onClick={() => downloadText(`${pinned.id}.csv`, artifactCsv(pinned))}
                 >
                   DOWNLOAD CSV
                 </button>
                 <button
                   type="button"
-                  className="border border-border-strong px-3 py-2 font-mono text-[10px] tracking-[0.08em]"
+                  className="min-h-11 border border-border-strong px-3 py-2 font-mono text-xs tracking-[0.08em] hover:text-brass"
                   onClick={() => {
                     const canvas = document.createElement("canvas");
                     canvas.width = 1200;
                     canvas.height = 200;
                     const ctx = canvas.getContext("2d");
                     if (!ctx) return;
-                    ctx.fillStyle = "#101318";
+                    ctx.fillStyle = THEME.surface1;
                     ctx.fillRect(0, 0, 1200, 200);
-                    ctx.fillStyle = "#ECEEF2";
+                    ctx.fillStyle = THEME.ink;
                     ctx.font = "28px Georgia, serif";
                     ctx.fillText(pinned.title, 24, 64);
                     ctx.font = "16px ui-monospace, monospace";
-                    ctx.fillStyle = "#8A94A6";
+                    ctx.fillStyle = THEME.inkSecondary;
                     ctx.fillText(pinned.subtitle.slice(0, 120), 24, 100);
                     void downloadWatermarkedPng(canvas, `${pinned.id}.png`, `${pinned.sourceLine} · ${pinned.asOf}`);
                   }}

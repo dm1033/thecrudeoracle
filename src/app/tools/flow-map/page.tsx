@@ -182,7 +182,7 @@ export default async function FlowMapPage() {
 
   return (
     <>
-      <PageHeader
+      <PageHeader artwork="tanker-wake"
         eyebrow="Trader Toolkit · Module 2 · July 2026 archive"
         title="Physical Flow Map — July 2026 archive"
         intro="The tables are a July 2026 methodology template and are not updated. The moving map is delayed AIS for hulls at or above 1 knot, so it cannot detect floating storage. The dwell count below is a separate hull count, not those tables."

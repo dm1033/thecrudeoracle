@@ -39,6 +39,7 @@ describe("PR 65 on the phone widget release", () => {
   it("keeps both navigation routes and removes site chrome and footer on the widget", () => {
     const shell = () => <><TerminalChrome tape={[]}><main>Contents</main></TerminalChrome><SiteFooter /></>;
     const page = render(shell());
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
     for (const name of ["Main navigation", "Mobile"]) {
       const nav = within(screen.getByRole("navigation", { name }));
       expect(nav.getByRole("link", { name: "Desk" }).getAttribute("href")).toBe("/dashboard");
@@ -48,6 +49,20 @@ describe("PR 65 on the phone widget release", () => {
     route.path = "/widget";
     page.rerender(shell());
     expect(page.container.innerHTML).toBe("<main>Contents</main>");
+  });
+
+  it("keeps a single tracked Advertise action in each header and closes the mobile menu", () => {
+    render(<TerminalChrome tape={[]}><main>Contents</main></TerminalChrome>);
+    const expected = "/advertise?utm_source=thecrudeoracle&utm_medium=sponsor_slot&utm_campaign=founding_pilot&utm_content=header";
+    const desktop = screen.getByRole("link", { name: /advertise/i });
+    expect(desktop.getAttribute("href")).toBe(expected);
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+    const menu = screen.getByRole("navigation", { name: "Mobile" });
+    const link = within(menu).getByRole("link", { name: "Advertise" });
+    expect(link.getAttribute("href")).toBe(expected);
+    link.addEventListener("click", e => e.preventDefault());
+    fireEvent.click(link);
+    expect(menu.hidden).toBe(true);
   });
 
   it("does not compute a ticker spread across different dates", () => {
@@ -99,6 +114,14 @@ describe("Deferred payload boundaries", () => {
     fireEvent.click(screen.getAllByText("Show the chart")[0]);
     expect(screen.getAllByTestId("dynamic-chart")).toHaveLength(1);
     expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("opens a shared replay on mobile without loading the seasonal chart", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    history.replaceState(null, "", "/?spotDate=2026-12-21#spot-replay");
+    render(<><DeferredSpotChart data={spot} /><DeferredSeasonalChart suite={suite} /></>);
+    expect(screen.getAllByTestId("dynamic-chart")).toHaveLength(1);
+    expect(screen.getAllByText("Show the chart")).toHaveLength(1);
   });
 
   it("shares one read across the terminal, oil and gas panels and retries on a later mount", async () => {

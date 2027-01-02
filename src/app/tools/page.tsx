@@ -3,10 +3,11 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import { PinTool } from "@/components/MyDesk";
 import SubscribeCTA from "@/components/SubscribeCTA";
 import JsonLd from "@/components/JsonLd";
 import { toolsCollectionLd } from "@/lib/tool-jsonld";
-import { GIE_STORAGE_UNAVAILABLE } from "@/lib/gie-access";
+import { GIE_ALSI_UNAVAILABLE, GIE_STORAGE_UNAVAILABLE } from "@/lib/gie-access";
 
 const TOOLS_META =
   "9 automated oil & gas tools built on EIA, CFTC, ICE Futures Europe, JODI-Oil, UK NSTA, FRED and GDELT data—with CSV/PNG export and UKCS 78% EPL modelling.";
@@ -19,75 +20,57 @@ export const metadata: Metadata = pageMeta(
 
 const LIVE_MODULES = [
   {
-    id: 1,
-    title: "Global Balance Engine & Agency Matrix",
-    approach: "Fundamental / balance desks",
-    description:
-      "World liquid fuels supply, demand, OPEC unplanned disruptions (PADI_OPEC) and OECD commercial stocks from EIA STEO—split cleanly into Observed History vs. Forward Projections alongside a Three-Agency (EIA / IEA / OPEC) comparison matrix.",
+    title: "Is supply keeping up with demand?",
+    approach: "Global balance",
+    description: "Compare global fuel supply, demand and disruptions across agencies. The balance separates reported history from forward projections.",
     href: "/tools/balance-engine",
   },
   {
-    id: 3,
-    title: "Curve, Spreads, Cracks & Physical Linkages",
-    approach: "Curve / relative-value & refining desks",
-    description:
-      "EIA Brent & WTI spot spreads, New York Harbor gasoline/ULSD 3-2-1 cracks, interactive crack calculator, pluggable M1–M12 forward strip engine, and physical linkage primers for Dated Brent CFDs, Brent–Dubai EFS and WTI Midland.",
+    title: "How wide are refining margins?",
+    approach: "Prices & refining",
+    description: "Compare Brent and WTI prices, then use the 3-2-1 crack calculator to estimate how crude costs compare with gasoline and diesel prices.",
     href: "/tools/curve-monitor",
   },
   {
-    id: 5,
-    title: "Dual CFTC & ICE Positioning Engine",
-    approach: "Macro / CTA / flow desks",
-    description:
-      "52-week disaggregated managed-money & producer/merchant positioning across 7 global energy contracts: NYMEX WTI, ICE Brent, ICE Gasoil, RBOB, ULSD, Henry Hub and ICE Dubai 1st Line—with exact 52-week percentiles and Z-scores.",
+    title: "How are traders positioned?",
+    approach: "Futures markets",
+    description: "Compare fund and producer positions across seven energy contracts. See how each reading ranks against the last 52 weeks.",
     href: "/tools/positioning",
   },
   {
-    id: 9,
-    title: "Global 4-Hub & JODI Inventory Tracker",
-    approach: "Physical / global storage analysts",
-    description:
-      "Cross-hub global petroleum inventory monitor uniting weekly US EIA commercial + SPR stocks with JODI-Oil closing crude & product stocks, refinery intake, and demand across 11 major economies (US, China, India, Japan, Korea, Singapore, Europe & Gulf).",
+    title: "Where is oil accumulating?",
+    approach: "Global stocks",
+    description: "Compare weekly US commercial and strategic stocks with monthly Joint Organisations Data Initiative (JODI) figures for eleven economies.",
     href: "/tools/global-inventories",
   },
   {
-    id: 12,
-    title: "UKCS Ring-Fence & 78% EPL Fiscal Model",
-    approach: "Energy equity & North Sea M&A analysts",
-    description:
-      "Interactive UK Continental Shelf upstream tax and free-cash-flow model covering 30% RFCT, 10% Supplementary Charge, 38% Energy Profits Levy (78% marginal rate), 100% FYA / 66% electrification capex shields, and decommissioning sensitivity.",
+    title: "How does tax affect North Sea projects?",
+    approach: "UK production",
+    description: "Test UK Continental Shelf cash flow against the Energy Profits Levy, investment allowances and decommissioning costs. Review the model assumptions before use.",
     href: "/tools/ukcs-fiscal",
   },
   {
-    id: 11,
-    title: "Public Data & Macro Correlation Monitor",
-    approach: "Cross-asset macro desks",
-    description:
-      "EIA spot benchmarks and stocks, CFTC/ICE positioning, Federal Reserve dollar and real-yield correlations, ENTSOG nominations, and GDELT news volume. EU gas storage (GIE AGSI+) and EU LNG send-out (GIE ALSI) are currently unavailable.",
+    title: "Which markets move together?",
+    approach: "Market correlations",
+    description: `Compare oil, the dollar and real yields. Review gas flows and news coverage alongside them. ${GIE_STORAGE_UNAVAILABLE} ${GIE_ALSI_UNAVAILABLE}`,
     href: "/tools/public-data-monitor",
   },
   {
-    id: 8,
-    title: "What Changed (Cross-Market Z-Score Screen)",
-    approach: "Morning risk & decision screen",
-    description:
-      "Latest moves across crude benchmarks, US inventories, speculative positioning, the US dollar and real yields ranked objectively by standard-deviation magnitude against each series' own trailing volatility.",
+    title: "Which moves stand out?",
+    approach: "What changed",
+    description: "Rank prices, stocks and trading positions by the size of each move relative to its own recent volatility.",
     href: "/tools/what-changed",
   },
   {
-    id: 7,
-    title: "Supply-Route & Chokepoint News Monitor",
-    approach: "Maritime / geopolitical watchers",
-    description:
-      "High-frequency GDELT global media volume tracking Strait of Hormuz, Bab el-Mandeb / Red Sea, Suez Canal, OPEC+ quotas and Libyan export terminals against trailing 7-day baselines.",
+    title: "Which supply routes are in the news?",
+    approach: "Shipping",
+    description: "Compare news coverage of Hormuz, the Red Sea and other supply routes with the previous seven days. Coverage alone cannot measure disruption.",
     href: "/tools/supply-news",
   },
   {
-    id: 10,
-    title: "EIA Stock Report Event Study",
-    approach: "Quantitative / event-driven researchers",
-    description:
-      "Empirical post-release WTI and Brent–WTI drift following top-decile US crude stock builds and draws across 5+ years of historical EIA WPSR Wednesdays, complete with sample sizes and week-by-week tables.",
+    title: "How did prices move after stock reports?",
+    approach: "Event study",
+    description: "Review US crude inventory changes alongside later WTI and Brent spread moves. Check the sample sizes and weekly observations before drawing conclusions.",
     href: "/tools/event-study",
   },
 ] as const;
@@ -98,7 +81,7 @@ const SANDBOX_MODULES = [
     title: "Physical Flow Map (Methodology Template)",
     approach: "AIS / tanker flow schema",
     description:
-      "July 2026 loading tables stay a static template. The live map is delayed AIS for hulls at or above 1 knot, so it cannot detect floating storage. A separate dwell count covers slow hulls in four boxes.",
+      "July 2026 loading tables stay a static template. The map shows delayed AIS for hulls at or above 1 knot, so it cannot detect floating storage. A separate dwell count covers slow hulls in four boxes.",
     href: "/tools/flow-map",
   },
   {
@@ -128,9 +111,9 @@ export default function ToolsPage() {
         )}
       />
       <PageHeader
-        eyebrow="Institutional Analytics Suite · 9 tools"
-        title="Quantitative Oil & Gas Toolkit"
-        intro={`9 tools updated on official release cadences from delayed official EIA, CFTC, ICE Futures Europe, FRED, JODI-Oil, GDELT and UK NSTA public feeds—each featuring verifiable timestamps and CSV/PNG data export. ${GIE_STORAGE_UNAVAILABLE}`}
+        eyebrow="Free market research · 9 tools"
+        title="Oil & gas tools"
+        intro="Explore prices, supply and trader positions using delayed, dated public releases. Pin your most useful tools to My Desk for quick access from the dashboard or search."
       />
       <div className="container-site space-y-12 py-10">
         <section aria-labelledby="live-tools-h">
@@ -138,26 +121,23 @@ export default function ToolsPage() {
             <h2 id="live-tools-h" className="h2">
               Automated tools
             </h2>
-            <Link href="/chartbook" className="font-mono text-xs text-gold-400 underline">
-              Printable Monthly Chartbook →
-            </Link>
+            <div className="flex flex-wrap gap-x-5 text-sm font-semibold text-brass">
+              <Link href="/dashboard#my-desk" className="inline-flex min-h-11 items-center hover:underline">Manage My Desk</Link>
+              <Link href="/chartbook" className="inline-flex min-h-11 items-center hover:underline">Monthly chartbook →</Link>
+            </div>
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {LIVE_MODULES.map((m, index) => (
-              <div key={m.href} className="card flex flex-col border-gold-600/50">
+              <div key={m.href} className="card flex flex-col">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="eyebrow">Tool {index + 1}</span>
-                  <span className="rounded bg-gain/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gain">
-                    Delayed official data
-                  </span>
+                  <span className="eyebrow">Tool {index + 1} · {m.approach}</span>
+                  <PinTool href={m.href} />
                 </div>
+                <span className="mt-1 text-xs text-ink-secondary">Delayed official data</span>
                 <h3 className="mt-2 text-base font-bold text-white">{m.title}</h3>
-                <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-steel-500">
-                  {m.approach}
-                </p>
-                <p className="mt-3 flex-1 text-xs leading-relaxed text-steel-400">{m.description}</p>
-                <Link href={m.href} className="btn-primary mt-5 w-full text-xs">
-                  Open tool →
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-steel-400">{m.description}</p>
+                <Link href={m.href} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-brass hover:underline">
+                  Open {m.approach.toLowerCase()} →
                 </Link>
               </div>
             ))}
@@ -167,7 +147,7 @@ export default function ToolsPage() {
         <section aria-labelledby="sandbox-h" className="border-t border-border-hairline pt-8">
           <div className="max-w-3xl">
             <h2 id="sandbox-h" className="h3 text-steel-300">
-              Methodology Sandbox (Static Reference Schemas)
+              Methods and examples
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-steel-500">
               The three reference templates below preserve July 2026 taxonomy schemas for AIS vessel tracking, outage sizing, and hypothesis falsification where commercial redistribution feeds are not attached. They are separated from the delayed official-data tools so archived examples never mix with current market data.

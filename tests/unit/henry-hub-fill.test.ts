@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as monitor from "@/lib/oracle-intelligence";
 import { marketPrices } from "@/lib/data";
 import { resetDailyFeedCache } from "@/lib/daily-feed";
 import type { PricePoint } from "@/lib/daily-note";
@@ -230,6 +231,13 @@ describe("published prices Henry Hub fallback", () => {
   });
 
   it("falls back to the stored EIA Henry Hub print when both live reads fail", async () => {
+    // Keep the stored print and freshness window independent of scheduled refreshes.
+    vi.spyOn(monitor, "getMonitorFeed").mockReturnValue(monitor.parseMonitorFeed({
+      modules: { prices: {
+        status: "ok", as_of: daysAgo(1), source_name: "EIA",
+        values: { henry_hub_usd_mmbtu: 2.7, henry_hub_date: daysAgo(2) },
+      } },
+    }));
     process.env.EIA_API_KEY = SECRET;
     const latest = daysAgo(1);
     vi.stubGlobal("fetch", (input: RequestInfo | URL) => {
@@ -245,7 +253,7 @@ describe("published prices Henry Hub fallback", () => {
     const feed = await getPublishedPrices();
     const hub = feed.prices.find((price) => price.ticker === "HH");
     expect(hub?.price).toBe(2.7);
-    expect(hub?.last_updated).toBe("2026-12-22T00:00:00Z");
+    expect(hub?.last_updated).toBe(`${daysAgo(2)}T00:00:00Z`);
     expect(hub?.data_type).toBe("delayed");
     expect(priceFigureShown(hub!)).toBe(true);
   });

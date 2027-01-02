@@ -346,6 +346,7 @@ export default async function CrudeOilPricesPage() {
           <h2 id="trend-h" className="h2">
             Brent &amp; WTI Spot History &amp; Spread Trajectory
           </h2>
+          <Link href="/#spot-replay" className="btn-secondary">Replay the spread and share a chart →</Link>
           <BrentWtiChart points={feed.brentWtiHistory} />
         </section>
 

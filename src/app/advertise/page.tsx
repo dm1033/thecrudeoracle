@@ -83,7 +83,7 @@ export default function AdvertisePage({
     <>
       <TrackOnMount name="advertise_view" location={viewLocation} />
       <JsonLd data={sponsorOfferJsonLd()} />
-      <PageHeader
+      <PageHeader artwork="platform-dusk-sm"
         eyebrow="Sponsorship"
         title="Advertise"
         intro={`A labelled place on a free oil-data desk for oil traders, analysts and energy professionals. Every place is ${SPONSOR_OFFER.price}, quoted in US dollars. Sponsors never see, preview or influence data or editorial before publication.`}

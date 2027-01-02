@@ -1,3 +1,4 @@
+import type { WeeklyFeed } from "@/lib/eia-weekly";
 import { CHOKEPOINTS, chokepointById } from "@/lib/chokepoints";
 import { getGlobalPositioningFeed } from "@/lib/cot-positioning";
 import { getNstaUkcsFeed } from "@/lib/nsta-ukcs";
@@ -41,6 +42,7 @@ export interface DeskCommandResult {
 }
 
 export interface DeskCommandContext {
+  weekly?: WeeklyFeed | null;
   prices: { ticker: string; price: number; last_updated: string; source: string; source_url?: string }[];
   cftc: { reportDate: string; long: number; short: number; net: number; netChange: number | null } | null;
   cftcPercentile: number | null;
@@ -78,6 +80,14 @@ function spread(ctx: DeskCommandContext): DeskCommandResult {
     return {
       command: "/spread brent-wti",
       trace: [{ step: "Read EIA Brent and WTI", detail: "One or both spot prints are not on the board.", status: "unavailable", ms: Date.now() - started }],
+      citations: [],
+      artifact: null,
+    };
+  }
+  if (!/^\d{4}-\d{2}-\d{2}/.test(brent.last_updated) || brent.last_updated.slice(0, 10) !== wti.last_updated.slice(0, 10)) {
+    return {
+      command: "/spread brent-wti",
+      trace: [{ step: "Check trade dates", detail: "Spread withheld because the prices have no shared trade date.", status: "unavailable", ms: Date.now() - started }],
       citations: [],
       artifact: null,
     };
@@ -245,11 +255,45 @@ function pulse(ctx: DeskCommandContext, id: string): DeskCommandResult {
 }
 
 function eiaSummary(ctx: DeskCommandContext): DeskCommandResult {
+  const report = ctx.weekly?.report;
+  if (report?.lines.length) {
+    return {
+      command: "/eia-summary",
+      trace: [{ step: "Read EIA weekly stocks", detail: `${report.lines.length} published series.`, status: "ok", ms: 0 }],
+      citations: report.lines.map((item) => ({
+        id: item.seriesId,
+        badge: "EIA",
+        seriesId: item.seriesId,
+        source: item.name,
+        asOf: item.weekEnding,
+        url: item.sourceUrl,
+        dataType: "delayed",
+        rawValue: `${item.millionBarrels} million barrels`,
+      })),
+      artifact: tableArtifact(
+        "eia-summary", "eia_seasonal", "US petroleum stocks",
+        `${ctx.weekly?.fallback ? "Previous successful release. " : ""}Million barrels. Each row shows its own week ending.`,
+        report.weekEnding, "EIA Weekly Petroleum Status Report",
+        ["series", "week_ending", "million_barrels", "weekly_change_mb"],
+        report.lines.map((item) => ({
+          series: item.name, week_ending: item.weekEnding,
+          million_barrels: item.millionBarrels, weekly_change_mb: item.changeMillionBarrels,
+        })),
+      ),
+    };
+  }
+  if (!ctx.prices.length) {
+    return {
+      command: "/eia-summary",
+      trace: [{ step: "Read EIA data", detail: "Weekly stocks and spot prices are unavailable.", status: "unavailable", ms: 0 }],
+      citations: [],
+      artifact: null,
+    };
+  }
   return {
     command: "/eia-summary",
     trace: [
-      { step: "Open the weekly stocks page", detail: "Seasonal bands load only when a current EIA weekly print is available.", status: "ok", ms: 1 },
-      { step: "Do not invent a stock figure", detail: "The artifact lists the spot board only.", status: "ok", ms: 1 },
+      { step: "Read EIA weekly stocks", detail: "Weekly stocks are unavailable. Showing spot prices only.", status: "unavailable", ms: 0 },
     ],
     citations: ctx.prices.slice(0, 4).map((item) => ({
       id: item.ticker.toLowerCase(),
@@ -263,8 +307,8 @@ function eiaSummary(ctx: DeskCommandContext): DeskCommandResult {
     artifact: tableArtifact(
       "eia-summary",
       "eia_seasonal",
-      "Board used for the EIA summary",
-      "Weekly stock bands are on /eia-weekly when the EIA read succeeds.",
+      "EIA spot prices",
+      "Weekly stocks unavailable. The table shows delayed spot prices only.",
       ctx.prices[0]?.last_updated.slice(0, 10) ?? "",
       "EIA published prices on this site",
       ["ticker", "price", "as_of"],

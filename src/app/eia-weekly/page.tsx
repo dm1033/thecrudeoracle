@@ -310,9 +310,13 @@ export default async function EiaWeeklyPage() {
         {feed?.report.sprReconciliation ? <SprReconciliationCard rec={feed.report.sprReconciliation} /> : null}
 
         <section id="seasonal-h" className="section-anchor border border-border-hairline" aria-label="Five-year seasonal band">
-          <h2 id="seasonal-heading" className="sr-only">
-            Five-year seasonal band
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-x-5 border-b border-border-hairline bg-surface-1 px-4 py-2">
+            <h2 id="seasonal-heading" className="h2">US stock history</h2>
+            <div className="flex flex-wrap gap-x-5 text-sm font-semibold text-brass">
+              <Link href="/desk-bot?cmd=%2Feia-summary" prefetch={false} rel="nofollow" className="inline-flex min-h-11 items-center hover:underline">Desk Bot summary</Link>
+              <a href="https://www.eia.gov/petroleum/supply/weekly/" className="inline-flex min-h-11 items-center hover:underline" target="_blank" rel="noopener noreferrer">EIA report ↗</a>
+            </div>
+          </div>
           {seasonalLatest ? (
             <ChartSummaryTable
               caption="Latest delayed EIA weekly stock print for the seasonal band"
