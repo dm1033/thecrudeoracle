@@ -1,15 +1,15 @@
 import { SPONSOR_PAGES } from "@/lib/sponsor-slots";
 
 /**
- * Static layout sketch of the labelled strip on the pages the pilot covers.
- * Uses the same Sponsored / Presented by wording as the site chrome.
+ * Static layout sketch of the labelled strip.
+ * Uses the same Sponsored wording as the site.
  * No sponsor name is shown while the slot is empty.
  */
 export default function SponsorPlacementMock() {
   return (
     <figure className="mt-5 overflow-hidden border border-border-strong bg-canvas">
       <figcaption className="border-b border-border-hairline px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-        Where the founding pilot appears
+        Where a place appears
       </figcaption>
       <div className="border-b border-border-hairline bg-surface-1 px-4 py-2">
         <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass">Delayed official data</p>
@@ -33,7 +33,7 @@ export default function SponsorPlacementMock() {
         <aside aria-label="Example sponsored placement" className="mt-4 border border-border-strong px-4 py-3">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">Sponsored</p>
           <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-            This slot is available. Founding sponsors buy a labelled association, not bought reach.{" "}
+            This slot is available. A sponsor buys a labelled association, not bought reach.{" "}
             <span className="font-semibold text-brass">Sponsor this page</span>
           </p>
         </aside>
