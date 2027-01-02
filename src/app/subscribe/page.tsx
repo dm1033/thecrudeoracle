@@ -5,6 +5,7 @@ import { FREE_ANNOUNCEMENT } from "@/lib/site";
 import { PAPER_FUND_PUBLISHED } from "@/lib/sample-marks";
 import PageHeader from "@/components/PageHeader";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import PresentedBy from "@/components/PresentedBy";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import FAQ from "@/components/FAQ";
@@ -45,7 +46,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How is the platform funded without reader paywalls?",
-    a: "The Crude Oracle is free to read. It is funded by one sponsorship placement at £100/month (/advertise). A sponsor does not preview or change the data or the research before publication.",
+    a: "The Crude Oracle is free to read. It is funded by sponsorship places at $500/month each (/advertise). A sponsor does not preview or change the data or the research before publication.",
   },
 ];
 
@@ -104,6 +105,7 @@ export default function FreeAccessPage() {
           <FAQ items={FAQ_ITEMS} />
         </section>
 
+        <PresentedBy location="newsletter" />
         <DisclaimerBlock />
       </div>
     </>

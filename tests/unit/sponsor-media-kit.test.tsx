@@ -34,7 +34,7 @@ describe("sponsor materials", () => {
     expect(ad.querySelector("form")?.textContent).toContain(SPONSOR_OFFER.placement);
     expect(metadata.description).toContain(SPONSOR_OFFER.placement);
     expect(ad.querySelector("a[download]")?.getAttribute("href")).toBe("/Crude-Oracle-Sponsor-Kit.pdf");
-    expect(ad.textContent).toContain("Book £100/month sponsorship now");
+    expect(ad.textContent).toContain("Book $500/month sponsorship now");
     expect(ad.textContent).toContain("Send an enquiry");
     expect(ad.textContent).toContain("Sponsorship questions");
     expect(ad.textContent).toContain("quoted in US dollars");

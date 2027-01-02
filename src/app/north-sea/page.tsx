@@ -17,6 +17,7 @@ import FAQ from "@/components/FAQ";
 import SectionJumpBar from "@/components/SectionJumpBar";
 import ChartSummaryTable from "@/components/charts/ChartSummaryTable";
 import { summariseSeries } from "@/lib/chart-summary";
+import PresentedBy from "@/components/PresentedBy";
 
 export const revalidate = 7200;
 
@@ -447,6 +448,7 @@ export default function NorthSeaPage() {
           heading="Institutional Global & UKCS Intelligence"
           body="Official EIA, ICE/CFTC, JODI and NSTA UKCS field updates — delivered free with verifiable source timestamps."
         />
+        <PresentedBy location="north_sea" />
         <DisclaimerBlock />
       </div>
     </>

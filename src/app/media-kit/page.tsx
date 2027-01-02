@@ -4,10 +4,11 @@ import PageHeader from "@/components/PageHeader";
 import AudienceMetrics from "@/components/AudienceMetrics";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
 import SavePdfButton from "@/components/SavePdfButton";
-import { FOUNDING_PILOT_ENDS, SPONSOR_OFFER, sponsorBooking } from "@/lib/sponsor-slots";
+import { SPONSOR_OFFER, SPONSOR_PAGES, sponsorBooking } from "@/lib/sponsor-slots";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { WIDGET_PATH, WIDGET_URL } from "@/lib/widget-meta";
+import SectorCrests from "@/components/SectorCrests";
 
 export const metadata: Metadata = pageMeta(
   "Media kit and chart reproduction license",
@@ -99,9 +100,11 @@ export default function MediaKitPage() {
               Sponsorship
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
-              Founding packages: Founding / Category-Exclusive $2,000/month, Module Partner $1,000/month (two available), Newsletter Primary $500/month from launch — $4,500/month across all founding inventory, quoted in US dollars. A time-boxed founding pilot placement costs {SPONSOR_OFFER.price} in pounds sterling, runs for a calendar month, and ends {FOUNDING_PILOT_ENDS}. Dollar and pound figures are shown as published; they have not been converted.
-              It includes your name, HTTPS link and short tagline across these pages — {SPONSOR_OFFER.placement}.
+              Every place is {SPONSOR_OFFER.price}, quoted in US dollars. {SPONSOR_PAGES.length} places is $
+              {(SPONSOR_PAGES.length * SPONSOR_OFFER.priceAmount).toLocaleString("en-US")} a month if every place is taken. There is no second rate.
+              A place is your name, HTTPS link and short tagline. The places are {SPONSOR_OFFER.placement}.
             </p>
+            <SectorCrests className="mt-4 max-w-xl" />
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-steel-300">
               Readers can pin the <Link href={WIDGET_PATH} className="text-gold-400 underline">Phone Widget</Link> to
               an iPhone or Android home screen. The advert appears inside the page below the share and pin controls.
@@ -118,24 +121,23 @@ export default function MediaKitPage() {
               </a>
             </p>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-steel-300">
-              Only the £100/month founding pilot uses the Stripe checkout. The $2,000, $1,000 and $500 founding packages
-              are booked by enquiry on the{" "}
+              Places are booked by enquiry on the{" "}
               <Link href="/advertise" className="text-gold-400 underline">
                 advertise page
               </Link>
-              {booking.kind === "checkout" ? ", or with the Stripe checkout below for the £100 pilot." : "."}
+              {booking.kind === "checkout" ? ", or with the payment link below." : "."}
             </p>
-            {booking.kind === "checkout" ? (
-              <p className="mt-4">
-                <a
-                  href={booking.href}
-                  className="btn-primary inline-flex"
-                  rel="noopener noreferrer"
-                >
-                  Book £100/month sponsorship now
+            <p className="mt-4">
+              {booking.kind === "checkout" ? (
+                <a href={booking.href} className="btn-primary inline-flex" rel="noopener noreferrer">
+                  Book $500/month sponsorship now
                 </a>
-              </p>
-            ) : null}
+              ) : (
+                <Link href="/advertise#enquire" className="btn-primary inline-flex">
+                  Book $500/month sponsorship now
+                </Link>
+              )}
+            </p>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-steel-300">
               Enquiries:{" "}
               <a href={`mailto:${SITE.contactEmail}`} className="text-gold-400 underline">
@@ -180,8 +182,8 @@ export default function MediaKitPage() {
 
         <h2>Monthly sponsorship</h2>
         <p>
-          Founding packages $500–$2,000/month (see /advertise). Time-boxed founding pilot at {SPONSOR_OFFER.price} (ends {FOUNDING_PILOT_ENDS}) includes a name, HTTPS link and short tagline. Audience proof (verified, dated): 743 visitors / 901 pageviews 22 Nov–22 Dec 2026, some traffic may be automated; newsletter pre-launch, 3 subscribers, no sends yet.
-          Included pages — {SPONSOR_OFFER.placement}. Module and briefing tiers are separate.
+          Every place is {SPONSOR_OFFER.price}, quoted in US dollars. A place includes a name, HTTPS link and short tagline. Audience proof (verified, dated): 743 visitors / 901 pageviews 22 Nov–22 Dec 2026, some traffic may be automated; newsletter pre-launch, 3 subscribers, no sends yet.
+          Places — {SPONSOR_OFFER.placement}. There is no second rate.
         </p>
         <p>
           Readers can pin {WIDGET_URL} on iPhone or Android. The advert appears inside the page below

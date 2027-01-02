@@ -22,6 +22,7 @@ import DualCotChart from "@/components/charts/DualCotChart";
 import NstaProductionChart from "@/components/charts/NstaProductionChart";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import DisclaimerBlock from "@/components/DisclaimerBlock";
+import PresentedBy from "@/components/PresentedBy";
 import SectionJumpBar from "@/components/SectionJumpBar";
 import ChartSummaryTable from "@/components/charts/ChartSummaryTable";
 import { summariseSeries } from "@/lib/chart-summary";
@@ -308,6 +309,7 @@ export default async function MonthlyChartbookPage() {
         </section>
 
         <NewsletterSignup configured={newsletterFormReady()} location="chartbook" />
+        <PresentedBy location="chartbook" />
         <DisclaimerBlock />
       </div>
     </>

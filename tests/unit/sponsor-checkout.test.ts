@@ -5,7 +5,7 @@ import { adsText } from "@/lib/advertising";
 import {
   SPONSOR_CONTACT_PATH,
   SPONSOR_OFFER,
-  DEFAULT_STRIPE_SPONSOR_URL,
+  LEGACY_GBP_STRIPE_SPONSOR_URL,
   sponsorBooking,
   sponsorCheckoutUrl,
   sponsorState,
@@ -21,10 +21,10 @@ const creative: SponsorCreative = {
 };
 
 describe("sponsor window", () => {
-  it("publishes one empty slot at £100/month", () => {
-    expect(SPONSOR_OFFER.price).toBe("£100/month");
-    expect(SPONSOR_OFFER.priceAmount).toBe(100);
-    expect(SPONSOR_OFFER.priceCurrency).toBe("GBP");
+  it("publishes one empty slot at $500/month", () => {
+    expect(SPONSOR_OFFER.price).toBe("$500/month");
+    expect(SPONSOR_OFFER.priceAmount).toBe(500);
+    expect(SPONSOR_OFFER.priceCurrency).toBe("USD");
     expect(SPONSOR_OFFER.id).toBe("site-sponsor");
     expect(sponsorState().status).toBe("available");
     const file = JSON.parse(readFileSync(resolve(process.cwd(), "data/sponsor-slots.json"), "utf8")) as {
@@ -95,18 +95,22 @@ describe("sponsor checkout", () => {
     ).toEqual({ kind: "contact", href: SPONSOR_CONTACT_PATH, reason: "booked" });
   });
 
-  it("defaults to the published Payment Link and lets NEXT_PUBLIC_STRIPE_SPONSOR_URL override it", () => {
+  it("does not offer the retired £100 link, and lets a matching Payment Link override enquiry", () => {
     const previousCheckout = process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
     const previousStripe = process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL;
     try {
       delete process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL;
       delete process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL;
-      expect(sponsorCheckoutUrl()).toBe(DEFAULT_STRIPE_SPONSOR_URL);
+      expect(sponsorCheckoutUrl()).toBe("");
       expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z"))).toEqual({
-        kind: "checkout",
-        href: `${DEFAULT_STRIPE_SPONSOR_URL}?client_reference_id=site-sponsor`,
+        kind: "contact",
+        href: SPONSOR_CONTACT_PATH,
+        reason: "unset",
       });
+      process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL = LEGACY_GBP_STRIPE_SPONSOR_URL;
+      expect(sponsorCheckoutUrl()).toBe("");
       process.env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL = "https://pay.example/from-env";
+      process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL = "";
       expect(sponsorBooking(new Date("2026-06-01T00:00:00.000Z")).kind).toBe("checkout");
       process.env.NEXT_PUBLIC_STRIPE_SPONSOR_URL = "https://pay.example/stripe-slot";
       expect(sponsorCheckoutUrl()).toBe("https://pay.example/stripe-slot");
@@ -122,11 +126,11 @@ describe("sponsor checkout", () => {
     }
 
     const slots = readFileSync(resolve(process.cwd(), "src/lib/sponsor-slots.ts"), "utf8");
-    expect(slots).toContain(DEFAULT_STRIPE_SPONSOR_URL);
+    expect(slots).toContain(LEGACY_GBP_STRIPE_SPONSOR_URL);
     const advertise = readFileSync(resolve(process.cwd(), "src/app/advertise/page.tsx"), "utf8");
     const mediaKit = readFileSync(resolve(process.cwd(), "src/app/media-kit/page.tsx"), "utf8");
-    expect(advertise).toContain("Book £100/month sponsorship now");
-    expect(mediaKit).toContain("Book £100/month sponsorship now");
+    expect(advertise).toContain("Book $500/month sponsorship now");
+    expect(mediaKit).toContain("Book $500/month sponsorship now");
     expect(advertise).toContain("SponsorEnquiryForm");
     expect(advertise).toContain("SITE.contactEmail");
   });

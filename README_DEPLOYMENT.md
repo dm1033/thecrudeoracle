@@ -31,11 +31,11 @@ The paid reader subscription is retired. The old Checkout route,
 `/api/stripe-webhook`, `/api/billing-portal`, the `stripe` package, and
 `STRIPE_*` secrets are gone. Do not restore them.
 
-Sponsorship is separate. The only price is £100/month for one placement, matching
-the GBP Stripe Payment Link. `/advertise` and `/media-kit` open that checkout
-by default. Set `NEXT_PUBLIC_STRIPE_SPONSOR_URL` (preferred) or
-`NEXT_PUBLIC_SPONSOR_CHECKOUT_URL` to override the Payment Link, then redeploy.
-There is no sponsorship
+Sponsorship is $500 per place per month, in US dollars. `/advertise` and `/media-kit`
+list every place at that rate. Booking is by enquiry. The retired £100 Stripe
+Payment Link is not offered, because it does not match this price. Set
+`NEXT_PUBLIC_STRIPE_SPONSOR_URL` to an https Payment Link for $500 if you want
+checkout, then redeploy. There is no sponsorship
 webhook. After a month is paid, set `sponsor` in `data/sponsor-slots.json`
 (`name`, `href`, `tagline`, `startsAt`, `endsAt`). `endsAt` is the last day
 the name is shown. The next UTC day the slot is available again. Enquiry

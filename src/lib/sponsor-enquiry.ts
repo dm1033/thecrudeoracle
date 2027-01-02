@@ -1,14 +1,21 @@
 import { isValidEmail } from "@/lib/newsletter";
-import { SPONSOR_SLOTS, type SponsorSlot } from "@/lib/sponsor-slots";
+import { SPONSOR_OFFER, SPONSOR_PAGES, SPONSOR_SLOTS, type SponsorSlot } from "@/lib/sponsor-slots";
 
 export const GENERAL_ENQUIRY_ID = "general";
 
-/** Enquiry-only packages. Only the £100 founding pilot uses Stripe checkout. */
+function placeId(href: string): string {
+  if (href === "/") return "place-home";
+  return `place-${href.replace(/^\//, "").replace(/\//g, "-")}`;
+}
+
+/** Every place is the same price. Checkout is not offered until a matching Payment Link is set. */
 export const SPONSOR_ENQUIRY_PACKAGES = [
-  { id: "site-sponsor", name: "Founding pilot (£100/month)", price: "£100/month" },
-  { id: "founding-partner", name: "Founding / Category-Exclusive ($2,000/month)", price: "$2,000/month" },
-  { id: "module-partner", name: "Module Partner ($1,000/month)", price: "$1,000/month" },
-  { id: "newsletter-primary", name: "Newsletter Primary ($500/month)", price: "$500/month" },
+  { id: SPONSOR_OFFER.id, name: `One place (${SPONSOR_OFFER.price})`, price: SPONSOR_OFFER.price },
+  ...SPONSOR_PAGES.map((page) => ({
+    id: placeId(page.href),
+    name: `${page.label} (${SPONSOR_OFFER.price})`,
+    price: SPONSOR_OFFER.price,
+  })),
   { id: GENERAL_ENQUIRY_ID, name: "Not sure yet", price: "—" },
 ] as const;
 

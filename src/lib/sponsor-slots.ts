@@ -8,34 +8,37 @@ export const SPONSOR_PAGES = [
   { href: "/eia-weekly", label: "EIA weekly stocks" },
   { href: "/tools/positioning", label: "Positioning" },
   { href: WIDGET_PATH, label: "Phone Widget" },
+  { href: "/subscribe", label: "Newsletter" },
+  { href: "/chartbook", label: "Chartbook" },
+  { href: "/gas-lng", label: "Gas and LNG" },
+  { href: "/north-sea", label: "North Sea" },
+  { href: "/daily", label: "Daily note" },
 ] as const;
 
 const pageLabels = SPONSOR_PAGES.map(({ label }) => label);
 const placement = new Intl.ListFormat("en-GB", { type: "conjunction" }).format(pageLabels);
 
 /**
- * One sponsorship. The public price is £100/month, matching the GBP
- * Stripe Payment Link. `data/sponsor-slots.json` holds only the current booking.
+ * One price. Every place is $500/month in US dollars.
+ * `data/sponsor-slots.json` holds only the current booking.
  * A booking is shown when name, https link, startsAt and endsAt are all set
  * and today (UTC) falls inside that window. endsAt is the last day shown.
  * The next UTC day the slot is available again, with no webhook.
+ * The retired £100 Payment Link is not offered: it does not match this price.
  */
 export const SPONSOR_OFFER = {
   id: "site-sponsor",
   name: "Site sponsorship",
   description: "Sponsor name, link and a short tagline, labelled Sponsored.",
   placement,
-  price: "£100/month",
-  priceAmount: 100,
-  priceCurrency: "GBP",
+  price: "$500/month",
+  priceAmount: 500,
+  priceCurrency: "USD",
   period: "month",
 } as const;
 
-/** Public Payment Link for the single placement. Override with NEXT_PUBLIC_STRIPE_SPONSOR_URL. */
-export const DEFAULT_STRIPE_SPONSOR_URL = "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b";
-
-/** Founding pilot (£100/month) booking window closes on this day. */
-export const FOUNDING_PILOT_ENDS = "31 January 2027";
+/** Retired £100/month Payment Link. Do not offer it as the $500 place. */
+export const LEGACY_GBP_STRIPE_SPONSOR_URL = "https://buy.stripe.com/aFa3cw3vb0LY2lfaFOgYU0b";
 
 export const SPONSOR_SLOTS = [SPONSOR_OFFER];
 
@@ -49,7 +52,7 @@ export function sponsorAdvertiseHref(location: string): string {
   const params = new URLSearchParams({
     utm_source: "thecrudeoracle",
     utm_medium: "sponsor_slot",
-    utm_campaign: "founding_pilot",
+    utm_campaign: "place_500",
     utm_content: location.trim() || "site",
   });
   return `/advertise?${params.toString()}`;
@@ -158,23 +161,23 @@ export function sponsorState(now: Date = new Date(), creative: SponsorCreative |
 }
 
 /**
- * Public Stripe Payment Link. NEXT_PUBLIC_STRIPE_SPONSOR_URL wins, then the
- * legacy checkout env var, then the default Payment Link.
+ * Checkout only when an https Payment Link is set in the environment and it
+ * is not the retired £100 link. Otherwise the place is booked by enquiry.
  */
 export function sponsorCheckoutUrl(
   env: Record<string, string | undefined> = process.env,
 ): string {
   const preferred = env.NEXT_PUBLIC_STRIPE_SPONSOR_URL?.trim();
-  if (preferred) return preferred;
   const legacy = env.NEXT_PUBLIC_SPONSOR_CHECKOUT_URL?.trim();
-  if (legacy) return legacy;
-  return DEFAULT_STRIPE_SPONSOR_URL;
+  const chosen = preferred || legacy || "";
+  if (!chosen || chosen === LEGACY_GBP_STRIPE_SPONSOR_URL) return "";
+  return chosen;
 }
 
 /**
- * Stripe Payment Link from NEXT_PUBLIC_STRIPE_SPONSOR_URL, the legacy checkout
- * env var, or the default Payment Link. A blank or non-https override uses the contact
- * page. A booked window does not open checkout.
+ * An https Payment Link from the environment, when it is not the retired £100
+ * link. A blank or non-https override uses the contact page. A booked window
+ * does not open checkout.
  */
 export function sponsorBooking(
   now: Date = new Date(),

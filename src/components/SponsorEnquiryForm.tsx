@@ -68,8 +68,7 @@ export default function SponsorEnquiryForm({ source }: { source: string }) {
       <p className="eyebrow">Enquiry</p>
       <h2 className="h2">Send an enquiry</h2>
       <p id={`${baseId}-note`} className="text-sm leading-relaxed text-steel-400">
-        Ask about the £100/month founding pilot ({SPONSOR_OFFER.placement}) or a founding package ($2,000, $1,000 or
-        $500 per month). Only the £100/month pilot uses the Stripe checkout; the other tiers are booked by enquiry. Say
+        Every place is {SPONSOR_OFFER.price}. The places are {SPONSOR_OFFER.placement}. Pick the place. Booked by enquiry. Say
         the name, the link and the line you want under Presented by.
       </p>
       <div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import BrandMark from "@/components/BrandMark";
@@ -15,6 +16,15 @@ export default function Header() {
       <div className="container-site flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <BrandMark priority className="h-14 w-auto" sizes="64px" />
+          <Image
+            src="/brand/crest-analyst.jpg"
+            alt="Sector Analyst"
+            width={1408}
+            height={1408}
+            priority
+            className="h-12 w-auto"
+            sizes="48px"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">

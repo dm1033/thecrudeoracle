@@ -30,7 +30,7 @@ function PresentedLine({ state, location }: { state: SponsorState; location: str
     case "available":
       return (
         <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-          This slot is available. Founding sponsors buy a labelled association, not bought reach.{" "}
+          This slot is available. A sponsor buys a labelled association, not bought reach.{" "}
           <AdvertiseCtaLink
             href={sponsorAdvertiseHref(location)}
             location={location}

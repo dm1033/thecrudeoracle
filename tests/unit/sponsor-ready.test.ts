@@ -55,21 +55,30 @@ describe("audience metrics", () => {
 });
 
 describe("sponsorship offer", () => {
-  it("publishes one £100 offer and no second price", () => {
+  it("publishes one $500 offer and no second price", () => {
     expect(sponsorOfferJsonLd()).toMatchObject({
       "@type": "Offer",
       url: `${SITE.url}/advertise`,
-      price: "100.00",
-      priceCurrency: "GBP",
+      price: "500.00",
+      priceCurrency: "USD",
       availability: "https://schema.org/InStock",
     });
-    expect(SPONSOR_OFFER.price).toBe("£100/month");
+    expect(SPONSOR_OFFER.price).toBe("$500/month");
   });
 
-  it("includes the widget in the existing offer, enquiry copy and structured data", () => {
+  it("includes every place in the existing offer, enquiry copy and structured data", () => {
     expect(SPONSOR_SLOTS).toEqual([SPONSOR_OFFER]);
     expect(SPONSOR_PAGES.map(({ href }) => href)).toEqual([
-      "/", "/crude-oil-prices", "/eia-weekly", "/tools/positioning", "/widget",
+      "/",
+      "/crude-oil-prices",
+      "/eia-weekly",
+      "/tools/positioning",
+      "/widget",
+      "/subscribe",
+      "/chartbook",
+      "/gas-lng",
+      "/north-sea",
+      "/daily",
     ]);
     const offer = sponsorOfferJsonLd();
     for (const { label } of SPONSOR_PAGES) {
@@ -92,12 +101,15 @@ describe("sponsorship offer", () => {
       "src/app/eia-weekly/page.tsx",
       "src/app/tools/positioning/page.tsx",
       "src/components/widget/DeskWidget.tsx",
+      "src/app/chartbook/page.tsx",
+      "src/app/gas-lng/page.tsx",
+      "src/app/north-sea/page.tsx",
+      "src/app/subscribe/page.tsx",
+      "src/app/daily/page.tsx",
     ];
     const hidden = [
       "src/app/calendar/page.tsx",
-      "src/app/chartbook/page.tsx",
       "src/app/daily-briefing/page.tsx",
-      "src/app/north-sea/page.tsx",
       "src/app/tools/ukcs-fiscal/page.tsx",
       "src/components/DailyNoteView.tsx",
       "src/components/Footer.tsx",
@@ -111,7 +123,7 @@ describe("sponsorship offer", () => {
     }
   });
 
-  it("states £100/month and does not sell bundles, barter, or call the data live", () => {
+  it("states $500/month and does not sell bundles, barter, or call the data live", () => {
     const files = [
       "src/app/advertise/page.tsx",
       "src/app/media-kit/page.tsx",
@@ -129,13 +141,13 @@ describe("sponsorship offer", () => {
     expect(slots).toContain('SPONSOR_CONTACT_PATH = "/contact"');
     const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
     const sponsorLine = llms.split("\n").find((line) => line.includes("/advertise"));
-    expect(sponsorLine).toContain("£100/month");
+    expect(sponsorLine).toContain("$500/month");
     expect(sponsorLine).not.toMatch(/Custom B2B Quote|Barter|\blive\b|real-time/i);
   });
 
   it("tags empty-slot advertise links and keeps the header route discoverable", () => {
     expect(sponsorAdvertiseHref("home_sponsor")).toBe(
-      "/advertise?utm_source=thecrudeoracle&utm_medium=sponsor_slot&utm_campaign=founding_pilot&utm_content=home_sponsor",
+      "/advertise?utm_source=thecrudeoracle&utm_medium=sponsor_slot&utm_campaign=place_500&utm_content=home_sponsor",
     );
     const presented = readFileSync(resolve(process.cwd(), "src/components/PresentedBy.tsx"), "utf8");
     expect(presented).toContain("This slot is available.");
@@ -146,10 +158,10 @@ describe("sponsorship offer", () => {
     expect(chrome).toContain("ADVERTISE");
     expect(chrome).toContain('{ label: "Advertise", href: "/advertise" }');
     const advertise = readFileSync(resolve(process.cwd(), "src/app/advertise/page.tsx"), "utf8");
-    expect(advertise).toContain("$2,000/month");
-    expect(advertise).toContain("$1,000/month");
     expect(advertise).toContain("$500/month");
-    expect(advertise).toContain("£100/month");
-    expect(advertise).toContain("they have not been converted");
+    expect(advertise).not.toContain("$2,000/month");
+    expect(advertise).not.toContain("$1,000/month");
+    expect(advertise).not.toContain("£100/month");
+    expect(advertise).toContain("quoted in US dollars");
   });
 });

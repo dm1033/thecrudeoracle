@@ -14,6 +14,7 @@ import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
 import { HenryHubChart } from "@/components/charts/Charts";
 import UnlicensedMarks from "@/components/UnlicensedMarks";
+import PresentedBy from "@/components/PresentedBy";
 import { EIA_SERIES } from "@/lib/eia";
 import { SITE } from "@/lib/site";
 
@@ -220,6 +221,7 @@ export default async function GasLngPage() {
           heading="Track Henry Hub, EU Gas Storage & UKCS Gas Supply"
           body="Receive daily Henry Hub prints and monthly UKCS domestic gas updates in the Morning Brief. GIE AGSI+ European storage is currently unavailable."
         />
+        <PresentedBy location="gas_lng" />
         <DisclaimerBlock />
       </div>
     </>
