@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0.0",
-  "generated_utc": "2027-01-01T14:57:05Z",
+  "generated_utc": "2027-01-02T01:12:30Z",
   "publisher": "The Crude Oracle (https://www.thecrudeoracle.com)",
   "notice": "Delayed public data for information only. Not financial advice. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
   "modules": {
     "prices": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T14:57:05Z",
+      "fetched_utc": "2027-01-02T01:12:30Z",
       "as_of": "2026-12-29",
       "source_name": "U.S. Energy Information Administration, Open Data API v2",
       "source_url": "https://www.eia.gov/opendata/",
@@ -48,7 +48,7 @@
     },
     "inventories": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T14:57:05Z",
+      "fetched_utc": "2027-01-02T01:12:30Z",
       "as_of": "2026-12-25",
       "source_name": "EIA Weekly Petroleum Status Report",
       "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
@@ -80,7 +80,7 @@
     },
     "positioning": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T14:57:05Z",
+      "fetched_utc": "2027-01-02T01:12:30Z",
       "as_of": "2026-12-28",
       "source_name": "CFTC Disaggregated Commitments of Traders, futures only",
       "source_url": "https://publicreporting.cftc.gov/d/72hh-3qpy",
@@ -104,7 +104,7 @@
     },
     "macro": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T14:57:05Z",
+      "fetched_utc": "2027-01-02T01:12:30Z",
       "as_of": "2026-12-30",
       "source_name": "Board of Governors of the Federal Reserve System, via FRED",
       "source_url": "https://fred.stlouisfed.org/",
@@ -142,16 +142,16 @@
     },
     "news": {
       "status": "ok",
-      "fetched_utc": "2027-01-01T14:57:05Z",
-      "as_of": "2027-01-01T14:00:00Z",
+      "fetched_utc": "2027-01-02T01:12:30Z",
+      "as_of": "2027-01-02T00:00:00Z",
       "source_name": "The GDELT Project, DOC 2.0 API",
       "source_url": "https://www.gdeltproject.org/",
       "data_type": "delayed",
       "values": {
-        "share_last_24h_pct": 0.5728,
-        "share_7d_average_pct": 0.2697,
-        "share_last_24h_vs_7d_average": 2.12,
-        "timeline_points": 136,
+        "share_last_24h_pct": 0.6659,
+        "share_7d_average_pct": 0.3024,
+        "share_last_24h_vs_7d_average": 2.2,
+        "timeline_points": 146,
         "timeline": [
           {
             "t": "2026-12-26T06:00:00Z",
@@ -696,6 +696,46 @@
           {
             "t": "2027-01-01T14:00:00Z",
             "share_pct": 0.3078
+          },
+          {
+            "t": "2027-01-01T15:00:00Z",
+            "share_pct": 0.2762
+          },
+          {
+            "t": "2027-01-01T16:00:00Z",
+            "share_pct": 0.464
+          },
+          {
+            "t": "2027-01-01T17:00:00Z",
+            "share_pct": 0.649
+          },
+          {
+            "t": "2027-01-01T18:00:00Z",
+            "share_pct": 0.4842
+          },
+          {
+            "t": "2027-01-01T19:00:00Z",
+            "share_pct": 0.3782
+          },
+          {
+            "t": "2027-01-01T20:00:00Z",
+            "share_pct": 0.5072
+          },
+          {
+            "t": "2027-01-01T21:00:00Z",
+            "share_pct": 0.6609
+          },
+          {
+            "t": "2027-01-01T22:00:00Z",
+            "share_pct": 0.7392
+          },
+          {
+            "t": "2027-01-01T23:00:00Z",
+            "share_pct": 1.1765
+          },
+          {
+            "t": "2027-01-02T00:00:00Z",
+            "share_pct": 2.1441
           }
         ],
         "search_terms": [
@@ -756,38 +796,39 @@
             "seen_utc": "2027-01-01T13:00:00Z"
           }
         ],
+        "headlines_note": "Headlines are from the previous fetch. A newer article list was not available.",
         "terms": [
           {
             "term": "Strait of Hormuz",
-            "as_of": "2027-01-01T14:00:00Z",
-            "share_last_24h_pct": 0.5549,
-            "share_7d_average_pct": 0.2618,
-            "share_last_24h_vs_7d_average": 2.12,
-            "fetched_utc": "2027-01-01T15:02:06Z"
+            "as_of": "2027-01-02T00:00:00Z",
+            "share_last_24h_pct": 0.6623,
+            "share_7d_average_pct": 0.295,
+            "share_last_24h_vs_7d_average": 2.25,
+            "fetched_utc": "2027-01-02T01:17:39Z"
           },
           {
             "term": "Bab el-Mandeb",
-            "as_of": "2027-01-01T14:00:00Z",
-            "share_last_24h_pct": 0.0626,
-            "share_7d_average_pct": 0.0186,
-            "share_last_24h_vs_7d_average": 3.37,
-            "fetched_utc": "2027-01-01T15:02:06Z"
+            "as_of": "2027-01-02T00:00:00Z",
+            "share_last_24h_pct": 0.0508,
+            "share_7d_average_pct": 0.0184,
+            "share_last_24h_vs_7d_average": 2.76,
+            "fetched_utc": "2027-01-02T01:17:39Z"
           },
           {
             "term": "OPEC quota",
-            "as_of": "2027-01-01T14:00:00Z",
-            "share_last_24h_pct": 0.0008,
+            "as_of": "2027-01-02T00:00:00Z",
+            "share_last_24h_pct": 0.0,
             "share_7d_average_pct": 0.0011,
-            "share_last_24h_vs_7d_average": 0.72,
-            "fetched_utc": "2027-01-01T15:02:06Z"
+            "share_last_24h_vs_7d_average": 0.0,
+            "fetched_utc": "2027-01-02T01:17:39Z"
           },
           {
             "term": "Suez Canal",
-            "as_of": "2027-01-01T14:00:00Z",
-            "share_last_24h_pct": 0.0136,
-            "share_7d_average_pct": 0.0052,
-            "share_last_24h_vs_7d_average": 2.62,
-            "fetched_utc": "2027-01-01T15:02:06Z"
+            "as_of": "2027-01-02T00:00:00Z",
+            "share_last_24h_pct": 0.0038,
+            "share_7d_average_pct": 0.005,
+            "share_last_24h_vs_7d_average": 0.76,
+            "fetched_utc": "2027-01-02T01:17:39Z"
           }
         ],
         "terms_without_figures": [
